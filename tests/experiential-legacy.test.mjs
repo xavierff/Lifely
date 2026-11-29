@@ -50,7 +50,7 @@ test('1.32: five alternative ribbons have concrete requirements and are collecte
  s.alive=false;
  let p=mergeLife(emptyProfile(),s,E.worth(s));p=mergeLife(p,s,E.worth(s));
  assert.equal(Object.keys(p.completed).length,1);assert.ok(p.ribbons.includes('four-eras'));
- assert.equal(E.challengeProgress(s).length,68);assert.equal(E.achievementStatus(s).length,136);
+ assert.equal(E.challengeProgress(s).length,68);assert.equal(E.achievementStatus(s).length,140);
 });
 test('1.32: hobbies count completed practice, not just opened or abandoned sessions',()=>{
  const s=life(25,132007),a=E.act(s,'hobby:start:tabletennis:practice');

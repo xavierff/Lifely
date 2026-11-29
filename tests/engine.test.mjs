@@ -305,8 +305,8 @@ test('recurring cast and family members receive stable offline backstories',()=>
 });
 test('autonomous social ties grow without player dialogue and stay bounded',()=>{
  let s=E.createLife({seed:305});s.age=19;
- for(let i=0;i<40;i++){if(s.pending!==null)s=E.resolve(s,0);s=E.ageUp(s);assert.ok(E.validate(s));}
- assert.ok(s.world.network.edges.length>2);
+ for(let i=0;i<40;i++){if(s.pending!==null)s=E.resolve(s,0);assert.ok(s.alive,'network fixture survived decision '+i);s.stats.health=100;s.stats.stress=0;s=E.ageUp(s);assert.ok(E.validate(s));assert.ok(s.alive,'network fixture survived year '+i);}
+ assert.equal(s.age,59);assert.ok(s.world.network.edges.length>2);
  assert.equal(s.world.network.dialogues.length,0);
  assert.ok(s.world.network.edges.length<=64);
  assert.ok(s.world.network.news.length<=55);
