@@ -1,6 +1,7 @@
 // Fictional-only archive lifecycle; never accept arbitrary storage keys.
 import {SLOT_KEYS,validLife} from './engine.mjs';
 import {readLifeSlot,writeLifeSlot,parseValidated} from '../save-recovery.mjs';
+import {syncCollection} from './collection.mjs';
 const keyFor=i=>{if(!Number.isInteger(i)||i<0||i>=SLOT_KEYS.length)throw Error('Invalid timeline slot');return SLOT_KEYS[i]};
 const archiveKey=i=>keyFor(i)+'.archive';
 export async function readArchive(storage,i){const raw=await storage.getItem(archiveKey(i));return {game:parseValidated(raw,validLife),invalid:raw!=null&&!parseValidated(raw,validLife)}}
@@ -16,6 +17,6 @@ export async function restoreArchive(storage,source,destination,expectedId){cons
  // Restore as a copy; original archive remains until explicitly discarded.
  await writeLifeSlot(storage,key,a.game,validLife);return a.game;
 }
-export async function discardArchive(storage,i,expectedId){const a=await readArchive(storage,i);if(!a.game||a.game.id!==expectedId)throw Error('Archive changed or is unreadable.');await storage.removeItem(archiveKey(i));}
+export async function discardArchive(storage,i,expectedId){const a=await readArchive(storage,i);if(!a.game||a.game.id!==expectedId)throw Error('Archive changed or is unreadable.');await syncCollection(storage,[a.game]);await storage.removeItem(archiveKey(i));}
 export async function repairTimeline(storage,i,expectedId){const key=keyFor(i),r=await readLifeSlot(storage,key,validLife);if(!r.game||r.game.id!==expectedId)throw Error('Timeline changed or is unreadable.');await writeLifeSlot(storage,key,r.game,validLife);return r.game;}
 export function renameTimeline(g,name){const clean=String(name??'').trim().slice(0,48);if(!validLife(g)||!clean)throw Error('Enter a timeline name.');return {...g,name:clean};}

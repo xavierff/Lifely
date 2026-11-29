@@ -13,3 +13,6 @@ Eight active slots plus up to eight separately stored archives. Verified copy be
 
 ## Interactive specialist boards
 Three additional offline stateful boards: harbor capacity, island budget, and archive evidence selection. Saved adjustments, constrained resource/record counts, accessible +/- controls, final score and shared annual cooldown with original specialist projects. These are visual decision boards rather than animated simulation mini-games. Additional unit and browser cases; native touch/audio QA remains unperformed.
+
+## Release presentation and collection
+Three original geometric emblems with distinct palettes, reduced-motion-aware chapter transitions using the existing local component, optional fictional-only feedback audio (reuses bundled tap/success effects; default off), accessible stat progress bars. Fifteen collectible protagonist endings and six existing fictional achievements persist in an isolated validated collection even when an archived copy is discarded. Corrupt collection data is preserved, and archive discard refuses to erase the only source when collection sync fails. New narrow-phone browser case and three engine/storage tests. These are stylized emblems, not bespoke illustrated portraits; original music, native audio/touch testing and independent player acceptance are still outstanding. No third-party assets added.
