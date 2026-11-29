@@ -1,5 +1,6 @@
 import {packs,packById,eventById,validateCatalog,legacies} from './catalog.mjs';
 import {makeSociety,validSociety,tickSociety,arcOffers,resolveArc,projectView,startProject,projectAnswer,awardLabels,worldCounts} from './living-world.mjs';
+import {makeFamily,validFamily,tickFamily,familyOptions,familyAction,familySummary,heirs} from './family.mjs';
 export const SLOT_KEYS=Array.from({length:8},(_,i)=>'lifely.destinies.v1.slot.'+(i+1));
 const keys=['mastery','energy','health','wealth','reputation','world','bond'];
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -7,9 +8,10 @@ const clamp=n=>Math.max(0,Math.min(100,n));
 const integer=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
 const string=x=>typeof x==='string'&&x.length>0&&x.length<=400;
 const deltaValid=d=>d&&typeof d==='object'&&!Array.isArray(d)&&Object.entries(d).every(([k,v])=>keys.includes(k)&&integer(v,-100,100));
+function validPerson(v,day,p){return v&&string(v.name)&&integer(v.generation,2,12)&&integer(v.startAge,18,87)&&integer(v.startDay,0,day)&&string(v.job)&&Array.isArray(v.ancestors)&&v.ancestors.length===v.generation-1&&v.ancestors.every(a=>string(a.name)&&integer(a.age,18,100)&&string(a.legacy)&&integer(a.resources,0,100));}
 function coreValid(s,p){
  return s&&integer(s.day,0,40000)&&typeof s.alive==='boolean'&&typeof s.retired==='boolean'&&
- (s.society===undefined||validSociety(s.society,p.id,s.day))&&(s.event===null||!!eventById(p,s.event))&&s.stats&&keys.every(k=>integer(s.stats[k],0,100))&&
+ (s.family===undefined||validFamily(s.family,p.id,s.day))&&(s.person===undefined||validPerson(s.person,s.day,p))&&(s.society===undefined||validSociety(s.society,p.id,s.day))&&(s.event===null||!!eventById(p,s.event))&&s.stats&&keys.every(k=>integer(s.stats[k],0,100))&&
  Array.isArray(s.flags)&&s.flags.length<=80&&s.flags.every(string)&&
  Array.isArray(s.npcs)&&s.npcs.length===p.npc.length&&p.npc.every(n=>s.npcs.filter(x=>x.id===n.id&&integer(x.trust,0,100)&&integer(x.age,0,130)&&typeof x.alive==='boolean'&&['working','retired','deceased'].includes(x.status)).length===1)&&
  Array.isArray(s.history)&&s.history.length<=120&&s.history.every(h=>integer(h.day,0,s.day)&&string(h.text)&&string(h.kind))&&
@@ -20,7 +22,9 @@ function coreValid(s,p){
 export function validLife(g){try{const p=packById(g?.pack);return !!p&&g.version===1&&g.mode==='alternate-destinies'&&string(g.id)&&string(g.name)&&(g.parent===null||string(g.parent))&&coreValid(g.state,p)&&Array.isArray(g.checkpoints)&&g.checkpoints.length<=12&&g.checkpoints.every(c=>string(c.label)&&coreValid(c.state,p)&&c.state.day<=g.state.day);}catch{return false}}
 function log(s,kind,text){s.history=[...s.history,{day:s.day,kind,text}].slice(-120)}
 function change(s,delta){for(const [k,v] of Object.entries(delta||{}))s.stats[k]=clamp(s.stats[k]+v)}
-export function ageOf(g){return packById(g.pack).age+Math.floor(g.state.day/365)}
+function stateAge(s,p){return s.person?s.person.startAge+Math.floor((s.day-s.person.startDay)/365):p.age+Math.floor(s.day/365)}
+export function ageOf(g){return stateAge(g.state,packById(g.pack))}
+export function personName(g){return g.state.person?.name||packById(g.pack).name}
 export const legacyFor=g=>g.state.ending?legacies[g.pack]?.[g.state.ending]:null;
 export function endingFor(s){if(s.stats.world>=76)return 'community';if(s.stats.mastery>=85)return 'scholar';if(s.stats.wealth>=85)return 'prosperity';if(s.stats.bond>=80)return 'family';return 'quiet'}
 function advance(s,p,days){
@@ -28,16 +32,17 @@ function advance(s,p,days){
  for(const n of s.npcs){if(!n.alive)continue;n.age+=years;if(n.age>=88){n.alive=false;n.status='deceased';log(s,'world',n.name+' passed away.')}else if(n.age>=65&&n.status!=='retired'){n.status='retired';log(s,'world',n.name+' retired independently.');}else if(years){n.trust=clamp(n.trust+(n.trust>=60?years:-years));}}
  const due=s.pending.filter(d=>d.day<=s.day);s.pending=s.pending.filter(d=>d.day>s.day);for(const d of due){change(s,d.delta);log(s,'consequence',d.text)}
  if(s.society)tickSociety(s.society,p.id,s.day,s.stats,t=>log(s,'world',t));
- if(years){change(s,{energy:Math.min(10,years*2),health:p.age+Math.floor(s.day/365)>=65?-years*3:0,wealth:s.retired?-years:years*2});}
- if(p.age+Math.floor(s.day/365)>=90||s.stats.health===0){s.alive=false;s.event=null;s.pending=[];if(s.society)s.society.project=null;s.ending=endingFor(s);log(s,'legacy',legacies[p.id][s.ending].join(' — '))}
+ if(s.family)tickFamily(s.family,p.id,s.day,t=>log(s,'family',t));
+ if(years){change(s,{energy:Math.min(10,years*2),health:stateAge(s,p)>=65?-years*3:0,wealth:s.retired?-years:years*2});}
+ if(stateAge(s,p)>=90||s.stats.health===0){s.alive=false;s.event=null;s.pending=[];if(s.society)s.society.project=null;s.ending=endingFor(s);log(s,'legacy',legacies[p.id][s.ending].join(' — '))}
 }
 export const alternateStarts={
  tide:{label:'One year later: The second warning',event:'gate',history:'A year of private pressure observations has brought you to the second flood warning. The fate of your discovery is still undecided.',delta:{mastery:12,energy:-5}},
  crown:{label:'One year later: The winter accounts',event:'budget',history:'A year of provisional administration has left the constitutional questions open. The winter budget is your first defining decision.',delta:{mastery:9,wealth:-10}},
  echo:{label:'One year later: The disputed record',event:'record',history:'A year of routine archival work has exposed a disputed record. You have not yet decided how to handle the public inquiry.',delta:{mastery:9,reputation:5}}
 };
-export function createLife(pack,id,name,start='origin'){const p=packById(pack);if(!p||!string(id)||!validateCatalog())throw Error('Invalid character pack');const g={version:1,mode:'alternate-destinies',pack,id,name:String(name||p.name+' timeline').trim().slice(0,48)||p.name,parent:null,state:{day:0,alive:true,retired:false,event:p.start,stats:clone(p.initial),flags:[],npcs:p.npc.map(n=>({...n,alive:true,status:n.age>=65?'retired':'working'})),history:[],pending:[],ending:null,society:makeSociety(p.id)},checkpoints:[]};log(g.state,'origin',p.biography);if(start==='later'){const a=alternateStarts[pack];g.state.day=365;g.state.event=a.event;g.state.society=makeSociety(pack,365);for(const n of g.state.npcs)n.age++;change(g.state,a.delta);log(g.state,'origin',a.history)}else if(start!=='origin')throw Error('Unknown starting chapter');if(!validLife(g))throw Error('Invalid initial state');return g}
-function working(g){if(!validLife(g)||!g.state.alive)throw Error('Life is not playable');const n=clone(g);if(!n.state.society)n.state.society=makeSociety(n.pack,n.state.day);return n}
+export function createLife(pack,id,name,start='origin'){const p=packById(pack);if(!p||!string(id)||!validateCatalog())throw Error('Invalid character pack');const g={version:1,mode:'alternate-destinies',pack,id,name:String(name||p.name+' timeline').trim().slice(0,48)||p.name,parent:null,state:{day:0,alive:true,retired:false,event:p.start,stats:clone(p.initial),flags:[],npcs:p.npc.map(n=>({...n,alive:true,status:n.age>=65?'retired':'working'})),history:[],pending:[],ending:null,society:makeSociety(p.id),family:makeFamily(p.id)},checkpoints:[]};log(g.state,'origin',p.biography);if(start==='later'){const a=alternateStarts[pack];g.state.day=365;g.state.event=a.event;g.state.society=makeSociety(pack,365);g.state.family=makeFamily(pack,365);for(const n of g.state.npcs)n.age++;change(g.state,a.delta);log(g.state,'origin',a.history)}else if(start!=='origin')throw Error('Unknown starting chapter');if(!validLife(g))throw Error('Invalid initial state');return g}
+function working(g){if(!validLife(g)||!g.state.alive)throw Error('Life is not playable');const n=clone(g);if(!n.state.society)n.state.society=makeSociety(n.pack,n.state.day);if(!n.state.family)n.state.family=makeFamily(n.pack,n.state.day);return n}
 export function currentEvent(g){return eventById(packById(g.pack),g.state.event)}
 export function choiceAvailable(g,c){return !!c&&(!c.requires?.flag||g.state.flags.includes(c.requires.flag))}
 export function choose(g,id){
@@ -50,19 +55,22 @@ export function choose(g,id){
  advance(s,p,e.days);if(!validLife(n))throw Error('Invalid consequence');return n;
 }
 export function compareTimelines(a,b){if(!validLife(a)||!validLife(b)||a.pack!==b.pack||a.id===b.id)throw Error('Select two separate timelines of the same character');return {nameA:a.name,nameB:b.name,ageA:ageOf(a),ageB:ageOf(b),decisionsA:a.state.history.filter(h=>h.kind==='decision').length,decisionsB:b.state.history.filter(h=>h.kind==='decision').length,stats:keys.map(key=>({key,a:a.state.stats[key],b:b.state.stats[key]})),uniqueA:a.state.flags.filter(x=>!b.state.flags.includes(x)),uniqueB:b.state.flags.filter(x=>!a.state.flags.includes(x)),legacyA:legacyFor(a)?.[0]||'Undiscovered',legacyB:legacyFor(b)?.[0]||'Undiscovered'}}
-export function societyView(g){const w=g.state.society||makeSociety(g.pack,g.state.day);return {people:w.people,links:w.links,offers:g.state.alive&&!g.state.event&&!w.project?arcOffers(w,g.pack,g.state.day):[],project:projectView(w,g.pack),achievements:w.awards.map(id=>({id,label:awardLabels[id]})),projectReady:g.state.alive&&!g.state.event&&!w.project&&g.state.day-w.lastProjectDay>=365&&g.state.stats.energy>=15&&(g.pack!=='crown'||g.state.stats.wealth>=8)}}
-export function playArc(g,arcId,choiceId){const n=working(g),s=n.state;if(s.event||s.society.project)throw Error('Finish the active chapter first');const r=resolveArc(s.society,n.pack,s.day,arcId,choiceId);change(s,r.delta);if(r.flag&&!s.flags.includes(r.flag))s.flags.push(r.flag);log(s,'decision',r.text);advance(s,packById(n.pack),r.days);if(!validLife(n))throw Error('Invalid world story');return n}
+export function familyView(g){const f=g.state.family||makeFamily(g.pack,g.state.day);return {...familySummary(f),actions:g.state.alive&&!g.state.event&&!g.state.society?.project&&!g.state.person?familyOptions(f,ageOf(g),g.state.day,g.state.stats):[],canInherit:!g.state.alive&&!g.state.person&&!!heirs(f).length}}
+export function playFamily(g,id){const n=working(g),s=n.state;if(s.event||s.society.project||s.person)throw Error('Family action unavailable');const r=familyAction(s.family,n.pack,ageOf(n),s.day,s.stats,id);change(s,r.delta);log(s,'family',r.text);advance(s,packById(n.pack),r.days);if(!validLife(n))throw Error('Invalid family result');return n}
+export function continueAsHeir(g,heirId,id){if(!validLife(g)||g.state.alive||g.state.person||!string(id)||id===g.id)throw Error('Succession unavailable');const n=clone(g),s=n.state,h=heirs(s.family||makeFamily(n.pack,s.day)).find(x=>x.id===heirId);if(!h)throw Error('Adult living heir required');const previous=personName(g),resources=Math.floor(s.stats.wealth*(s.family.will===h.id?.toString()?0.65:0.35));n.id=id;n.parent=g.id;n.name=(h.name+' · Generation 2').slice(0,48);n.checkpoints=[];s.person={name:h.name,generation:2,startAge:h.age,startDay:s.day,job:h.job,ancestors:[{name:previous,age:ageOf(g),legacy:legacyFor(g)?.[0]||'Private life',resources}]};s.alive=true;s.retired=h.age>=65;s.event=null;s.ending=null;s.pending=[];s.flags=[];s.stats={mastery:Math.floor(h.education/2),energy:80,health:85,wealth:resources,reputation:15,world:s.stats.world,bond:h.trust};s.society.project=null;s.society.progress=Object.fromEntries(Object.entries(s.society.progress).filter(([,p])=>p.stage===2));s.society.awards=[];s.society.lastProjectDay=s.day;s.history=[];log(s,'origin',h.name+' continues the family legacy of '+previous+' as '+h.job+'.');if(!validLife(n))throw Error('Invalid succession');return n}
+export function societyView(g){const w=g.state.society||makeSociety(g.pack,g.state.day);return {people:w.people,links:w.links,offers:g.state.alive&&!g.state.person&&!g.state.event&&!w.project?arcOffers(w,g.pack,g.state.day):[],project:projectView(w,g.pack),achievements:w.awards.map(id=>({id,label:awardLabels[id]})),projectReady:g.state.alive&&!g.state.person&&!g.state.event&&!w.project&&g.state.day-w.lastProjectDay>=365&&g.state.stats.energy>=15&&(g.pack!=='crown'||g.state.stats.wealth>=8)}}
+export function playArc(g,arcId,choiceId){const n=working(g),s=n.state;if(s.person||s.event||s.society.project)throw Error('Finish the active chapter first');const r=resolveArc(s.society,n.pack,s.day,arcId,choiceId);change(s,r.delta);if(r.flag&&!s.flags.includes(r.flag))s.flags.push(r.flag);log(s,'decision',r.text);advance(s,packById(n.pack),r.days);if(!validLife(n))throw Error('Invalid world story');return n}
 export function beginProject(g){if(!validLife(g)||!societyView(g).projectReady)throw Error('Project unavailable');const n=working(g),s=n.state;startProject(s.society,s.day);change(s,{energy:-15,...(n.pack==='crown'?{wealth:-8}:{})});log(s,'activity','Started '+packById(n.pack).specialist+' project.');return n}
 export function answerProject(g,id){const n=working(g),s=n.state;const result=projectAnswer(s.society,n.pack,s.day,id);if(result){change(s,result.delta);log(s,'activity','Specialist project completed: '+result.score+'/9.');advance(s,packById(n.pack),30)}if(!validLife(n))throw Error('Invalid project');return n}
 export function abandonProject(g){const n=working(g),s=n.state;if(!s.society.project)throw Error('No project');s.society.project=null;s.society.lastProjectDay=s.day;log(s,'activity','Specialist project abandoned; resources already spent.');return n}
 export function actions(g){
  if(!validLife(g)||!g.state.alive||g.state.event!==null||g.state.society?.project)return [];
  const {stats,retired}=g.state,p=packById(g.pack);return [
- {id:'train',label:'Train '+p.ability,detail:'30 days · energy −12, mastery +5',disabled:stats.energy<12},
- {id:'specialist',label:p.specialist,detail:p.id==='tide'?'Mastery 45 · energy 20':p.id==='crown'?'Treasury 12 · energy 10':'Mastery 50 · energy 15',disabled:p.id==='tide'?stats.mastery<45||stats.energy<20:p.id==='crown'?stats.wealth<12||stats.energy<10:stats.mastery<50||stats.energy<15},
- ...g.state.npcs.filter(n=>n.alive).map(n=>({id:'visit:'+n.id,label:'Spend time with '+n.name,detail:'30 days · relationship and wellbeing'})),
+ {id:'train',label:g.state.person?'Develop professional skills':'Train '+p.ability,detail:'30 days · energy −12, mastery +5',disabled:stats.energy<12},
+ ...(!g.state.person?[{id:'specialist',label:p.specialist,detail:p.id==='tide'?'Mastery 45 · energy 20':p.id==='crown'?'Treasury 12 · energy 10':'Mastery 50 · energy 15',disabled:p.id==='tide'?stats.mastery<45||stats.energy<20:p.id==='crown'?stats.wealth<12||stats.energy<10:stats.mastery<50||stats.energy<15}]:[]),
+ ...g.state.npcs.filter(n=>n.alive&&!g.state.person).map(n=>({id:'visit:'+n.id,label:'Spend time with '+n.name,detail:'30 days · relationship and wellbeing'})),
  {id:'rest',label:'Rest and recover',detail:'30 days · recover energy and health'},
- ...(!retired?[{id:'career',label:'Work on your career',detail:'90 days · earn resources and experience'}]:[]),
+ ...(!retired?[{id:'career',label:g.state.person?'Work as '+g.state.person.job:'Work on your career',detail:'90 days · earn resources and experience'}]:[]),
  ...(!retired&&ageOf(g)>=60?[{id:'retire',label:'Retire',detail:'30 days · stop career work'}]:[]),
  {id:'year',label:'Advance one year',detail:'World and NPCs progress independently'}
  ]}
