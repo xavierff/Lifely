@@ -7,7 +7,7 @@ const groups={
  World:['production','matchleague','neighborhood','international','city','world','character','circle','intergroup','publicplay','afterlife','mandate','pulse','autonomy'],
  Money:['connected','globalmarket','propertymarket','corporate','lifestyle','buy','sell','invest','withdraw','bank','marketbuy','marketsell','renttenant','rentrepair','rentraise','rentlower','budget','debt','repay','save','unsave','luxury','empire'],
  Justice:['justice','justicejourney'],
- Life:['replay','drama','arcade','identity','rest','exercise','learn','create','volunteer','pet','petcare','club','hobby','scene','fate','episode','ambition','ripple','clinic']
+ Life:['opportunity','replay','drama','arcade','identity','rest','exercise','learn','create','volunteer','pet','petcare','club','hobby','scene','fate','episode','ambition','ripple','clinic']
 };
 export function categoryForAction(id){
  if(id.startsWith('scene:start:court'))return 'Justice';
