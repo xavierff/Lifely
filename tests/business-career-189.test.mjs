@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import E from '../src/engine.mjs';
 import {empireYear,empireView} from '../src/content/business-empire.mjs';
 import {chapterRefresh} from '../src/content/career-chapters.mjs';
-const life=(age=35)=>{const s=E.createLife({seed:189001,country:0});s.age=age;s.pending=null;s.actions=3;s.cash=5000000;s.stats.knowledge=100;s.education=4;return s};
+const life=(age=35)=>{const s=E.createLife({seed:189001,country:0});s.age=age;s.pending=null;s.actions=3;s.cash=5000000;s.stats.knowledge=100;s.education=3;return s};
 const company=()=>E.act(E.act(life(),'business:studio'),'empire:buy:cafe');
 const next=(s,id)=>{s.age++;s.actions=3;return E.act(s,id)};
 test('pricing, staff investment and distribution use real action and cash limits',()=>{let s=company();const original=s.cash;s=next(s,'empire:price-premium:cafe');assert.equal(s.cash,original);assert.equal(s.empire.companies[0].plan.pricing,'premium');assert.ok(!E.commands(s).find(c=>c.id==='empire:staff:cafe').enabled);s=next(s,'empire:staff:cafe');assert.ok(s.cash<original);assert.equal(s.empire.companies[0].plan.morale,78);const old=s.cash;s=next(s,'empire:partnership:cafe');assert.ok(s.cash<old);assert.equal(empireView(s).companies[0].strategy.partnerUntil,s.age+3);assert.ok(E.validate(JSON.parse(JSON.stringify(s))));});
