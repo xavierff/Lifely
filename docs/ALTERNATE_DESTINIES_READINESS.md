@@ -10,3 +10,6 @@ Finish fictional timeline deletion/recovery UX and mobile playtesting, then retu
 
 ## Timeline library and descendant play
 Eight active slots plus up to eight separately stored archives. Verified copy before active removal; restore into an empty slot; explicit permanent discard confirmation; rename and repair controls. Archive retains the validated current snapshot, not its complete prior backup history. Corrupt records are preserved rather than blindly erased. Six additional independently authored descendant-only scenes with saved one-time choices. These are shared ordinary-life stories for descendants, separate from the 120 protagonist narrative scenes.
+
+## Interactive specialist boards
+Three additional offline stateful boards: harbor capacity, island budget, and archive evidence selection. Saved adjustments, constrained resource/record counts, accessible +/- controls, final score and shared annual cooldown with original specialist projects. These are visual decision boards rather than animated simulation mini-games. Additional unit and browser cases; native touch/audio QA remains unperformed.

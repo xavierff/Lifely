@@ -12,7 +12,7 @@ export async function archiveTimeline(storage,i,expectedId){const key=keyFor(i),
  if((await readLifeSlot(storage,key,validLife)).game)throw Error('Archive saved but active slot could not be cleared.');
  return g;
 }
-export async function restoreArchive(storage,source,destination,expectedId){const key=keyFor(destination),a=await readArchive(storage,source),target=await readLifeSlot(storage,key,validLife);if(!a.game||a.game.id!==expectedId)throw Error('Archive changed or is unreadable.');if(target.game||target.invalid)throw Error('Choose an empty active slot.');
+export async function restoreArchive(storage,source,destination,expectedId){const key=keyFor(destination),a=await readArchive(storage,source),target=await readLifeSlot(storage,key,validLife);if(!a.game||a.game.id!==expectedId)throw Error('Archive changed or is unreadable.');if(target.game||target.invalid)throw Error('Choose an empty active slot.');const library=await readTimelineLibrary(storage);if(library.some(x=>x.game?.id===a.game.id))throw Error('This timeline is already active.');
  // Restore as a copy; original archive remains until explicitly discarded.
  await writeLifeSlot(storage,key,a.game,validLife);return a.game;
 }
