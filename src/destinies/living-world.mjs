@@ -54,7 +54,7 @@ export function validSociety(w,pack,day){
  for(const n of w.people){if(typeof n.id!=='string'||typeof n.name!=='string'||typeof n.career!=='string'||!i(n.age,0,100)||typeof n.alive!=='boolean'||!i(n.trust,0,100)||!i(n.children,0,3)||typeof n.changed!=='boolean'||!Array.isArray(n.parents)||![0,2].includes(n.parents.length)||new Set(n.parents).size!==n.parents.length||n.parents.some(x=>x===n.id||!ids.has(x))||n.partner!==null&&(!n.alive||!ids.has(n.partner)||n.partner===n.id||w.people.find(x=>x.id===n.partner)?.partner!==n.id||!w.people.find(x=>x.id===n.partner)?.alive))return false;}
  if(!residents[pack].every((_,j)=>ids.has('resident-'+j)))return false;
  for(const [j,l] of w.links.entries()){if(l.a!=='resident-'+(2*j)||l.b!=='resident-'+(2*j+1)||!i(l.affinity,0,100))return false;}
- for(const [id,p] of Object.entries(w.progress)){if(!arcs[pack].some(a=>a.id===id)||!i(p.stage,1,2)||!i(p.next,0,40000)||!Array.isArray(p.choices)||p.choices.length!==p.stage||p.choices.some((c,j)=>!arcs[pack].find(a=>a.id===id).chapters[j].choices.some(x=>x.id===c)))return false;}
+ for(const [id,p] of Object.entries(w.progress)){if(!arcs[pack].some(a=>a.id===id)||!i(p.stage,1,2)||!i(p.next,0,300000)||!Array.isArray(p.choices)||p.choices.length!==p.stage||p.choices.some((c,j)=>!arcs[pack].find(a=>a.id===id).chapters[j].choices.some(x=>x.id===c)))return false;}
  return w.project===null||validProject(w.project,pack);
 }
 const awardIds=['first-project','three-chapters','public-trust','mentor','household-witness','second-generation'];
