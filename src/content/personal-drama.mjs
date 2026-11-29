@@ -9,7 +9,7 @@ export function socialDramaCards(start){const cards=[];for(const row of rows){co
  }return cards;}
 export function socialDramaTarget(s,e){if(!e?.socialStage)return null;const people=s.people||[];
  if(e.socialStage!=='start'){const due=s.story?.due?.find(x=>x.id===e.id);return people.find(p=>p.id===due?.personId&&p.alive)||null;}
- return people.filter(p=>p.alive&&p.role===e.socialRole&&(e.socialRole!=='partner'||p.age>=18)&&(e.socialRole!=='friend'||s.age>=18?p.age>=18||e.socialRole!=='friend':Math.abs(p.age-s.age)<=3)).sort((a,b)=>(b.world?.rivalry??0)-(a.world?.rivalry??0)||b.bond-a.bond||a.id-b.id)[0]||null;
+ return people.filter(p=>p.alive&&p.role===e.socialRole&&(e.socialRole!=='partner'||p.age>=18)&&(e.socialRole!=='friend'||(s.age>=18?p.age>=18:p.age<18&&Math.abs(p.age-s.age)<=3))).sort((a,b)=>(b.world?.rivalry??0)-(a.world?.rivalry??0)||b.bond-a.bond||a.id-b.id)[0]||null;
 }
 export function socialDramaPrompt(s,e){const p=socialDramaTarget(s,e);if(!p)return (e.prompt||'').replaceAll('{contact}','Your former contact');const personality=p.world?.personality||'Independent',trust=p.world?.trust??p.bond,rivalry=p.world?.rivalry??0;
  return e.prompt.replaceAll('{contact}',p.name)+' '+p.name+' tends to be '+personality.toLowerCase()+'. '+(rivalry>=60?'There is already significant tension between you.':trust>=75?'They have generally trusted you in the past.':trust<=30?'Trust between you is fragile.':'Your past interactions still matter.');}
