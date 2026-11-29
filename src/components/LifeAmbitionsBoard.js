@@ -71,35 +71,7 @@ export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
 export function AmbitionRecap({summary}){
  return <View style={{gap:7}} testID="ambition-recap"><Text style={S.caption}>AN AMBITIOUS LIFE</Text>
   <Text style={S.description}>{summary.totals.started} personal ambitions started · {summary.totals.completed} completed · {summary.totals.unfulfilled} unfinished</Text>
-  {summary.completed.slice(0,4).map((g,i)=><Text key={g.id+i} style={S.description}>✦ {g.name} · ages {g.startedAge}–{g.endedAge} · {g.reward?'+</Text>)}
-  {summary.ancestral.slice(0,3).map((g,i)=><Text key={g.id+i} style={S.description}>◇ {g.sourceLife}'s legacy: {g.name}</Text>)}
- </View>;
-}
-const S=StyleSheet.create({
- root:{gap:11,backgroundColor:C.panel,borderRadius:19,borderColor:C.line,borderWidth:1,padding:15},
- between:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:8},
- overline:{fontSize:10,fontWeight:'900',letterSpacing:1,color:C.green},
- title:{fontSize:23,fontWeight:'800',color:C.ink},orbit:{fontSize:35,color:C.gold},
- intro:{fontSize:12,lineHeight:18,color:C.muted},active:{gap:11},
- activeTitle:{fontSize:18,fontWeight:'900',color:C.ink},
- count:{fontSize:12,fontWeight:'800',color:C.gold},
- mentor:{fontSize:12,color:C.green,fontWeight:'700'},
- discovery:{gap:10},caption:{fontSize:11,color:C.gold,fontWeight:'900',letterSpacing:.7},
- goalCard:{backgroundColor:C.surface,borderColor:C.line,borderWidth:1,borderRadius:14,padding:12,gap:10},
- goalIcon:{width:42,height:42,borderRadius:12,backgroundColor:'#40604D',alignItems:'center',justifyContent:'center'},
- goalGlyph:{fontSize:23,color:C.gold},goalTitle:{fontSize:14,fontWeight:'800',color:C.ink},
- detail:{fontSize:10,fontWeight:'700',color:C.muted},description:{fontSize:11,lineHeight:17,color:C.muted},
- milestone:{flexDirection:'row',gap:10,backgroundColor:C.surface,borderColor:C.line,borderWidth:1,borderRadius:10,padding:10,alignItems:'center'},
- done:{borderColor:'#7EAE79'},number:{width:28,height:28,borderRadius:14,backgroundColor:'#536351',alignItems:'center',justifyContent:'center'},
- numberDone:{backgroundColor:'#40734C'},numberText:{fontSize:12,fontWeight:'900',color:C.ink},
- goal:{fontSize:12,fontWeight:'800',color:C.ink,flexShrink:1},
- track:{height:7,backgroundColor:'#52635B',borderRadius:6,overflow:'hidden'},fill:{height:7,borderRadius:6},
- action:{backgroundColor:'#31483C',borderColor:C.line,borderWidth:1,borderRadius:10,padding:12,minHeight:48,gap:3,justifyContent:'center'},
- emphasis:{backgroundColor:C.green,borderColor:C.green},disabled:{opacity:.42},
- actionName:{color:C.ink,fontSize:12,fontWeight:'900'},actionDetail:{color:C.muted,fontSize:10,lineHeight:15},
- foot:{fontSize:10,color:C.gold,fontWeight:'700'},journal:{borderTopWidth:1,borderColor:C.line,paddingTop:10,gap:7}
-});
-+g.reward+' simulated reward':'Personal fulfillment'}</Text>)}
+  {summary.completed.slice(0,4).map((g,i)=><Text key={g.id+i} style={S.description}>✦ {g.name} · ages {g.startedAge}–{g.endedAge} · {g.reward?'+$'+g.reward+' simulated reward':'Personal fulfillment'}</Text>)}
   {summary.ancestral.slice(0,3).map((g,i)=><Text key={g.id+i} style={S.description}>◇ {g.sourceLife}'s legacy: {g.name}</Text>)}
  </View>;
 }
