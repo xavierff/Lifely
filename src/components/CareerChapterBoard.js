@@ -1,0 +1,16 @@
+import React,{useState} from 'react';
+import {View,Text,Pressable,StyleSheet} from 'react-native';
+import {palette as C} from '../content/visual-system.mjs';
+export default function CareerChapterBoard({view,commands,blocked,onAction}){
+ const [open,setOpen]=useState(false);
+ if(!view.eligible&&!view.active&&!view.records.length&&!view.legacy.length)return null;
+ const a=view.active,choices=commands.filter(c=>c.id.startsWith('careerchapter:'));
+ return <View testID="career-chapter-board" style={S.root}><Text style={S.kicker}>LONG-TERM PURPOSE</Text><Text style={S.title}>Your next chapter</Text>
+ {a?<View style={S.card}><Text style={S.label}>{a.name}</Text><Text style={S.body}>{a.detail}</Text><Text style={S.small}>Started at {a.started} · complete by age {a.due} · at least one annual cycle</Text>{a.metrics.map((m,i)=><View key={m.label} style={S.meter}><Text style={S.label}>{m.label} · {m.value.toLocaleString('en-US')} / {m.target.toLocaleString('en-US')}{m.done?' ✓':''}</Text><View style={S.track}><View style={[S.fill,{width:Math.min(100,Math.max(0,m.value/Math.max(1,m.target)*100))+'%'}]}/></View></View>)}{a.id==='professional'?<Text style={S.small}>Meet the performance target and either the promotion or training target.</Text>:null}</View>:<Text style={S.body}>Choose an ambition and progress through real career or life activities. Completion is recognized only after at least one year.</Text>}
+ {!a&&choices.length?<Pressable testID="chapter-expand" accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(v=>!v)} style={S.button}><Text style={S.label}>{open?'Hide ambitions':'Explore available ambitions'}</Text></Pressable>:null}
+ {(a||open)&&choices.map(c=><Pressable key={c.id} testID={c.id} accessibilityRole="button" accessibilityState={{disabled:!!blocked||!c.enabled}} disabled={!!blocked||!c.enabled} onPress={()=>onAction(c.id)} style={[S.button,(blocked||!c.enabled)&&S.disabled]}><Text style={S.label}>{c.label}</Text><Text style={S.small}>{c.detail}</Text></Pressable>)}
+ {view.records.length?<View style={S.card}><Text style={S.kicker}>CAREER & LIFE HISTORY</Text>{view.records.map((r,i)=><Text key={r.id+'-'+i} style={S.body}>{r.name} · {r.status} · age {r.ended}</Text>)}</View>:null}
+ {view.legacy.length?<View style={S.card}><Text style={S.kicker}>ANCESTRAL CHAPTERS</Text>{view.legacy.slice(-5).map((r,i)=><Text key={i} style={S.small}>{r.name} · {r.title||r.id.replaceAll('-',' ')} · age {r.age}</Text>)}</View>:null}
+ </View>;
+}
+const S=StyleSheet.create({root:{padding:12,gap:9,borderRadius:15,borderWidth:1,borderColor:C.border,backgroundColor:C.surface},title:{fontSize:21,fontWeight:'800',color:C.text},kicker:{fontSize:11,fontWeight:'800',color:C.gold,letterSpacing:.5},label:{fontSize:14,fontWeight:'700',color:C.text},body:{fontSize:14,lineHeight:21,color:C.text},small:{fontSize:12,lineHeight:18,color:C.muted},card:{padding:10,gap:8,backgroundColor:C.raised,borderRadius:9},meter:{gap:4},track:{height:6,backgroundColor:C.border,borderRadius:4,overflow:'hidden'},fill:{height:6,backgroundColor:C.accent},button:{padding:10,minHeight:44,gap:4,borderRadius:8,borderWidth:1,borderColor:C.border,backgroundColor:C.background},disabled:{opacity:.45}});
