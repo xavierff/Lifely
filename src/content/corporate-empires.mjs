@@ -34,7 +34,7 @@ export function corporateCommands(s,ctx){
   const put=(tag,label,detail,ok,extra)=>out.push({id:'corporate:'+tag+':'+c.id+(extra===undefined?'':':'+extra),label,detail,enabled:!!(a&&ok)});
   if(!c.playerOwned){
    put('offer','Open acquisition talks','Opening offer $'+offerPrice(c,'opening')+' · one activity',canBuy&&!offer&&available(s,c,'offer')&&controllingPrice(c)>0&&s.cash>=offerPrice(c,'opening'));
-   if(offer)put('counter','Accept seller counteroffer','$'+offer.price+' for controlling stake',canBuy&&s.cash>=offer.price&&offer.price>0);
+   if(offer){put('counter','Accept seller counteroffer','$'+offer.price+' for controlling stake',canBuy&&s.cash>=offer.price&&offer.price>0);put('negotiate','Counter with a compromise','Offer '+Math.round(offer.price*.94).toLocaleString('en-US')+' · trust and seller interests affect response',canBuy&&!offer.negotiated&&offer.price>0&&s.cash>=Math.round(offer.price*.94));put('walkaway','Walk away from talks','No purchase or payment · reopen in a later year',canBuy);}
    put('takeover','Make premium control bid','35% premium · requires a listed firm and a 10% holding',canBuy&&p.listed&&p.stake>=10&&s.cash>=offerPrice(c,'takeover')&&controllingPrice(c)>0);
    if(p.listed){put('stockbuy','Buy 10% of shares','$'+stockPrice(c,10)+' · public float',p.stake+10<=p.publicFloat&&s.cash>=stockPrice(c,10));put('stocksell','Sell 10% of shares','$'+stockPrice(c,10),p.stake>=10);}
   }else{
@@ -61,6 +61,8 @@ export function corporateAct(s,command,ctx){
  const fee=n=>cash(n*cost),charge=n=>{c.cash-=n;};
  if(tag==='offer'){mark(s,c,'offer');const price=offerPrice(c,'opening'),owner=person(s,c.ownerId);if(c.lastProfit<0||owner.bond>=85){transfer(s,c,price,ctx);}else{p.offer={year:year(s),price:offerPrice(c,'counter')};record(s,c,owner.name+' countered your acquisition offer for '+c.name+'.',ctx);}}
  if(tag==='counter')transfer(s,c,p.offer.price,ctx);
+ if(tag==='negotiate'){const owner=person(s,c.ownerId),price=Math.max(1,Math.round(p.offer.price*.94));if(owner.bond>=75||c.lastProfit<=0||owner.world.personality==='Supportive'){transfer(s,c,price,ctx);}else{p.offer.negotiated=true;record(s,c,owner.name+' declined your compromise; the original counteroffer remains available.',ctx);}}
+ if(tag==='walkaway'){p.offer=null;record(s,c,'Walked away from acquisition talks with '+c.name+'.',ctx);}
  if(tag==='takeover'){transfer(s,c,offerPrice(c,'takeover'),ctx);record(s,c,'Completed a premium control bid for '+c.name+'.',ctx);}
  if(tag==='stockbuy'){ctx.spend(s,stockPrice(c,10));p.stake+=10;record(s,c,'Bought a 10% holding in '+c.name+'.',ctx);}
  if(tag==='stocksell'){s.cash+=stockPrice(c,10);p.stake-=10;record(s,c,'Sold a 10% holding in '+c.name+'.',ctx);}
@@ -90,6 +92,6 @@ export function corporateSale(c){const p=corporateProfile(c);p.parentId=null;p.o
 export function corporateCleanup(s){for(const c of qOf(s)?.companies||[]){const p=c.corporate;if(!p)continue;if(p.executiveId!==null&&!c.staff.some(e=>e.personId===p.executiveId))p.executiveId=null;if(p.parentId!==null&&(!active(c)||!c.playerOwned||!qOf(s).companies.some(o=>o.id===p.parentId&&active(o)&&o.playerOwned)))p.parentId=null;}}
 export function corporateView(c){const p=profile(c);return {...p,equity:corporateEquity(c),playerValue:corporatePlayerValue(c),controlPrice:controllingPrice(c)};}
 export function validateCorporate(s,c){const p=c.corporate;if(p===undefined)return true;
- if(!p||!integer(p.debt)||typeof p.listed!=='boolean'||![0,10,20].includes(p.publicFloat)||!integer(p.stake)||p.stake>p.publicFloat||p.stake%10!==0||(!p.listed&&(p.publicFloat||p.stake))||(c.playerOwned&&p.stake!==0)||!integer(p.products)||p.products>5||!integer(p.regions)||p.regions<1||p.regions>5||!(p.executiveId===null||c.staff.some(e=>e.personId===p.executiveId))||!(p.parentId===null||p.parentId!==c.id&&qOf(s).companies.some(o=>o.id===p.parentId&&active(o)&&o.playerOwned&&c.playerOwned&&!profile(o).parentId))||!(p.offer===null||p.offer&&integer(p.offer.year)&&integer(p.offer.price))||!Array.isArray(p.history)||p.history.length>20||!p.last||!Object.values(p.last).every(integer)||!integer(p.dividends)||!integer(p.interest))return false;
+ if(!p||!integer(p.debt)||typeof p.listed!=='boolean'||![0,10,20].includes(p.publicFloat)||!integer(p.stake)||p.stake>p.publicFloat||p.stake%10!==0||(!p.listed&&(p.publicFloat||p.stake))||(c.playerOwned&&p.stake!==0)||!integer(p.products)||p.products>5||!integer(p.regions)||p.regions<1||p.regions>5||!(p.executiveId===null||c.staff.some(e=>e.personId===p.executiveId))||!(p.parentId===null||p.parentId!==c.id&&qOf(s).companies.some(o=>o.id===p.parentId&&active(o)&&o.playerOwned&&c.playerOwned&&!profile(o).parentId))||!(p.offer===null||p.offer&&integer(p.offer.year)&&integer(p.offer.price)&&(p.offer.negotiated===undefined||typeof p.offer.negotiated==='boolean'))||!Array.isArray(p.history)||p.history.length>20||!p.last||!Object.values(p.last).every(integer)||!integer(p.dividends)||!integer(p.interest))return false;
  return p.history.every(h=>h&&integer(h.year)&&typeof h.text==='string');
 }
