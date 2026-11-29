@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createLife,validLife,currentEvent,choose,act,actions,societyView,playArc,beginProject,answerProject,abandonProject,worldCounts,fork,compareTimelines,alternateStarts} from '../src/destinies/engine.mjs';
 import {packs} from '../src/destinies/catalog.mjs';
+import {makeSociety,tickSociety,validSociety} from '../src/destinies/living-world.mjs';
 const finish=g=>{while(currentEvent(g))g=choose(g,currentEvent(g).choices[0].id);return g};
 const years=(g,n)=>{for(let j=0;j<n&&g.state.alive;j++)g=act(g,'year');return g};
 test('living-world inventory contains forty-five two-chapter arcs and distinct projects',()=>{assert.deepEqual(worldCounts(),{arcs:45,chapters:90,choices:270,projectStages:9,achievements:6})});
@@ -18,3 +19,5 @@ test('timeline comparison identifies actual differences without modifying either
 test('returning story remembers its exact first decision and carries a measurable consequence',()=>{let a=years(finish(createLife('echo','a')),2),b=JSON.parse(JSON.stringify(a));a=playArc(a,'appeal','verify');b=playArc(b,'appeal','refer');a=years(a,2);b=years(b,2);a.state.stats.mastery=40;b.state.stats.mastery=40;assert.equal(societyView(a).offers.find(x=>x.id==='appeal').previous,'Verify documents before making a correction');a=playArc(a,'appeal','protocol');b=playArc(b,'appeal','protocol');assert.ok(a.state.stats.mastery>b.state.stats.mastery);assert.ok(a.state.history.some(h=>h.text.includes('Earlier decision: Verify documents')))});
 
 test('all returning arcs are individually titled, reachable and conclude with valid saved decisions',()=>{for(const p of packs){let g=finish(createLife(p.id,'all-arcs'));g.state.stats.health=100;g=years(g,24);const offers=societyView(g).offers;assert.equal(offers.length,15);assert.equal(new Set(offers.map(a=>a.title)).size,15);for(const a of offers){let n=playArc(g,a.id,a.choices[0].id);n=years(n,2);const b=societyView(n).offers.find(x=>x.id===a.id);assert.ok(b&&b.title!==a.title);n=playArc(n,b.id,b.choices[1].id);assert.ok(validLife(n));assert.equal(n.state.society.progress[a.id].stage,2)}}});
+
+test('independent society recruits new households over centuries and prunes only closed non-founder families',()=>{for(const p of packs){const w=makeSociety(p.id);let arrivals=0;for(let year=1;year<=450;year++){tickSociety(w,p.id,year*365,{world:85,mastery:50},msg=>{if(msg.includes('arrived as new'))arrivals++});assert.ok(validSociety(w,p.id,year*365));assert.ok(w.people.length<=24);assert.ok(w.people.filter(n=>n.alive).length>=2);assert.ok(w.people.filter(n=>n.partner).every(n=>w.people.some(x=>x.id===n.partner&&x.partner===n.id)))}assert.ok(arrivals>=3);assert.ok(w.people.some(n=>n.id.startsWith('arrival-')&&n.alive))}});

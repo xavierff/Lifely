@@ -81,17 +81,33 @@ export function makeSociety(pack,day=0){
  return {year,people,links:[{a:'resident-0',b:'resident-1',affinity:58},{a:'resident-2',b:'resident-3',affinity:48}],progress:{},project:null,awards:[],lastProjectDay:-365};
 }
 export function validSociety(w,pack,day){
- if(!w||!i(w.year,0,Math.floor(day/365))||w.year!==Math.floor(day/365)||!Array.isArray(w.people)||w.people.length<4||w.people.length>24||!Array.isArray(w.links)||w.links.length!==2||!w.progress||!Array.isArray(w.awards)||w.awards.length>12||new Set(w.awards).size!==w.awards.length||w.awards.some(x=>!awardIds.includes(x))||!i(w.lastProjectDay,-365,day))return false;
+ if(!w||!i(w.year,0,Math.floor(day/365))||w.year!==Math.floor(day/365)||!Array.isArray(w.people)||w.people.length<4||w.people.length>24||!Array.isArray(w.links)||w.links.length<2||w.links.length>12||!w.progress||!Array.isArray(w.awards)||w.awards.length>12||new Set(w.awards).size!==w.awards.length||w.awards.some(x=>!awardIds.includes(x))||!i(w.lastProjectDay,-365,day))return false;
  const ids=new Set(w.people.map(n=>n.id));if(ids.size!==w.people.length)return false;
  for(const n of w.people){if(typeof n.id!=='string'||typeof n.name!=='string'||typeof n.career!=='string'||!i(n.age,0,100)||typeof n.alive!=='boolean'||!i(n.trust,0,100)||!i(n.children,0,3)||typeof n.changed!=='boolean'||!Array.isArray(n.parents)||![0,2].includes(n.parents.length)||new Set(n.parents).size!==n.parents.length||n.parents.some(x=>x===n.id||!ids.has(x))||n.partner!==null&&(!n.alive||!ids.has(n.partner)||n.partner===n.id||w.people.find(x=>x.id===n.partner)?.partner!==n.id||!w.people.find(x=>x.id===n.partner)?.alive))return false;}
  if(!residents[pack].every((_,j)=>ids.has('resident-'+j)))return false;
- for(const [j,l] of w.links.entries()){if(l.a!=='resident-'+(2*j)||l.b!=='resident-'+(2*j+1)||!i(l.affinity,0,100))return false;}
+ const paired=new Set();for(const [j,l] of w.links.entries()){if(j<2&&(l.a!=='resident-'+(2*j)||l.b!=='resident-'+(2*j+1))||!ids.has(l.a)||!ids.has(l.b)||l.a===l.b||paired.has(l.a)||paired.has(l.b)||!i(l.affinity,0,100))return false;paired.add(l.a);paired.add(l.b);if(j>=2&&(!l.a.startsWith('arrival-')||!l.b.startsWith('arrival-')))return false;}
+ for(const n of w.people)if(n.partner&&!w.links.some(l=>l.a===n.id&&l.b===n.partner||l.b===n.id&&l.a===n.partner))return false;
  for(const [id,p] of Object.entries(w.progress)){if(!arcs[pack].some(a=>a.id===id)||!i(p.stage,1,2)||!i(p.next,0,300000)||!Array.isArray(p.choices)||p.choices.length!==p.stage||p.choices.some((c,j)=>!arcs[pack].find(a=>a.id===id).chapters[j].choices.some(x=>x.id===c)))return false;}
  return w.project===null||validProject(w.project,pack);
 }
 const awardIds=['first-project','three-chapters','public-trust','mentor','household-witness','second-generation'];
 const grant=(w,id)=>{if(!w.awards.includes(id))w.awards.push(id)};
 export const awardLabels={'first-project':'Specialist success','three-chapters':'Lives connected','public-trust':'Public trust','mentor':'A master of your craft','household-witness':'A society of its own','second-generation':'The next generation'};
+const arrivalNames={tide:['Nessa','Iren','Milo','Yara','Caro','Lina'],crown:['Soren','Elin','Ravi','Mara','Niko','Asha'],echo:['Esra','Venn','Luca','Tari','Nila','Remi']};
+function renewPopulation(w,pack,year,log){
+ // A deceased non-founder household can leave the active simulation only when all of its children are deceased.
+ // No other household can depend on these residents: the only child-generating links are the paired adults.
+ for(const l of w.links.slice(2)){
+  const group=w.people.filter(n=>n.id===l.a||n.id===l.b||n.parents.includes(l.a)||n.parents.includes(l.b));
+  if(group.length&&group.every(n=>!n.alive)&&!w.people.some(n=>!group.includes(n)&&n.parents.some(id=>group.some(p=>p.id===id)))){
+   const removed=new Set(group.map(n=>n.id));w.people=w.people.filter(n=>!removed.has(n.id));w.links=w.links.filter(x=>x!==l);log('A closed household moved into the historical record.');
+  }
+ }
+ if(w.people.filter(n=>n.alive).length>=4||w.people.length>22||w.links.length>=12)return;
+ const pair=[0,1].map(j=>{const id='arrival-'+year+'-'+j;return {id,name:arrivalNames[pack][(year+j*3)%6]+' of '+year,career:roles[pack],age:22+(year+j*3)%10,alive:true,partner:null,parents:[],trust:50,children:0,changed:false}});
+ if(pair.some(n=>w.people.some(x=>x.id===n.id)))return;
+ w.people.push(...pair);w.links.push({a:pair[0].id,b:pair[1].id,affinity:56});log(pair[0].name+' and '+pair[1].name+' arrived as new independent residents.');
+}
 export function tickSociety(w,pack,day,stats,log){
  for(let year=w.year+1;year<=Math.floor(day/365);year++){
   w.year=year;
@@ -102,6 +118,7 @@ export function tickSociety(w,pack,day,stats,log){
    else if(a.partner===b.id&&l.affinity<30){a.partner=null;b.partner=null;log(a.name+' and '+b.name+' separated.');}
    if(a.partner===b.id&&a.age<=45&&b.age<=45&&a.children<2&&l.affinity>=70&&w.people.length<24&&year%3===0){const id='child-'+a.id+'-'+(a.children+1);if(!w.people.some(n=>n.id===id)){a.children++;b.children++;w.people.push({id,name:(a.children===1?'Ari ':'Lio ')+a.name.split(' ').at(-1),career:'Child',age:0,alive:true,partner:null,parents:[a.id,b.id],trust:50,children:0,changed:false});log(a.name+' and '+b.name+' welcomed '+w.people.at(-1).name+'.');}}
   }
+  renewPopulation(w,pack,year,log);
  }
  if(stats.world>=85)grant(w,'public-trust');if(stats.mastery>=90)grant(w,'mentor');
 }
