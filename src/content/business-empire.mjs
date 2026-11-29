@@ -18,6 +18,13 @@ const state=s=>s.empire||empty(),ensure=s=>s.empire??=empty();
 export const empireWorth=s=>(s.empire?.companies||[]).reduce((n,c)=>n+c.value,0);
 const price=(d,c)=>money(d.price*c.cost);
 const fmt=n=>'$'+n.toLocaleString('en-US');
+// Optional strategy records preserve old company saves and the old profit formula until used.
+const strategies=['value','balanced','premium'],defaultPlan=()=>({pricing:'balanced',morale:60,partnerUntil:null});
+const plan=h=>h.plan||defaultPlan();
+const validPlan=p=>!!p&&strategies.includes(p.pricing)&&bounded(p.morale)&&(p.partnerUntil===null||Number.isInteger(p.partnerUntil)&&p.partnerUntil>=18&&p.partnerUntil<=112);
+const operatingCost=(d,c,rate)=>Math.max(500,money(price(d,c)*rate));
+export function companyStrategyView(h,currentAge){const p=plan(h);return {...p,partnerActive:p.partnerUntil!==null&&p.partnerUntil>=currentAge};}
+
 const eligible=s=>s.alive&&s.age>=18&&s.pending===null&&!s.mini&&!s.world?.network?.conversation&&!s.everydayScenes?.active&&!s.careerCampaigns?.active&&!s.hobbyCircuit?.active&&!s.world?.storyDirector?.active&&s.fate?.active?.status!=='playing'&&s.familyStories?.active?.status!=='ready'&&s.workplace?.active?.status!=='ready'&&s.worldPulse?.active?.status!=='ready'&&!(s.justice?.years>0);
 function log(s,kind,message,ctx){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-35);ctx.add(s,message,'finance');}
 export function empireCommands(s,c){
@@ -29,6 +36,11 @@ export function empireCommands(s,c){
   const invest=Math.max(1000,money(cost*.025));
   put('invest:'+d.id,'Improve '+d.name,fmt(invest)+' · improve quality and demand',s.cash>=invest&&h.lastAction!==s.age);
   put('strategy:'+d.id,'Reposition '+d.name,'One action · reduce competition, improve demand',h.lastAction!==s.age);
+  const p=plan(h),ready=h.lastAction!==s.age;
+  for(const style of strategies)put('price-'+style+':'+d.id,'Set '+d.name+' '+style+' pricing',style==='value'?'Gain demand; thinner margins':style==='premium'?'Higher margin; quality matters':'Balanced demand and margin',ready&&p.pricing!==style);
+  const staffCost=operatingCost(d,c,.015),dealCost=operatingCost(d,c,.02);
+  put('staff:'+d.id,'Train and support '+d.name+' staff',fmt(staffCost)+' expense · improve morale and quality',ready&&s.cash>=staffCost);
+  put('partnership:'+d.id,'Negotiate a '+d.name+' distribution partnership',fmt(dealCost)+' expense · three annual results of wider reach',ready&&s.cash>=dealCost&&(p.partnerUntil===null||p.partnerUntil<=s.age));
   put('sell:'+d.id,'Sell '+d.name,'Receive 85% of market value, or 60% if distressed');
  }
  if(m.crisis){
@@ -49,6 +61,12 @@ export function empireAct(s,id,ctx,c){
   const cost=Math.max(1000,money(price(d,c)*.025));ctx.spend(s,cost);h.value+=money(cost*.55);h.quality=cap(h.quality+15);h.demand=cap(h.demand+9);h.lastAction=s.age;log(s,'investment','Invested in '+d.name+' operations.',ctx);
  }
  if(action==='strategy'){h.competition=cap(h.competition-12);h.demand=cap(h.demand+8);h.lastAction=s.age;log(s,'strategy','Repositioned '+d.name+' against '+d.rival+'.',ctx);}
+ if(action.startsWith('price-')||action==='staff'||action==='partnership'){
+  h.plan??=defaultPlan();const p=h.plan;h.lastAction=s.age;
+  if(action.startsWith('price-')){p.pricing=action.slice(6);log(s,'strategy',d.name+' adopted '+p.pricing+' pricing.',ctx);}
+  else if(action==='staff'){const cost=operatingCost(d,c,.015);ctx.spend(s,cost);p.morale=cap(p.morale+18);h.quality=cap(h.quality+7);log(s,'investment',d.name+' invested '+fmt(cost)+' in staff development.',ctx);}
+  else{const cost=operatingCost(d,c,.02);ctx.spend(s,cost);p.partnerUntil=Math.min(112,s.age+3);log(s,'strategy',d.name+' negotiated a three-year distribution partnership for '+fmt(cost)+'.',ctx);}
+ }
  if(action==='sell'){
   const proceeds=money(h.value*(h.distressed?.6:.85));s.cash+=proceeds;m.companies=m.companies.filter(x=>x.id!==key);log(s,'sale','Sold '+d.name+' for '+fmt(proceeds)+'.',ctx);
  }
@@ -66,7 +84,14 @@ export function empireYear(s,ctx,c){
   // Limited independent competition shocks. No randomness consumed in old lives.
   h.competition=cap(h.competition+money((ctx.rng(s)-.45)*16));
   h.demand=cap(h.demand+money((h.quality-60)/9+(market-1)*20-(h.competition-45)/12)-2);
-  const rate=d.margin+(h.demand-50)*.002+(h.quality-60)*.0015-(h.competition-45)*.0015+(market-1)*.24+(ctx.rng(s)-.5)*d.vol;
+  let adjustment=0;
+  if(h.plan){const p=h.plan,partner=p.partnerUntil!==null&&s.age<=p.partnerUntil;
+   if(p.pricing==='value'){h.demand=cap(h.demand+5);adjustment-=.035;}
+   if(p.pricing==='premium'){h.demand=cap(h.demand+(h.quality>=75?1:-7));adjustment+=h.quality>=75?.045:.005;}
+   if(partner){h.demand=cap(h.demand+5);adjustment+=.012;}else if(p.partnerUntil!==null)p.partnerUntil=null;
+   adjustment+=(p.morale-60)*.0009;p.morale=cap(p.morale-5-(h.distressed?3:0));
+  }
+  const rate=d.margin+adjustment+(h.demand-50)*.002+(h.quality-60)*.0015-(h.competition-45)*.0015+(market-1)*.24+(ctx.rng(s)-.5)*d.vol;
   const profit=money(price(d,c)*Math.max(-.25,Math.min(.25,rate)));
   h.lastProfit=profit;total+=profit;h.lossYears=profit<0?h.lossYears+1:0;
   const was=h.distressed;h.distressed=h.lossYears>=2||h.value<price(d,c)*.35;
@@ -91,10 +116,10 @@ export function empireReview(s,ctx){
   if(s.debt<10000||liquid>=s.debt*1.5){m.crisis=null;m.comebacks++;log(s,'comeback','The liquidity crisis ended after a financial recovery.',ctx);}
  }
 }
-export function empireView(s){const m=state(s);return {value:empireWorth(s),companies:m.companies.map(x=>({...x,name:spec(x.id).name,sector:spec(x.id).sector,rival:spec(x.id).rival})),lastProfit:m.lastProfit,yearsProfit:m.yearsProfit,acquired:m.acquired.length,closed:m.closed,crisis:m.crisis,comebacks:m.comebacks,history:m.history.slice(-5).reverse(),legacy:m.legacy.slice(-4).reverse()};}
+export function empireView(s){const m=state(s);return {value:empireWorth(s),companies:m.companies.map(x=>({...x,name:spec(x.id).name,sector:spec(x.id).sector,rival:spec(x.id).rival,strategy:companyStrategyView(x,s.age)})),lastProfit:m.lastProfit,yearsProfit:m.yearsProfit,acquired:m.acquired.length,closed:m.closed,crisis:m.crisis,comebacks:m.comebacks,history:m.history.slice(-5).reverse(),legacy:m.legacy.slice(-4).reverse()};}
 export function empireInheritance(next,old){if(!old.empire)return;next.empire={...empty(),legacy:[...old.empire.legacy,...old.empire.history.filter(x=>['acquisition','closure','comeback'].includes(x.kind)).slice(-6).map(x=>({...x,ancestor:old.name,generation:old.generation}))].slice(-18)};}
 export function validateEmpire(m){
  if(m===undefined)return true;
  const hist=h=>h&&Number.isInteger(h.id)&&h.id>0&&age(h.age)&&['acquisition','investment','strategy','sale','repayment','recovery','distress','recovered','closure','crisis','comeback'].includes(h.kind)&&typeof h.message==='string'&&h.message.length<=200;
- return !!m&&m.version===1&&amount(m.serial)&&amount(m.closed)&&amount(m.yearsProfit)&&amount(m.comebacks)&&Number.isSafeInteger(m.lastProfit)&&(m.lastCrisisAction===null||age(m.lastCrisisAction))&&(m.crisis===null||m.crisis&&age(m.crisis.startedAge)&&amount(m.crisis.peakDebt))&&Array.isArray(m.companies)&&m.companies.length<=4&&m.companies.every(h=>h&&!!spec(h.id)&&amount(h.value)&&[h.quality,h.demand,h.competition].every(bounded)&&Number.isSafeInteger(h.lastProfit)&&amount(h.lossYears)&&typeof h.distressed==='boolean'&&age(h.lastAction)&&age(h.boughtAge))&&new Set(m.companies.map(h=>h.id)).size===m.companies.length&&Array.isArray(m.acquired)&&m.acquired.every(id=>!!spec(id))&&new Set(m.acquired).size===m.acquired.length&&Array.isArray(m.history)&&m.history.length<=35&&m.history.every(hist)&&Array.isArray(m.legacy)&&m.legacy.length<=18&&m.legacy.every(h=>hist(h)&&typeof h.ancestor==='string'&&Number.isInteger(h.generation)&&h.generation>=1);
+ return !!m&&m.version===1&&amount(m.serial)&&amount(m.closed)&&amount(m.yearsProfit)&&amount(m.comebacks)&&Number.isSafeInteger(m.lastProfit)&&(m.lastCrisisAction===null||age(m.lastCrisisAction))&&(m.crisis===null||m.crisis&&age(m.crisis.startedAge)&&amount(m.crisis.peakDebt))&&Array.isArray(m.companies)&&m.companies.length<=4&&m.companies.every(h=>h&&!!spec(h.id)&&amount(h.value)&&[h.quality,h.demand,h.competition].every(bounded)&&Number.isSafeInteger(h.lastProfit)&&amount(h.lossYears)&&typeof h.distressed==='boolean'&&age(h.lastAction)&&age(h.boughtAge)&&(h.plan===undefined||validPlan(h.plan)))&&new Set(m.companies.map(h=>h.id)).size===m.companies.length&&Array.isArray(m.acquired)&&m.acquired.every(id=>!!spec(id))&&new Set(m.acquired).size===m.acquired.length&&Array.isArray(m.history)&&m.history.length<=35&&m.history.every(hist)&&Array.isArray(m.legacy)&&m.legacy.length<=18&&m.legacy.every(h=>hist(h)&&typeof h.ancestor==='string'&&Number.isInteger(h.generation)&&h.generation>=1);
 }
