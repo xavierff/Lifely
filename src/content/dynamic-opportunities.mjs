@@ -2,7 +2,7 @@
 const int=n=>Number.isSafeInteger(n)&&n>=0,hash=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967296;};
 const defs={
  referral:{title:'An unexpected job referral',detail:'A contact recommended you for a qualified role. Consider a real career change.'},
- order:{title:'A surprise business order',detail:'A buyer wants a short production run. The deposit is your operating cost, and payment depends on delivery quality.'},
+ order:{title:'A surprise business order',detail:'A buyer wants a short production run. You cover its operating cost, and payment depends on delivery quality.'},
  commission:{title:'An unexpected creative commission',detail:'A client offers paid short-form creative work outside your usual release schedule.'},
  coaching:{title:'An invitation to coach',detail:'A local team wants an experienced athlete to share what they learned.'},
  reunion:{title:'A familiar name returns',detail:'Someone you have spent time with wants to reconnect. Your shared past matters.'},
@@ -52,7 +52,7 @@ export function opportunityAct(s,id,ctx){const q=s.dynamicOpportunities,a=q?.act
  if(a.type==='referral'){if(p)ctx.bond(s,p,5,'Accepted a career referral');const job=a.jobId;close(s,q,'accepted',ctx);return job;}
  if(a.cost)ctx.spend(s,a.cost);
  let gross=a.gross,status='accepted';
- if(a.type==='order'){const chance=Math.min(.92,.30+s.business.quality*.006);if(hash(a.seed+':delivery')>=chance){gross=0;status='setback';ctx.change(s,'stress',4);s.business.demand=Math.max(0,s.business.demand-4);}else{s.business.demand=Math.min(100,s.business.demand+5);ctx.change(s,'reputation',3);}}
+ if(a.type==='order'){const chance=Math.min(.92,.30+s.business.quality*.006);if(hash(a.seed+':delivery')>=chance){gross=0;status='setback';ctx.change(s,'stress',4);s.business.demand=Math.max(0,(s.business.demand??50)-4);}else{s.business.demand=Math.min(100,(s.business.demand??50)+5);ctx.change(s,'reputation',3);}}
  if(a.type==='commission'){ctx.change(s,'creativity',3);ctx.change(s,'stress',2);}
  if(a.type==='coaching'){ctx.change(s,'confidence',4);ctx.change(s,'social',2);}
  if(a.type==='reunion'&&p){ctx.bond(s,p,10,'Reconnected through a surprise invitation');ctx.change(s,'happiness',4);}
