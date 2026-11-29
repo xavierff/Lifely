@@ -1,0 +1,12 @@
+import React,{useState} from 'react';
+import {View,Text,Pressable,StyleSheet} from 'react-native';
+import {palette as C} from '../content/visual-system.mjs';
+export default function OpportunityBoard({view,commands,blocked,onAction}){
+ const [open,setOpen]=useState(false),a=view.active;
+ if(!a&&!view.records.length&&!view.legacy.length)return null;
+ return <View testID="opportunity-board" style={S.root}><Text style={S.kicker}>{a?'TIME-LIMITED OPPORTUNITY':'LIFE OPPORTUNITIES'}</Text>{a?<><Text style={S.title}>{a.title}</Text><Text style={S.small}>Respond by age {a.due}{a.personName?' · '+a.personName:''}</Text><Text style={S.body}>{a.detail}</Text>{a.context?<Text style={S.label}>{a.context}</Text>:null}{commands.filter(c=>c.id.startsWith('opportunity:')).map(c=><Pressable key={c.id} testID={c.id} accessibilityRole="button" accessibilityState={{disabled:!!blocked||!c.enabled}} disabled={!!blocked||!c.enabled} onPress={()=>onAction(c.id)} style={[S.button,(blocked||!c.enabled)&&S.disabled]}><Text style={S.label}>{c.label}</Text><Text style={S.small}>{c.detail}</Text></Pressable>)}{!a.available?<Text style={S.small}>This opportunity is not currently available.</Text>:null}</>:<Text style={S.small}>Previous opportunities and memories</Text>}
+ {view.records.length||view.legacy.length?<Pressable testID="opportunity-history-toggle" accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>setOpen(v=>!v)} style={S.button}><Text style={S.label}>{open?'Hide history':'Show opportunity history'}</Text></Pressable>:null}
+ {open&&view.records.map(r=><View key={r.id} style={S.card}><Text style={S.label}>{r.title}</Text><Text style={S.small}>Age {r.age} · {r.status}{r.net?' · net '+(r.net<0?'−':'')+'$'+Math.abs(r.net).toLocaleString('en-US'):''}</Text></View>)}
+ {open&&view.legacy.map((r,i)=><Text key={i} style={S.small}>{r.name} · {r.title} · age {r.age}</Text>)}</View>;
+}
+const S=StyleSheet.create({root:{padding:12,gap:8,borderRadius:15,borderWidth:1,borderColor:C.border,backgroundColor:C.surface},kicker:{fontSize:11,fontWeight:'800',color:C.gold,letterSpacing:.4},title:{fontSize:20,fontWeight:'800',color:C.text},label:{fontSize:14,fontWeight:'700',color:C.text},small:{fontSize:12,lineHeight:18,color:C.muted},body:{fontSize:14,lineHeight:21,color:C.text},button:{minHeight:44,padding:10,gap:3,borderWidth:1,borderColor:C.border,borderRadius:9,backgroundColor:C.background},disabled:{opacity:.45},card:{padding:8,gap:4,borderRadius:8,backgroundColor:C.raised}});
