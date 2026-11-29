@@ -1,4 +1,5 @@
 import {packs,packById,eventById,validateCatalog,legacies} from './catalog.mjs';
+import {makeSociety,validSociety,tickSociety,arcOffers,resolveArc,projectView,startProject,projectAnswer,awardLabels,worldCounts} from './living-world.mjs';
 export const SLOT_KEYS=Array.from({length:8},(_,i)=>'lifely.destinies.v1.slot.'+(i+1));
 const keys=['mastery','energy','health','wealth','reputation','world','bond'];
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -8,7 +9,7 @@ const string=x=>typeof x==='string'&&x.length>0&&x.length<=400;
 const deltaValid=d=>d&&typeof d==='object'&&!Array.isArray(d)&&Object.entries(d).every(([k,v])=>keys.includes(k)&&integer(v,-100,100));
 function coreValid(s,p){
  return s&&integer(s.day,0,40000)&&typeof s.alive==='boolean'&&typeof s.retired==='boolean'&&
- (s.event===null||!!eventById(p,s.event))&&s.stats&&keys.every(k=>integer(s.stats[k],0,100))&&
+ (s.society===undefined||validSociety(s.society,p.id,s.day))&&(s.event===null||!!eventById(p,s.event))&&s.stats&&keys.every(k=>integer(s.stats[k],0,100))&&
  Array.isArray(s.flags)&&s.flags.length<=80&&s.flags.every(string)&&
  Array.isArray(s.npcs)&&s.npcs.length===p.npc.length&&p.npc.every(n=>s.npcs.filter(x=>x.id===n.id&&integer(x.trust,0,100)&&integer(x.age,0,130)&&typeof x.alive==='boolean'&&['working','retired','deceased'].includes(x.status)).length===1)&&
  Array.isArray(s.history)&&s.history.length<=120&&s.history.every(h=>integer(h.day,0,s.day)&&string(h.text)&&string(h.kind))&&
@@ -26,11 +27,12 @@ function advance(s,p,days){
  const before=Math.floor(s.day/365);s.day+=days;const years=Math.floor(s.day/365)-before;
  for(const n of s.npcs){if(!n.alive)continue;n.age+=years;if(n.age>=88){n.alive=false;n.status='deceased';log(s,'world',n.name+' passed away.')}else if(n.age>=65&&n.status!=='retired'){n.status='retired';log(s,'world',n.name+' retired independently.');}else if(years){n.trust=clamp(n.trust+(n.trust>=60?years:-years));}}
  const due=s.pending.filter(d=>d.day<=s.day);s.pending=s.pending.filter(d=>d.day>s.day);for(const d of due){change(s,d.delta);log(s,'consequence',d.text)}
+ if(s.society)tickSociety(s.society,p.id,s.day,s.stats,t=>log(s,'world',t));
  if(years){change(s,{energy:Math.min(10,years*2),health:p.age+Math.floor(s.day/365)>=65?-years*3:0,wealth:s.retired?-years:years*2});}
- if(p.age+Math.floor(s.day/365)>=90||s.stats.health===0){s.alive=false;s.event=null;s.pending=[];s.ending=endingFor(s);log(s,'legacy',legacies[p.id][s.ending].join(' — '))}
+ if(p.age+Math.floor(s.day/365)>=90||s.stats.health===0){s.alive=false;s.event=null;s.pending=[];if(s.society)s.society.project=null;s.ending=endingFor(s);log(s,'legacy',legacies[p.id][s.ending].join(' — '))}
 }
-export function createLife(pack,id,name){const p=packById(pack);if(!p||!string(id)||!validateCatalog())throw Error('Invalid character pack');const g={version:1,mode:'alternate-destinies',pack,id,name:String(name||p.name+' timeline').trim().slice(0,48)||p.name,parent:null,state:{day:0,alive:true,retired:false,event:p.start,stats:clone(p.initial),flags:[],npcs:p.npc.map(n=>({...n,alive:true,status:n.age>=65?'retired':'working'})),history:[],pending:[],ending:null},checkpoints:[]};log(g.state,'origin',p.biography);return g}
-function working(g){if(!validLife(g)||!g.state.alive)throw Error('Life is not playable');return clone(g)}
+export function createLife(pack,id,name){const p=packById(pack);if(!p||!string(id)||!validateCatalog())throw Error('Invalid character pack');const g={version:1,mode:'alternate-destinies',pack,id,name:String(name||p.name+' timeline').trim().slice(0,48)||p.name,parent:null,state:{day:0,alive:true,retired:false,event:p.start,stats:clone(p.initial),flags:[],npcs:p.npc.map(n=>({...n,alive:true,status:n.age>=65?'retired':'working'})),history:[],pending:[],ending:null,society:makeSociety(p.id)},checkpoints:[]};log(g.state,'origin',p.biography);return g}
+function working(g){if(!validLife(g)||!g.state.alive)throw Error('Life is not playable');const n=clone(g);if(!n.state.society)n.state.society=makeSociety(n.pack,n.state.day);return n}
 export function currentEvent(g){return eventById(packById(g.pack),g.state.event)}
 export function choiceAvailable(g,c){return !!c&&(!c.requires?.flag||g.state.flags.includes(c.requires.flag))}
 export function choose(g,id){
@@ -42,8 +44,13 @@ export function choose(g,id){
  if(c.due)s.pending.push({...clone(c.due),day:s.day+c.due.days});
  advance(s,p,e.days);if(!validLife(n))throw Error('Invalid consequence');return n;
 }
+export function societyView(g){const w=g.state.society||makeSociety(g.pack,g.state.day);return {people:w.people,links:w.links,offers:g.state.alive&&!g.state.event&&!w.project?arcOffers(w,g.pack,g.state.day):[],project:projectView(w,g.pack),achievements:w.awards.map(id=>({id,label:awardLabels[id]})),projectReady:g.state.alive&&!g.state.event&&!w.project&&g.state.day-w.lastProjectDay>=365&&g.state.stats.energy>=15&&(g.pack!=='crown'||g.state.stats.wealth>=8)}}
+export function playArc(g,arcId,choiceId){const n=working(g),s=n.state;if(s.event||s.society.project)throw Error('Finish the active chapter first');const r=resolveArc(s.society,n.pack,s.day,arcId,choiceId);change(s,r.delta);if(r.flag&&!s.flags.includes(r.flag))s.flags.push(r.flag);log(s,'decision',r.text);advance(s,packById(n.pack),r.days);if(!validLife(n))throw Error('Invalid world story');return n}
+export function beginProject(g){if(!validLife(g)||!societyView(g).projectReady)throw Error('Project unavailable');const n=working(g),s=n.state;startProject(s.society,s.day);change(s,{energy:-15,...(n.pack==='crown'?{wealth:-8}:{})});log(s,'activity','Started '+packById(n.pack).specialist+' project.');return n}
+export function answerProject(g,id){const n=working(g),s=n.state;const result=projectAnswer(s.society,n.pack,s.day,id);if(result){change(s,result.delta);log(s,'activity','Specialist project completed: '+result.score+'/9.');advance(s,packById(n.pack),30)}if(!validLife(n))throw Error('Invalid project');return n}
+export function abandonProject(g){const n=working(g),s=n.state;if(!s.society.project)throw Error('No project');s.society.project=null;s.society.lastProjectDay=s.day;log(s,'activity','Specialist project abandoned; resources already spent.');return n}
 export function actions(g){
- if(!validLife(g)||!g.state.alive||g.state.event!==null)return [];
+ if(!validLife(g)||!g.state.alive||g.state.event!==null||g.state.society?.project)return [];
  const {stats,retired}=g.state,p=packById(g.pack);return [
  {id:'train',label:'Train '+p.ability,detail:'30 days · energy −12, mastery +5',disabled:stats.energy<12},
  {id:'specialist',label:p.specialist,detail:p.id==='tide'?'Mastery 45 · energy 20':p.id==='crown'?'Treasury 12 · energy 10':'Mastery 50 · energy 15',disabled:p.id==='tide'?stats.mastery<45||stats.energy<20:p.id==='crown'?stats.wealth<12||stats.energy<10:stats.mastery<50||stats.energy<15},
@@ -64,4 +71,5 @@ export function act(g,id){const available=actions(g).find(a=>a.id===id&&!a.disab
  log(s,'activity',available.label);advance(s,p,days);if(!validLife(n))throw Error('Invalid action result');return n;
 }
 export function fork(g,index,id,name){if(!validLife(g)||!integer(index,0,g.checkpoints.length-1)||!string(id)||id===g.id)throw Error('Invalid checkpoint');const n=clone(g);n.parent=g.id;n.id=id;n.name=String(name||g.name+' fork').slice(0,48);n.state=clone(g.checkpoints[index].state);n.checkpoints=n.checkpoints.slice(0,index);log(n.state,'timeline','Forked from '+g.name+'.');if(!validLife(n))throw Error('Invalid fork');return n}
+export {worldCounts};
 export function catalogCounts(){return {characters:packs.length,events:packs.reduce((a,p)=>a+p.events.length,0),choices:packs.reduce((a,p)=>a+p.events.reduce((b,e)=>b+e.choices.length,0),0),endingTypes:5,characterLegacies:Object.values(legacies).reduce((n,x)=>n+Object.keys(x).length,0)}}
