@@ -1,3 +1,5 @@
+import {outingStats,outings} from './playful-life.mjs';
+import {fulfillmentAmbitions} from './fulfillment-ambitions.mjs';
 // Lifely original multi-year Personal Ambitions. Deterministic, bounded, offline and save-compatible.
 // Concrete actions from the existing simulation advance ambitions; no arbitrary button-mashing points.
 const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
@@ -49,20 +51,23 @@ const specs=[
  {id:'spotlight',name:'Make your creative voice heard',icon:'✿',category:'creativity',minAge:18,story:'An audience grows when you keep making something worth sharing.',conclusion:'People are coming back because your work means something to them.',stat:'creativity',
   steps:[['delta','projects',2,'Publish two creative projects'],['audience',1000,1,'Grow an audience to 1,000'],['stat','creativity',80,'Reach 80 creativity']]}
 ];
+specs.push(...fulfillmentAmbitions);
 export const ambitionTypes=specs.map(({id,name,icon,category,minAge,requires,story})=>({id,name,icon,category,minAge,requires,story}));
 export const emptyAmbitions=()=>({version:1,active:null,completed:[],unfulfilled:[],ancestral:[],announcements:[],lastStartAge:null,started:0});
 export const ambitionState=s=>s.ambitions||emptyAmbitions();
 const ensure=s=>(s.ambitions??=emptyAmbitions());
 function metrics(s,worth){
  const profiles=Object.values(s.hobbyCircuit?.disciplines||{});
- return {hobbySessions:profiles.reduce((sum,p)=>sum+(p.practice||0)+(p.contests||0),0),
+ const o=outingStats(s),comicIds=new Set(outings.filter(d=>d.comic).map(d=>d.id));
+ return {outingTotal:o.total,outingDistinct:o.distinct.length,comicExperiences:o.distinct.filter(id=>comicIds.has(id)).length,hobbySessions:profiles.reduce((sum,p)=>sum+(p.practice||0)+(p.contests||0),0),
   hobbyWins:profiles.reduce((sum,p)=>sum+(p.wins||0),0),hobbyTrophies:profiles.reduce((sum,p)=>sum+(p.trophies||0),0),
   projects:s.projects||0,relocations:s.relocations||0,stamps:s.world?.travel?.stamps?.length||0,
   storyEpisodes:(s.world?.storyDirector?.completed||[]).length,jobLevel:s.job?.level||0,
   netWorth:worth(s),audience:s.audience||0};
 }
 function eligible(s,def){
- if(s.age<def.minAge||s.age>96)return false;
+ if(s.age<def.minAge||s.age>Math.min(96,def.maxAge??96))return false;
+ if(def.fulfillment&&(s.ambitions?.completed||[]).some(x=>x.id===def.id))return false;
  const ready=x=>x&&(x.status==='open'||x.status==='ready');
  switch(def.requires){
  case 'job':return !!s.job;
@@ -118,7 +123,7 @@ function archive(s,a,status,ctx){
  const snapshot={id:a.id,name:def.name,icon:def.icon,startedAge:a.startedAge,endedAge:s.age,deadline:a.dueAge,
   status,chapter:a.path,mentor:a.mentor,steps:a.milestones.slice(),bonus:a.bonus||0,history:a.history.slice(),sourceLife:s.name};
  if(status==='completed'){
-  const payout=(s.age>=18?500:100)+(a.bonus||0);
+  const payout=def.fulfillment?0:(s.age>=18?500:100)+(a.bonus||0);
   s.cash+=payout;
   ctx.change(s,def.stat,5);ctx.change(s,'happiness',4);
   if(a.path==='support'&&a.mentorId){
@@ -127,7 +132,138 @@ function archive(s,a,status,ctx){
   }
   snapshot.reward=payout;
   book.completed.push(snapshot);book.completed=book.completed.slice(-24);
-  const notice=def.conclusion+' '+(a.mentor?'You shared the journey with '+a.mentor+'. ':'')+'Reward: $'+payout.toLocaleString('en-US')+'.';
+  const notice=def.conclusion+' '+(a.mentor?'You shared the journey with '+a.mentor+'. ':'')+(def.fulfillment?'Personal fulfillment · no cash reward.':'Reward: 
+  book.announcements.push({age:s.age,text:notice,status:'completed'});
+  ctx.add(s,'Ambition completed: '+def.name+'. '+notice,'milestone');
+ }else{
+  book.unfulfilled.push(snapshot);book.unfulfilled=book.unfulfilled.slice(-24);
+  const reason=status==='expired'?'The years passed before you met all three milestones.':'You decided that another future mattered more.';
+  const text=def.name+': '+reason;
+  book.announcements.push({age:s.age,text,status});
+  ctx.add(s,'Ambition ended: '+text,'milestone');
+ }
+ book.active=null;book.announcements=book.announcements.slice(-25);
+ return snapshot;
+}
+export function ambitionRefresh(s,ctx){
+ const a=s.ambitions?.active;if(!a||!s.alive)return null;
+ const steps=resolveSteps(s,a,ctx);
+ if(steps.every(x=>x.achieved))return archive(s,a,'completed',ctx);
+ return null;
+}
+export function ambitionYear(s,ctx){
+ const a=s.ambitions?.active;if(!a||!s.alive)return;
+ const completed=ambitionRefresh(s,ctx);if(completed)return;
+ if(s.age>=a.dueAge){archive(s,a,'expired',ctx);return;}
+ const elapsed=s.age-a.startedAge;
+ if(elapsed===3){
+  const remaining=3-a.milestones.length;
+  const text=(a.mentor||'You')+' reflected on '+specs.find(x=>x.id===a.id).name.toLowerCase()+
+   '. '+remaining+' milestone'+(remaining===1?' remains.':'s remain.');
+  a.history.push({age:s.age,text});a.history=a.history.slice(-6);
+  ensure(s).announcements.push({age:s.age,text,status:'midpoint'});
+  ensure(s).announcements=ensure(s).announcements.slice(-25);
+  ctx.add(s,text,'milestone');
+ }
+}
+const actionKind=id=>{
+ const [cmd,detail]=id.split(':');
+ if(cmd==='exercise'||cmd==='rest'||cmd==='learn'||cmd==='create'||cmd==='volunteer'||cmd==='visit'||cmd==='publish'||cmd==='save')return cmd;
+ if(cmd==='work'||cmd==='careertrain')return 'work';
+ if(cmd==='company'||(cmd==='business'&&detail==='improve'))return 'company';
+ if(cmd==='dialogue'&&detail==='open')return 'dialogue';
+ if(id.endsWith(':0')){
+  if(cmd==='npcgoal')return 'npc-support';
+  if(cmd==='cross')return 'cross-repair';
+  if(cmd==='clash')return 'clash-cooperate';
+  if(cmd==='influence')return 'influence-engage';
+  if(cmd==='circle'&&detail==='fracture')return 'fracture-mediate';
+  if(cmd==='circle'&&detail!=='succession')return 'circle-support';
+  if(['intergroup','afterlife','mandate'].includes(cmd))return 'public-support';
+ }
+ return null;
+};
+export function ambitionTrack(s,id){
+ const active=s.ambitions?.active;if(!active)return;
+ const kind=actionKind(id);if(!kind)return;
+ active.counts[kind]=(active.counts[kind]||0)+1;
+}
+export function ambitionCommands(s){
+ if(!s.alive||s.pending!==null||s.mini||s.careerCampaigns?.active||s.everydayScenes?.active||s.world?.network?.conversation||s.world?.storyDirector?.active||s.hobbyCircuit?.active||(s.justice?.years||0)>0)return [];
+ const book=ambitionState(s),available=s.actions>0;
+ if(!book.active){
+  return specs.filter(def=>eligible(s,def)).map(def=>({id:'ambition:begin:'+def.id,label:'Commit to '+def.name,
+   detail:def.fulfillment?'Six-year story · personal fulfillment, no cash reward':'A personal six-year story · three real milestones',enabled:available}));
+ }
+ const a=book.active;
+ const out=[];
+ if(!a.path&&s.age>=a.startedAge+2&&s.age<a.dueAge){
+  out.push({id:'ambition:turn:steady',label:'Build a sustainable plan',detail:'Stay steady · reduce stress by 5',enabled:available});
+  if(!specs.find(d=>d.id===a.id)?.fulfillment)out.push({id:'ambition:turn:bold',label:'Take an ambitious leap',detail:'Invest $1,000 for a larger completion reward · +3 stress',enabled:available&&s.age>=18&&s.cash>=1000});
+  if(a.mentorId)out.push({id:'ambition:turn:support',label:'Ask '+a.mentor+' to join you',detail:'Build a shared bond and +3 kindness',enabled:available});
+ }
+ out.push({id:'ambition:retire',label:'Release this ambition',detail:'End the current story without erasing its history',enabled:available});
+ return out;
+}
+export function ambitionAct(s,id,ctx){
+ const command=ambitionCommands({...s,actions:s.actions+1}).find(x=>x.id===id&&x.enabled);
+ if(!command)throw Error('Ambition action is unavailable.');
+ const [,operation,arg]=id.split(':'),book=ensure(s);
+ if(operation==='begin'){
+  const def=specs.find(x=>x.id===arg);if(!def||book.active)throw Error('Invalid personal ambition.');
+  const mentor=actorFor(s);
+  const baseline=metrics(s,ctx.worth);
+  book.active={id:def.id,startedAge:s.age,dueAge:s.age+6,baseline,counts:{},milestones:[],path:null,bonus:0,
+   mentorId:mentor?'person-'+mentor.id:null,mentor:mentor?.name||null,history:[]};
+  book.started=(book.started||0)+1;book.lastStartAge=s.age;
+  ctx.add(s,'New ambition: '+def.name+'. '+def.story,'milestone');
+  ambitionRefresh(s,ctx);
+  return;
+ }
+ const a=book.active;if(!a)throw Error('No active ambition.');
+ if(operation==='retire'){archive(s,a,'abandoned',ctx);return;}
+ if(operation!=='turn'||a.path||!['steady','bold','support'].includes(arg))throw Error('Invalid ambition turning point.');
+ a.path=arg;
+ let text='';
+ if(arg==='steady'){ctx.change(s,'stress',-5);text='You chose the sustainable path, making space to grow without burning out.';}
+ if(arg==='bold'){s.cash-=1000;ctx.change(s,'stress',3);a.bonus=1700;text='You invested $1,000 in the goal and accepted the pressure of an uncertain leap.';}
+ if(arg==='support'){
+  const p=(s.people||[]).find(p=>'person-'+p.id===a.mentorId&&p.alive);
+  if(p)ctx.bond(s,p,8,'Worked together on a personal ambition');
+  ctx.change(s,'kindness',3);a.bonus=specs.find(d=>d.id===a.id)?.fulfillment?0:250;
+  text='You invited '+a.mentor+' into your plan; your relationship will shape how this story ends.';
+ }
+ a.history.push({age:s.age,text});ctx.add(s,text,'milestone');
+ ambitionRefresh(s,ctx);
+}
+export function ambitionSummary(s,worth){
+ const book=ambitionState(s),a=book.active;const available=specs.filter(d=>eligible(s,d));
+ const recommended=available.slice().sort((x,y)=>{
+  const points=d=>(['npcgoal','cross','clash','influence','circle','public','fracture'].includes(d.requires)?7:0)+(s.goal==='family'&&d.category==='relationships'?5:0)+
+   (s.goal==='wealth'&&d.category==='money'?5:0)+
+   (s.goal==='balance'&&d.category==='wellbeing'?5:0)+
+   (d.category==='work'&&s.job?3:0)+
+   (d.category==='hobbies'&&Object.keys(s.hobbyCircuit?.disciplines||{}).length?3:0)+
+   (d.category==='creativity'&&s.stats.creativity>=65?3:0);
+  return points(y)-points(x)||x.minAge-y.minAge||x.name.localeCompare(y.name);
+ });
+ const def=a?specs.find(d=>d.id===a.id):null;
+ const ctx={worth};
+ const steps=a?def.steps.map(x=>snapshotStep(s,a,x,worth)):[];
+ return {active:a?{...a,name:def.name,icon:def.icon,story:def.story,category:def.category,fulfillment:!!def.fulfillment,steps,progress:Math.round(steps.filter(x=>x.achieved).length/3*100),
+  yearsLeft:Math.max(0,a.dueAge-s.age)}:null,
+  available:recommended.map(d=>({id:d.id,name:d.name,icon:d.icon,category:d.category,story:d.story,minAge:d.minAge,fulfillment:!!d.fulfillment})),
+  completed:(book.completed||[]).slice(-8).reverse(),unfulfilled:(book.unfulfilled||[]).slice(-5).reverse(),
+  ancestral:(book.ancestral||[]).slice(-8).reverse(),news:(book.announcements||[]).slice(-3).reverse(),
+  totals:{started:book.started||0,completed:(book.completed||[]).length,unfulfilled:(book.unfulfilled||[]).length}};
+}
+export function ambitionInheritance(next,old){
+ const p=old.ambitions;if(!p)return;
+ const book=ensure(next);
+ book.ancestral=[...(p.ancestral||[]),...(p.completed||[]).map(x=>({...x,sourceLife:old.name}))].slice(-16);
+ book.completed=[];book.unfulfilled=[];book.active=null;book.announcements=[];book.started=0;book.lastStartAge=null;
+}
++payout.toLocaleString('en-US')+'.');
   book.announcements.push({age:s.age,text:notice,status:'completed'});
   ctx.add(s,'Ambition completed: '+def.name+'. '+notice,'milestone');
  }else{

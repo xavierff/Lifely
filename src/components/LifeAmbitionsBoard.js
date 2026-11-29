@@ -22,7 +22,8 @@ function Milestone({step,index}){
  </View>;
 }
 export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
- const [expanded,setExpanded]=useState(false);
+ const [expanded,setExpanded]=useState(false),[fulfillmentOnly,setFulfillmentOnly]=useState(false);
+ const offers=fulfillmentOnly?summary.available.filter(x=>x.fulfillment):summary.available;
  const active=summary.active;
  const select=id=>commands.find(c=>c.id===id);
  const press=id=>onAction(id);
@@ -32,7 +33,7 @@ export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
   {active?<View testID="active-life-ambition" style={S.active}>
    <View style={S.between}><Text style={S.overline}>YOUR CURRENT PROMISE</Text><Text style={S.count}>{active.yearsLeft} years left</Text></View>
    <Text style={S.activeTitle}>{active.icon} {active.name}</Text>
-   <Text style={S.description}>{active.story}</Text>
+   <Text style={S.description}>{active.story}</Text>{active.fulfillment?<Text style={S.mentor}>Personal fulfillment · no cash reward</Text>:null}
    {active.mentor?<Text style={S.mentor}>♡ {active.mentor} is part of this chapter</Text>:null}
    <View style={S.between}><Text style={S.detail}>Milestones completed</Text><Text style={S.count}>{active.steps.filter(x=>x.achieved).length} of 3</Text></View>
    <View style={S.track}><View style={[S.fill,{width:active.progress+'%',backgroundColor:C.green}]}/></View>
@@ -43,18 +44,18 @@ export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
    {!blocked&&select('ambition:retire')?<Action name="Let go of this goal" detail="Keep its history but pursue a different future" disabled={!select('ambition:retire').enabled} onPress={()=>press('ambition:retire')} id="ambition-abandon"/>:null}
   </View>:<View style={S.discovery}>
    <Text style={S.caption}>PICK THE LIFE YOU WANT TO BUILD</Text>
-   {summary.available.length?<>{summary.available.slice(0,expanded?summary.available.length:3).map(goal=>{
+   {summary.available.some(x=>x.fulfillment)?<Action name={fulfillmentOnly?'Show all ambitions':'Explore non-financial life paths'} detail="Find meaning beyond wealth or fame" onPress={()=>{setFulfillmentOnly(v=>!v);setExpanded(true)}} id="ambitions-fulfillment"/>:null}{offers.length?<>{offers.slice(0,expanded?offers.length:3).map(goal=>{
     const id='ambition:begin:'+goal.id,command=select(id);
     return <View key={goal.id} style={S.goalCard} testID={'ambition-offer-'+goal.id}>
      <View style={{flexDirection:'row',alignItems:'center',gap:10}}>
       <View style={S.goalIcon}><Text style={S.goalGlyph}>{goal.icon}</Text></View>
       <View style={{flex:1,gap:3}}><Text style={S.goalTitle}>{goal.name}</Text><Text style={S.description}>{goal.story}</Text></View>
      </View>
-     <Action name="Commit to this ambition" detail="Three milestones · six simulated years" emphasis={!blocked&&!!command?.enabled}
+     <Action name="Commit to this ambition" detail={goal.fulfillment?"Personal fulfillment · no cash reward":"Three milestones · six simulated years"} emphasis={!blocked&&!!command?.enabled}
        disabled={blocked||!command?.enabled} onPress={()=>press(id)} id={'ambition-begin-'+goal.id}/>
     </View>;
    })}
-   {summary.available.length>3?<Action name={expanded?'Show recommended ambitions':'Explore all '+summary.available.length+' ambitions'}
+   {offers.length>3?<Action name={expanded?'Show recommended ambitions':'Explore all '+offers.length+' ambitions'}
      detail={expanded?'Return to the best matches for this stage of life':'See work, relationships, hobbies, travel and more'}
      onPress={()=>setExpanded(!expanded)} id="ambitions-browse"/>:null}</>:
     <Text style={S.description}>New personal ambitions become available as your character grows.</Text>}
@@ -70,7 +71,35 @@ export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
 export function AmbitionRecap({summary}){
  return <View style={{gap:7}} testID="ambition-recap"><Text style={S.caption}>AN AMBITIOUS LIFE</Text>
   <Text style={S.description}>{summary.totals.started} personal ambitions started · {summary.totals.completed} completed · {summary.totals.unfulfilled} unfinished</Text>
-  {summary.completed.slice(0,4).map((g,i)=><Text key={g.id+i} style={S.description}>✦ {g.name} · ages {g.startedAge}–{g.endedAge} · +${g.reward||0} simulated reward</Text>)}
+  {summary.completed.slice(0,4).map((g,i)=><Text key={g.id+i} style={S.description}>✦ {g.name} · ages {g.startedAge}–{g.endedAge} · {g.reward?'+</Text>)}
+  {summary.ancestral.slice(0,3).map((g,i)=><Text key={g.id+i} style={S.description}>◇ {g.sourceLife}'s legacy: {g.name}</Text>)}
+ </View>;
+}
+const S=StyleSheet.create({
+ root:{gap:11,backgroundColor:C.panel,borderRadius:19,borderColor:C.line,borderWidth:1,padding:15},
+ between:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:8},
+ overline:{fontSize:10,fontWeight:'900',letterSpacing:1,color:C.green},
+ title:{fontSize:23,fontWeight:'800',color:C.ink},orbit:{fontSize:35,color:C.gold},
+ intro:{fontSize:12,lineHeight:18,color:C.muted},active:{gap:11},
+ activeTitle:{fontSize:18,fontWeight:'900',color:C.ink},
+ count:{fontSize:12,fontWeight:'800',color:C.gold},
+ mentor:{fontSize:12,color:C.green,fontWeight:'700'},
+ discovery:{gap:10},caption:{fontSize:11,color:C.gold,fontWeight:'900',letterSpacing:.7},
+ goalCard:{backgroundColor:C.surface,borderColor:C.line,borderWidth:1,borderRadius:14,padding:12,gap:10},
+ goalIcon:{width:42,height:42,borderRadius:12,backgroundColor:'#40604D',alignItems:'center',justifyContent:'center'},
+ goalGlyph:{fontSize:23,color:C.gold},goalTitle:{fontSize:14,fontWeight:'800',color:C.ink},
+ detail:{fontSize:10,fontWeight:'700',color:C.muted},description:{fontSize:11,lineHeight:17,color:C.muted},
+ milestone:{flexDirection:'row',gap:10,backgroundColor:C.surface,borderColor:C.line,borderWidth:1,borderRadius:10,padding:10,alignItems:'center'},
+ done:{borderColor:'#7EAE79'},number:{width:28,height:28,borderRadius:14,backgroundColor:'#536351',alignItems:'center',justifyContent:'center'},
+ numberDone:{backgroundColor:'#40734C'},numberText:{fontSize:12,fontWeight:'900',color:C.ink},
+ goal:{fontSize:12,fontWeight:'800',color:C.ink,flexShrink:1},
+ track:{height:7,backgroundColor:'#52635B',borderRadius:6,overflow:'hidden'},fill:{height:7,borderRadius:6},
+ action:{backgroundColor:'#31483C',borderColor:C.line,borderWidth:1,borderRadius:10,padding:12,minHeight:48,gap:3,justifyContent:'center'},
+ emphasis:{backgroundColor:C.green,borderColor:C.green},disabled:{opacity:.42},
+ actionName:{color:C.ink,fontSize:12,fontWeight:'900'},actionDetail:{color:C.muted,fontSize:10,lineHeight:15},
+ foot:{fontSize:10,color:C.gold,fontWeight:'700'},journal:{borderTopWidth:1,borderColor:C.line,paddingTop:10,gap:7}
+});
++g.reward+' simulated reward':'Personal fulfillment'}</Text>)}
   {summary.ancestral.slice(0,3).map((g,i)=><Text key={g.id+i} style={S.description}>◇ {g.sourceLife}'s legacy: {g.name}</Text>)}
  </View>;
 }
