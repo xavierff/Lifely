@@ -32,7 +32,11 @@ function finish(s,q,a,ctx,forfeit=false){
  const season=q.season,round=season.results.length/2,won=a.homeScore>a.awayScore,draw=a.homeScore===a.awayScore;
  season.results.push({home:a.home,away:a.away,homeScore:a.homeScore,awayScore:a.awayScore},npcFixture(season,round,a.seed));
  q.records.push({id:a.id,age:a.age,sport:a.sport,home:a.home,away:a.away,homeScore:a.homeScore,awayScore:a.awayScore,shots:a.shots,passes:a.passes,saves:a.saves,turnovers:a.turnovers,forfeit,log:a.log});q.records=q.records.slice(-24);q.active=null;
- const t=sport(s);if(won){t.wins++;t.form=cap(t.form+5);ctx.change(s,'reputation',4);if(t.wins>=3*(t.rank+1)&&t.rank<4&&s.age>=18){t.rank++;t.trophies++;}}else if(!draw){t.losses++;t.form=cap(t.form-(forfeit?6:3));}else t.form=cap(t.form+1);
+ const t=sport(s),tier=t.rank;if(won){t.wins++;t.form=cap(t.form+5);ctx.change(s,'reputation',4);if(t.wins>=3*(t.rank+1)&&t.rank<4&&s.age>=18){t.rank++;t.trophies++;}}else if(!draw){t.losses++;t.form=cap(t.form-(forfeit?6:3));}else t.form=cap(t.form+1);
+ const champion=season.results.length===6&&standings(season)[0].id===season.team;
+ const prize=forfeit||s.age<18?0:Math.round((won?850+tier*450:draw?250+tier*100:0)*ctx.country(s).salary+(champion?1800*ctx.country(s).salary:0));
+ s.cash+=prize;const record=q.records.at(-1);record.prize=prize;record.champion=champion&&!forfeit;
+ if(prize)ctx.add(s,'League prize received: $'+prize.toLocaleString('en-US')+'.','finance');
  ctx.change(s,'stress',forfeit?3:1);ctx.change(s,'happiness',won?4:draw?1:-1);
  ctx.add(s,team(a.sport,a.home).name+' '+a.homeScore+'–'+a.awayScore+' '+team(a.sport,a.away).name+(forfeit?' (forfeit)':''),'career');
  if(season.results.length===6){const table=standings(season);if(table[0].id===season.team){ctx.change(s,'reputation',5);ctx.add(s,'Won the '+a.sport+' league title with '+team(a.sport,season.team).name+'.','milestone');}}
@@ -60,5 +64,5 @@ export function validateMatches(s){const q=s.matchLeague;if(q===undefined)return
  const season=q.season,a=q.active;
  if(season&&(!team(season.sport,season.team)||!int(season.age)||season.age>s.age||!Array.isArray(season.results)||season.results.length>6||season.results.length%2||!season.results.every((m,i)=>fixture(m,season.sport)&&m.home===fixtures(season)[Math.floor(i/2)][i%2][0]&&m.away===fixtures(season)[Math.floor(i/2)][i%2][1])))return false;
  if(a&&(!season||season.results.length>=6||!fixture(a,a.sport)||a.sport!==season.sport||a.home!==season.team||a.away!==fixtures(season)[season.results.length/2][0][1]||a.age!==s.age||a.age!==season.age||!int(a.id)||a.id>q.serial||!int(a.seed)||a.seed>4294967295||!int(a.turn)||a.turn>=12||!['home','away'].includes(a.possession)||!int(a.lane)||a.lane>2||!int(a.build)||a.build>2||!int(a.fatigue)||a.fatigue>100||!stances.includes(a.stance)||typeof a.changed!=='boolean'||typeof a.substituted!=='boolean'||!logs(a)||!['shots','passes','saves','turnovers'].every(k=>int(a[k])&&a[k]<=12)))return false;
- return q.records.every(r=>fixture(r,r.sport)&&int(r.id)&&r.id<=q.serial&&int(r.age)&&r.age<=110&&typeof r.forfeit==='boolean'&&logs(r)&&['shots','passes','saves','turnovers'].every(k=>int(r[k])&&r[k]<=12));
+ return q.records.every(r=>fixture(r,r.sport)&&int(r.id)&&r.id<=q.serial&&int(r.age)&&r.age<=110&&typeof r.forfeit==='boolean'&&(r.prize===undefined||int(r.prize)&&(!r.forfeit||r.prize===0))&&(r.champion===undefined||typeof r.champion==='boolean')&&logs(r)&&['shots','passes','saves','turnovers'].every(k=>int(r[k])&&r[k]<=12));
 }
