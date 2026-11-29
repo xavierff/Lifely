@@ -16,3 +16,6 @@ Three additional offline stateful boards: harbor capacity, island budget, and ar
 
 ## Release presentation and collection
 Three original geometric emblems with distinct palettes, reduced-motion-aware chapter transitions using the existing local component, optional fictional-only feedback audio (reuses bundled tap/success effects; default off), accessible stat progress bars. Fifteen collectible protagonist endings and six existing fictional achievements persist in an isolated validated collection even when an archived copy is discarded. Corrupt collection data is preserved, and archive discard refuses to erase the only source when collection sync fails. New narrow-phone browser case and three engine/storage tests. These are stylized emblems, not bespoke illustrated portraits; original music, native audio/touch testing and independent player acceptance are still outstanding. No third-party assets added.
+
+### Candidate acceptance
+The prior exact head 7b671a6 passed all nine GitHub Actions jobs. The new head requires its own full CI before merging; code-complete candidate does not imply physical-device or store approval. Next implementation cycle should return to Real Life after candidate CI is green, leaving further fictional content as a separate future feature cycle. Native smoke tests remain a release gate for both modes.
