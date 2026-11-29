@@ -1,4 +1,4 @@
-import {schoolSocialCommands,schoolSocialAct,schoolSocialYear,schoolSocialView} from './school-social.mjs';
+import {schoolSocialCommands,schoolSocialAct,schoolSocialYear,schoolSocialView,schoolSocialObserve} from './school-social.mjs';
 import {examCommands,beginExam,examView,answerExam} from './academic-challenges.mjs';
 import {outingCommands,beginOuting,outingView,playOuting,outingStats} from './playful-life.mjs';
 import {comicCallback} from './comic-outings.mjs';
@@ -139,7 +139,7 @@ export function everydayView(s){
 const affinity={bond:['listen','adventure','practical'],school:['study','team','creative'],court:['record','fairness','clarity']};
 export function replyEveryday(s,index,ctx){
  const e=ensure(s),a=e.active;if(!s.alive||!a)throw Error('No active everyday scene.');
- if(a.type==='exam')return answerExam(s,e,index,ctx);if(a.type==='outing')return playOuting(s,e,index,ctx);
+ if(a.type==='exam'||a.type==='outing'){const result=a.type==='exam'?answerExam(s,e,index,ctx):playOuting(s,e,index,ctx);schoolSocialObserve(s,e,a.type,result,ctx);return result;}
  if(index==='leave'){
   if(a.type==='court')ctx.change(s,'stress',2);
   e.completed.push({...a,outcome:'interrupted',endedAge:s.age});e.completed=e.completed.slice(-45);e.active=null;return null;
@@ -194,6 +194,7 @@ export function replyEveryday(s,index,ctx){
   record.courtPreparation=preparation;
  }
  e.completed.push(record);e.completed=e.completed.slice(-45);e.active=null;
+ if(a.type==='school')schoolSocialObserve(s,e,'school',record,ctx);
  if(a.type==='bond'||a.type==='school'){
   e.callbacks.push({id:'callback-'+a.id,title:a.type==='bond'?'The day '+a.personName+' remembered':'The '+a.track+' reunion',type:a.type,startedAge:s.age,dueAge:s.age+(a.type==='school'?1:2),personId:a.personId,classmateId:a.classmateId,personName:a.personName,grade,status:'scheduled'});
   e.callbacks=e.callbacks.slice(-24);
