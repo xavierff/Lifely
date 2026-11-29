@@ -22,7 +22,8 @@ function Milestone({step,index}){
  </View>;
 }
 export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
- const [expanded,setExpanded]=useState(false);
+ const [expanded,setExpanded]=useState(false),[fulfillmentOnly,setFulfillmentOnly]=useState(false);
+ const offers=fulfillmentOnly?summary.available.filter(x=>x.fulfillment):summary.available;
  const active=summary.active;
  const select=id=>commands.find(c=>c.id===id);
  const press=id=>onAction(id);
@@ -32,7 +33,7 @@ export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
   {active?<View testID="active-life-ambition" style={S.active}>
    <View style={S.between}><Text style={S.overline}>YOUR CURRENT PROMISE</Text><Text style={S.count}>{active.yearsLeft} years left</Text></View>
    <Text style={S.activeTitle}>{active.icon} {active.name}</Text>
-   <Text style={S.description}>{active.story}</Text>
+   <Text style={S.description}>{active.story}</Text>{active.fulfillment?<Text style={S.mentor}>Personal fulfillment · no cash reward</Text>:null}
    {active.mentor?<Text style={S.mentor}>♡ {active.mentor} is part of this chapter</Text>:null}
    <View style={S.between}><Text style={S.detail}>Milestones completed</Text><Text style={S.count}>{active.steps.filter(x=>x.achieved).length} of 3</Text></View>
    <View style={S.track}><View style={[S.fill,{width:active.progress+'%',backgroundColor:C.green}]}/></View>
@@ -43,18 +44,18 @@ export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
    {!blocked&&select('ambition:retire')?<Action name="Let go of this goal" detail="Keep its history but pursue a different future" disabled={!select('ambition:retire').enabled} onPress={()=>press('ambition:retire')} id="ambition-abandon"/>:null}
   </View>:<View style={S.discovery}>
    <Text style={S.caption}>PICK THE LIFE YOU WANT TO BUILD</Text>
-   {summary.available.length?<>{summary.available.slice(0,expanded?summary.available.length:3).map(goal=>{
+   {summary.available.some(x=>x.fulfillment)?<Action name={fulfillmentOnly?'Show all ambitions':'Explore non-financial life paths'} detail="Find meaning beyond wealth or fame" onPress={()=>{setFulfillmentOnly(v=>!v);setExpanded(true)}} id="ambitions-fulfillment"/>:null}{offers.length?<>{offers.slice(0,expanded?offers.length:3).map(goal=>{
     const id='ambition:begin:'+goal.id,command=select(id);
     return <View key={goal.id} style={S.goalCard} testID={'ambition-offer-'+goal.id}>
      <View style={{flexDirection:'row',alignItems:'center',gap:10}}>
       <View style={S.goalIcon}><Text style={S.goalGlyph}>{goal.icon}</Text></View>
       <View style={{flex:1,gap:3}}><Text style={S.goalTitle}>{goal.name}</Text><Text style={S.description}>{goal.story}</Text></View>
      </View>
-     <Action name="Commit to this ambition" detail="Three milestones · six simulated years" emphasis={!blocked&&!!command?.enabled}
+     <Action name="Commit to this ambition" detail={goal.fulfillment?"Personal fulfillment · no cash reward":"Three milestones · six simulated years"} emphasis={!blocked&&!!command?.enabled}
        disabled={blocked||!command?.enabled} onPress={()=>press(id)} id={'ambition-begin-'+goal.id}/>
     </View>;
    })}
-   {summary.available.length>3?<Action name={expanded?'Show recommended ambitions':'Explore all '+summary.available.length+' ambitions'}
+   {offers.length>3?<Action name={expanded?'Show recommended ambitions':'Explore all '+offers.length+' ambitions'}
      detail={expanded?'Return to the best matches for this stage of life':'See work, relationships, hobbies, travel and more'}
      onPress={()=>setExpanded(!expanded)} id="ambitions-browse"/>:null}</>:
     <Text style={S.description}>New personal ambitions become available as your character grows.</Text>}
@@ -70,7 +71,7 @@ export default function LifeAmbitionsBoard({summary,commands,onAction,blocked}){
 export function AmbitionRecap({summary}){
  return <View style={{gap:7}} testID="ambition-recap"><Text style={S.caption}>AN AMBITIOUS LIFE</Text>
   <Text style={S.description}>{summary.totals.started} personal ambitions started · {summary.totals.completed} completed · {summary.totals.unfulfilled} unfinished</Text>
-  {summary.completed.slice(0,4).map((g,i)=><Text key={g.id+i} style={S.description}>✦ {g.name} · ages {g.startedAge}–{g.endedAge} · +${g.reward||0} simulated reward</Text>)}
+  {summary.completed.slice(0,4).map((g,i)=><Text key={g.id+i} style={S.description}>✦ {g.name} · ages {g.startedAge}–{g.endedAge} · {g.reward?'+$'+g.reward+' simulated reward':'Personal fulfillment'}</Text>)}
   {summary.ancestral.slice(0,3).map((g,i)=><Text key={g.id+i} style={S.description}>◇ {g.sourceLife}'s legacy: {g.name}</Text>)}
  </View>;
 }

@@ -1,4 +1,5 @@
 import {socialOutings} from './social-outing-content.mjs';
+import {comicOutings} from './comic-outings.mjs';
 // Age-specific playable outings. Authored choices, persistent memories,
 // distinct results, bounded bonuses and no external services.
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)));
@@ -33,7 +34,7 @@ export const outings=[
  {id:'later-adventure',title:'A new adventure in later life',glyph:'✧',min:60,max:105,kind:'Later life',partner:'any',stat:'happiness',rare:'Still discovering the world',
  rounds:[r('You have a chance to try something completely unfamiliar.',[c('Learn the basics first','Build confidence through understanding','knowledge',18,5,0),c('Invite someone to share the experience','Discover something together','social',10,18,0),c('Try a creative new approach','Enjoy uncertainty without needless danger','creativity',23,0,9)]),r('The activity turns out to be more challenging than expected.',[c('Adjust to a comfortable pace','Protect enjoyment and wellbeing','health',18,5,0),c('Ask for support if needed','Build connection without losing independence','kindness',10,19,0),c('Try a different technique','Explore an unexpected solution','creativity',24,0,9)]),r('You finish the experience with a story to tell.',[c('Record what you learned','Preserve your own memories','knowledge',18,8,0),c('Share the experience with others','Celebrate connection','social',10,20,0),c('Create an original keepsake','Make the experience your own','creativity',24,0,9)])]}
 ];
-outings.push(...socialOutings);
+outings.push(...socialOutings,...comicOutings);
 const spec=id=>outings.find(x=>x.id===id);
 const livingGuest=(s,id)=>s.people.find(p=>p.id===id&&p.alive&&p.age>=18);
 function guestPreference(p){const personality=p.world?.personality;return ['Creative','Competitive'].includes(personality)?2:['Driven','Cautious'].includes(personality)?1:0;}
@@ -63,7 +64,7 @@ export function beginOuting(s,e,id,ctx,guestId){
 export function outingView(a,s){
  const d=spec(a.activityId),step=d?.rounds[a.stage];if(!step)return null;
  return {id:a.id,type:'outing',title:d.title,glyph:d.glyph,track:d.kind,stage:a.stage,round:a.stage+1,total:3,phase:['Opening','Complication','Finale'][a.stage],
-  personName:a.personName,personRole:a.personRole,prompt:step.cue+(a.guests?' '+a.guests.map(g=>g.name+' '+['values a personal connection','likes a practical plan','enjoys spontaneity'][g.preference]).join('; ')+'.':''),meters:{momentum:a.momentum,trust:a.trust,composure:a.composure,tension:a.tension,connection:a.connection},
+  personName:a.personName,personRole:a.personRole,prompt:(d.comic&&a.stage>0?d.echo[a.choices[0]?.index]+' ':'')+step.cue+(a.guests?' '+a.guests.map(g=>g.name+' '+['values a personal connection','likes a practical plan','enjoys spontaneity'][g.preference]).join('; ')+'.':''),meters:{momentum:a.momentum,trust:a.trust,composure:a.composure,tension:a.tension,connection:a.connection},
   options:step.choices.map((o,index)=>({index,label:o.label,note:o.detail+' · '+o.stat+' · '+(o.risk>=8?'high risk':o.connection>=14?'connection':'preparation'),risk:o.risk})),last:a.last,history:a.choices.slice()};
 }
 const eras=['childhood','teen','adult','later'];
@@ -93,7 +94,7 @@ export function playOuting(s,e,index,ctx){
  a.trust=cap(a.trust+Math.round(o.connection/4)-(o.risk>=8&&!success?3:0));
  a.score+=success?1:0;
  const record={stage:a.stage,index,approach:o.label,success,gain,connection:o.connection,fit:success};
- a.choices.push(record);a.last={...record,signal:'Momentum '+(gain>=0?'+':'')+gain+' · Connection '+(o.connection>=0?'+':'')+o.connection,reaction:a.guests?(fit?fit+' of '+a.guests.length+' guests appreciated the approach.':'Your guests have different preferences; try another approach.'):(success?'Your choice moves the experience forward.':'The outcome was mixed; you can adapt in the next round.')};a.stage++;
+ a.choices.push(record);a.last={...record,signal:'Momentum '+(gain>=0?'+':'')+gain+' · Connection '+(o.connection>=0?'+':'')+o.connection,reaction:d.comic&&a.stage===0?d.echo[index]:a.guests?(fit?fit+' of '+a.guests.length+' guests appreciated the approach.':'Your guests have different preferences; try another approach.'):(success?'Your choice moves the experience forward.':'The outcome was mixed; you can adapt in the next round.')};a.stage++;
  if(a.stage<3)return a.last;
  const rare=a.momentum>=82&&a.connection>=62&&a.tension<=30;
  const grade=rare?'rare-memory':a.momentum>=82?'standout':a.connection>=65?'closer-bond':a.momentum>=65?'memorable':'mixed';

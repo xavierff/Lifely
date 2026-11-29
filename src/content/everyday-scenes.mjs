@@ -1,5 +1,7 @@
+import {schoolSocialCommands,schoolSocialAct,schoolSocialYear,schoolSocialView,schoolSocialObserve} from './school-social.mjs';
 import {examCommands,beginExam,examView,answerExam} from './academic-challenges.mjs';
 import {outingCommands,beginOuting,outingView,playOuting,outingStats} from './playful-life.mjs';
+import {comicCallback} from './comic-outings.mjs';
 // Lifely original, deterministic everyday gameplay. All courtroom events are fictional.
 const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
 const tracks=[
@@ -70,7 +72,7 @@ const human=(s,id)=>s.people.find(p=>p.alive&&p.id===id);
 const memory=(p,age,text)=>{p.memories??=[];p.memories.push({age,text});p.memories=p.memories.slice(-20);};
 export function everydayCommands(s){
  if(!s.alive||s.pending!==null||s.mini||s.world?.network?.conversation||s.careerCampaigns?.active||s.everydayScenes?.active||(s.justice?.years||0)>0)return [];
- const e=everydayState(s),active=s.actions>0,out=[...outingCommands(s,e),...examCommands(s,e)];
+ const e=everydayState(s),active=s.actions>0,out=[...outingCommands(s,e),...examCommands(s,e),...schoolSocialCommands(s,e)];
  if(s.age>=7)for(const p of s.people.filter(x=>x.alive&&x.age>=5).slice(0,9))
   out.push({id:'scene:start:bond:'+p.id,label:'Share an interactive day with '+p.name,detail:'Three decisions · surprises · relationship memories',enabled:active&&e.used['bond-'+p.id]!==s.age&&!s.justice?.case});
  if(s.age>=6&&s.age<=18)out.push({id:'scene:start:school',label:'Play a school-life challenge',detail:'Classmates · surprise setbacks · final showcase',enabled:active&&e.used.school!==s.age});
@@ -92,7 +94,7 @@ function prepareClassmates(s,e,ctx){
 }
 export function beginEveryday(s,id,ctx){
  if(!id.startsWith('scene:start:')||!everydayCommands({...s,actions:s.actions+1}).some(x=>x.id===id&&x.enabled))throw Error('This everyday scene is not available.');
- const e=ensure(s),parts=id.split(':'),type=parts[2];if(type==='exam')return beginExam(s,e,parts[3],ctx);if(type==='outing'){if(s.age<=18)prepareClassmates(s,e,ctx);return beginOuting(s,e,parts[3],ctx,parts[4]);}let person=null,track=null;
+ const e=ensure(s),parts=id.split(':'),type=parts[2];if(type==='school-social'){if(parts[3]==='meet')prepareClassmates(s,e,ctx);return schoolSocialAct(s,e,id,ctx);}if(type==='exam')return beginExam(s,e,parts[3],ctx);if(type==='outing'){if(s.age<=18)prepareClassmates(s,e,ctx);return beginOuting(s,e,parts[3],ctx,parts[4]);}let person=null,track=null;
  if(type==='bond'){person=human(s,Number(parts[3]));if(!person)throw Error('Relationship unavailable.');}
  else if(type==='school'){
   track=tracks[pick(ctx,s,tracks.length)];
@@ -137,7 +139,7 @@ export function everydayView(s){
 const affinity={bond:['listen','adventure','practical'],school:['study','team','creative'],court:['record','fairness','clarity']};
 export function replyEveryday(s,index,ctx){
  const e=ensure(s),a=e.active;if(!s.alive||!a)throw Error('No active everyday scene.');
- if(a.type==='exam')return answerExam(s,e,index,ctx);if(a.type==='outing')return playOuting(s,e,index,ctx);
+ if(a.type==='exam'||a.type==='outing'){const result=a.type==='exam'?answerExam(s,e,index,ctx):playOuting(s,e,index,ctx);schoolSocialObserve(s,e,a.type,result,ctx);return result;}
  if(index==='leave'){
   if(a.type==='court')ctx.change(s,'stress',2);
   e.completed.push({...a,outcome:'interrupted',endedAge:s.age});e.completed=e.completed.slice(-45);e.active=null;return null;
@@ -192,6 +194,7 @@ export function replyEveryday(s,index,ctx){
   record.courtPreparation=preparation;
  }
  e.completed.push(record);e.completed=e.completed.slice(-45);e.active=null;
+ if(a.type==='school')schoolSocialObserve(s,e,'school',record,ctx);
  if(a.type==='bond'||a.type==='school'){
   e.callbacks.push({id:'callback-'+a.id,title:a.type==='bond'?'The day '+a.personName+' remembered':'The '+a.track+' reunion',type:a.type,startedAge:s.age,dueAge:s.age+(a.type==='school'?1:2),personId:a.personId,classmateId:a.classmateId,personName:a.personName,grade,status:'scheduled'});
   e.callbacks=e.callbacks.slice(-24);
@@ -200,13 +203,13 @@ export function replyEveryday(s,index,ctx){
  return record;
 }
 export function everydayYear(s,ctx){
- const e=s.everydayScenes;if(!e?.callbacks?.length)return;
+ const e=s.everydayScenes;schoolSocialYear(s,e,ctx);if(!e?.callbacks?.length)return;
  for(const cb of e.callbacks){
   if(cb.status==='scheduled'&&s.age>=cb.dueAge){
    cb.status=s.age===cb.dueAge?'open':'expired';
    const p=cb.type==='bond'?human(s,cb.personId):(e.classmates?.find(x=>x.id===cb.classmateId)||e.classmate);
    if(!p||(!p.alive&&cb.type==='bond')){cb.status='expired';continue;}
-   cb.message=cb.type==='bond'?
+   const comic=comicCallback(cb.title);cb.message=comic?cb.personName+' says: '+comic:cb.type==='bond'?
     cb.personName+' brings up your conversation from age '+cb.startedAge+'. They have their own interpretation of what happened.':
     cb.personName+' asks whether you remember the '+(cb.title.replace('The ','').replace(' reunion',''))+'. Your old project has opened another door.';
    const positive=['breakthrough','progress'].includes(cb.grade);
@@ -229,7 +232,7 @@ export function everydayCallback(s,id,ctx){
  return cb;
 }
 export function everydayHistory(s){
- const e=everydayState(s);return {active:e.active,completed:(e.completed||[]).slice(-16).reverse(),callbacks:(e.callbacks||[]).slice(-12).reverse(),schoolResults:(e.schoolResults||[]).slice(-12).reverse(),examResults:(e.examResults||[]).slice().reverse(),classmate:e.classmate,classmates:(e.classmates||[]).slice(),outingCollection:(e.outingCollection||[]).slice().reverse(),outingLegacy:(e.outingLegacy||[]).slice().reverse(),outingStats:outingStats(s)};
+ const e=everydayState(s);return {active:e.active,completed:(e.completed||[]).slice(-16).reverse(),callbacks:(e.callbacks||[]).slice(-12).reverse(),schoolResults:(e.schoolResults||[]).slice(-12).reverse(),examResults:(e.examResults||[]).slice().reverse(),classmate:e.classmate,classmates:(e.classmates||[]).slice(),outingCollection:(e.outingCollection||[]).slice().reverse(),outingLegacy:(e.outingLegacy||[]).slice().reverse(),outingStats:outingStats(s),schoolSocial:schoolSocialView(s,e)};
 }
 export function inheritEveryday(next,previous){
  const e=previous.everydayScenes;if(!e)return next;
