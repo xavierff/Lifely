@@ -1,5 +1,6 @@
 import {examCommands,beginExam,examView,answerExam} from './academic-challenges.mjs';
 import {outingCommands,beginOuting,outingView,playOuting,outingStats} from './playful-life.mjs';
+import {comicCallback} from './comic-outings.mjs';
 // Lifely original, deterministic everyday gameplay. All courtroom events are fictional.
 const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
 const tracks=[
@@ -206,7 +207,7 @@ export function everydayYear(s,ctx){
    cb.status=s.age===cb.dueAge?'open':'expired';
    const p=cb.type==='bond'?human(s,cb.personId):(e.classmates?.find(x=>x.id===cb.classmateId)||e.classmate);
    if(!p||(!p.alive&&cb.type==='bond')){cb.status='expired';continue;}
-   cb.message=cb.type==='bond'?
+   const comic=comicCallback(cb.title);cb.message=comic?cb.personName+' says: '+comic:cb.type==='bond'?
     cb.personName+' brings up your conversation from age '+cb.startedAge+'. They have their own interpretation of what happened.':
     cb.personName+' asks whether you remember the '+(cb.title.replace('The ','').replace(' reunion',''))+'. Your old project has opened another door.';
    const positive=['breakthrough','progress'].includes(cb.grade);
