@@ -1,9 +1,9 @@
 // Stable jump destinations for long tabs, independent of the current activity list.
 const sections={
  Life:[['life-activities','Activities'],['life-school','School life'],['life-outings','Outings'],['life-ambitions','Ambitions'],['life-hobbies','Hobbies'],['life-journal','Journal']],
- People:[['people-family','Family'],['people-transitions','Co-parenting'],['people-stories','Family stories']],
- Work:[['work-chapters','Career goals'],['work-specialist','Career projects'],['work-education','Education & career'],['work-jobs','Job board']],
- World:[['world-neighborhood','Neighborhoods'],['world-cities','Cities'],['world-events','Public events'],['world-chronicle','World history']],
+ People:[['people-circle','Relationships'],['people-family','Family'],['people-transitions','Co-parenting'],['people-stories','Family stories']],
+ Work:[['work-education','Education & career'],['work-chapters','Career goals'],['work-specialist','Career projects'],['work-jobs','Job board']],
+ World:[['world-paths','Life paths'],['world-neighborhood','Neighborhoods'],['world-cities','Cities'],['world-events','Public events'],['world-chronicle','World history']],
  Money:[['money-overview','Overview'],['money-product','Product studio'],['money-regions','Regional markets'],['money-investments','Investments'],['money-property','Properties'],['money-companies','Companies'],['money-bank','Savings']],
  More:[['more-collection','Collection'],['more-challenges','Challenges'],['more-achievements','Achievements'],['more-settings','Save & settings']]
 };

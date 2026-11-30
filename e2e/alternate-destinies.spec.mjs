@@ -3,7 +3,7 @@ test('fictional timelines branch independently and survive reload',async({page})
  await page.goto('/');await page.getByRole('button',{name:'Alternate Destinies',exact:false}).click();
  await expect(page.getByText('Choose a protagonist')).toBeVisible();
  await page.getByRole('button',{name:'Begin Mira Venn'}).click();
- await expect(page.getByText('The night the water answered')).toBeVisible();
+ await expect(page.getByText('The night the water answered')).toBeVisible();await expect(page.getByTestId('fictional-defining-chapter')).toContainText('WHAT WILL YOU CHOOSE?');const stats=page.getByTestId('fictional-stats-toggle');await expect(stats).toHaveAttribute('aria-expanded','false');await expect(page.getByTestId('fictional-stat-details')).toHaveCount(0);await stats.click();await expect(stats).toHaveAttribute('aria-expanded','true');await expect(page.getByTestId('fictional-stat-details')).toBeVisible();await stats.click();await expect(page.getByTestId('fictional-stat-details')).toHaveCount(0);
  await page.getByRole('button',{name:'Guide the dock evacuation'}).click();
  await expect(page.getByText('A council summons')).toBeVisible();
  await page.getByRole('button',{name:'Timeline',exact:true}).click();
@@ -19,7 +19,7 @@ test('fictional timelines branch independently and survive reload',async({page})
 
 test('existing realistic save remains byte-identical across fictional play',async({page})=>{
  await page.goto('/');await page.getByRole('textbox',{name:'Character name'}).fill('Real Baseline');
- await page.getByRole('button',{name:'Begin my life'}).click();await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await page.getByRole('button',{name:'Begin my life'}).click();await expect(page.getByTestId('story-header')).toBeVisible();
  const original=await page.evaluate(()=>localStorage.getItem('lifely.save.v2'));expect(original).toBeTruthy();
  await page.getByText('More',{exact:true}).click();await page.getByRole('button',{name:/Alternate Destinies/}).click();
  await page.getByRole('button',{name:/Begin Sera Anvik/}).click();await expect(page.getByText('An unexpected oath')).toBeVisible();

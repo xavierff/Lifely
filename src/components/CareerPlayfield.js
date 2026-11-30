@@ -73,7 +73,7 @@ function BusinessDesk({v,onPlay}){
   {v.options.map((o,i)=><Choice key={i} item={o} i={i} disabled={v.remaining===0} onPlay={onPlay} testPrefix="business"/>)}
  </View>;
 }
-export default function CareerPlayfield({view,onPlay,onPlan,soundEnabled=true}){
+export default function CareerPlayfield({view,onPlay,onPlan,soundEnabled=true,light=false}){
  const tap=useAudioPlayer(require('../../assets/sfx/tap.wav'));
  const win=useAudioPlayer(require('../../assets/sfx/success.wav'));
  const miss=useAudioPlayer(require('../../assets/sfx/setback.wav'));
@@ -99,11 +99,11 @@ export default function CareerPlayfield({view,onPlay,onPlan,soundEnabled=true}){
  }
  if(!view)return null;
  return <View style={S.container}>
-  <View style={S.phaseHeader}><Text style={S.kicker}>PROJECT PROGRESS · PHASE {view.stage+1}/4</Text><View accessibilityRole="progressbar" accessibilityLabel="Project phases completed" accessibilityValue={{min:0,max:4,now:view.stage}} style={S.phaseTrack}>{[0,1,2,3].map(i=><View key={i} style={[S.phaseSegment,i<view.stage&&S.phaseDone,i===view.stage&&S.phaseCurrent]}/>)}</View><Text style={S.small}>{view.remaining===0?'Ready for the next story decision':view.remaining+' interactions remaining in this phase'}</Text></View>
-  <PhasePlans v={view} onPlan={onPlan}/>{view.type==='sports'?<Pitch v={view} onPlay={interact}/>:view.type==='film'?<FilmSet v={view} onPlay={interact}/>:view.type==='business'?<BusinessDesk v={view} onPlay={interact}/>:view.type==='election'?<ElectionBoard v={view} onPlay={interact}/>:view.type==='medical'?<MedicalBoard v={view} onPlay={interact}/>:null}
-  <PlayHistory v={view}/><View style={S.status}><Text style={S.statusText}>{view.played} / {view.maxPerStage} interactions this phase</Text><Text style={S.statusText}>{view.remaining===0?'PHASE READY':'PLAY TO IMPROVE YOUR RESULT'}</Text></View>
+  <View style={[S.phaseHeader,light&&{backgroundColor:'#EDF2E7'}]}><Text style={[S.kicker,light&&{color:'#176346'}]}>PROJECT PROGRESS · PHASE {view.stage+1}/4</Text><View accessibilityRole="progressbar" accessibilityLabel="Project phases completed" accessibilityValue={{min:0,max:4,now:view.stage}} style={S.phaseTrack}>{[0,1,2,3].map(i=><View key={i} style={[S.phaseSegment,i<view.stage&&S.phaseDone,i===view.stage&&S.phaseCurrent]}/>)}</View><Text style={[S.small,light&&{color:'#53645D'}]}>{view.remaining===0?'Ready for the next story decision':view.remaining+' interactions remaining in this phase'}</Text></View>
+  <PhasePlans v={view} onPlan={onPlan}/>{view.type==='sports'?<Pitch v={view} onPlay={interact}/>:view.type==='film'?<FilmSet v={view} onPlay={interact}/>:view.type==='business'?<BusinessDesk v={view} onPlay={interact}/>:view.type==='election'?<ElectionBoard light={light} v={view} onPlay={interact}/>:view.type==='medical'?<MedicalBoard light={light} v={view} onPlay={interact}/>:null}
+  <PlayHistory v={view}/><View style={S.status}><Text style={[S.statusText,light&&{color:'#53645D'}]}>{view.played} / {view.maxPerStage} interactions this phase</Text><Text style={[S.statusText,light&&{color:'#53645D'}]}>{view.remaining===0?'PHASE READY':'PLAY TO IMPROVE YOUR RESULT'}</Text></View>
   {view.last?<Animated.View testID="playfield-feedback" accessibilityLiveRegion="polite" style={[S.feedback,{transform:[{scale:pulse}]}]}><Text style={S.feedbackTitle}>{view.last.success?'✓ SUCCESSFUL ACTION':'↻ ANOTHER APPROACH NEEDED'}</Text><Text style={S.feedbackBody}>{view.last.description}</Text>{view.last.reaction?<Text style={S.reactionText}>{view.last.reaction.person}: {view.last.reaction.text.replace(view.last.reaction.person+' ','')}</Text>:null}</Animated.View>:null}
-  {view.remaining===0?<Text style={S.done}>Now make the story decision below to move to the next phase.</Text>:null}
+  {view.remaining===0?<Text style={[S.done,light&&{color:'#176346'}]}>Now make the story decision below to move to the next phase.</Text>:null}
  </View>;
 }
 const S=StyleSheet.create({

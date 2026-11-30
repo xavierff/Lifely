@@ -29,3 +29,5 @@ test('1.41: repeat luxury ownership cannot farm the original reputation reward',
  const sell=cmd.id.replace(':buy:',':sell:');s=E.act(s,sell);s=E.act(s,cmd.id);
  assert.equal(s.stats.reputation,reputation);assert.ok(E.validate(s));
 });
+
+test('relationship visits and gifts are discoverable under People rather than Life',()=>{const cmds=[{id:'visit:p1',label:'Visit Alex',detail:'One activity',enabled:true},{id:'gift:p1',label:'Give Alex a gift',detail:'Costs cash',enabled:true}];assert.equal(categoryForAction('visit:p1'),'People');assert.equal(categoryForAction('gift:p1'),'People');assert.equal(findActions(cmds,{query:'spend time',category:'People'})[0].id,'visit:p1');assert.equal(findActions(cmds,{query:'present',category:'People'})[0].id,'gift:p1');});

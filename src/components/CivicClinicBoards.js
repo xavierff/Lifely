@@ -5,10 +5,10 @@ function Meter({label,value,color=C.lime}){
  const v=Math.max(0,Math.min(100,value));
  return <View style={S.meter}><View style={S.between}><Text style={S.meterName}>{label}</Text><Text style={S.meterNumber}>{v}/100</Text></View><View accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{min:0,max:100,now:v}} style={S.track}><View style={[S.fill,{width:v+'%',backgroundColor:color}]}/></View></View>;
 }
-function Option({option,i,remaining,onPlay,prefix}){
- return <Pressable testID={prefix+'-action-'+i} accessibilityRole="button" accessibilityLabel={option.label+', '+option.note} accessibilityState={{disabled:remaining===0}} disabled={remaining===0} onPress={()=>onPlay(i)} style={({pressed})=>[S.option,remaining===0&&S.disabled,pressed&&S.pressed]}><Text style={S.optionIcon}>{option.icon}</Text><View style={{flex:1,gap:3}}><Text style={S.optionTitle}>{option.label}</Text><Text style={S.optionNote}>{option.note}</Text></View></Pressable>;
+function Option({option,i,remaining,onPlay,prefix,light=false}){
+ return <Pressable testID={prefix+'-action-'+i} accessibilityRole="button" accessibilityLabel={option.label+', '+option.note} accessibilityState={{disabled:remaining===0}} disabled={remaining===0} onPress={()=>onPlay(i)} style={({pressed})=>[S.option,light&&{backgroundColor:'#EDF2E7',borderColor:'#D3DED0'},remaining===0&&S.disabled,pressed&&S.pressed]}><Text style={[S.optionIcon,light&&{color:'#176346'}]}>{option.icon}</Text><View style={{flex:1,gap:3}}><Text style={[S.optionTitle,light&&{color:'#25382E'}]}>{option.label}</Text><Text style={[S.optionNote,light&&{color:'#53645D'}]}>{option.note}</Text></View></Pressable>;
 }
-export function ElectionBoard({v,onPlay}){
+export function ElectionBoard({v,onPlay,light=false}){
  return <View testID="interactive-election-debate" style={[S.board,{borderColor:'#73617B'}]}>
   <View style={S.between}><Text style={S.kicker}>FICTIONAL CIVIC DEBATE</Text><Text style={S.kicker}>ROUND {v.stage+1}/4</Text></View>
   <View style={S.debateStage}>
@@ -24,11 +24,11 @@ export function ElectionBoard({v,onPlay}){
   <View style={S.prompt}><Text style={S.kicker}>MODERATOR · {v.topic.toUpperCase()}</Text><Text style={S.question}>{v.question}</Text></View>
   <Text style={S.hint}>{v.hint}</Text>
   <Text style={S.available}>{v.remaining?('Choose your response · '+v.remaining+' left this round'):'Broadcast complete · continue the story below'}</Text>
-  {v.options.map((o,i)=><Option key={i} option={o} i={i} remaining={v.remaining} onPlay={onPlay} prefix="election"/>)}
+  {v.options.map((o,i)=><Option key={i} option={o} i={i} remaining={v.remaining} onPlay={onPlay} prefix="election" light={light}/>)}
  </View>;
 }
 const allSteps=['Assessment','Consent','Escalation','Follow-up'];
-export function MedicalBoard({v,onPlay}){
+export function MedicalBoard({v,onPlay,light=false}){
  return <View testID="interactive-medical-case" style={[S.board,{borderColor:'#4A7892'}]}>
   <View style={S.between}><Text style={S.kicker}>FICTIONAL CLINICAL CASE BOARD</Text><Text style={S.kicker}>{v.caseId}</Text></View>
   <View style={S.patient}><View style={S.patientBadge}><Text style={S.patientSymbol}>♡</Text></View><View style={{flex:1,gap:4}}><Text style={S.patientLabel}>CARE EPISODE · SIMULATION ONLY</Text><Text style={S.patientHeading}>{v.topic}</Text><Text style={S.patientLabel}>Safety, consent and communication—not diagnosis</Text></View></View>
@@ -37,7 +37,7 @@ export function MedicalBoard({v,onPlay}){
   <View style={S.caseNote}><Text style={S.kicker}>PATIENT-CARE HANDOFF</Text><Text style={S.question}>{v.question}</Text></View>
   <View style={S.between}><Text style={S.meterName}>Documented reviews: {v.reviews}</Text><Text style={S.meterName}>Follow-ups: {v.followup}</Text></View>
   <Text style={S.available}>{v.remaining?('Coordinate the next action · '+v.remaining+' left this phase'):'Review complete · continue the story below'}</Text>
-  {v.options.map((o,i)=><Option key={i} option={o} i={i} remaining={v.remaining} onPlay={onPlay} prefix="medical"/>)}
+  {v.options.map((o,i)=><Option key={i} option={o} i={i} remaining={v.remaining} onPlay={onPlay} prefix="medical" light={light}/>)}
   <Text style={S.disclaimer}>{v.hint}</Text>
  </View>;
 }

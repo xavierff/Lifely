@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import E from '../src/engine.mjs';
-import {appearanceDefaults,appearanceOptions,portraitView,npcPortraitView,milestoneBetween} from '../src/content/immersive-life.mjs';
+import {appearanceDefaults,appearanceOptions,portraitView,npcPortraitView,milestoneBetween,portraitMood} from '../src/content/immersive-life.mjs';
 const fresh=(seed=143001)=>E.createLife({seed,name:'Alex'});
 test('1.43: cosmetic changes preserve every simulation field and consume no activity',()=>{
  const s=fresh(),look={version:1,skin:2,hair:3,clothes:4,style:1},n=E.customizeAppearance(s,look);
@@ -39,3 +39,5 @@ test('1.43: appearance does not change seeded annual simulation outcomes',()=>{
  const s=fresh(143006),n=E.customizeAppearance(s,{version:1,skin:1,hair:1,clothes:1,style:1});
  const a=E.ageUp(s),b=E.ageUp(n);delete b.appearance;assert.deepEqual(b,a);
 });
+
+test('expressions are derived deterministically from recorded wellbeing and prioritize memorials and low health',()=>{const s=fresh(143099),snapshot=JSON.stringify(s);assert.equal(portraitMood(true,{health:90,happiness:15,stress:20}),'sad');assert.equal(portraitMood(true,{health:90,happiness:98,stress:10}),'delighted');assert.equal(portraitMood(true,{health:10,happiness:98,stress:10}),'tired');assert.equal(portraitMood(false,{health:10,happiness:0,stress:100}),'remembered');assert.equal(portraitMood(true,{health:90,happiness:50,stress:80}),'worried');assert.equal(portraitMood(true,{}),'calm');portraitView(s);assert.equal(JSON.stringify(s),snapshot);});
