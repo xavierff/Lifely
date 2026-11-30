@@ -3,7 +3,7 @@ test('fictional timelines branch independently and survive reload',async({page})
  await page.goto('/');await page.getByRole('button',{name:'Alternate Destinies',exact:false}).click();
  await expect(page.getByText('Choose a protagonist')).toBeVisible();
  await page.getByRole('button',{name:'Begin Mira Venn'}).click();
- await expect(page.getByText('The night the water answered')).toBeVisible();
+ await expect(page.getByText('The night the water answered')).toBeVisible();await expect(page.getByTestId('fictional-defining-chapter')).toContainText('WHAT WILL YOU CHOOSE?');const stats=page.getByTestId('fictional-stats-toggle');await expect(stats).toHaveAttribute('aria-expanded','false');await stats.click();await expect(stats).toHaveAttribute('aria-expanded','true');await stats.click();
  await page.getByRole('button',{name:'Guide the dock evacuation'}).click();
  await expect(page.getByText('A council summons')).toBeVisible();
  await page.getByRole('button',{name:'Timeline',exact:true}).click();

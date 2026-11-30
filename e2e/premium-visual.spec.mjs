@@ -8,7 +8,7 @@ test('appearance persists and NPC portraits appear on a narrow screen',async({pa
  await page.reload();await page.getByRole('tab',{name:'More'}).click();await b.getByTestId('appearance-toggle').click();await expect(b.getByTestId('appearance-skin-2')).toHaveAttribute('aria-checked','true');
  await page.getByRole('tab',{name:'People'}).click();await expect(page.getByTestId('npc-portrait-'+s.people[0].id)).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(322);
- await page.getByTestId('advance-year').click();await expect(page.getByTestId('milestone-celebration')).toContainText('Reached age 18');await page.getByTestId('milestone-dismiss').click();await expect(page.getByTestId('milestone-celebration')).toHaveCount(0);
+ await page.getByTestId('advance-year').click();await expect(page.getByTestId('milestone-celebration')).toContainText('Reached age 18');await expect(page.getByTestId('milestone-celebration').getByTestId('event-artwork')).toBeVisible();await page.getByTestId('milestone-dismiss').click();await expect(page.getByTestId('milestone-celebration')).toHaveCount(0);
  await page.reload();await expect(page.getByTestId('milestone-celebration')).toHaveCount(0);
 });
 

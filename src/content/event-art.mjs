@@ -15,3 +15,13 @@ export function eventArt(event,category){
  return {id,...scenes[id]};
 }
 export const eventArtIds=Object.freeze(Object.keys(scenes));
+
+// Use only milestones that the engine has actually reported; don't assume a promotion or wedding.
+export function milestoneArtwork(moment){
+ const titles=moment?.titles||[];
+ if(titles.some(t=>t==='A marriage begins'))return {event:{title:'Wedding'},category:'family'};
+ if(titles.some(t=>t.startsWith('Welcomed ')))return {event:{title:'Family milestone'},category:'family'};
+ if(titles.some(t=>t==='Education milestone'))return {event:{title:'Education milestone'},category:'school'};
+ if(titles.some(t=>/^Reached age \d+$/.test(t)))return {event:{title:'Birthday'},category:'everyday'};
+ return null;
+}

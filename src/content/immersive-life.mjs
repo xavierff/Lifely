@@ -6,9 +6,19 @@ export const skins=['#EAC4A7','#CF9E79','#B67D58','#8C573F','#F2D0B7','#754B38']
 export const appearanceOptions={skin:skins,hair:hairs,clothes,style:['Classic','Side swept','Full fringe']};
 export function validAppearance(a){return a===undefined||!!a&&a.version===1&&Object.keys(appearanceOptions).every(k=>Number.isInteger(a[k])&&a[k]>=0&&a[k]<appearanceOptions[k].length);}
 export function appearanceDefaults(s){const h=hash(s.lifeId||s.name||'life');return {version:1,skin:h%skins.length,hair:(h>>>4)%hairs.length,clothes:(h>>>9)%clothes.length,style:(h>>>14)%3};}
+// Expressions describe recorded wellbeing; never infer a diagnosis or anger from unrelated attributes.
+export function portraitMood(alive,stats={}){
+ if(!alive)return 'remembered';
+ if(stats.health<35)return 'tired';
+ if(stats.happiness<=30)return 'sad';
+ if(stats.stress>=70)return 'worried';
+ if(stats.happiness>=95&&stats.stress<40)return 'delighted';
+ if(stats.happiness>=75)return 'happy';
+ return 'calm';
+}
 export function portraitView(s){
  const look=validAppearance(s.appearance)&&s.appearance?s.appearance:appearanceDefaults(s),a=s.age,t=s.stats||{};
- return {stage:a<3?'baby':a<13?'child':a<20?'teen':a<45?'adult':a<65?'mature':'elder',mood:!s.alive?'remembered':t.health<35?'tired':t.stress>=70?'worried':t.happiness>=75?'happy':'calm',skin:skins[look.skin],hair:a>=75?'#D9D7D1':a>=55?'#A5A3A2':hairs[look.hair],clothes:clothes[look.clothes],style:look.style,age:a};
+ return {stage:a<3?'baby':a<13?'child':a<20?'teen':a<45?'adult':a<65?'mature':'elder',mood:portraitMood(s.alive,t),skin:skins[look.skin],hair:a>=75?'#D9D7D1':a>=55?'#A5A3A2':hairs[look.hair],clothes:clothes[look.clothes],style:look.style,age:a};
 }
 export function npcPortraitView(p){
  return portraitView({lifeId:'npc-'+p.id+'-'+p.name,age:p.age,alive:p.alive,stats:{health:70,happiness:p.world?.joy??p.bond,stress:Math.max(0,100-(p.world?.joy??p.bond))}});
