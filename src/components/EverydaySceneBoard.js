@@ -59,7 +59,7 @@ function Court({v,onChoice}){
    <Text style={[S.hint,{color:C.gold}]}>{v.disclaimer}</Text>
  </View>;
 }
-export default function EverydaySceneBoard({view,onChoice,soundEnabled=true}){
+export default function EverydaySceneBoard({view,onChoice,soundEnabled=true,light=false}){
  const tap=useAudioPlayer(require('../../assets/sfx/tap.wav'));
  const win=useAudioPlayer(require('../../assets/sfx/success.wav'));
  const setback=useAudioPlayer(require('../../assets/sfx/setback.wav'));
@@ -85,9 +85,9 @@ export default function EverydaySceneBoard({view,onChoice,soundEnabled=true}){
  if(view.type==='exam')return <View testID="academic-exam" style={S.scene}><Text style={S.caption}>ACADEMIC CHALLENGE · {view.difficultyName} · QUESTION {view.round}/3</Text><Text style={S.story}>{view.prompt}</Text><View style={S.sceneHistory}>{[0,1,2].map(i=><View key={i} style={S.historyCell}><Text style={S.caption}>{view.history[i]?view.history[i].success?'✓ Correct':'× Incorrect':i===view.round-1?'Current':'Upcoming'}</Text></View>)}</View><Text style={S.choiceTitle}>Score {view.score}/{view.round-1}</Text>{view.options.map(o=><Pressable key={o.index} testID={'exam-answer-'+o.index} accessibilityRole="button" onPress={()=>choose(o.index)} style={S.choice}><Text style={S.choiceTitle}>{o.label}</Text></Pressable>)}{view.last?<View style={S.response}><Text style={S.caption}>{view.last.success?'CORRECT':'NOT QUITE'} · {view.last.answer}</Text><Text style={S.story}>{view.last.explanation}</Text></View>:null}<Text style={S.hint}>Answers are graded objectively. No timer or random success roll.</Text></View>;
  return <View style={S.root} testID="everyday-scene">
   {view.type==='bond'?<Bonds v={view}/>:view.type==='school'?<Classroom v={view}/>:view.type==='outing'?<Outing v={view}/>:<Court v={view} onChoice={choose}/>}
-  <View style={S.sceneHistory} testID="scene-round-history">{Array.from({length:view.total},(_,i)=>{const h=view.history[i];return <View key={i} style={[S.historyCell,h&&{backgroundColor:h.success?'#395F43':'#714D4C'},i===view.round-1&&{borderColor:C.gold}]}><Text style={S.caption}>ROUND {i+1}</Text><Text style={S.choiceTitle}>{h?h.success?'✓ Progress':'× Setback':i===view.round-1?'Current':'Upcoming'}</Text></View>})}</View><View style={S.split}><Text style={S.caption}>MAKE A DECISION</Text><Text style={S.caption}>{view.round} OF {view.total}</Text></View>
-  {view.options.map(o=><Pressable key={o.index} testID={'scene-choice-'+o.index} accessibilityRole="button" accessibilityLabel={o.label+', '+o.note} onPress={()=>choose(o.index)} style={({pressed})=>[S.choice,pressed&&{opacity:.78}]}>
-   <View style={S.number}><Text style={S.numberText}>{o.index+1}</Text></View><View style={{flex:1,gap:4}}><Text style={S.choiceTitle}>{o.label}</Text><Text style={S.choiceText}>{o.note}</Text></View>
+  <View style={S.sceneHistory} testID="scene-round-history">{Array.from({length:view.total},(_,i)=>{const h=view.history[i];return <View key={i} style={[S.historyCell,h&&{backgroundColor:h.success?'#395F43':'#714D4C'},i===view.round-1&&{borderColor:C.gold}]}><Text style={S.caption}>ROUND {i+1}</Text><Text style={S.choiceTitle}>{h?h.success?'✓ Progress':'× Setback':i===view.round-1?'Current':'Upcoming'}</Text></View>})}</View><View style={S.split}><Text style={[S.caption,light&&{color:'#176346'}]}>MAKE A DECISION</Text><Text style={[S.caption,light&&{color:'#176346'}]}>{view.round} OF {view.total}</Text></View>
+  {view.options.map(o=><Pressable key={o.index} testID={'scene-choice-'+o.index} accessibilityRole="button" accessibilityLabel={o.label+', '+o.note} onPress={()=>choose(o.index)} style={({pressed})=>[S.choice,light&&{backgroundColor:'#FFFFFF',borderColor:'#D3DED0'},pressed&&{opacity:.78}]}>
+   <View style={S.number}><Text style={S.numberText}>{o.index+1}</Text></View><View style={{flex:1,gap:4}}><Text style={[S.choiceTitle,light&&{color:'#25382E'}]}>{o.label}</Text><Text style={[S.choiceText,light&&{color:'#53645D'}]}>{o.note}</Text></View>
   </Pressable>)}
   {view.last?<Animated.View testID="everyday-feedback" accessibilityLiveRegion="polite" style={[S.response,{transform:[{scale}]}]}>
     <Text style={S.caption}>{view.last.success?'✓ A MEANINGFUL STEP':'↻ THE OUTCOME WAS UNEXPECTED'}</Text>

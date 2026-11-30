@@ -2,7 +2,7 @@
 // No action is generated, enabled or executed by this presentation helper.
 export const actionCategories=['All','Life','People','Work','World','Money','Justice'];
 const groups={
- People:['familylife','socialinvite','date','marry','breakup','child','friend','support','askhelp','reconcile','dialogue','family','household','transition','romance','estate','npcgoal','cross','clash','influence'],
+ People:['familylife','socialinvite','date','marry','breakup','child','friend','visit','gift','support','askhelp','reconcile','dialogue','family','household','transition','romance','estate','npcgoal','cross','clash','influence'],
  Work:['careerchapter','specialist','economy','job','study','education','profession','pro','company','business','mini','campaign','careerfollow','workplace','celebrity','sportdeal','spotlight','side','retire','returnwork','quit','skill'],
  World:['production','matchleague','neighborhood','international','city','world','character','circle','intergroup','publicplay','afterlife','mandate','pulse','autonomy'],
  Money:['connected','globalmarket','propertymarket','corporate','lifestyle','buy','sell','invest','withdraw','bank','marketbuy','marketsell','renttenant','rentrepair','rentraise','rentlower','budget','debt','repay','save','unsave','luxury','empire'],
@@ -35,7 +35,9 @@ export function searchAliases(id){
  ['rest','relax recovery wellbeing health stress'],
  ['learn','study education reading knowledge'],
  ['date','dating romance relationship'],
- ['friend','friendship social people']
+ ['friend','friendship social people'],
+ ['visit:','spend time relationship visit family friend'],
+ ['gift:','present relationship gift family friend']
  ];
  return rules.filter(([key])=>id===key||(key.endsWith(':')||key.endsWith('-'))&&id.startsWith(key)).map(([,words])=>words).join(' ');
 }
