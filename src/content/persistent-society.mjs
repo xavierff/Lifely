@@ -1,3 +1,4 @@
+import {closePlayerFamilyLoans} from './family-support.mjs';
 // Durable family identity, absolute world clock, inheritance and independent enterprises.
 const copy=v=>JSON.parse(JSON.stringify(v));
 const id=n=>Number.isSafeInteger(n)&&n>0;
@@ -48,7 +49,7 @@ export function inheritSociety(next,old,heir){
  const previous={id:previousId,name:old.name,age:old.age,alive:false,role:'ancestor',bond:65,world:{job:old.job?.id??null,cash:0,debt:0}};
  so.identities=so.identities.filter(p=>p.id!==previousId&&p.id!==heir.id);
  so.identities.push(previous,{id:heir.id,name:heir.name,age:heir.age,alive:true,role:'player',bond:65,world:copy(heir.world||{job:null,cash:0,debt:0})});
- so.playerId=heir.id;so.offset=at-next.age;q.lastYear=at;
+ so.playerId=heir.id;so.offset=at-next.age;q.lastYear=at;closePlayerFamilyLoans(q,heir.id,at);
  for(const p of old.people){if(p.role==='child')pushEdge(so,previousId,p.id);if(p.role==='parent')pushEdge(so,p.id,previousId);}
  // Keep family graph references and the living cast, with original IDs, ages, careers and cash.
  const refs=new Set([...q.generated,...q.unions.flatMap(u=>[...u.adults,...u.children]),...so.kinship.flatMap(e=>[e.parent,e.child]),...so.enterprises.map(b=>b.ownerId),...so.estates.flatMap(e=>[e.personId,...e.heirs.map(h=>h.id)])]);

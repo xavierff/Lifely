@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import E from '../src/engine.mjs';
+import {independentEncounters,socialLifeYear} from '../src/content/autonomous-social-life.mjs';
+function fixture(){let s=E.createLife({seed:210001});s.age=30;s.actions=3;s.cash=10000;s=E.act(s,'friend');const p=s.people.find(p=>p.role==='friend');p.age=30;p.bond=65;p.world.trust=65;p.memories=[{age:20,text:'Shared a memory'}];s.age=35;s.actions=3;return {s,p};}
+const q={inbox:[],history:[]};
+test('old friends and rival encounters use actual people, existing memories and deterministic eligibility',()=>{const {s,p}=fixture();let rows=independentEncounters(s,q,()=>0);assert.equal(rows.find(x=>x.kind==='oldfriend').p.id,p.id);p.world.rivalry=80;assert.ok(independentEncounters(s,q,()=>0).some(x=>x.kind==='rivalrepair'));assert.ok(!independentEncounters(s,{inbox:[],history:[{hostId:p.id,kind:'oldfriend',resolvedAge:34}]},()=>0).some(x=>x.p.id===p.id));p.alive=false;assert.ok(!independentEncounters(s,q,()=>0).some(x=>x.p.id===p.id));});
+test('completed real NPC ambitions create milestone offers, with no fake career or income',()=>{const {s,p}=fixture();s.npcAmbitions.completed=[{personId:'person-'+p.id,kind:'family',endedAge:s.age,ending:'achieved',goal:'Build a lasting career'}];const before=[s.cash,s.actions,s.rng];const rows=independentEncounters(s,q,()=>.99);assert.equal(rows[0].kind,'goalcelebration');socialLifeYear(s,{add:()=>{},bond:()=>{}});assert.ok(E.socialLifeView(s).inbox.some(i=>i.kind==='goalcelebration'&&i.hostId===p.id));assert.deepEqual([s.cash,s.actions,s.rng],before);});
+test('old saves accept invitations without new context and invalid oversized context is rejected',()=>{const {s}=fixture();socialLifeYear(s,{add:()=>{},bond:()=>{}});assert.ok(E.validate(s));if(s.socialLife.inbox.length){s.socialLife.inbox[0].context='x'.repeat(181);assert.equal(E.validate(s),false);}});

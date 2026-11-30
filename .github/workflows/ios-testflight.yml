@@ -1,0 +1,83 @@
+name: Lifely iOS TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the signed IPA to TestFlight
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lifely-ios-release
+  cancel-in-progress: false
+jobs:
+  ios:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 60
+    environment: ios-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Require successful main-commit checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs?head_sha=$GITHUB_SHA&status=success" --jq '.total_count')
+          if [ "$count" -lt 1 ]; then
+            echo 'No successful Lifely checks workflow for this exact main commit. Wait for CI and dispatch again.' >&2
+            exit 1
+          fi
+      - name: Source checks
+        run: |
+          npm run release:preflight
+          npm install --no-audit --no-fund
+          npx expo install --check
+          xcodebuild -version
+      - name: Generate iOS project
+        run: |
+          npx expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+      - name: Install signing assets and configure application target
+        env:
+          IOS_CERT_B64: ${{ secrets.IOS_CERT_B64 }}
+          IOS_CERT_PASSWORD: ${{ secrets.IOS_CERT_PASSWORD }}
+          IOS_PROFILE_B64: ${{ secrets.IOS_PROFILE_B64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash scripts/ios-ci-sign.sh
+      - name: Archive and export
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          npm run release:ios-check
+          bash scripts/ios-ci-archive.sh
+      - name: Upload to TestFlight
+        if: inputs.upload == true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_B64: ${{ secrets.ASC_KEY_B64 }}
+        run: |
+          set -euo pipefail
+          : "${ASC_KEY_ID:?Missing ASC_KEY_ID}" "${ASC_ISSUER_ID:?Missing ASC_ISSUER_ID}" "${ASC_KEY_B64:?Missing ASC_KEY_B64}"
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          umask 077
+          printf '%s' "$ASC_KEY_B64" | base64 -D > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          trap 'rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"' EXIT
+          ipa="$(find "$RUNNER_TEMP/lifely-export" -maxdepth 1 -name '*.ipa' -print -quit)"
+          test -n "$ipa"
+          xcrun altool --upload-app -f "$ipa" --type ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/lifely-signing.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/lifely-cert.p12" "$RUNNER_TEMP/lifely-profile.mobileprovision" "$RUNNER_TEMP/lifely-profile.plist"
+          rm -rf "$RUNNER_TEMP/lifely-export" "$RUNNER_TEMP/lifely.xcarchive"
