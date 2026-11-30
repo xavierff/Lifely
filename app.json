@@ -13,6 +13,19 @@
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#174B3D",
+          "image": "./assets/icon.png",
+          "imageWidth": 128,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#174B3D",
+            "image": "./assets/icon.png"
+          }
+        }
       ]
     ],
     "ios": {

@@ -1,11 +1,12 @@
 import React,{useState,useEffect,useRef,useMemo,createContext,useContext} from 'react';
-import {View,Text,Pressable,ScrollView,TextInput,StyleSheet,StatusBar,ActivityIndicator,useWindowDimensions,BackHandler} from 'react-native';
+import {View,Text,Pressable,ScrollView,TextInput,StyleSheet,StatusBar,ActivityIndicator,useWindowDimensions,BackHandler,Platform} from 'react-native';
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import E from './src/engine.mjs';
 import {PageMarker,PageSections,PageBar,RelationshipDirectory,MenuRow} from './src/components/GamePages';
 import {lifeActivityPages,pageParent,pageKey} from './src/content/game-pages.mjs';
 import LaunchSplash from './src/components/LaunchSplash';
+import * as SplashScreen from 'expo-splash-screen';
 import DestiniesScreen from './src/destinies/DestiniesScreen';
 import appConfig from './app.json';
 import {StoryHeader,StoryTimeline,StorySection,StoryDock,StoryChoice,StoryWelcome,shellPalette} from './src/components/StoryShell';
@@ -81,6 +82,7 @@ import PublicAftermathBoard from './src/components/PublicAftermathBoard';
 import CivicMandatesBoard from './src/components/CivicMandatesBoard';
 import {emptyProfile,validProfile,mergeLife} from './src/profile.mjs';
 
+if(Platform.OS!=='web'){SplashScreen.preventAutoHideAsync().catch(()=>{});SplashScreen.setOptions({duration:180,fade:true});}
 const darkC={bg:palette.background,panel:palette.surface,panel2:palette.raised,ink:palette.text,muted:palette.muted,accent:palette.accent,dark:palette.accentInk,line:palette.border,danger:palette.danger,gold:palette.gold};
 const lightC={bg:'#F9F8F3',panel:'#FFFFFF',panel2:'#EDF2E7',ink:'#25382E',muted:'#53645D',accent:'#176346',dark:'#FFFFFF',line:'#D3DED0',danger:'#A83131',gold:'#805818'};
 const LayoutContext=createContext(null);
@@ -342,7 +344,7 @@ function Game({onDestinies}){
  </View></ScrollView><StoryDock pageFirst={!classic} visible={classic||home||activeScene} game={g} dark={darkShell} tabs={TABS} tab={tab} onTab={nav} onAge={()=>{if(move(E.ageUp))nav('Life');}} blocked={!!blocked} label={!g.alive?'Life complete':production.active?'Finish creative production':match.active?'Finish league match':arcade.active?'Finish arcade session':careerCampaign?'Finish your career project':hobby?'Finish your hobby session':characterEpisode?'Finish the character story':fateScene?'Finish the turning-point chapter':everyday?'Finish your current life scene':dialogue?'Finish your conversation':mini?'Finish career challenge':p?'Resolve your choice':'＋  Advance one year'} hint={!g.alive?'Your legacy awaits':production.active?'Complete four stages or cancel':match.active?'Complete the match or forfeit':arcade.active?'Complete five rounds or leave':careerCampaign?'Complete four project decisions':hobby?'Complete your three hobby rounds':characterEpisode?'Complete three character decisions':fateScene?'Choose one of three responses':everyday?'Complete your three scene decisions':dialogue?'Choose a response or leave':mini?'Complete the five rounds':p?'A new decision awaits':'New opportunities'}/></View></SafeAreaView></LayoutContext.Provider>;
 }
 function PageSectionsWrapper({classic,children,section,...props}){return classic?<>{children}</>:<PageSections {...props} selected={section}>{children}</PageSections>}
-export default function App(){const [fiction,setFiction]=useState(false),[launch,setLaunch]=useState(true);useEffect(()=>{const timer=setTimeout(()=>setLaunch(false),850);return()=>clearTimeout(timer);},[]);return <SafeAreaProvider><View style={{flex:1,display:fiction?'none':'flex'}} accessibilityElementsHidden={fiction||launch} importantForAccessibility={fiction||launch?'no-hide-descendants':'auto'}><Game onDestinies={()=>setFiction(true)}/></View>{fiction?<DestiniesScreen onExit={()=>setFiction(false)}/>:null}{launch?<LaunchSplash/>:null}</SafeAreaProvider>}
+export default function App(){const [fiction,setFiction]=useState(false),[launch,setLaunch]=useState(true);useEffect(()=>{const timer=setTimeout(()=>setLaunch(false),850);return()=>clearTimeout(timer);},[]);return <SafeAreaProvider><View style={{flex:1}} onLayout={()=>{if(Platform.OS!=='web')SplashScreen.hideAsync().catch(()=>{});}}><View style={{flex:1,display:fiction?'none':'flex'}} accessibilityElementsHidden={fiction||launch} importantForAccessibility={fiction||launch?'no-hide-descendants':'auto'}><Game onDestinies={()=>setFiction(true)}/></View>{fiction?<DestiniesScreen onExit={()=>setFiction(false)}/>:null}{launch?<LaunchSplash/>:null}</View></SafeAreaProvider>}
 const makeStyles=(C,dark)=>StyleSheet.create({
  activityTokens:{flexDirection:'row',alignItems:'center',flexWrap:'wrap',gap:6},activityToken:{height:9,width:24,borderRadius:5,backgroundColor:dark?'#34504B':C.panel2},activityTokenReady:{backgroundColor:C.accent},
  careerMission:{backgroundColor:dark?'#1B352F':C.panel2,borderColor:dark?'#9FC4A7':C.line,gap:12},hobbyPanel:{backgroundColor:dark?'#1C3239':C.panel2,borderColor:dark?'#9DCDBA':C.line,gap:11},directorPanel:{backgroundColor:dark?'#1C3037':C.panel2,borderColor:dark?'#8FA8A5':C.line,gap:11},everydayPanel:{backgroundColor:dark?'#1B3030':C.panel2,borderColor:dark?'#8DAF9D':C.line,gap:12},careerOverview:{borderColor:dark?'#667E6B':C.line,gap:9},careerEyebrow:{fontSize:11,fontWeight:'800',color:C.gold,letterSpacing:.5},careerMetrics:{flexDirection:'row',flexWrap:'wrap',gap:10},careerMetric:{width:'46%',minWidth:105,flexGrow:1},careerProgress:{height:8,backgroundColor:dark?'#345047':C.panel2,borderRadius:6,overflow:'hidden'},careerProgressFill:{height:8,backgroundColor:dark?'#9BCFAD':C.line,borderRadius:6},careerScene:{padding:15,borderRadius:14,backgroundColor:dark?'#213E34':C.panel2,gap:8,borderLeftWidth:3,borderColor:dark?'#9BCFAD':C.line},careerContact:{padding:12,borderRadius:12,borderLeftWidth:3,borderColor:dark?'#D7BBA2':C.line,backgroundColor:dark?'#284034':C.panel2,gap:6},
