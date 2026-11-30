@@ -1,4 +1,6 @@
-import {outingStats} from './playful-life.mjs';
+import {outingStats,outings} from './playful-life.mjs';
+import {replayChallengeRows,replayMetricLabels,replayChallengeMetrics} from './replay-challenges-196.mjs';
+const comicIds=new Set(outings.filter(o=>o.comic).map(o=>o.id));
 // Milestone IDs and names are stable save data. New goals are original and metric-backed.
 export const metricLabels={
   "knowledge": "Knowledge",
@@ -1110,8 +1112,8 @@ export function metricSnapshot(s){
  Object.assign(m,{outingTotal:memories.total,outingDistinct:memories.distinct.length,outingRare:memories.rare,outingConnected:memories.connected,outingStandout:memories.standout,outingEras:memories.eraCount,
  outingChildhood:memories.eras.childhood,outingTeen:memories.eras.teen,outingAdult:memories.eras.adult,outingLater:memories.eras.later,
  hobbyDisciplines:hobbies.filter(p=>p.practice+p.contests>0).length,hobbyMastered:hobbies.filter(p=>p.mastery>=85).length,hobbyTrophies:hobbies.reduce((n,p)=>n+(p.trophies||0),0),hobbyWins:hobbies.reduce((n,p)=>n+(p.wins||0),0)});
- return {...s.stats,...s.skills,...m};
+ return {...s.stats,...s.skills,...m,...replayChallengeMetrics(s,memories,comicIds)};
 }
 export function metric(s,k,snapshot=metricSnapshot(s)){return Number.isFinite(snapshot[k])?Math.max(0,snapshot[k]):0;}
 export function extraAchievements(s){const snapshot=metricSnapshot(s);return achievementRows.map(([name,key,target])=>[name,metric(s,key,snapshot)>=target]);}
-export function challengeDefinitions(){return challengeRows.map(([id,name,requirements])=>({id,name,description:requirements.map(([k,n])=>metricLabels[k]+' ≥ '+n.toLocaleString('en-US')).join(' · '),progress:(s,snapshot)=>Math.floor(requirements.reduce((sum,[k,n])=>sum+Math.min(1,metric(s,k,snapshot)/n),0)/requirements.length*100+1e-9)}));}
+export function challengeDefinitions(){return [...challengeRows,...replayChallengeRows].map(([id,name,requirements])=>({id,name,description:requirements.map(([k,n])=>(metricLabels[k]||replayMetricLabels[k])+' ≥ '+n.toLocaleString('en-US')).join(' · '),progress:(s,snapshot)=>Math.floor(requirements.reduce((sum,[k,n])=>sum+Math.min(1,metric(s,k,snapshot)/n),0)/requirements.length*100+1e-9)}));}
