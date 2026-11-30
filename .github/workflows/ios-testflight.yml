@@ -8,6 +8,7 @@ on:
         default: false
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: lifely-ios-release
   cancel-in-progress: false
@@ -24,6 +25,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Require successful main-commit checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs?head_sha=$GITHUB_SHA&status=success" --jq '.total_count')
+          if [ "$count" -lt 1 ]; then
+            echo 'No successful Lifely checks workflow for this exact main commit. Wait for CI and dispatch again.' >&2
+            exit 1
+          fi
       - name: Source checks
         run: |
           npm run release:preflight
