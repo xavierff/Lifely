@@ -10,7 +10,7 @@ test('create a life, resolve a year, restore and switch slots',async({page})=>{
  await expect(decision).toBeVisible();
  await decision.getByRole('button').first().click();
  await expect(decision).toHaveCount(0);
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.reload();
  await expect(page.getByText('Ada',{exact:true})).toBeVisible();
  await expect(page.getByTestId('advance-year')).toContainText('Age 2');
@@ -19,7 +19,7 @@ test('create a life, resolve a year, restore and switch slots',async({page})=>{
  await page.getByRole('textbox',{name:'Character name'}).fill('Ben');
  await page.getByRole('button',{name:'Begin my life'}).click();
  await expect(page.getByText('Ben',{exact:true})).toBeVisible();
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.getByText('More',{exact:true}).click();
  await page.getByRole('button',{name:/Slot 1/}).click();
  await expect(page.getByText('Ada',{exact:true})).toBeVisible();
@@ -36,12 +36,12 @@ test('special career and NPC world are accessible and persist',async({page})=>{
  await expect(page.getByText('Rookie',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:/Train with coach/}).click();
  await expect(page.getByText('Preparation',{exact:true})).toBeVisible();
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.getByRole('tab',{name:'People',exact:true}).click();
  await expect(page.getByText('Trust',{exact:true}).first()).toBeVisible();
  await page.getByRole('button',{name:/Offer financial help/}).first().click();
  await expect(page.getByText(/Received financial support/).first()).toBeVisible();
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.reload();await expect(page.getByText('Ari',{exact:true})).toBeVisible();
  await page.getByText('Work',{exact:true}).click();await expect(page.getByText('Rookie',{exact:true})).toBeVisible();
 });
@@ -50,7 +50,7 @@ test('named saga shows its participant and survives a reload',async({page})=>{
  await page.goto('/');await page.evaluate(save=>localStorage.setItem('lifely.save.v2',JSON.stringify(save)),s);await page.reload();
  const decision=page.getByTestId('life-decision');await expect(decision).toContainText(p.name);
  await decision.getByRole('button').first().click();
- await expect(decision).toHaveCount(0);await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(decision).toHaveCount(0);await expect(page.getByTestId('story-header')).toBeVisible();
  await page.getByText('More',{exact:true}).click();
  await expect(page.getByText('A life built together',{exact:true})).toBeVisible();
  await page.reload();await page.getByText('More',{exact:true}).click();
@@ -62,7 +62,7 @@ test('career challenge survives reload and player collection is available',async
  await page.goto('/');await page.evaluate(save=>localStorage.setItem('lifely.save.v2',JSON.stringify(save)),s);await page.reload();
  const panel=page.getByTestId('career-challenge');await expect(panel).toBeVisible();
  await panel.getByRole('button',{name:'Ready — hide sequence'}).click();await expect(panel.getByText('Which sequence did you study?')).toBeVisible();
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();await page.reload();await expect(panel.getByText('Which sequence did you study?')).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();await page.reload();await expect(panel.getByText('Which sequence did you study?')).toBeVisible();
  await panel.getByRole('button').first().click();await expect(panel).toContainText('ROUND 2/5');
  await panel.getByRole('button',{name:'Abandon challenge'}).click();await expect(panel).toHaveCount(0);
  await page.getByText('More',{exact:true}).click();await expect(page.getByText('Player collection',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Show all ribbons'}).click();await expect(page.getByText(/Everyday Legacy/)).toBeVisible();
@@ -85,7 +85,7 @@ test('six-domain World hub and travel journal persist on reload',async({page})=>
  await page.getByRole('textbox',{name:'Search destinations'}).fill('Kyoto');
  await page.getByRole('button',{name:/Visit Kyoto/}).click();
  await expect(page.getByText(/Age 30 · Kyoto/)).toBeVisible();
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.reload();await page.getByText('World',{exact:true}).click();
  await page.getByRole('button',{name:'Explore Travel'}).click();
  await expect(page.getByText(/Age 30 · Kyoto/)).toBeVisible();
@@ -109,7 +109,7 @@ test('named competitors, agents and political rivals appear and persist after a 
  await expect(page.getByText('Your sporting rivals',{exact:true})).toBeVisible();
  await expect(page.getByText(name,{exact:true})).toBeVisible();
  await page.getByRole('button',{name:new RegExp('Challenge '+name)}).click();
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.reload();await page.getByText('World',{exact:true}).click();
  await page.getByRole('button',{name:'Explore Sports'}).click();
  await expect(page.getByText(name,{exact:true})).toBeVisible();
@@ -146,7 +146,7 @@ test('three-round personal dialogue is responsive, saved, and reveals backstory'
  await expect(panel).toContainText('ROUND 1 OF 3');
  await expect(page.getByTestId('advance-year')).toBeDisabled();
  await panel.getByRole('button').first().click();await expect(panel).toContainText('ROUND 2 OF 3');
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();await page.reload();
+ await expect(page.getByTestId('story-header')).toBeVisible();await page.reload();
  await expect(panel).toContainText('ROUND 2 OF 3');
  await panel.getByRole('button').first().click();await expect(panel).toContainText('ROUND 3 OF 3');
  await panel.getByRole('button').first().click();await expect(panel).toHaveCount(0);
@@ -185,7 +185,7 @@ test('decision echoes appear as playable future chapters and survive reload',asy
  await expect(card).toContainText('CHAPTER 1 / 3');
  await card.getByRole('button').first().click();
  await expect(card).toContainText('CHAPTER 2 / 3');
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.reload();await expect(page.getByTestId('ongoing-ripple')).toContainText('CHAPTER 2 / 3');
 });
 test('life chronicle reports the results of multiple-year choices',async({page})=>{
@@ -221,7 +221,7 @@ test('film project decisions continue after save reload and update career portfo
  await expect(panel).toContainText('ROUND 1 OF 4');await expect(page.getByTestId('advance-year')).toBeDisabled();
  await panel.getByRole('button',{name:/Build a small, original independent story/}).click();
  await expect(panel).toContainText('ROUND 2 OF 4');
- await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await expect(page.getByTestId('story-header')).toBeVisible();
  await page.reload();await expect(panel).toContainText('ROUND 2 OF 4');
  await panel.getByRole('button',{name:/Develop your existing ensemble/}).click();
  await panel.getByRole('button',{name:/Reduce scope and complete essential scenes/}).click();

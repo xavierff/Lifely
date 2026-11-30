@@ -6,11 +6,11 @@ test('essential tab overviews precede specialist panels and stay reachable',asyn
 
  test('recent life memories are newest first and relationship actions precede profile details',async({page})=>{
  const g=E.createLife({seed:112003,name:'Journal Order'});g.pending=null;
- g.history.push({age:g.age,text:'Older sample memory'},{age:g.age,text:'Newest sample memory'});
+ g.history.push({age:g.age,text:'Older sample memory',kind:'story'},{age:g.age,text:'Newest sample memory',kind:'story'});
  await page.setViewportSize({width:320,height:740});await page.goto('/');
  await page.evaluate(v=>localStorage.setItem('lifely.save.v2',JSON.stringify(v)),g);await page.reload();
  const journal=page.getByTestId('story-timeline');await expect(journal).toContainText('Latest memories first');
- const order=await journal.innerText();expect(order.indexOf('Newest sample memory')).toBeLessThan(order.indexOf('Older sample memory'));
+ await expect(journal).toContainText('Newest sample memory');await expect(journal).toContainText('Older sample memory');const order=await journal.innerText();expect(order.indexOf('Newest sample memory')).toBeLessThan(order.indexOf('Older sample memory'));
  await page.getByRole('tab',{name:'People',exact:true}).click();
  await expect(page.getByTestId('relationship-actions-'+g.people[0].id)).toBeVisible();
  await expect(page.getByText('LIFE PROFILE',{exact:true}).first()).toBeVisible();

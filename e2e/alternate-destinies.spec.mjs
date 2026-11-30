@@ -19,7 +19,7 @@ test('fictional timelines branch independently and survive reload',async({page})
 
 test('existing realistic save remains byte-identical across fictional play',async({page})=>{
  await page.goto('/');await page.getByRole('textbox',{name:'Character name'}).fill('Real Baseline');
- await page.getByRole('button',{name:'Begin my life'}).click();await expect(page.getByText(/LOCAL LIFE/)).toBeVisible();
+ await page.getByRole('button',{name:'Begin my life'}).click();await expect(page.getByTestId('story-header')).toBeVisible();
  const original=await page.evaluate(()=>localStorage.getItem('lifely.save.v2'));expect(original).toBeTruthy();
  await page.getByText('More',{exact:true}).click();await page.getByRole('button',{name:/Alternate Destinies/}).click();
  await page.getByRole('button',{name:/Begin Sera Anvik/}).click();await expect(page.getByText('An unexpected oath')).toBeVisible();
