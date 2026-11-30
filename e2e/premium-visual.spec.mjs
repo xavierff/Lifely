@@ -14,7 +14,7 @@ test('appearance persists and NPC portraits appear on a narrow screen',async({pa
 
 test('onboarding preview and selected appearance carry into the new life',async({page})=>{
  await page.setViewportSize({width:320,height:740});await page.goto('/');
- await page.getByLabel('Character name').fill('Lina');
+ await page.getByLabel('Character name').fill('Lina');await expect(page.getByTestId('onboarding-guide')).toContainText('How a life unfolds');
  const b=page.getByTestId('appearance-studio');await b.getByTestId('appearance-toggle').click();await b.getByTestId('appearance-clothes-3').click();
  await page.getByRole('button',{name:'Begin my life'}).click();
  await expect(page.getByTestId('character-portrait')).toBeVisible();
