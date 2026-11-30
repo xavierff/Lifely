@@ -1,0 +1,48 @@
+export const pageLabels={
+ 'life-start':['Personal goals','✦','Identity, story focus and opportunities'],
+ 'life-activities':['Everyday activities','☀','Health, skills, games and yearly recap'],
+ 'life-school':['School life','▤','Classmates and school memories'],
+ 'life-outings':['Outings & stories','🎈','Experiences, ongoing stories and world updates'],
+ 'life-ambitions':['Ambitions','★','Personal milestones and goals'],
+ 'life-hobbies':['Hobbies & competitions','🎮','Practice skills and compete'],
+ 'life-journal':['Life history','▤','Search all your memories'],
+ 'people-circle':['Your people','♡','Family, friends and personal interactions'],
+ 'people-family':['Love & family','💞','Romance, family life and estate planning'],
+ 'people-transitions':['Household & care','🏡','Co-parenting and household decisions'],
+ 'people-stories':['Relationship stories','✦','Personal stories and character episodes'],
+ 'people-network':['Social world','🌐','Independent people, circles and relationships'],
+ 'people-pets':['Pets & new relationships','🐾','Companions and growing your circle'],
+ 'work-education':['Education & occupation','🎓','Your current path and qualifications'],
+ 'work-chapters':['Career goals','★','Plan your next professional chapter'],
+ 'work-specialist':['Specialist careers','🏅','Professional roles and opportunities'],
+ 'work-projects':['Career projects','🎬','Interactive projects and consequences'],
+ 'work-development':['Career development','📚','Study, skills, professions and retirement'],
+ 'work-jobs':['Find a job','💼','Browse available careers'],
+ 'world-paths':['Special life paths','🧭','Entertainment, sports, politics, royalty and travel'],
+ 'world-neighborhood':['Neighborhood & relocation','🏘','Community and international life'],
+ 'world-cities':['Cities & organizations','🏙','Local venues and social organizations'],
+ 'world-events':['Public events','🎉','Festivals, competitions and civic life'],
+ 'world-selected':['Explore selected path','✦','Your path and available actions'],
+ 'world-chronicle':['World history','▤','Recent developments'],
+ 'money-overview':['Finances','💰','Cash, debts and net worth'],
+ 'money-regions':['Regional markets','🌐','Economic conditions and opportunities'],
+ 'money-investments':['Investments','📈','Global markets and portfolio'],
+ 'money-property':['Properties','🏠','Property market and real estate'],
+ 'money-companies':['Businesses','🏢','Companies and business empire'],
+ 'money-luxury':['Lifestyle & luxury','💎','Shopping, outfits and luxury assets'],
+ 'money-household':['Family finances','🏡','Household plans and annual statement'],
+ 'money-product':['Company management','⚙','Employees, products and owned assets'],
+ 'money-bank':['Savings & banking','🏦','Budget, deposits and withdrawals'],
+ 'money-portfolio':['Portfolio & debt','📊','Investments, repayments and holdings'],
+ 'money-rental':['Rental & property transactions','🔑','Manage rentals, buy, sell and relocate'],
+ 'more-profile':['Profile & game modes','✦','Appearance, Alternate Destinies and life records'],
+ 'more-collection':['Collection & stats','🏆','Ribbons and lifetime statistics'],
+ 'more-challenges':['Challenges','🎯','Goals across this life'],
+ 'more-achievements':['Achievements & legacy','🏅','Unlocks and family legacy'],
+ 'more-settings':['Settings & saves','⚙','Save slots, sound and new life']
+};
+export const rootTitles={Life:'Life',People:'Relationships',Work:'Occupation',World:'Activities',Money:'Assets',More:'Game menu'};
+export const lifeActivityPages=['life-start','life-activities','life-school','life-outings','life-ambitions','life-hobbies'];
+export function relationshipGroup(role){const r=String(role||'').toLowerCase();if(['partner','spouse','wife','husband'].includes(r))return 'Love';if(['father','mother','parent','stepfather','stepmother'].includes(r))return 'Parents';if(['brother','sister','sibling'].includes(r))return 'Siblings';if(['child','son','daughter'].includes(r))return 'Children';if(/grand|uncle|aunt|cousin|niece|nephew|relative/.test(r))return 'Extended family';if(/classmate/.test(r))return 'Classmates';if(/coworker|colleague/.test(r))return 'Coworkers';if(/friend/.test(r))return 'Friends';return 'Other contacts';}
+export function groupRelationships(people=[]){const order=['Love','Parents','Siblings','Children','Extended family','Friends','Classmates','Coworkers','Other contacts','In memory'];const groups=new Map(order.map(x=>[x,[]]));for(const p of people)groups.get(p.alive?relationshipGroup(p.role):'In memory').push(p);return order.filter(x=>groups.get(x).length).map(label=>({label,people:groups.get(label)}));}
+export function pageParent(tab,section){return tab==='Life'&&section&&section!=='life-journal'?'World':section?tab:'Life';}
