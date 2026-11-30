@@ -10,7 +10,7 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  const [cmd,arg]=id.split(':'),n=Number(arg),p=before.people.find(x=>x.id===n),q=after.people.find(x=>x.id===n),newPerson=after.people.find(x=>!before.people.some(y=>y.id===x.id)&&x.role===({date:'partner',child:'child',friend:'friend'}[cmd])),pet=after.pets?.find(x=>!before.pets?.some(y=>y.id===x.id)),oldPet=before.pets?.find(x=>x.id===n),oldJob=occupation(before,careers),job=occupation(after,careers),asset=assets.find(x=>x.id===arg),money=cashDetail(before,after);
  let story='';
  switch(cmd){
- case 'visit':if(p&&q){story='I spent time with '+personLabel(p)+'.';if(q.bond>p.bond)story+=' We grew closer.';break;}return null;
+ case 'visit':if(p&&q){const memory=q.memories.at(-1);story='I spent time with '+personLabel(p)+'.'+(memory?.age===after.age&&memory.text.startsWith('Visit: ')?' '+memory.text.slice(7):'');if(q.bond>p.bond)story+=' We grew closer.';break;}return null;
  case 'gift':if(p){story='I gave '+personLabel(p)+' '+dollars(100)+' as a gift.';if(q?.bond>p.bond)story+=' It brought us closer.';break;}return null;
  case 'support':if(p){story='I gave '+personLabel(p)+' '+dollars(500)+' to help with their finances.';if(q?.world?.debt<p.world?.debt)story+=' Some of it went toward their debt.';break;}return null;
  case 'askhelp':if(p){story='I asked '+personLabel(p)+' for financial help and received '+dollars(500)+'.';if(q?.bond<p.bond)story+=' It put a little strain on our relationship.';break;}return null;
@@ -22,7 +22,7 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'friend':return newPerson?'I made a new friend, '+newPerson.name+', aged '+newPerson.age+'.':null;
  case 'pet':return pet?'I adopted a '+pet.type+' and named it '+pet.name+'.'+money+' '+wellbeing(before,after):null;
  case 'petcare':return oldPet?'I looked after '+oldPet.name+', my '+oldPet.type+'. '+wellbeing(before,after):null;
- case 'clinic':if(before.condition){story='I sought medical help for '+before.condition.name.toLowerCase()+'.'+money;if(!after.condition)story+=' The condition cleared up after treatment.';else if(after.condition.severity<before.condition.severity)story+=' My symptoms improved, but I still needed further care.';return story;}return null;
+ case 'clinic':if(before.condition){story='I visited '+doctorName(before)+' for '+before.condition.name.toLowerCase()+'.'+money;if(!after.condition)story+=' The condition cleared up after treatment.';else if(after.condition.severity<before.condition.severity)story+=' My symptoms improved, but I still needed further care.';return story;}return null;
  case 'job':return job?'I accepted a job as '+job+'.'+(oldJob?' I left my previous role as '+oldJob+'.':' This was a new chapter in my working life.'):null;
  case 'work':return job?'I worked hard at my job as '+job+'.'+(delta(before,after,'performance')>0?' My performance improved.':'')+(delta(before,after,'stress')>0?' The extra effort was stressful.':''):null;
  case 'careertrain':return job?'I trained to improve my '+(careers[after.job.id]?.skill||'professional')+' skills for my work as '+job+'.':null;
@@ -69,5 +69,63 @@ export function travelExperience(destination,age,ordinal,seed){
  const index=((seed>>>0)+age+ordinal+Array.from(destination.id).reduce((n,c)=>n+c.charCodeAt(0),0))%scenes[key].length;
  return {id:key+'-'+index,text:scenes[key][index]};
 }
-export function travelNarrative(destination,countryName,cost,first,experience){return 'I travelled to '+destination.name+(countryName?', '+countryName:'')+' for '+destination.theme.toLowerCase()+'. '+experience.text+' The trip cost me '+dollars(cost)+'. '+(first?'It was my first visit to this destination.':'I was glad to explore a familiar destination again.');}
+export function travelNarrative(destination,countryName,cost,first,experience,details){return 'I travelled to '+destination.name+(countryName?', '+countryName:'')+' for '+destination.theme.toLowerCase()+'. '+(details?'I spent '+details.days+' days there'+(details.companion?' with '+details.companion.name:'')+'. ':'')+experience.text+' '+(details?details.outing+' '+details.incident.text+' ':'')+'The trip cost me '+dollars(cost)+'. '+(first?'It was my first visit to this destination.':'I was glad to explore a familiar destination again.');}
 export function journalText(entry){return typeof entry?.narrative==='string'&&entry.narrative.trim()?entry.narrative:entry?.text||'';}
+
+const narrativeHash=value=>{let h=2166136261;for(const c of String(value))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
+const pickDetail=(list,key)=>list[narrativeHash(key)%list.length];
+// Fictional recurring practitioners; not real doctors or clinical advice.
+const doctors=[['Morgan','Brooks','Chen','Rivera'],['Wijaya','Santoso','Pratama','Lestari'],['Sato','Tanaka','Mori','Ito'],['Campbell','Singh','Nguyen','Martin'],['Patel','Clarke','Wilson','Hughes'],['Taylor','Wong','Kelly','Brown']];
+export function doctorName(s){return 'Dr. '+pickDetail(doctors[s.country]||doctors[0],(s.lifeId||s.name)+':'+s.country);}
+const itineraries={
+ newyork:['I walked through a busy market and watched street performers.','I spent an afternoon exploring a gallery district.'],
+ sanfrancisco:['I explored a hillside neighborhood and watched the boats on the bay.','I browsed a design exhibition and walked along the waterfront.'],
+ seattle:['I walked along the waterfront and explored a technology exhibition.','I spent an afternoon exploring a park and looking at local inventions.'],
+ jakarta:['I explored a busy food market and watched the city come alive after sunset.','I wandered through a shopping district and sampled local street food.'],
+ yogyakarta:['I watched an artisan demonstrate batik-making.','I explored a heritage district and browsed traditional artwork.'],
+ bali:['I walked along the coast and stopped to watch the sunset.','I explored a coastal village and watched a traditional craft demonstration.'],
+ tokyo:['I explored a design exhibition and browsed a stationery shop.','I wandered through a lively shopping district and studied the window displays.'],
+ kyoto:['I explored a traditional neighborhood and watched a pottery demonstration.','I browsed a small craft shop and admired the handmade ceramics.'],
+ osaka:['I explored a street-food district and tried a local snack.','I wandered through a lively market and watched cooks preparing regional dishes.'],
+ toronto:['I explored a multicultural neighborhood and browsed local shops.','I spent an afternoon discovering different cuisines in a market district.'],
+ vancouver:['I walked along the seawall and admired the mountain views.','I explored a waterfront park and stopped to enjoy the scenery.'],
+ montreal:['I wandered through a historic street and browsed a local art exhibition.','I explored a neighborhood where I heard several languages spoken.'],
+ london:['I browsed a museum exhibition and explored a theater district.','I spent an afternoon studying exhibits in a museum.'],
+ edinburgh:['I walked along historic streets and browsed a bookshop.','I explored the old town and read about local history.'],
+ bath:['I explored streets lined with historic stone buildings.','I spent an afternoon admiring the architecture in a heritage district.'],
+ sydney:['I walked around the harbor and explored the performing-arts district.','I watched boats crossing the harbor and stopped to enjoy the view.'],
+ melbourne:['I explored a creative laneway and browsed local design work.','I wandered through a neighborhood full of small galleries.'],
+ brisbane:['I walked through a riverside park and enjoyed the outdoor spaces.','I explored a riverfront district and stopped for a break outdoors.']
+};
+const incidents=[
+ {id:'wrong-turn',text:'I took a wrong turn and ended up walking in a circle. Eventually I found my way back.'},
+ {id:'photo',text:'I tried to take a scenic photograph, only to realize my finger was covering the lens.'},
+ {id:'translation',text:'I misunderstood a sign and had to ask someone for directions.'},
+ {id:'weather',text:'A sudden shower interrupted my plans, so I waited under an awning until it passed.'},
+ {id:'souvenir',text:'I nearly left a small souvenir behind but remembered it before I departed.'},
+ {id:'quiet',text:'The rest of the trip went smoothly.'}
+];
+export function tripDetails(s,d,ordinal){
+ const key=(s.lifeId||s.name)+':'+s.age+':'+ordinal+':'+d.id;
+ const candidates=s.people.filter(p=>p.alive&&p.age>=6&&p.bond>=75&&['partner','friend','parent','child','sibling'].includes(p.role)).sort((a,b)=>b.bond-a.bond||a.id-b.id);
+ const companion=candidates.length&&narrativeHash(key+':company')%4!==0?candidates[0]:null;
+ return {days:d.country===s.country?2+narrativeHash(key+':days')%3:4+narrativeHash(key+':days')%5,outing:pickDetail(itineraries[d.id]||['I explored the area.'],key+':outing'),incident:{...pickDetail(incidents,key+':incident')},companion:companion?{id:companion.id,name:companion.name,role:companion.role}:null};
+}
+const visits=[
+ {id:'walk',text:'We went for a walk and caught up on what had been happening in our lives.'},
+ {id:'photos',text:'We looked through old photographs and talked about the memories they brought back.'},
+ {id:'chat',text:'We sat down for a long conversation and lost track of the time.'},
+ {id:'game',text:'We played a simple game together and laughed at our mistakes.'},
+ {id:'plans',text:'We talked about our plans for the coming year and listened to each other.'},
+ {id:'story',text:'We traded stories about our most embarrassing moments.'}
+];
+export function visitExperience(s,p){const pool=s.age<6||p.age<6?visits.filter(x=>['walk','photos','game'].includes(x.id)):visits;return {...pickDetail(pool,(s.lifeId||s.name)+':'+s.age+':'+p.id+':'+p.memories.length)};}
+export function outingNarrative(result){
+ const who=result.personName&&result.personName!=='On your own'?' with '+result.personName:' on my own';
+ const choices=result.choices.map(c=>'I chose to '+clean(c.approach).replace(/^./,x=>x.toLowerCase())+'.');
+ const grade=result.outcome==='mixed'?'Not everything went to plan.':result.outcome==='closer-bond'?'We came away feeling closer.':result.outcome==='rare-memory'?'It became a special memory.':'I came away with a memorable experience.';
+ return 'I took part in '+result.track+who+'. '+choices.join(' ')+' '+grade+(result.collectible?' I collected a keepsake: '+result.collectible+'.':'');
+}
+export function narrativeJournal(history,limit=40){
+ const recent=history.slice(-Math.max(1,limit)),groups=new Map();for(const h of recent){if(!groups.has(h.age))groups.set(h.age,[]);groups.get(h.age).push(h);}return [...groups.keys()].sort((a,b)=>b-a).flatMap(age=>groups.get(age));
+}

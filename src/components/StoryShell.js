@@ -1,4 +1,4 @@
-import {journalText} from '../content/life-narrative.mjs';
+import {journalText,narrativeJournal} from '../content/life-narrative.mjs';
 // Story-first shell; all state and actions are owned by the existing engine.
 import React,{useState} from 'react';
 import {View,Text,Pressable,StyleSheet} from 'react-native';
@@ -25,7 +25,7 @@ export function StoryHeader({game,portrait,country,stage,netWorth,dark,onTheme,o
  </View>;
 }
 export function StoryTimeline({history,age,dark,onHistory,blocked,suggestions,onAction,full=false}){
- const [limit,setLimit]=useState(40),c=shellPalette(dark),recent=recentJournal(history,full?limit:8);
+ const [limit,setLimit]=useState(40),c=shellPalette(dark),recent=full?narrativeJournal(history,limit):recentJournal(history,8);
  return <View testID="story-timeline" style={[S.timeline,{backgroundColor:c.page},full&&S.narrativeTimeline]}>
  <View style={S.headingRow}><Text style={[S.eyebrow,{color:c.green}]}>MY LIFE</Text><Pressable accessibilityRole="button" accessibilityLabel="Open full life journal" onPress={onHistory} style={[S.history,{borderColor:c.line}]}><Text style={[S.link,{color:c.green}]}>History ›</Text></Pressable></View>
  {!full?<Text style={[S.meta,{color:c.muted}]}>Latest memories first</Text>:null}

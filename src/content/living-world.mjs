@@ -1,4 +1,4 @@
-import {travelExperience,travelNarrative} from './life-narrative.mjs';
+import {travelExperience,travelNarrative,tripDetails} from './life-narrative.mjs';
 // Lifely fictional living-world systems. Compatible with version-2 save records.
 // All game values are deliberately fictional; no real politics, royals or financial offers.
 import {sportContractYear} from './sport-contracts.mjs';
@@ -214,9 +214,9 @@ export function worldAct(s,id,ctx){
   else throw Error('Unknown royal activity.');
  }else if(domain==='travel'){
   if(verb==='visit'){const dest=destinations.find(x=>x.id===arg);if(!dest)throw Error('Invalid destination.');
-    const cost=Math.round((dest.country===s.country?550:1550)*dest.cost*c.cost);cash(s,cost);const first=!v.stamps.includes(dest.id);v.lastTripAge=s.age;const experience=travelExperience(dest,s.age,v.trips.length,s.rng);v.trips.push({age:s.age,id:dest.id,country:dest.country,theme:dest.theme,cost,experience});if(v.trips.length>90)v.trips.shift();if(!v.stamps.includes(dest.id))v.stamps.push(dest.id);if(!v.visitedCountries.includes(dest.country))v.visitedCountries.push(dest.country);
+    const cost=Math.round((dest.country===s.country?550:1550)*dest.cost*c.cost);cash(s,cost);const first=!v.stamps.includes(dest.id);v.lastTripAge=s.age;const experience=travelExperience(dest,s.age,v.trips.length,s.rng),details=tripDetails(s,dest,v.trips.length);v.trips.push({age:s.age,id:dest.id,country:dest.country,theme:dest.theme,cost,experience,details});if(details.companion){const guest=s.people.find(p=>p.id===details.companion.id&&p.alive);if(guest)ctx.bond(s,guest,3,'Trip to '+dest.name+': '+details.incident.text);}if(v.trips.length>90)v.trips.shift();if(!v.stamps.includes(dest.id))v.stamps.push(dest.id);if(!v.visitedCountries.includes(dest.country))v.visitedCountries.push(dest.country);
     v.culture=cl(v.culture+(first?7:3));change(s,'knowledge',3);change(s,'happiness',5);change(s,'stress',-4);if(/art|design|museum|theater|craft/i.test(dest.theme))change(s,'creativity',4);else if(/nature|coast|outdoor|environment/i.test(dest.theme))change(s,'health',3);else change(s,'social',3);if(w.entertainment.path){w.entertainment.fame=cl(w.entertainment.fame+2);change(s,'creativity',3);}
-    news(s,'Visited '+dest.name+' for '+dest.theme.toLowerCase()+'.',ctx,'travel',travelNarrative(dest,ctx.countries?.[dest.country]?.name,cost,first,experience));}
+    news(s,'Visited '+dest.name+' for '+dest.theme.toLowerCase()+'.',ctx,'travel',travelNarrative(dest,ctx.countries?.[dest.country]?.name,cost,first,experience,details));}
   else if(verb==='passport'){v.passport++;v.lastJournalAge=s.age;v.culture=cl(v.culture+7);change(s,'knowledge',4);announce('Completed a personal travel journal.');}
   else throw Error('Unknown travel activity.');
  }else if(domain==='dynasty'){
@@ -231,6 +231,7 @@ export function worldAct(s,id,ctx){
 export function worldYear(s,ctx){
  const w=ensureWorld(s),e=w.entertainment,t=w.sports,p=w.politics,r=w.royalty,d=w.dynasty,c=ctx.country(s),rng=ctx.rng,cl=ctx.clamp;
  let income=0,trustInterest=0;const inCustody=!!ctx.inCustody;
+ for(const trip of w.travel.trips){if(trip.age+2!==s.age||!trip.details?.companion||trip.details.revisited)continue;const guest=s.people.find(x=>x.id===trip.details.companion.id&&x.alive);if(!guest)continue;const dest=destinations.find(x=>x.id===trip.id);if(!dest)continue;trip.details.revisited=true;ctx.bond?.(s,guest,2,'Remembered our trip to '+dest.name);news(s,'Remembered a trip to '+dest.name+' with '+guest.name+'.',ctx,'travel','I caught up with '+guest.name+' and we reminisced about our '+trip.details.days+'-day trip to '+dest.name+'. '+trip.details.incident.text+' We still remember it.');}
  if(e.path||e.releases){e.fame=cl(e.fame-(e.path?2:5));const royalty=Math.round(e.catalog*340*c.salary*(.5+e.fame/75));income+=royalty;if(e.path&&e.fame>=65&&rng(s)<.08){e.awards++;news(s,'Your latest creative work received industry recognition.',ctx,'entertainment');}}
  if(t.sport){t.form=cl(t.form-3);if(t.injury)t.injury--;if(s.sportContracts?.active)income+=sportContractYear(s,ctx);else if(t.contractYears){if(!inCustody)income+=Math.round((8000+t.rank*4000)*c.salary);t.contractYears--;}else if(s.sportContracts)sportContractYear(s,ctx);if(s.age>47){t.sport=null;t.contractYears=0;news(s,'Ended active sporting career after years of competition.',ctx,'sports');}}
  if(p.party){p.approval=cl(p.approval-1+(s.stats.reputation>75?2:0)-(s.record?1:0));if(p.term){if(!inCustody)income+=Math.round(34000*c.salary);p.term--;if(!p.term){p.office=null;news(s,'Your fictional term in office ended.',ctx,'politics');}}if(p.office&&w.entertainment.fame>=65)p.approval=cl(p.approval+1);}
