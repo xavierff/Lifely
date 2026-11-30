@@ -5,7 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import E from './src/engine.mjs';
 import DestiniesScreen from './src/destinies/DestiniesScreen';
 import appConfig from './app.json';
-import {StoryHeader,StoryTimeline,StorySection,StoryDock,shellPalette} from './src/components/StoryShell';
+import {StoryHeader,StoryTimeline,StorySection,StoryDock,StoryChoice,shellPalette} from './src/components/StoryShell';
 import {readLifeSlot,writeLifeSlot,recoveryMessage} from './src/save-recovery.mjs';
 import {sectionLinks} from './src/content/section-navigation.mjs';
 import ReplayBoard,{ModePicker,EndingFootprint} from './src/components/ReplayBoard';
@@ -168,12 +168,12 @@ function Game({onDestinies}){
  const shell=shellPalette(darkShell);
  return <SafeAreaView style={[S.safe,{backgroundColor:'#174B3D'}]}><StatusBar barStyle="light-content"/><View style={S.shell}><StoryHeader game={g} portrait={portraitView(g)} country={E.countries[g.country].name} stage={chapter(g.age)} netWorth={derived.netWorth} dark={darkShell} onTheme={toggleTheme} onHome={()=>nav('Life')} busy={busy} error={error.startsWith('Save failed')}/><ScrollView ref={scroll} style={{backgroundColor:shell.page}} contentContainerStyle={{flexGrow:1,maxWidth:width>800?760:undefined,width:'100%',alignSelf:'center'}} keyboardShouldPersistTaps="handled">
  {tab==='Life'&&!blocked?<StoryTimeline history={g.history} age={g.age} dark={darkShell} onHistory={()=>jumpTo('life-journal')} suggestions={derived.dashboard.suggestions} blocked={!!blocked} onAction={id=>move(s=>E.act(s,id))}/>:tab!=='Life'&&!blocked?<StorySection tab={tab} game={g} dark={darkShell} netWorth={derived.netWorth}/>:null}
+ {!blocked&&g.alive&&g.scenario?.last?<DecisionResultCard key={'DecisionResultCard-1:'+(g.lifeId||g.name)} last={g.scenario.last} story={g.story} events={E.events} revision={decisionRevision} light={!darkShell}/>:null}
+ {p?<StoryChoice event={p} category={E.eventCategory(p)} age={g.age} prompt={E.scenarioPrompt(g,p)} choices={p.choices.map((c,i)=>({text:c.text,detail:p.trial?Math.round(E.trialChance(g,p,i)*100)+'% estimated success · '+(i===0?'higher stakes':'lower stakes')+' · '+p.trial.stat:undefined}))} dark={darkShell} onChoice={i=>move(s=>E.resolve(s,i))}/>:null}
+ <SectionJumpBar items={sectionLinks(tab,{adult:g.age>=18,blocked:!!blocked,age:g.age,schoolVisible:!!everydayHistory.schoolSocial?.visible,business:!!g.business})} onJump={jumpTo} light={!darkShell}/>
  <View onLayout={e=>{detailsOffset.current=e.nativeEvent.layout.y;}} style={[S.content,{backgroundColor:C.bg}]}>
-  {arrival?.lifeId===g.lifeId&&arrival.age===g.age&&g.alive?<ChapterArrival moment={arrival} onDismiss={()=>setArrival(null)}/>:null}
- {!blocked&&g.alive&&g.scenario?.last?<DecisionResultCard key={'DecisionResultCard-1:'+(g.lifeId||g.name)} last={g.scenario.last} story={g.story} events={E.events} revision={decisionRevision}/>:null}
- {p?<Panel testID="life-decision" style={S.decision}><EventSceneHeader event={p} category={E.eventCategory(p)} age={g.age}/><Text style={S.h2}>{p.title}</Text>{p.saga||p.socialStage==='start'?<Text style={S.small}>Long-running story · choices may return years later</Text>:null}<Text style={S.body}>{E.scenarioPrompt(g,p)}</Text>{p.trial?<Text style={S.small}>Preparation and your character's ability influence success. The ambitious route offers extra confidence and reputation if you succeed, but costs more wellbeing if you fail.</Text>:null}{p.choices.map((c,i)=><Button key={i} label={c.text} detail={p.trial?Math.round(E.trialChance(g,p,i)*100)+'% estimated success · '+(i===0?'higher stakes':'lower stakes')+' · '+p.trial.stat:undefined} onPress={()=>move(s=>E.resolve(s,i))}/>)}</Panel>:null}
+ {arrival?.lifeId===g.lifeId&&arrival.age===g.age&&g.alive?<ChapterArrival moment={arrival} onDismiss={()=>setArrival(null)}/>:null}
  <ChapterProgress age={g.age} alive={g.alive}/>
- <SectionJumpBar items={sectionLinks(tab,{adult:g.age>=18,blocked:!!blocked,age:g.age,schoolVisible:!!everydayHistory.schoolSocial?.visible,business:!!g.business})} onJump={jumpTo}/>
  {celebration?.lifeId===g.lifeId&&celebration.age===g.age?<MilestoneCelebration key={celebration.serial} moment={celebration} soundEnabled={soundEnabled} onDismiss={()=>setCelebration(null)}/>:null}
  {g.alive?<ActionDiscoveryBoard key={'ActionDiscoveryBoard-1:'+(g.lifeId||g.name)} commands={cmds} game={g} blocked={!!blocked} actions={g.actions} receipt={finderReceipt?.lifeId===g.lifeId&&finderReceipt?.age===g.age?finderReceipt:null} onAction={c=>{const before=current.current;if(move(s=>E.act(s,c.id))){const r=actionReceipt(before,current.current,c.label);if(r)setFinderReceipt({...r,lifeId:before.lifeId});}}} onNavigate={t=>nav(t==='Justice'?'More':t)}/>:null}
  {error?<Panel><Text accessibilityRole="alert" style={S.error}>{error}</Text><Button label="Retry save" onPress={()=>{setError('');persist(current.current);}}/></Panel>:null}

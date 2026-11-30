@@ -1,3 +1,5 @@
 # Story-first interface — public version 1.0.0 (112) candidate
 
 Based on the approved TestFlight feedback: compact character strip, warm-white timeline, forest navigation, lime Age control, persistent core stats and explicit tab landing summaries. The journal uses real saved history; suggested action is an enabled engine command. Light/dark shell preference is local and separate from saves. Existing specialist boards retain their tested dark surfaces for contrast; full specialist retheming, illustrated scenes and onboarding refinement are follow-up work. Existing event choices, save slots and Alternate Destinies remain intact. The successful 2.1.0 (111) binary is unaffected. No upload or merge until CI and visual review. The 1.0.0 version is proposed for first public release, not a reduction in features.
+
+Second pass: annual decisions use a light scene header and clearly separated response rows; immediate consequences use semantic green/red text; section jumps match the story shell. The existing reduced-motion/audio behavior, choice gates, and decision result controls are retained. Specialist panels remain dark until their individual visual audit.
