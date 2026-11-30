@@ -1,3 +1,4 @@
+import {familySupportYear,familySupportView,validateFamilySupport} from './family-support.mjs';
 // Annual, bounded family simulation. All members are real people in the existing cast.
 import {familyClock,familyPerson,familyRelated,societyYear,societyView,validateSociety,syncPlayerKinship} from './persistent-society.mjs';
 const MAX_NEW=64,MAX_UNIONS=64,MAX_LINKS=80;
@@ -52,6 +53,7 @@ export function npcFamilyYear(s,ctx){
  // Households maintain affinity and periodically meet without the player initiating anything.
  for(const l of q.links){const a=couples.find(u=>u.id===l.ids[0]),b=couples.find(u=>u.id===l.ids[1]);if(!a||!b)continue;const oldAffinity=l.affinity;l.affinity=bounded(l.affinity+(roll(l.ids.join(':'),'affinity')<.65?3:-3),0,100);if(oldAffinity>=30&&l.affinity<30)record(s,q,'rivalry',a,a.names.join(' & ')+' fell into a rivalry with '+b.names.join(' & ')+'.',ctx,b.adults);if(oldAffinity<80&&l.affinity>=80)record(s,q,'alliance',a,a.names.join(' & ')+' established a lasting alliance with '+b.names.join(' & ')+'.',ctx,b.adults);if(year-l.lastAge>=3&&roll(l.ids.join(':'),'gathering')<.35){l.lastAge=year;l.meetings++;l.affinity=bounded(l.affinity+6,0,100);record(s,q,'gathering',a,a.names.join(' & ')+' hosted '+b.names.join(' & ')+' for a family gathering.',ctx,b.adults);}}
  if(q.links.length<MAX_LINKS){outer:for(let i=0;i<couples.length;i++)for(let j=i+1;j<couples.length;j++){const a=couples[i],b=couples[j];if(q.links.some(l=>pairKey(...l.ids)===pairKey(a.id,b.id)))continue;if(roll(pairKey(a.id,b.id),'link')<.18){q.links.push({ids:[a.id,b.id],affinity:55,lastAge:year,meetings:1});record(s,q,'gathering',a,a.names.join(' & ')+' met up with '+b.names.join(' & ')+'.',ctx,b.adults);break outer;}}}
+ familySupportYear(s,q,year,roll,ctx);
  syncPlayerKinship(s);
 }
 
@@ -61,7 +63,7 @@ export function npcFamilyInvites(s){
 }
 export function npcFamilyView(s,occupation){
  const q=s.npcFamilies||fresh();const profile=id=>{const p=find(s,id);return p?{id,name:p.name,age:p.age,alive:p.alive,bond:p.bond,occupation:occupation(p),cash:p.world?.cash||0,debt:p.world?.debt||0}:null;};
- return {households:q.unions.slice().reverse().map(u=>{const adults=u.adults.map(profile).filter(Boolean),children=u.children.map(profile).filter(Boolean);return {...u,adults,children,netWorth:adults.filter(p=>p.alive).reduce((n,p)=>n+p.cash-p.debt,0)};}),society:societyView(s),links:q.links.map(l=>({...l,relationship:l.affinity>=80?'Alliance':l.affinity<30?'Rivalry':'Acquaintance',names:l.ids.map(id=>q.unions.find(u=>u.id===id)?.names.join(' & ')).filter(Boolean)})),news:q.news.slice(-12).reverse(),generated:q.generated.length};
+ return {households:q.unions.slice().reverse().map(u=>{const adults=u.adults.map(profile).filter(Boolean),children=u.children.map(profile).filter(Boolean);return {...u,adults,children,netWorth:adults.filter(p=>p.alive).reduce((n,p)=>n+p.cash-p.debt,0)};}),society:societyView(s),support:familySupportView(q,id=>find(s,id)?.name||'Former acquaintance'),links:q.links.map(l=>({...l,relationship:l.affinity>=80?'Alliance':l.affinity<30?'Rivalry':'Acquaintance',names:l.ids.map(id=>q.unions.find(u=>u.id===id)?.names.join(' & ')).filter(Boolean)})),news:q.news.slice(-12).reverse(),generated:q.generated.length};
 }
 export function validateNpcFamilies(s){
  const q=s.npcFamilies;if(q===undefined)return true;
@@ -70,5 +72,5 @@ export function validateNpcFamilies(s){
  const married=new Set(),children=new Set(),unions=new Set();
  for(const u of q.unions){if(!u||!id(u.id)||u.id>q.serial||unions.has(u.id)||!ids(u.adults,2)||u.adults.length!==2||!u.adults.every(id=>find(s,id))||!Array.isArray(u.names)||u.names.length!==2||!u.names.every(n=>typeof n==='string')||!ids(u.children,3)||!u.children.every(id=>find(s,id)&&!u.adults.includes(id))||!['married','divorced','widowed','separated','player'].includes(u.status)||!age(u.startedAge)||!age(u.lastChildAge)||u.lastChildAge<u.startedAge||!score(u.bond)||!Number.isFinite(u.lastChildCost)||u.lastChildCost<0||(['married','player'].includes(u.status)?u.endedAge!==null:!age(u.endedAge)||u.endedAge<u.startedAge))return false;unions.add(u.id);for(const c of u.children){if(children.has(c))return false;children.add(c);}if(['married','player'].includes(u.status))for(const a of u.adults){if(married.has(a))return false;married.add(a);}}
  const links=new Set();for(const l of q.links){if(!l||!ids(l.ids,2)||l.ids.length!==2||!l.ids.every(id=>unions.has(id))||links.has(pairKey(...l.ids))||!score(l.affinity)||!age(l.lastAge)||!id(l.meetings))return false;links.add(pairKey(...l.ids));}
- return validateSociety(s)&&q.news.every(n=>n&&age(n.age)&&unions.has(n.unionId)&&['wedding','child','anniversary','gathering','divorce','widowed','separated','rivalry','alliance'].includes(n.kind)&&typeof n.text==='string'&&ids(n.guests,3)&&n.guests.every(id=>find(s,id)));
+ return validateSociety(s)&&validateFamilySupport(s,q,find)&&q.news.every(n=>n&&age(n.age)&&unions.has(n.unionId)&&['wedding','child','anniversary','gathering','divorce','widowed','separated','rivalry','alliance'].includes(n.kind)&&typeof n.text==='string'&&ids(n.guests,3)&&n.guests.every(id=>find(s,id)));
 }
