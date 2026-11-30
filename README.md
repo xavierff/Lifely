@@ -1,6 +1,6 @@
 # Lifely
 
-An original offline, choice-driven life simulator with separate Real Life and Alternate Destinies modes. **1.98.0 (build 108) is a continued gameplay candidate, not a verified native release.** See [current release gate](docs/1.95.0_FINAL_CANDIDATE.md) for exact acceptance requirements and the local macOS workflow. Use the newest fully green merged commit for any signed build. The historical notes below are not current inventory totals.
+An original offline, choice-driven life simulator with separate Real Life and Alternate Destinies modes. **1.99.0 (build 109) is a continued gameplay candidate, not a verified native release.** See [current release gate](docs/1.95.0_FINAL_CANDIDATE.md) for exact acceptance requirements and the local macOS workflow. Use the newest fully green merged commit for any signed build. The historical notes below are not current inventory totals.
 
 Run `npm run release:preflight` for source, asset and catalog validation, `npm run audit:release` for targeted simulation paths, and `npm run release:ios-check` after generating the iOS project and selecting your signing team. No EAS cloud build is required for a local Xcode archive. Native testing, privacy/store declarations and human comparison are separate gates.
 

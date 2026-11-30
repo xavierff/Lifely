@@ -57,6 +57,11 @@ ribbons.splice(ribbons.findIndex(r=>r.id==='family'),0,
  {id:'unwritten-story',name:'The Unwritten Story',description:'Discover three ancestral records and complete a branching drama.',test:s=>(s.dramaticStories?.discovered?.length||0)>=3&&branchRecords(s).length>=1},
  {id:'different-roads',name:'Different Roads, Same Heart',description:'Complete three distinct branching dramas with at least two different relationship outcomes.',test:s=>{const records=branchRecords(s);return new Set(records.map(r=>r.type)).size>=3&&new Set(records.map(r=>r.outcome)).size>=2;}}
 );
+ribbons.splice(ribbons.findIndex(r=>r.id==='family'),0,
+ {id:'market-comeback',name:'The Comeback Founder',description:'Recover from a failed product launch, launch two successful products and finish with profitable operations.',test:s=>(s.business?.launchLab?.failed||0)>=1&&(s.business?.launchLab?.successful||0)>=2&&s.business.lastProfit>0},
+ {id:'encore',name:'An Extraordinary Encore',description:'Complete two successful live tours and recover from a public career decline.',test:s=>(s.creativeProductions?.totals?.tours||0)>=2&&(s.celebrity?.comebacks||0)>=1},
+ {id:'new-direction',name:'Never Too Late',description:'Complete both career reinvention and retirement return chapters.',test:s=>['career-switch','retirement-return'].every(id=>(s.careerChapters?.completed||[]).includes(id))}
+);
 export function lifeEnding(s,w){const recorded=!s.alive&&s.ending?ribbons.find(r=>r.id===s.ending):null;return recorded||ribbons.find(r=>r.test(s,w))||ribbons[ribbons.length-1];}
 export function emptyProfile(){return {version:1,completed:{},achievements:[],challenges:[],ribbons:[],bestAge:0,bestWorth:0,bestGeneration:0};}
 export function validProfile(p){return !!p&&p.version===1&&p.completed&&typeof p.completed==='object'&&['achievements','challenges','ribbons'].every(k=>Array.isArray(p[k])&&p[k].every(x=>typeof x==='string'))&&['bestAge','bestWorth','bestGeneration'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&Object.values(p.completed).every(x=>x&&Number.isInteger(x.age)&&typeof x.ribbon==='string');}
