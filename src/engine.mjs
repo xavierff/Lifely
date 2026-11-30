@@ -369,7 +369,7 @@ function makeEngine(){
     if(s.condition){change(s,"health",-2*s.condition.severity);change(s,"stress",2);if(rng(s)<.15)s.condition=null;else if(rng(s)<.1)s.condition.severity=Math.min(3,s.condition.severity+1);}
     for(let p of s.people)if(p.alive){p.age++;if(p.age>70&&rng(s)<Math.min(.40,(p.age-70)*.008)){p.alive=false;add(s,p.name+" passed away.","milestone");if(p.role!=="community"||p.bond>=55)change(s,"happiness",-8);}else{if(p.role!=="child"||p.age>=5)p.bond=clamp(p.bond-(rng(s)<.55?1:0));evolvePerson(s,p);}}
     npcFamilyYear(s,{country,careers,npcNews,add,person:(state,role,age)=>{const saved=state.rng;const p=person(state,role,age);state.rng=saved;return p;}});
-    familyYear(s,{rng,change,bond,add});romanceYear(s,{change,bond,add});estateYear(s,{add});
+    familyYear(s,{rng,change,bond,add});romanceYear(s,{change,bond,add,separate:(state,p)=>{const married=!!p.married;transitionSeparation(state,p,{change,bond,add});p.role='ex';p.married=false;bond(state,p,-15,'Partner ended relationship');romanceObserve(state,p,'separated',{add});if(married)socialSeparation(state);change(state,'happiness',-5);}});estateYear(s,{add});
     if(s.age===6)add(s,"You started primary school.","milestone");if(s.age===18)add(s,"Adulthood begins. Your finances and career are yours to manage.","milestone");
     if(s.study){s.study.remaining--;change(s,"knowledge",3);change(s,"stress",3);if(!s.study.remaining){s.education=s.study.level;s.study=null;add(s,"Completed "+degrees[s.education]+".","milestone");}}
     const contractedSalary=jailed?null:companySalary(s,careers,country),cashBeforeCompanies=s.cash;economyYear(s,{country,careers,add,inCustody:jailed});companyReceipts=s.cash-cashBeforeCompanies;
