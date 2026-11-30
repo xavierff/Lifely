@@ -12,6 +12,10 @@ const secretDefs=[
  {id:'reconnection',name:'What Remained',detail:'Complete a dramatic story with reconnection.',test:s=>s.dramaticStories?.completed.some(r=>r.outcome==='reconnected')},
  {id:'crossroads',name:'Beyond the Familiar',detail:'Complete three international trips.',test:s=>(s.internationalLife?.trips?.length||0)>=3},
  {id:'collector',name:'Keeper of Records',detail:'Discover two inherited dramatic records.',test:s=>(s.dramaticStories?.discovered?.length||0)>=2},
+ {id:'honest-repair',name:'A Difficult Truth',detail:'Acknowledge a broken promise and later rebuild the relationship.',test:s=>{const h=s.romance?.history||[];return h.some(x=>x.kind==='disclosure'&&h.some(y=>y.personId===x.personId&&y.kind==='repair'&&y.id>x.id));}},
+ {id:'second-chance',name:'Begin Again',detail:'Mutually reunite with a former partner.',test:s=>s.romance?.history.some(h=>h.kind==='reunited')},
+ {id:'school-victory',name:'The School Legend',detail:'Win a student council election.',test:s=>s.everydayScenes?.schoolSocial?.elections?.some(x=>x.won)},
+ {id:'tour-memory',name:'The Final Encore',detail:'Finish a successful live concert tour.',test:s=>(s.creativeProductions?.totals?.tours??s.creativeProductions?.records?.filter(r=>r.type==='tour'&&r.success).length??0)>0},
  {id:'quiet-years',name:'A Quiet Strength',detail:'Reach age 60 with high wellbeing and no debt.',test:s=>s.age>=60&&s.stats.happiness>=85&&s.stats.stress<=25&&s.debt===0}
 ];
 export const dynastyGoals=[

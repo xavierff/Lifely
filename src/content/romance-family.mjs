@@ -31,12 +31,17 @@ const steps=[
  {id:'plan',label:'Make a realistic plan for your future',detail:'Balance independent ambitions and shared commitments',close:5,tension:-12,bond:4}
 ];
 const conflictTypes=[
+ {id:'crossroads',title:'Your partner is considering leaving',prompt:'Your partner says the relationship has become deeply strained. They want a clear change in how you relate to one another, and may choose to leave if the relationship remains unhealthy.'},
+ {id:'broken-promise',title:'A promise you did not keep',prompt:'You have acknowledged breaking an important promise. Your partner wants to understand what happened and decide how to move forward.'},
  {id:'time',title:'Different demands on your time',prompt:'Your partner wants more room for their own plans, while you feel that shared time is disappearing.'},
  {id:'jealousy',title:'A friendship causes uncertainty',prompt:'A new friendship has brought up insecurity. Neither person owes control of their social life to the other.'},
  {id:'future',title:'Two different visions of the future',prompt:'Your ambitions no longer fit neatly together. Both people need a say in the next chapter.'},
  {id:'secret',title:'A difficult family disclosure',prompt:'Your partner shares a family worry they had been keeping private. What happens next depends on how you respond.'}
 ];
 const conflictSpec=id=>conflictTypes.find(x=>x.id===id);
+// Only serious, sustained strain can trigger a partner-initiated separation. No random cheating accusations.
+const critical=(p,q)=>p.bond<=35&&(p.world?.trust??65)<=35&&q.tension>=75;
+const crossroads=(s,p,q,ctx)=>{q.proposal=null;q.conflict={kind:'crossroads',startedAge:s.age,dueAge:s.age+2};record(s,p,'boundary','Your partner says they may leave if trust and closeness do not improve within two years.',ctx);};
 const styles=['encourage','structure','independence'];
 function reconciliationEligible(s,p){
  return !partner(s)&&p.alive&&p.role==='ex'&&p.age>=18&&p.bond>=60&&(p.world?.trust??0)>=60&&(p.world?.rivalry??100)<=35&&!s.familyTransitions?.propertyCase;
@@ -49,12 +54,14 @@ export function romanceCommands(s){
   const q=m.profiles[p.id]||initial(s,p),ready=q.lastAction!==s.age;
   if(q.conflict){
    for(const [id,label,detail] of [['listen','Listen to their concerns','Reduce tension and rebuild trust'],['plan','Agree on a practical boundary','Find a realistic shared agreement'],['space','Give each other room','Lower pressure without promising reconciliation']])push('conflict:'+p.id+':'+id,label,detail,ready);
+   if(q.conflict.kind==='crossroads'||q.conflict.kind==='broken-promise')push('conflict:'+p.id+':accountability','Acknowledge your part and rebuild trust','Make a genuine effort; their decision remains their own',ready);
   }else if(q.proposal?.status==='engaged'&&!p.married){
    push('wedding:'+p.id+':simple','Hold a small wedding','No cost; focus on the commitment',ready);
    push('wedding:'+p.id+':celebration','Celebrate with loved ones','$750 from existing cash · a shared celebration',ready&&s.cash>=750);
    push('wedding:'+p.id+':postpone','Postpone the wedding','Keep the engagement without a forced decision',ready);
   }else{
    for(const x of steps)push('connect:'+p.id+':'+x.id,x.label,x.detail,ready);
+   if(s.age<=108&&(q.meetings>0||p.married))push('disclose:'+p.id,'Admit you broke an important promise','A difficult disclosure can strain trust; it opens a conversation',ready);
    if(!p.married&&p.bond>=70)push('propose:'+p.id,'Ask about marriage','Your partner can accept or ask for more time',ready);
   }
  }else{
@@ -70,10 +77,12 @@ export function romanceCommands(s){
  return out;
 }
 function resolveConflict(s,p,q,choice,ctx){
- const map={listen:[12,-23,8],plan:[7,-17,5],space:[1,-12,1]},[close,tension,bond]=map[choice];
+ const map={listen:[12,-23,8],plan:[7,-17,5],space:[1,-12,1],accountability:[10,-19,9]},[close,tension,bond]=map[choice];
  q.closeness=cap(q.closeness+close);q.tension=cap(q.tension+tension);
  ctx.bond(s,p,bond,'A relationship conflict was handled with respect');
- q.conflict=null;record(s,p,'repair',choice==='space'?'You made space for separate priorities.':'You discussed the disagreement and made a new agreement.',ctx);
+ const kind=q.conflict.kind;if(choice==='accountability'&&p.world)p.world.trust=cap(p.world.trust+6);
+ // Giving space does not cancel a serious partner boundary. The warning stays until repaired or expires.
+ if(kind!=='crossroads'||!critical(p,q)&&choice!=='space'){q.conflict=null;record(s,p,'repair',choice==='accountability'?'You acknowledged your part and began rebuilding trust.':choice==='space'?'You made space for separate priorities.':'You discussed the disagreement and made a new agreement.',ctx);}else record(s,p,'boundary','The warning remains. Your partner still needs time to decide whether to stay.',ctx);
 }
 export function romanceAct(s,id,ctx){
  if(!romanceCommands({...s,actions:s.actions+1}).some(c=>c.id===id&&c.enabled))throw Error('Relationship decision is unavailable.');
@@ -89,6 +98,8 @@ export function romanceAct(s,id,ctx){
   q.closeness=cap(q.closeness+x.close+(fit?4:0));q.tension=cap(q.tension+x.tension);q.alignment=cap(q.alignment+(fit?5:2));q.meetings++;
   ctx.bond(s,p,x.bond+(fit?2:0),'A thoughtful relationship decision');ctx.change(s,'happiness',2);
   record(s,p,'connection',fit?'Your partner appreciated how the choice matched their priorities.':'You shared time while learning more about each other.',ctx);
+ }else if(action==='disclose'){
+  q.proposal=null;q.tension=cap(q.tension+24);q.closeness=cap(q.closeness-10);ctx.bond(s,p,-12,'Acknowledged a broken promise');if(p.world)p.world.trust=cap(p.world.trust-9);ctx.change(s,'stress',6);q.conflict={kind:'broken-promise',startedAge:s.age,dueAge:Math.min(110,s.age+2)};record(s,p,'disclosure','You admitted breaking a promise. Your partner needs time to consider what it means.',ctx);
  }else if(action==='conflict')resolveConflict(s,p,q,choice,ctx);
  else if(action==='propose'){
   const accepted=p.bond>=75&&(p.world?.trust??0)>=68&&q.tension<=40&&q.closeness>=65&&q.alignment>=45;
@@ -127,7 +138,10 @@ export function romanceYear(s,ctx){
   q.closeness=cap(Math.round((q.closeness*3+p.bond)/4)-(s.age-(q.lastAction??q.startedAge)>=3?2:0));
   q.alignment=cap(Math.round((q.alignment*3+compatibility(s,p))/4));
   q.tension=cap(q.tension+(s.stats.stress>=70?5:-2)+(p.world?.rivalry>=40?4:0)+(q.alignment<45?3:0));
-  if(q.conflict&&s.age>=q.conflict.dueAge){q.conflict=null;q.tension=cap(q.tension+4);record(s,p,'unresolved','An unresolved disagreement faded into the background, but tension remains.',ctx);}
+  if(q.conflict&&s.age>=q.conflict.dueAge){const kind=q.conflict.kind;q.conflict=null;
+   if(kind==='crossroads'&&critical(p,q)&&typeof ctx.separate==='function'){record(s,p,'partner-left','Your partner independently decided to end the relationship after their warning.',ctx);ctx.separate(s,p);continue;}
+   q.tension=cap(q.tension+4);record(s,p,'unresolved',kind==='crossroads'?'Your partner chose not to separate at this point; the relationship still needs care.':'An unresolved disagreement faded into the background, but tension remains.',ctx);}
+  if(!q.conflict&&s.age<=108&&critical(p,q)&&!m.history.some(h=>h.personId===p.id&&h.kind==='boundary'&&s.age-h.age<4)){crossroads(s,p,q,ctx);continue;}
   if(!q.conflict&&q.tension>=45&&s.age<=108&&s.age-(q.lastAction??q.startedAge)>=2&&
    !m.history.some(h=>h.personId===p.id&&h.kind==='conflict'&&s.age-h.age<4)){
    const k=q.alignment<45?'future':p.world?.rivalry>=40?'jealousy':s.stats.stress>=70?'time':'secret';
@@ -143,11 +157,11 @@ export function romanceView(s){
 }
 export function romanceInheritance(next,old){
  const prior=old.romance;if(!prior)return;
- next.romance={...empty(),legacy:[...prior.legacy,...prior.history.filter(x=>['wedding','married','reunited','parenting','repair'].includes(x.kind)).slice(-8).map(x=>({...x,ancestor:text(old.name,70),generation:old.generation}))].slice(-20)};
+ next.romance={...empty(),legacy:[...prior.legacy,...prior.history.filter(x=>['wedding','married','reunited','parenting','repair','partner-left','disclosure'].includes(x.kind)).slice(-8).map(x=>({...x,ancestor:text(old.name,70),generation:old.generation}))].slice(-20)};
 }
 export function validateRomance(m){
  if(m===undefined)return true;
- const kinds=['met','married','separated','connection','engaged','not-yet','wedding','postponed','reunited','repair','conflict','unresolved','parenting'];
+ const kinds=['met','married','separated','connection','engaged','not-yet','wedding','postponed','reunited','repair','conflict','unresolved','parenting','boundary','partner-left','disclosure'];
  const validHistory=h=>h&&Number.isInteger(h.id)&&h.id>0&&age(h.age)&&Number.isInteger(h.personId)&&typeof h.name==='string'&&h.name.length<=70&&kinds.includes(h.kind)&&typeof h.description==='string'&&h.description.length<=200;
  const count=n=>Number.isInteger(n)&&n>=0&&n<=110;
  const q=(p,k)=>p&&String(p.personId)===k&&Number.isInteger(p.personId)&&age(p.startedAge)&&age(p.lastYear)&&(p.lastAction===null||age(p.lastAction))&&[p.closeness,p.tension,p.alignment].every(bounded)&&[p.meetings,p.weddings,p.reunions].every(count)&&(p.proposal===null||p.proposal&&['engaged','not-yet'].includes(p.proposal.status)&&age(p.proposal.age))&&(p.conflict===null||p.conflict&&!!conflictSpec(p.conflict.kind)&&age(p.conflict.startedAge)&&age(p.conflict.dueAge)&&p.conflict.dueAge===p.conflict.startedAge+2);
