@@ -6,3 +6,11 @@ ios/
 *.jks
 *.p12
 .env*
+
+*.p8
+*.mobileprovision
+*.csr
+*.cer
+*.key
+*.ipa
+*.xcarchive/
