@@ -31,16 +31,27 @@ security unlock-keychain -p "$password" "$keychain"
 security import "$cert" -P "$IOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
 security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
-security find-identity -v -p codesigning "$keychain" | grep -q 'Apple Distribution'
+# Match the exact imported distribution identity to the profile certificate.
+identity=$(python3 - "$plist" "$keychain" <<'PY'
+import sys, plistlib, hashlib, subprocess, re
+with open(sys.argv[1], 'rb') as f: p=plistlib.load(f)
+allowed={hashlib.sha1(c).hexdigest().upper() for c in p['DeveloperCertificates']}
+output=subprocess.check_output(['security','find-identity','-v','-p','codesigning',sys.argv[2]],text=True)
+matches=[h for h,n in re.findall(r'\b([A-Fa-f0-9]{40})\s+"([^"]+)"',output) if h.upper() in allowed and n.startswith(('Apple Distribution:', 'iPhone Distribution:'))]
+assert len(matches)==1, 'Expected one valid distribution identity matching provisioning profile'
+print(matches[0])
+PY
+)
+printf 'LIFELY_SIGNING_IDENTITY=%s\n' "$identity" >> "$GITHUB_ENV"
 # Target-specific signing avoids forcing app profiles onto CocoaPods targets.
-PROFILE_UUID="$uuid" ruby -rxcodeproj -e '
+PROFILE_UUID="$uuid" SIGNING_IDENTITY="$identity" ruby -rxcodeproj -e '
  project = Xcodeproj::Project.open(Dir["ios/*.xcodeproj"].fetch(0))
  target = project.targets.find { |t| t.product_type == "com.apple.product-type.application" }
  abort "Missing application target" unless target
  target.build_configurations.select { |c| c.name == "Release" }.each do |c|
    c.build_settings["CODE_SIGN_STYLE"] = "Manual"
    c.build_settings["DEVELOPMENT_TEAM"] = ENV.fetch("APPLE_TEAM_ID")
-   c.build_settings["CODE_SIGN_IDENTITY"] = "Apple Distribution"
+   c.build_settings["CODE_SIGN_IDENTITY"] = ENV.fetch("SIGNING_IDENTITY")
    c.build_settings["PROVISIONING_PROFILE_SPECIFIER"] = ENV.fetch("PROFILE_UUID")
  end
  project.save
