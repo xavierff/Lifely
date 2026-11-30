@@ -14,6 +14,6 @@ export const journalKinds=['All','Milestones','People','Career','Activities','St
 const kinds={Milestones:['achievement','milestone'],People:['people','relationship','family'],Career:['career','work'],Activities:['activity'],Story:['story','world']};
 export function journalModel(history,{category='All',query='',limit=12}={}){
  const terms=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
- const matches=history.map((h,index)=>({...h,index})).reverse().filter(h=>(category==='All'||kinds[category]?.includes(h.kind))&&terms.every(t=>(h.text+' age '+h.age).toLowerCase().includes(t)));
+ const matches=history.map((h,index)=>({...h,index})).reverse().filter(h=>(category==='All'||kinds[category]?.includes(h.kind))&&terms.every(t=>(h.text+' '+(h.narrative||'')+' age '+h.age).toLowerCase().includes(t)));
  return {total:matches.length,entries:matches.slice(0,Math.max(0,limit))};
 }

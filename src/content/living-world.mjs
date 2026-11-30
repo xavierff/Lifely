@@ -1,3 +1,4 @@
+import {travelExperience,travelNarrative} from './life-narrative.mjs';
 // Lifely fictional living-world systems. Compatible with version-2 save records.
 // All game values are deliberately fictional; no real politics, royals or financial offers.
 import {sportContractYear} from './sport-contracts.mjs';
@@ -72,10 +73,10 @@ export function applyWorldEffect(s,k,v,ctx){
  const route=routes[k];if(!route)return false;
  const [group,prop]=route;w[group][prop]=ctx.clamp(w[group][prop]+v);return true;
 }
-function news(s,text,ctx,domain='world'){
+function news(s,text,ctx,domain='world',narrative){
  const w=ensureWorld(s);
  w.news.push({age:s.age,text,domain});if(w.news.length>32)w.news.shift();
- ctx.add(s,text,'world');
+ ctx.add(s,text,'world',narrative);
 }
 function affordable(s,cost){return s.cash>=cost;}
 export function worldCommands(s,ctx){
@@ -213,9 +214,9 @@ export function worldAct(s,id,ctx){
   else throw Error('Unknown royal activity.');
  }else if(domain==='travel'){
   if(verb==='visit'){const dest=destinations.find(x=>x.id===arg);if(!dest)throw Error('Invalid destination.');
-    const cost=Math.round((dest.country===s.country?550:1550)*dest.cost*c.cost);cash(s,cost);const first=!v.stamps.includes(dest.id);v.lastTripAge=s.age;v.trips.push({age:s.age,id:dest.id,country:dest.country,theme:dest.theme});if(v.trips.length>90)v.trips.shift();if(!v.stamps.includes(dest.id))v.stamps.push(dest.id);if(!v.visitedCountries.includes(dest.country))v.visitedCountries.push(dest.country);
+    const cost=Math.round((dest.country===s.country?550:1550)*dest.cost*c.cost);cash(s,cost);const first=!v.stamps.includes(dest.id);v.lastTripAge=s.age;const experience=travelExperience(dest,s.age,v.trips.length,s.rng);v.trips.push({age:s.age,id:dest.id,country:dest.country,theme:dest.theme,cost,experience});if(v.trips.length>90)v.trips.shift();if(!v.stamps.includes(dest.id))v.stamps.push(dest.id);if(!v.visitedCountries.includes(dest.country))v.visitedCountries.push(dest.country);
     v.culture=cl(v.culture+(first?7:3));change(s,'knowledge',3);change(s,'happiness',5);change(s,'stress',-4);if(/art|design|museum|theater|craft/i.test(dest.theme))change(s,'creativity',4);else if(/nature|coast|outdoor|environment/i.test(dest.theme))change(s,'health',3);else change(s,'social',3);if(w.entertainment.path){w.entertainment.fame=cl(w.entertainment.fame+2);change(s,'creativity',3);}
-    announce('Visited '+dest.name+' for '+dest.theme.toLowerCase()+'.');}
+    news(s,'Visited '+dest.name+' for '+dest.theme.toLowerCase()+'.',ctx,'travel',travelNarrative(dest,ctx.countries?.[dest.country]?.name,cost,first,experience));}
   else if(verb==='passport'){v.passport++;v.lastJournalAge=s.age;v.culture=cl(v.culture+7);change(s,'knowledge',4);announce('Completed a personal travel journal.');}
   else throw Error('Unknown travel activity.');
  }else if(domain==='dynasty'){

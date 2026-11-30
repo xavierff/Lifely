@@ -1,3 +1,4 @@
+import {journalText} from '../content/life-narrative.mjs';
 import React,{useMemo,useState} from 'react';
 import {View,Text,TextInput,Pressable,StyleSheet} from 'react-native';
 import {palette as C} from '../content/visual-system.mjs';
@@ -17,7 +18,7 @@ export function LifeJournal({history}){
  const [category,setCategory]=useState('All'),[query,setQuery]=useState(''),[limit,setLimit]=useState(12);
  const view=useMemo(()=>journalModel(history,{category,query,limit}),[history,category,query,limit]);
  return <View testID="life-journal-board" style={S.root}><TextInput testID="journal-search" accessibilityLabel="Search life journal" placeholder="Search memories or age…" placeholderTextColor={C.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(12);}} style={S.input}/><View style={S.wrap}>{journalKinds.map(k=><Pressable key={k} testID={'journal-filter-'+k} accessibilityRole="button" accessibilityState={{selected:category===k}} accessibilityLabel={'Journal: '+k} onPress={()=>{setCategory(k);setLimit(12);}} style={[S.chip,category===k&&S.selected]}><Text style={S.label}>{k==='People'?'People memories':k}</Text></Pressable>)}</View><Text style={S.small}>{view.total} matching memories · newest first</Text>
- {view.entries.map((h,i)=><View key={h.index} style={S.entry}>{i===0||view.entries[i-1].age!==h.age?<Text style={S.kicker}>AGE {h.age}</Text>:null}<Text style={[S.body,h.kind==='achievement'&&{color:C.gold}]}>{h.text}</Text></View>)}
+ {view.entries.map((h,i)=><View key={h.index} style={S.entry}>{i===0||view.entries[i-1].age!==h.age?<Text style={S.kicker}>AGE {h.age}</Text>:null}<Text style={[S.body,h.kind==='achievement'&&{color:C.gold}]}>{journalText(h)}</Text></View>)}
  {!view.total?<Text style={S.small}>No memories match. Try another filter or search.</Text>:null}
  {view.total>limit?<Pressable testID="journal-more" accessibilityRole="button" onPress={()=>setLimit(n=>n+24)} style={S.button}><Text style={S.label}>Show older memories</Text></Pressable>:null}
  {limit>12?<Pressable accessibilityRole="button" onPress={()=>setLimit(12)} style={S.button}><Text style={S.label}>Show recent</Text></Pressable>:null}
