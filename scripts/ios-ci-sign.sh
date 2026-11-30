@@ -44,11 +44,14 @@ PY
 )
 printf 'LIFELY_SIGNING_IDENTITY=%s\n' "$identity" >> "$GITHUB_ENV"
 # Target-specific signing avoids forcing app profiles onto CocoaPods targets.
-PROFILE_UUID="$uuid" SIGNING_IDENTITY="$identity" ruby -rxcodeproj -e '
+PROFILE_UUID="$uuid" SIGNING_IDENTITY="$identity" ruby -rxcodeproj -rjson -e '
  project = Xcodeproj::Project.open(Dir["ios/*.xcodeproj"].fetch(0))
  target = project.targets.find { |t| t.product_type == "com.apple.product-type.application" }
  abort "Missing application target" unless target
+ cfg = JSON.parse(File.read("app.json")).fetch("expo")
  target.build_configurations.select { |c| c.name == "Release" }.each do |c|
+   c.build_settings["MARKETING_VERSION"] = cfg.fetch("version")
+   c.build_settings["CURRENT_PROJECT_VERSION"] = cfg.fetch("ios").fetch("buildNumber")
    c.build_settings["CODE_SIGN_STYLE"] = "Manual"
    c.build_settings["DEVELOPMENT_TEAM"] = ENV.fetch("APPLE_TEAM_ID")
    c.build_settings["CODE_SIGN_IDENTITY"] = ENV.fetch("SIGNING_IDENTITY")
