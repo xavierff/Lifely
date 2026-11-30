@@ -30,6 +30,7 @@ const sponsors=[
  {id:'global',name:'Atlas Creative Partners',base:12500,fame:80,trust:75}
 ];
 const brand=id=>sponsors.find(x=>x.id===id);
+const publicitySpecs={pressure:{title:'Public pressure',prompt:'A demanding period has raised questions about your public image.'},sponsor:{title:'A missed sponsor commitment',prompt:'Your missed contractual obligation has become a public issue. The payment remains forfeited.'},rival:{title:'A public disagreement with a creative rival',prompt:'A competing performer has publicly criticized your work. You can address the disagreement without inventing accusations.'}};
 const ready=s=>s.alive&&s.age>=18&&s.pending===null&&!s.mini&&!s.world?.network?.conversation&&!s.everydayScenes?.active&&!s.careerCampaigns?.active&&!s.hobbyCircuit?.active&&!s.world?.storyDirector?.active&&s.fate?.active?.status!=='playing'&&s.familyStories?.active?.status!=='ready'&&s.workplace?.active?.status!=='ready'&&s.worldPulse?.active?.status!=='ready'&&!(s.justice?.years>0)&&!s.justice?.case;
 function log(s,kind,message,ctx){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-35);ctx.add(s,message,'career');}
 function netPay(s,gross,ctx,immediate){
@@ -96,7 +97,7 @@ export function celebrityAct(s,id,ctx,c){
  if(section==='publicity'){
   m.lastPublicity=s.age;
   if(verb==='interview'){m.trust=cap(m.trust+6);e.fame=cap(e.fame+3);ctx.change(s,'reputation',3);log(s,'interview','Gave a media interview about your work.',ctx);}
-  else{m.publicity=null;m.trust=cap(m.trust+({account:15,work:9,silence:5}[verb]));e.fame=cap(e.fame+({account:2,work:5,silence:-3}[verb]));ctx.change(s,'stress',verb==='silence'?-8:-2);log(s,'response','Responded to the public controversy through '+verb+'.',ctx);}
+  else{const crisis=m.publicity;m.publicity=null;const p=crisis.kind==='rival'?(s.spotlight?.peers||[]).find(x=>x.id===crisis.peerId):null;if(p&&verb==='account'){p.respect=cap(p.respect+8);p.rivalry=cap(p.rivalry-15);}m.trust=cap(m.trust+({account:15,work:9,silence:5}[verb]));e.fame=cap(e.fame+({account:2,work:5,silence:-3}[verb]));ctx.change(s,'stress',verb==='silence'?-8:-2);log(s,'response','Responded to '+publicitySpecs[crisis.kind].title.toLowerCase()+' through '+verb+'.',ctx);}
  }
  m.peakFame=Math.max(m.peakFame,e.fame);
 }
@@ -108,7 +109,7 @@ export function celebrityLeave(s,ctx){
 }
 export function celebrityYear(s,ctx,c){
  const m=s.celebrity;if(!m)return 0;
- const e=ent(s);let income=0;
+ const e=ent(s);let income=0,missedSponsor=false;
  if(m.project&&(!e?.path||m.project.path!==e.path||s.age>m.project.dueAge)){m.project=null;log(s,'abandoned','The unfinished production expired.',ctx);}
  if(m.offer&&(!e?.path||m.offer.path!==e.path||s.age>m.offer.dueAge))m.offer=null;
  if(m.sponsor){
@@ -117,15 +118,17 @@ export function celebrityYear(s,ctx,c){
   else{
    const ok=!ctx.inCustody&&o.deliveredAge===s.age-1&&e.fame>=o.minFame&&m.trust>=o.minTrust;
    if(ok){income=netPay(s,o.fee,ctx,false);o.paid++;log(s,'payment','Sponsor obligation fulfilled; net compensation '+fmt(income)+'.',ctx);}
-   else{o.missed++;m.trust=cap(m.trust-6);log(s,'missed','Sponsor obligation was missed; no compensation earned.',ctx);}
+   else{o.missed++;missedSponsor=true;m.trust=cap(m.trust-6);log(s,'missed','Sponsor obligation was missed; no compensation earned.',ctx);}
    if(s.age>=o.endAge){if(o.missed===0){m.fulfilled++;log(s,'fulfilled','Completed every year of the sponsorship agreement.',ctx);}else m.failed++;m.sponsor=null;}
   }
  }
  if(!e?.path){m.publicity=null;return income;}
  m.peakFame=Math.max(m.peakFame,e.fame);
  if(m.publicity&&s.age>=m.publicity.dueAge){m.publicity=null;m.trust=cap(m.trust-5);log(s,'unresolved','An unanswered public controversy damaged trust.',ctx);}
- if(!m.publicity&&e.fame>=50&&s.age<=108&&s.stats.stress>=70&&m.trust<=65&&!m.history.some(x=>x.kind==='controversy'&&s.age-x.age<4)){
-  m.publicity={kind:'pressure',startedAge:s.age,dueAge:s.age+2};m.trust=cap(m.trust-8);e.fame=cap(e.fame-5);log(s,'controversy','Public scrutiny intensified after a demanding period of your career.',ctx);
+ const rival=(s.spotlight?.peers||[]).filter(p=>p.path===e.path&&p.rivalry>=65&&p.respect<=50).sort((a,b)=>b.rivalry-a.rivalry||a.id.localeCompare(b.id))[0];
+ if(!m.publicity&&!ctx.inCustody&&e.fame>=50&&s.age<=108&&!m.history.some(x=>x.kind==='controversy'&&s.age-x.age<4)){
+  const kind=missedSponsor?'sponsor':rival&&m.trust<=70?'rival':s.stats.stress>=70&&m.trust<=65?'pressure':null;
+  if(kind){m.publicity={kind,startedAge:s.age,dueAge:s.age+2,...(kind==='rival'?{peerId:rival.id}: {})};m.trust=cap(m.trust-(kind==='sponsor'?10:8));e.fame=cap(e.fame-5);log(s,'controversy',publicitySpecs[kind].title+'.',ctx);}
  }
  if(m.peakFame>=65&&e.fame<=m.peakFame-25)m.inDecline=true;
  if(m.inDecline&&e.fame>=m.peakFame-10&&m.trust>=70){m.inDecline=false;m.comebacks++;log(s,'comeback','Rebuilt public confidence after a career decline.',ctx);}
@@ -133,12 +136,12 @@ export function celebrityYear(s,ctx,c){
 }
 export function celebrityView(s){
  const m=state(s),p=m.project,d=p?spec(p.kind):null;
- return {...m,project:p?{...p,name:d.name,title:d.rounds[p.stage][0],prompt:d.rounds[p.stage][1]}:null,offer:m.offer?{...m.offer,name:brand(m.offer.brand).name}:null,sponsor:m.sponsor?{...m.sponsor,name:brand(m.sponsor.brand).name}:null,agent:agent(s)?.name||null,fame:ent(s)?.fame||0,path:ent(s)?.path||null,history:m.history.slice(-5).reverse(),legacy:m.legacy.slice(-4).reverse()};
+ return {...m,publicity:m.publicity?{...m.publicity,...publicitySpecs[m.publicity.kind],peerName:(s.spotlight?.peers||[]).find(x=>x.id===m.publicity.peerId)?.name||null}:null,project:p?{...p,name:d.name,title:d.rounds[p.stage][0],prompt:d.rounds[p.stage][1]}:null,offer:m.offer?{...m.offer,name:brand(m.offer.brand).name}:null,sponsor:m.sponsor?{...m.sponsor,name:brand(m.sponsor.brand).name}:null,agent:agent(s)?.name||null,fame:ent(s)?.fame||0,path:ent(s)?.path||null,history:m.history.slice(-5).reverse(),legacy:m.legacy.slice(-4).reverse()};
 }
 export function celebrityInheritance(next,old){if(!old.celebrity)return;next.celebrity={...empty(),legacy:[...old.celebrity.legacy,...old.celebrity.history.filter(x=>['hit','award','fulfilled','comeback'].includes(x.kind)).slice(-6).map(x=>({...x,ancestor:old.name,generation:old.generation}))].slice(-18)};}
 export function validateCelebrity(m){
  if(m===undefined)return true;
  const hist=h=>h&&Number.isInteger(h.id)&&h.id>0&&age(h.age)&&typeof h.kind==='string'&&typeof h.message==='string'&&h.message.length<=200;
  const o=m?.offer,t=m?.sponsor,p=m?.project,u=m?.publicity,validOffer=x=>!!x&&!!brand(x.brand)&&projectTypes.some(d=>d.path===x.path)&&amount(x.fee)&&bounded(x.minFame)&&bounded(x.minTrust);
- return !!m&&m.version===1&&['serial','projects','hits','contracts','fulfilled','failed','earned','fees','comebacks'].every(k=>amount(m[k]))&&m.hits<=m.projects&&bounded(m.trust)&&bounded(m.peakFame)&&(m.inDecline===undefined||typeof m.inDecline==='boolean')&&['lastProject','lastOffer','lastPublicity'].every(k=>m[k]===null||age(m[k]))&&(!p||!!spec(p.kind)&&p.path===spec(p.kind).path&&age(p.startedAge)&&age(p.dueAge)&&p.dueAge>=p.startedAge&&[0,1,2].includes(p.stage)&&[p.craft,p.collaboration,p.risk].every(bounded)&&Array.isArray(p.choices)&&p.choices.length===p.stage&&p.choices.every(i=>[0,1,2].includes(i)))&&(!o||validOffer(o)&&age(o.dueAge)&&typeof o.countered==='boolean')&&(!t||validOffer(t)&&age(t.startAge)&&Number.isInteger(t.endAge)&&t.endAge===t.startAge+2&&(t.deliveredAge===null||age(t.deliveredAge))&&amount(t.paid)&&amount(t.missed)&&t.paid+t.missed<=2)&&!(o&&t)&&(!u||u.kind==='pressure'&&age(u.startedAge)&&age(u.dueAge)&&u.dueAge===u.startedAge+2)&&Array.isArray(m.history)&&m.history.length<=35&&m.history.every(hist)&&Array.isArray(m.legacy)&&m.legacy.length<=18&&m.legacy.every(h=>hist(h)&&typeof h.ancestor==='string'&&Number.isInteger(h.generation)&&h.generation>=1);
+ return !!m&&m.version===1&&['serial','projects','hits','contracts','fulfilled','failed','earned','fees','comebacks'].every(k=>amount(m[k]))&&m.hits<=m.projects&&bounded(m.trust)&&bounded(m.peakFame)&&(m.inDecline===undefined||typeof m.inDecline==='boolean')&&['lastProject','lastOffer','lastPublicity'].every(k=>m[k]===null||age(m[k]))&&(!p||!!spec(p.kind)&&p.path===spec(p.kind).path&&age(p.startedAge)&&age(p.dueAge)&&p.dueAge>=p.startedAge&&[0,1,2].includes(p.stage)&&[p.craft,p.collaboration,p.risk].every(bounded)&&Array.isArray(p.choices)&&p.choices.length===p.stage&&p.choices.every(i=>[0,1,2].includes(i)))&&(!o||validOffer(o)&&age(o.dueAge)&&typeof o.countered==='boolean')&&(!t||validOffer(t)&&age(t.startAge)&&Number.isInteger(t.endAge)&&t.endAge===t.startAge+2&&(t.deliveredAge===null||age(t.deliveredAge))&&amount(t.paid)&&amount(t.missed)&&t.paid+t.missed<=2)&&!(o&&t)&&(!u||!!publicitySpecs[u.kind]&&(u.kind!=='rival'||['actor-a','actor-b','music-a','music-b','director-a','director-b'].includes(u.peerId))&&age(u.startedAge)&&age(u.dueAge)&&u.dueAge===u.startedAge+2)&&Array.isArray(m.history)&&m.history.length<=35&&m.history.every(hist)&&Array.isArray(m.legacy)&&m.legacy.length<=18&&m.legacy.every(h=>hist(h)&&typeof h.ancestor==='string'&&Number.isInteger(h.generation)&&h.generation>=1);
 }

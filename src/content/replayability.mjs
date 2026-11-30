@@ -16,6 +16,8 @@ const secretDefs=[
  {id:'second-chance',name:'Begin Again',detail:'Mutually reunite with a former partner.',test:s=>s.romance?.history.some(h=>h.kind==='reunited')},
  {id:'school-victory',name:'The School Legend',detail:'Win a student council election.',test:s=>s.everydayScenes?.schoolSocial?.elections?.some(x=>x.won)},
  {id:'tour-memory',name:'The Final Encore',detail:'Finish a successful live concert tour.',test:s=>(s.creativeProductions?.totals?.tours??s.creativeProductions?.records?.filter(r=>r.type==='tour'&&r.success).length??0)>0},
+ {id:'fresh-start',name:'A Different Tomorrow',detail:'Complete a reintegration plan after a conviction.',test:s=>(s.justiceJourney?.recoveries||0)>0},
+ {id:'public-return',name:'Back in the Spotlight',detail:'Complete a documented celebrity comeback.',test:s=>(s.celebrity?.comebacks||0)>0},
  {id:'quiet-years',name:'A Quiet Strength',detail:'Reach age 60 with high wellbeing and no debt.',test:s=>s.age>=60&&s.stats.happiness>=85&&s.stats.stress<=25&&s.debt===0}
 ];
 export const dynastyGoals=[
