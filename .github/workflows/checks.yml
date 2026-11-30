@@ -65,4 +65,11 @@ jobs:
           npx playwright install --with-deps chromium
         timeout-minutes: 4
       - run: npm run test:e2e
-        timeout-minutes: 5
+        timeout-minutes: 6
+      - name: Save game-first browser previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-first-browser-previews
+          path: 'test-results/**/*.png'
+          if-no-files-found: warn

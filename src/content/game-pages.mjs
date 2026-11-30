@@ -18,6 +18,7 @@ export const pageLabels={
  'work-projects':['Career projects','🎬','Interactive projects and consequences'],
  'work-development':['Career development','📚','Study, skills, professions and retirement'],
  'work-jobs':['Find a job','💼','Browse available careers'],
+ 'world-search':['Find an activity','⌕','Search every available activity, job or relationship action'],
  'world-paths':['Special life paths','🧭','Entertainment, sports, politics, royalty and travel'],
  'world-neighborhood':['Neighborhood & relocation','🏘','Community and international life'],
  'world-cities':['Cities & organizations','🏙','Local venues and social organizations'],
