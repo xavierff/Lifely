@@ -57,9 +57,11 @@ export function suggestedActions(commands,game,category='All'){
  const recent=new Set((game.recentActivities||[]).filter(x=>x.age>=game.age-1).map(x=>x.id));
  const rules=[];
  const add=(reason,score,match)=>rules.push({reason,score,match});
+ if(game.stats?.health<=40)add('Prioritize your health',105,c=>c.id==='clinic');
  if(game.stats?.stress>=65||game.stats?.health<=40)add('Take care of yourself',100,c=>c.id==='rest'||c.id==='clinic');
  if(game.age>=6&&game.age<=18)add('Make school memories',85,c=>c.id.startsWith('scene:start:school-social:')||c.id==='scene:start:school');
- if(game.business)add('Develop your company',85,c=>c.id.startsWith('company:lab-')&&!c.id.endsWith('cancel'));
+ if(game.business?.launchLab?.active)add('Continue your product launch',90,c=>c.id.startsWith('company:lab-')&&!['company:lab-start','company:lab-cancel','company:lab-staff','company:lab-feedback'].includes(c.id));
+ if(game.business)add('Develop your company',85,c=>c.id==='company:lab-start'||c.id==='company:lab-feedback'||c.id==='company:lab-staff');
  if(game.retired)add('Explore a second chapter',85,c=>c.id==='returnwork'||c.id==='careerchapter:start:retirement-return');
  if(game.world?.sports?.sport)add('Play your next fixture',83,c=>c.id==='matchleague:start');
  if(game.world?.entertainment?.path)add('Create something new',83,c=>c.id.startsWith('production:start:'));

@@ -4,10 +4,10 @@ import {palette as C} from '../content/visual-system.mjs';
 import {actionCategories,findActions,suggestedActions,categoryForAction} from '../content/action-discovery.mjs';
 const fmt=n=>(n<0?'−':'+')+'$'+Math.abs(n).toLocaleString('en-US');
 export default function ActionDiscoveryBoard({commands,blocked,actions,receipt,onAction,onNavigate,game}){
- const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[category,setCategory]=useState('All'),[locked,setLocked]=useState(false),[limit,setLimit]=useState(10),[reduce,setReduce]=useState(false);
+ const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[category,setCategory]=useState('All'),[locked,setLocked]=useState(false),[limit,setLimit]=useState(10),[reduce,setReduce]=useState(true);
  const opacity=useRef(new Animated.Value(1)).current;
- useEffect(()=>{AccessibilityInfo.isReduceMotionEnabled().then(setReduce).catch(()=>{});const sub=AccessibilityInfo.addEventListener?.('reduceMotionChanged',setReduce);return()=>sub?.remove?.();},[]);
- useEffect(()=>{if(receipt&&!reduce){opacity.setValue(.6);Animated.timing(opacity,{toValue:1,duration:180,useNativeDriver:true}).start();}else opacity.setValue(1);},[receipt,reduce]);
+ useEffect(()=>{let live=true;AccessibilityInfo.isReduceMotionEnabled().then(v=>{if(live)setReduce(v)}).catch(()=>{});const sub=AccessibilityInfo.addEventListener?.('reduceMotionChanged',setReduce);return()=>{live=false;sub?.remove?.();opacity.stopAnimation()};},[opacity]);
+ useEffect(()=>{opacity.stopAnimation();if(receipt&&!reduce){opacity.setValue(.6);Animated.timing(opacity,{toValue:1,duration:180,useNativeDriver:true}).start();}else opacity.setValue(1);},[receipt,reduce]);
  const matches=useMemo(()=>open&&!blocked?findActions(commands,{query,category,includeLocked:locked}):[],[commands,open,blocked,query,category,locked]);
  const suggestions=useMemo(()=>open&&!blocked&&!query.trim()?suggestedActions(commands,game,category):[],[open,blocked,query,commands,game,category]);
  const counts=useMemo(()=>{const out={All:0};for(const c of commands)if(c.enabled){out.All++;const k=categoryForAction(c.id);out[k]=(out[k]||0)+1;}return out;},[commands]);
