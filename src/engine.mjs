@@ -336,7 +336,7 @@ function makeEngine(){
   function resolve(s,i){
     if(!s.alive||!pending(s)||!Number.isInteger(i)||!pending(s).choices[i])throw Error("Invalid choice.");
     s=copy(s);const e=pending(s),c=e.choices[i],recordedPrompt=scenarioPrompt(s,e);
-    const before={...s.stats,financialSkill:s.financialSkill||0,experience:s.experience||0},beforeWorth=worth(s),beforeBonds=new Map(s.people.map(p=>[p.id,p.bond])),odds=trialChance(s,e,i);s.scenario??={seen:{},counts:{},choices:0,streak:0,last:null};s.scenario.seen[e.id]=(s.scenario.seen[e.id]||0)+1;s.scenario.choices++;s.experience=(s.experience||0)+1;
+    const before={...s.stats,financialSkill:s.financialSkill||0,experience:s.experience||0},beforeWorth=worth(s),beforeCash=s.cash,beforeDebt=s.debt,beforeBonds=new Map(s.people.map(p=>[p.id,p.bond])),odds=trialChance(s,e,i);s.scenario??={seen:{},counts:{},choices:0,streak:0,last:null};s.scenario.seen[e.id]=(s.scenario.seen[e.id]||0)+1;s.scenario.choices++;s.experience=(s.experience||0)+1;
     const category=eventCategory(e);s.scenario.counts[category]=(s.scenario.counts[category]||0)+1;s.scenario.selected??={};s.scenario.selected[e.id+":"+i]=(s.scenario.selected[e.id+":"+i]||0)+1;
     for(let [k,v] of Object.entries(c.effects)){
       if(k==="cash"){if(v<0)bill(s,-v);else s.cash+=v;}
@@ -355,7 +355,7 @@ function makeEngine(){
     const outcome=s.pendingJourney;if(e.result&&outcome?.id===e.id){if(outcome.ambitious){if(e.result==="success"){change(s,"confidence",6);change(s,"reputation",6);}else{change(s,"confidence",-4);change(s,"stress",5);}}s.pendingJourney=null;}
     s.scenario.last={title:e.title,choice:c.text,category,changes:Object.fromEntries([...statNames,"financialSkill","experience"].filter(k=>(s.stats[k]??s[k]??0)!==before[k]).map(k=>[k,(s.stats[k]??s[k]??0)-before[k]])),netWorth:worth(s)-beforeWorth,bonds:s.people.filter(p=>beforeBonds.has(p.id)&&p.bond!==beforeBonds.get(p.id)).map(p=>({name:p.name,change:p.bond-beforeBonds.get(p.id)}))};
     if(socialOutcome)s.scenario.last.social=socialOutcome;const createdRipple=rippleFromChoice(s,e,i,c,category);if(createdRipple)s.scenario.last.ripple=createdRipple;flowRecordChoice(s,e,category,c);chronicleRecordDecision(s,e,c,s.scenario.last);
-    s.pending=null;add(s,e.title+": "+c.text+".","decision",e.autobiography?autobiographyNarrative(e,c):decisionNarrative(e.title,recordedPrompt,c.text));return finish(s);
+    s.pending=null;add(s,e.title+": "+c.text+".","decision",e.autobiography?autobiographyNarrative(e,c):decisionNarrative(e.title,recordedPrompt,c.text,{...s.scenario.last,cashDelta:s.cash-beforeCash,debtDelta:s.debt-beforeDebt,variant:s.scenario.choices%3}));return finish(s);
   }
   function trialChance(s,e,i){if(!e?.trial)return null;const relevant={knowledge:"technical",performance:"communication",reputation:"communication",creativity:"art",confidence:"communication",kindness:"communication"}[e.trial.stat];const skill=relevant?(s.skills?.[relevant]||0):0;return Math.max(.12,Math.min(.90,.13+s.stats[e.trial.stat]*.0055+skill*.0015+(i===1?.12:0)-Math.max(0,s.stats.stress-45)*.003));}
   function eventCategory(e){return e.category||(e.arcStart||e.arcEnd?"story":({job:"career",business:"business",creator:"fame",partner:"relationship",child:"family",parent:"family",friend:"relationship",pet:"pets"}[e.requires]))||(e.max<=19?"childhood":e.min>=55?"legacy":e.choices.some(c=>Object.keys(c.effects).some(k=>["cash","debt"].includes(k)))?"money":e.choices.some(c=>Object.keys(c.effects).includes("health"))?"health":"personal");}

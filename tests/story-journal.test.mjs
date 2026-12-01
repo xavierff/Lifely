@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {recentJournal,visibleJournal,redundantActionSummary} from '../src/content/story-journal.mjs';
+import {recentJournal,visibleJournal,redundantActionSummary,journalQuality} from '../src/content/story-journal.mjs';
 test('journal shows newest events first, including events within the same age, without mutating save history',()=>{
  const original=[{age:1,text:'First'},{age:2,text:'Second'},{age:2,text:'Third'}];
  const snapshot=JSON.stringify(original);
@@ -17,3 +17,5 @@ test('journal bounds the displayed window and handles empty or invalid input',()
 
 test('visible journal hides explicit redundant summaries and invalid legacy placeholders only',()=>{const history=[{age:20,text:'A visit',narrative:'I visited a park.'},{age:20,text:'Explored a local venue.',presentation:'redundant'},{age:20,text:'undefined.'},{age:20,text:'Gave a gift.'},{age:20,text:'Gave a gift.'}];const snapshot=JSON.stringify(history);assert.deepEqual(visibleJournal(history).map(h=>h.text),['A visit','Gave a gift.','Gave a gift.']);assert.equal(JSON.stringify(history),snapshot);assert.equal(recentJournal(history,8).length,5);});
 test('a prior unrelated memory cannot hide an action summary',()=>{const previous={age:20,text:'Old trip',narrative:'I visited Kyoto.'},summary={age:20,text:'A new action'};assert.equal(redundantActionSummary([previous,summary],previous),false);assert.equal(redundantActionSummary([previous,{age:20,text:'New trip',narrative:'I visited Osaka.'}],previous),true);assert.equal(redundantActionSummary([summary],previous),false);assert.equal(redundantActionSummary([previous],null),true);});
+
+test('journal quality reports real narrative coverage, repeat counts and hidden summaries without mutating entries',()=>{const h=[{age:4,text:'A',kind:'story',narrative:'I played.'},{age:4,text:'A',kind:'story',narrative:'I played.'},{age:4,text:'Generic.',presentation:'redundant'},{age:4,text:'undefined.'},{age:5,text:'Other',kind:'activity'}],before=JSON.stringify(h),q=journalQuality(h);assert.equal(q.raw,5);assert.equal(q.visible,3);assert.equal(q.narratives,2);assert.equal(q.coverage,66.7);assert.equal(q.adjacentRepeats,1);assert.equal(q.hiddenSummaries,1);assert.equal(q.invalidPlaceholders,1);assert.equal(q.topRepeated[0].count,2);assert.equal(q.byKind.story.entries,2);assert.equal(JSON.stringify(h),before);});

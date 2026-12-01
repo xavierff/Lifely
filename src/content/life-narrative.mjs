@@ -9,6 +9,8 @@ const cashDetail=(a,b)=>a.cash>b.cash?' It cost me '+dollars(a.cash-b.cash)+'.':
 const occupation=(s,careers)=>s.job?careers[s.job.id]?.title:null;
 export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[],countries=[],clubs=[]}={}){
  const [cmd,arg]=id.split(':'),n=Number(arg),p=before.people.find(x=>x.id===n),q=after.people.find(x=>x.id===n),newPerson=after.people.find(x=>!before.people.some(y=>y.id===x.id)&&x.role===({date:'partner',child:'child',friend:'friend'}[cmd])),pet=after.pets?.find(x=>!before.pets?.some(y=>y.id===x.id)),oldPet=before.pets?.find(x=>x.id===n),oldJob=occupation(before,careers),job=occupation(after,careers),asset=assets.find(x=>x.id===arg),money=cashDetail(before,after);
+ const ordinal=(before.progression?.actions?.[cmd]||0);
+ const vary=options=>options[ordinal%options.length];
  let story='';
  switch(cmd){
  case 'visit':if(p&&q){const memory=q.memories.at(-1);story='I spent time with '+personLabel(p)+'.'+(memory?.age===after.age&&memory.text.startsWith('Visit: ')?' '+memory.text.slice(7):'');if(q.bond>p.bond)story+=' We grew closer.';break;}return null;
@@ -39,11 +41,11 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'invest':return 'I put '+dollars(n)+' into my investments.';
  case 'withdraw':return 'I withdrew '+dollars(n)+' from my investments.';
  case 'repay':return 'I paid '+dollars(before.debt-after.debt)+' toward my debt.';
- case 'rest':story='I took some time to rest and recharge.';break;
- case 'exercise':story='I made time for physical exercise.';break;
- case 'learn':story='I spent time studying independently.';break;
- case 'create':story='I spent time on a creative hobby.';break;
- case 'volunteer':story='I volunteered my time to help others.';break;
+ case 'rest':story=vary(["I took some time to rest and recharge.","I made time to rest.","I took a break from my usual activities."]);break;
+ case 'exercise':story=vary(["I made time for physical exercise.","I spent some time exercising.","I kept up with my physical activity."]);break;
+ case 'learn':story=vary(["I spent time studying independently.","I devoted some time to learning on my own.","I continued my independent studies."]);break;
+ case 'create':story=vary(["I spent time on a creative hobby.","I made time for creative work.","I returned to a creative pastime."]);break;
+ case 'volunteer':story=vary(["I volunteered my time to help others.","I made time for volunteering.","I offered my time as a volunteer."]);break;
  case 'skill':story='I practiced my '+arg+' skills.';break;
  case 'publish':return 'I published a creative project.'+money+(after.audience>before.audience?' My audience grew by '+(after.audience-before.audience).toLocaleString('en-US')+' people.':'');
  case 'club':{const club=clubs.find(x=>x.id===(after.club?.id||before.club?.id));return club?(arg==='leave'?'I left ':arg==='practice'?'I practiced with ':'I joined ')+club.name+'.':null;}
@@ -53,7 +55,23 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  return (story+' '+wellbeing(before,after)).trim();
 }
 export function npcNarrative(p,message){const who=personLabel(p),m=clean(message);if(!m)return null;return who.charAt(0).toUpperCase()+who.slice(1)+' '+m.charAt(0).toLowerCase()+m.slice(1)+'.';}
-export function decisionNarrative(title,prompt,choice){const scene=clean(prompt),answer=clean(choice);return (scene?scene+'. ':'')+'My decision: '+answer+'.';}
+export function decisionNarrative(title,prompt,choice,outcome=null){
+ const scene=clean(prompt),answer=clean(choice),key=outcome?.variant??0;
+ const lead=['My decision: ','I chose: ','My response was: '][key%3];
+ const notes=[];
+ if(outcome){
+  if(outcome.cashDelta>0)notes.push('I received '+dollars(outcome.cashDelta)+'.');
+  if(outcome.cashDelta<0)notes.push('I spent '+dollars(outcome.cashDelta)+'.');
+  if(outcome.debtDelta>0)notes.push('My debt increased by '+dollars(outcome.debtDelta)+'.');
+  if(outcome.debtDelta<0)notes.push('My debt decreased by '+dollars(outcome.debtDelta)+'.');
+  const b=(outcome.bonds||[]).slice().sort((x,y)=>Math.abs(y.change)-Math.abs(x.change))[0];
+  if(b?.change)notes.push(b.change>0?'My bond with '+b.name+' grew stronger.':'My relationship with '+b.name+' became more strained.');
+  const changes=outcome.changes||{};
+  const meaningful=[['health',changes.health>0?'My health improved.':'My health suffered.'],['stress',changes.stress>0?'The experience added to my stress.':'I felt less stressed afterward.'],['happiness',changes.happiness>0?'It lifted my spirits.':'I felt less happy afterward.'],['confidence',changes.confidence>0?'I gained confidence.':'My confidence took a hit.']].filter(([k])=>Math.abs(changes[k]||0)>=3).sort(([x],[y])=>Math.abs(changes[y])-Math.abs(changes[x]));
+  if(meaningful.length)notes.push(meaningful[0][1]);
+ }
+ return (scene?scene+'. ':'')+lead+answer+'.'+(notes.length?' '+notes.join(' '):'');
+}
 export function annualNarrative(balance,salary,job){return (job&&salary>0?'I earned '+dollars(salary)+' from my job as '+job+' this year. ':'')+(balance>=0?'After income and expenses, I ended the year with a surplus of '+dollars(balance)+'.':'My expenses exceeded my income by '+dollars(balance)+' this year.');}
 // These small authored scenes are new simulation events, recorded in the trip itself.
 // Select from the destination's existing theme without consuming the gameplay RNG stream.
