@@ -38,3 +38,7 @@ Authored cards 90–119 cover 15 long-term story arcs and follow-up events. Adde
 ## Original opening stories
 
 All 90 opening-card English prompts now have exact-source authored Simplified Chinese and Pinyin descriptions. Together with linked cards 90–119, this brings prompt and choice coverage to 120 original cards. This is a source-identity and completeness pass, not independent human linguistic certification. Dynamic narrative and life-journal translations remain pending.
+
+## 200-card bilingual milestone
+
+Cards 120–199 add 80 exact-source story descriptions and 200 authored choice phrases (40 two-choice cards and 40 three-choice cards). Total 200 bilingual cards and 440 translated choices. Original effects, IDs and all choices remain unchanged. Automated coverage tests verify structure and source identity, not independent language certification.
