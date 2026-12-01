@@ -54,3 +54,7 @@ All six five-stage saga templates (IDs 278–307) are authored: 30 prompts, 60 c
 ## 500-card milestone: activity variants
 
 48 authored task translations across childhood, school, education and career, composed with four shared scenario structures and 13 translated decision phrases. This covers 192 generated cards (IDs 308–499) and 576 decision occurrences, not 192 independently written narratives. Total 500 bilingual cards, 1,262 translated decision occurrences. Exact source matching tests cover each generated card. Static story translations now also render when the original paragraph is followed by separate English-only life context, explicitly marked partial. No engine changes. Linguistic and native-device review remain pending.
+
+## 1,000-card milestone
+
+All remaining 125 activity premises across business, finance, relationships, family, friendship, health, creative work, community, pets and later life now have authored Mandarin/Pinyin task phrases. Four shared structures and translated decision phrases expand those into 500 cards and 1,500 decision occurrences, completing the entire 692-card activity-variant group. Totals: 1,000 authored/composed bilingual base prompts and 2,762 decision occurrences. These are not 500 separately authored narratives. 263 specialized cards remain, as do dynamic context, journal, independent linguistic review and device verification. No engine or save changes.
