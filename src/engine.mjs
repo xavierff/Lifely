@@ -53,7 +53,7 @@ import {inheritSociety} from './content/persistent-society.mjs';
 import {npcFamilyYear,npcFamilyView,validateNpcFamilies} from './content/dynamic-npc-families.mjs';
 import {socialLifeYear,socialLifeCommands,socialLifeAct,socialLifeView,declineSocial,socialMarriage,socialSeparation,validateSocialLife} from './content/autonomous-social-life.mjs';
 import {identityTrack,identityYear,identityCommands,identityAct,identityView,setIdentityValue,validateIdentity} from './content/life-identity.mjs';
-import {lifestyleCommands,lifestyleAct,lifestyleView,equipOutfit,communityVisit,validateLifestyle} from './content/open-lifestyle.mjs';
+import {lifestyleCommands,lifestyleAct,lifestyleView,equipOutfit,communityVisit,validateLifestyle,usedCarYear} from './content/open-lifestyle.mjs';
 import {cityCommands,cityAct,cityView,validateCityLife} from './content/living-cities.mjs';
 import {justiceJourneyCommands,justiceJourneyAct,justiceJourneyYear,justiceJourneyVerdict,justiceJourneyRelease,justiceJourneyView,justiceJourneyInheritance,validateJusticeJourney} from './content/justice-journey.mjs';
 import {spotlightCommands,spotlightAct,spotlightYear,spotlightLeave,spotlightView,spotlightInheritance,validateSpotlight} from './content/spotlight-world.mjs';
@@ -393,7 +393,7 @@ function makeEngine(){
     const worldResult=worldYear(s,{rng,clamp,change,add,country,money,bond,inCustody:jailed});const characterResult=characterYear(s,{rng,clamp,change,add,country,money,bond,inCustody:jailed});relationshipYear(s,{rng,clamp,add});emotionalYear(s,{add});dramaYear(s,{add});autonomyYear(s,{rng,change,add});npcAmbitionYear(s,{add});competingFuturesYear(s,{add});crossroadsYear(s,{add});storyDirectorYear(s,{rng,change,bond,add});socialCirclesYear(s,{add,careerTitle:s.job?careers[s.job.id]?.title:null});organizationNetworkYear(s,{add});playableEventsYear(s,{add});publicAftermathYear(s,{add});civicMandatesYear(s,{add});socialInfluenceYear(s,{add});fateYear(s,{add});hobbyYear(s,{rng,change,add});spotlightYear(s,{rng,add});const celebrityIncome=celebrityYear(s,{add,inCustody:jailed},c);const worldIncome=worldResult.income;const characterIncome=characterResult.income;let savingsInterest=money(s.bankSavings*.025);s.bankSavings+=savingsInterest;let pension=s.retired?s.pension:0, income=salary+professionalIncome+worldIncome+characterIncome+pension+rent+business+empireIncome+celebrityIncome+royalties+dividends;let tax=money(Math.max(0,income)*c.tax);
     let children=s.people.filter(p=>p.role==="child"&&p.alive&&p.age<18).length;
     let expenses=s.age>=18?money((s.properties.some(p=>["house","apartment"].includes(p.id))?10500:15000)*c.cost*internationalCost(s)*neighborhoodCost(s)*(s.budget==="frugal"?.72:s.budget==="luxury"?1.45:1)+children*3800*c.cost+upkeep+(s.condition?200*s.condition.severity*c.cost:0)+(s.pets||[]).filter(p=>p.alive).length*500*c.cost):0;
-    const luxuryUpkeep=luxuryYear(s,{change,add},c);expenses+=luxuryUpkeep;
+    usedCarYear(s,{add});const luxuryUpkeep=luxuryYear(s,{change,add},c);expenses+=luxuryUpkeep;
     const transitionFlow=transitionYear(s,{rng,change,bond,add,country,careers});
     const householdFlow=householdYear(s,{change,bond,add,country},expenses);
     expenses=Math.max(0,money((expenses+householdFlow.expenseChange+transitionFlow.expenseChange)*replayMode(s).expense));
@@ -538,7 +538,7 @@ function makeEngine(){
     if(cmd==="move"){const previousCountry=s.country;spend(s,money(5000*countries[n].cost));s.country=n;internationalLegacyMove(s,previousCountry,{add});s.job=null;s.relocations=(s.relocations||0)+1;change(s,"stress",8);change(s,"knowledge",3);for(let p of s.people.filter(p=>p.alive&&p.role==="friend"))bond(s,p,-5,"Moved away");}
     if(cmd==="invest"){spend(s,n);s.investments+=n;s.financialSkill=clamp((s.financialSkill||0)+3);}if(cmd==="withdraw"){s.investments-=n;s.cash+=n;if(s.profession?.id==="investor"&&s.investments+portfolioWorth(s)<1000)endProfession(s,"Portfolio below minimum");}
     if(cmd==="repay"){let pay=Math.min(n,s.debt,s.cash);s.debt-=pay;s.cash-=pay;hist.debtRepaid+=pay;s.financialSkill=clamp((s.financialSkill||0)+2);}
-    if(cmd==="buy"){let p=assets.find(a=>a.id===arg),cost=money(p.cost*c.cost);spend(s,cost);s.properties.push({id:arg,value:cost,...(p.rent?{rental:rentalDefaults()}:{})});}
+    if(cmd==="buy"){let p=assets.find(a=>a.id===arg),cost=money(p.cost*c.cost);spend(s,cost);s.properties.push({id:arg,value:cost,...(p.rent?{rental:rentalDefaults()}:{}),...(arg==='car'?{vehicle:{condition:85,lastService:null,fault:null}}:{})});}
     if(cmd==="sell"){let p=s.properties.find(p=>p.id===arg);s.cash+=money(p.value*.95);s.properties=s.properties.filter(x=>x.id!==arg);}
     if(cmd==="date"){let p=person(s,"partner",Math.max(18,s.age+Math.floor(rng(s)*7)-3));s.people.push(p);change(s,"happiness",5);romanceObserve(s,p,"met",{add});}
     if(cmd==="marry"){let p=relation(s,"partner");p.married=true;bond(s,p,8,"Marriage");romanceObserve(s,p,"married",{add});}
