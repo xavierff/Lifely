@@ -1,3 +1,4 @@
+import {visibleJournal} from './story-journal.mjs';
 // Recorded facts are captured at the moment of an action, never reconstructed from later state.
 const dollars=n=>'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
 const clean=s=>String(s||'').trim().replace(/[.!?]+$/,'');
@@ -70,7 +71,8 @@ export function travelExperience(destination,age,ordinal,seed){
  return {id:key+'-'+index,text:scenes[key][index]};
 }
 export function travelNarrative(destination,countryName,cost,first,experience,details){return 'I travelled to '+destination.name+(countryName?', '+countryName:'')+' for '+destination.theme.toLowerCase()+'. '+(details?'I spent '+details.days+' days there'+(details.companion?' with '+details.companion.name:'')+'. ':'')+experience.text+' '+(details?details.outing+' '+details.incident.text+' ':'')+'The trip cost me '+dollars(cost)+'. '+(first?'It was my first visit to this destination.':'I was glad to explore a familiar destination again.');}
-export function journalText(entry){return typeof entry?.narrative==='string'&&entry.narrative.trim()?entry.narrative:entry?.text||'';}
+const oldActivityLanguage={'Rested and recharged.':'I rested and recharged.','Exercised.':'I exercised.','Studied independently.':'I studied independently.','Enjoyed a creative hobby.':'I spent time on a creative hobby.','Volunteered.':'I volunteered.','Worked a side job.':'I worked a side job.','Accepted a job.':'I accepted a job.','Resigned.':'I resigned from my job.','Retired.':'I retired.','Received medical support.':'I received medical support.','Purchased an asset.':'I made a purchase.','Sold an asset.':'I sold an asset.','Started a relationship.':'I started a relationship.','Got married.':'I got married.','Ended a relationship.':'I ended a relationship.','Welcomed a child.':'I welcomed a child.','Made a new friend.':'I made a new friend.','Spent time with someone.':'I spent time with someone.','Gave a gift.':'I gave a gift.'};
+export function journalText(entry){return typeof entry?.narrative==='string'&&entry.narrative.trim()?entry.narrative:oldActivityLanguage[entry?.text]||entry?.text||'';}
 
 const narrativeHash=value=>{let h=2166136261;for(const c of String(value))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
 const pickDetail=(list,key)=>list[narrativeHash(key)%list.length];
@@ -127,7 +129,7 @@ export function outingNarrative(result){
  return 'I took part in '+result.track+who+'. '+choices.join(' ')+' '+grade+(result.collectible?' I collected a keepsake: '+result.collectible+'.':'');
 }
 export function narrativeJournal(history,limit=40){
- const recent=history.slice(-Math.max(1,limit)),groups=new Map();for(const h of recent){if(!groups.has(h.age))groups.set(h.age,[]);groups.get(h.age).push(h);}return [...groups.keys()].sort((a,b)=>b-a).flatMap(age=>groups.get(age));
+ const recent=visibleJournal(history).slice(-Math.max(1,limit)),groups=new Map();for(const h of recent){if(!groups.has(h.age))groups.set(h.age,[]);groups.get(h.age).push(h);}return [...groups.keys()].sort((a,b)=>b-a).flatMap(age=>groups.get(age));
 }
 
 const employerPrefixes=['Alderbrook','Northmere','Silverfern','Westbridge','Meadowstone','Harborfield','Cedarwell','Oakridge'];

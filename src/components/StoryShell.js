@@ -4,7 +4,7 @@ import React,{useState} from 'react';
 import {View,Text,Pressable,StyleSheet} from 'react-native';
 import {CharacterPortrait} from './ImmersiveLifeBoard';
 import {EventSceneHeader} from './LifeEventVisual';
-import {recentJournal} from '../content/story-journal.mjs';
+import {recentJournal,visibleJournal} from '../content/story-journal.mjs';
 export const shellPalette=dark=>dark?{page:'#101B1E',paper:'#19282D',strip:'#22363C',text:'#F6F5EE',muted:'#B9CBCA',line:'#3D575B',green:'#D0F3A1',track:'#38514A',fill:'#B9EB78'}:{page:'#F9F8F3',paper:'#FFFFFF',strip:'#EDF2E7',text:'#25382E',muted:'#53645D',line:'#D3DED0',green:'#176346',track:'#DDE7DB',fill:'#449E66'};
 const forest='#174B3D',lime='#B9EB78';
 const cash=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -31,7 +31,7 @@ export function StoryTimeline({history,age,dark,onHistory,blocked,suggestions,on
  {!full?<Text style={[S.meta,{color:c.muted}]}>Latest memories first</Text>:null}
  {recent[0]?.age!==age?<View style={S.ageRow}><View style={[S.dot,{backgroundColor:c.green}]}/><Text style={[S.ageTag,{color:c.green}]}>AGE {age} · THIS YEAR</Text></View>:null}
  {recent.map((h,i)=><View key={i} style={[S.entry,{borderColor:c.line},full&&S.narrativeEntry]}>{i===0||recent[i-1].age!==h.age?<View style={S.ageRow}><View style={[S.dot,{backgroundColor:h.age===age?c.green:c.muted}]}/><Text style={[S.ageTag,{color:h.age===age?c.green:c.muted},full&&S.narrativeAge]}>AGE {h.age}{h.age===age?' · THIS YEAR':''}</Text></View>:null}<Text style={[S.story,{color:c.text},full&&S.narrativeText]}>{full?journalText(h):h.text}</Text></View>)}
- {full&&history.length>limit?<Pressable accessibilityRole="button" onPress={()=>setLimit(v=>v+40)} style={[S.history,{borderColor:c.line}]}><Text style={[S.link,{color:c.green}]}>Show older memories</Text></Pressable>:null}
+ {full&&visibleJournal(history).length>limit?<Pressable accessibilityRole="button" onPress={()=>setLimit(v=>v+40)} style={[S.history,{borderColor:c.line}]}><Text style={[S.link,{color:c.green}]}>Show older memories</Text></Pressable>:null}
  {!recent.length?<Text style={[S.story,{color:c.text}]}>Your story is just beginning.</Text>:null}
  {!blocked&&suggestions?.length>0?<Pressable testID="story-next-opportunity" accessibilityRole="button" accessibilityLabel={'Take opportunity: '+suggestions[0].label} onPress={()=>onAction(suggestions[0].id)} style={[S.opportunity,{backgroundColor:c.strip,borderColor:c.line}]}><View style={{flex:1}}><Text style={[S.eyebrow,{color:c.green}]}>YOUR NEXT MOVE</Text><Text style={[S.link,{color:c.text}]}>{suggestions[0].label}</Text><Text style={[S.meta,{color:c.muted}]}>{suggestions[0].detail}</Text></View><Text style={[S.name,{color:c.green}]}>›</Text></Pressable>:null}
  </View>;
