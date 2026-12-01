@@ -27,7 +27,7 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'petcare':return oldPet?'I looked after '+oldPet.name+', my '+oldPet.type+'. '+wellbeing(before,after):null;
  case 'clinic':if(before.condition){story='I visited '+doctorName(before)+' for '+before.condition.name.toLowerCase()+'.'+money;if(!after.condition)story+=' The condition cleared up after treatment.';else if(after.condition.severity<before.condition.severity)story+=' My symptoms improved, but I still needed further care. '+(after.condition.severity===1?'The symptoms were now mild.':'The symptoms were still moderate.');return story;}return null;
  case 'job':return job?'I accepted a job as '+job+employerPhrase(after.job)+'.'+(oldJob?' I left my previous role as '+oldJob+'.':' This was a new chapter in my working life.'):null;
- case 'work':return job?'I worked hard at my job as '+job+'.'+(delta(before,after,'performance')>0?' My performance improved.':'')+(delta(before,after,'stress')>0?' The extra effort was stressful.':''):null;
+ case 'work':return job?vary(['I worked hard at my job as '+job+employerPhrase(after.job)+'.','I devoted extra effort to my work as '+job+'.','I focused on my responsibilities as '+job+'.'])+(delta(before,after,'performance')>0?' My performance improved.':'')+(delta(before,after,'stress')>0?' The extra effort was stressful.':''):null;
  case 'careertrain':return job?'I trained to improve my '+(careers[after.job.id]?.skill||'professional')+' skills for my work as '+job+'.':null;
  case 'quit':return oldJob?'I resigned from my job as '+oldJob+'.':null;
  case 'retire':return 'I retired after '+after.yearsWorked+' years of work. My annual pension is '+dollars(after.pension)+'.';
@@ -144,7 +144,7 @@ export function outingNarrative(result){
  const who=result.personName&&result.personName!=='On your own'?' with '+result.personName:' on my own';
  const choices=result.choices.map(c=>'I chose to '+clean(c.approach).replace(/^./,x=>x.toLowerCase())+'.');
  const grade=result.outcome==='mixed'?'Not everything went to plan.':result.outcome==='closer-bond'?'We came away feeling closer.':result.outcome==='rare-memory'?'It became a special memory.':'I came away with a memorable experience.';
- return 'I took part in '+result.track+who+'. '+choices.join(' ')+' '+grade+(result.collectible?' I collected a keepsake: '+result.collectible+'.':'');
+ return (result.activityId==='first-date'?'I went on a date'+who+'.':'I took part in '+result.track+who+'.')+' '+choices.join(' ')+' '+grade+(result.collectible?' I collected a keepsake: '+result.collectible+'.':'');
 }
 export function narrativeJournal(history,limit=40){
  const recent=visibleJournal(history).slice(-Math.max(1,limit)),groups=new Map();for(const h of recent){if(!groups.has(h.age))groups.set(h.age,[]);groups.get(h.age).push(h);}return [...groups.keys()].sort((a,b)=>b-a).flatMap(age=>groups.get(age));
@@ -257,4 +257,20 @@ export function familyTransitionNarrative(kind,message,detail={}){
  if(first)return 'I '+message.charAt(0).toLowerCase()+message.slice(1);
  if(kind==='youth'&&detail.mode==='self-chosen')return 'I learned about an independent decision: '+message;
  return message;
+}
+
+export function campaignOutcomeNarrative(title,record,result){
+ const decisions=(record.choices||[]).map(c=>'My choice: '+clean(c.label)+'.').join(' ');
+ const verdict=result.succeeded?'The project ended successfully: '+result.grade+'.':'The project ended with '+result.grade+'.';
+ const financial='I spent '+dollars(record.spend)+' on the project and received '+dollars(result.net)+' after commission.';
+ const score=result.score?' The final score was '+result.score.player+'–'+result.score.rival+'.':'';
+ return 'I completed '+title.toLowerCase()+'.'+(record.contact?.name?' I worked with '+record.contact.name+' during the project.':'')+' '+decisions+' '+verdict+score+' '+financial;
+}
+export function professionalStandingNarrative(job,before,after){
+ const improvements=[];
+ if(after.integrity>before.integrity)improvements.push('professional integrity');
+ if(after.influence>before.influence)improvements.push('influence');
+ if(after.community>before.community)improvements.push('community standing');
+ const label=job?' in my work as '+job:' through my work';
+ return 'My efforts'+label+' strengthened my '+improvements.join(' and ')+'.';
 }

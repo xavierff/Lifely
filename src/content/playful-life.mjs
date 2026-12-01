@@ -60,7 +60,7 @@ export function beginOuting(s,e,id,ctx,guestId){
   momentum:35,trust:cap(p?.trust??45),composure:65,evidence:0,tension:10,choices:[],last:null,score:0,connection:25};
  if(d.social){const guests=[p,...(d.group?pool.filter(x=>x.id!==p.id).sort((a,b)=>b.trust-a.trust||a.id-b.id).slice(0,2):[])];a.guests=guests.map(x=>{const person=livingGuest(s,x.id);return {id:x.id,name:x.name,preference:guestPreference(person),fit:0};});a.personName=a.guests.map(x=>x.name).join(', ');a.personRole=d.group?'Social group':'Companion';}
  e.active=a;e.used['outing-'+id]=s.age;e.used.outing=s.age;
- ctx.add(s,'Started '+d.title+'.','activity');return a;
+ ctx.add(s,'Started '+d.title+'.','activity',d.id==='first-date'?'I went on a date with '+a.personName+'. I hoped it would be a memorable experience.':'I began '+d.title.toLowerCase()+(a.personName==='On your own'?' on my own':' with '+a.personName)+'.');return a;
 }
 export function outingView(a,s){
  const d=spec(a.activityId),step=d?.rounds[a.stage];if(!step)return null;

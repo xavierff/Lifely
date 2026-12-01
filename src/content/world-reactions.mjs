@@ -103,11 +103,11 @@ const blocked=s=>!s.alive||s.age<15||s.pending!==null||!!s.mini||!!s.world?.netw
  !!s.careerCampaigns?.active||!!s.everydayScenes?.active||!!s.world?.storyDirector?.active||
  !!s.hobbyCircuit?.active||s.workplace?.active?.status==='ready'||s.familyStories?.active?.status==='ready'||
  (s.justice?.years||0)>0;
-function record(s,ctx,text,kind='world',details={}){
+function record(s,ctx,text,kind='world',details={},narrative){
  const w=ensure(s);const entry={age:s.age,text,kind,...details};
  w.news.push(entry);w.news=w.news.slice(-30);
  w.journal.push(entry);w.journal=w.journal.slice(-48);
- ctx.add?.(s,text,'world');
+ ctx.add?.(s,text,'world',narrative);
 }
 export function worldPulseCommands(s,careers){
  if(blocked(s))return [];
@@ -305,12 +305,12 @@ export function worldPulseObserve(s,id,ctx){
  }[id]||(id.startsWith('support:')?{community:2,integrity:1,description:'Supporting another person strengthened your social ties.'}:
     id.startsWith('reconcile:')?{integrity:2,community:1,description:'Reconciling a rivalry strengthened your local reputation.'}:null);
  if(!effect)return;
- const w=ensure(s),region=regionOf(s,w);
+ const w=ensure(s),region=regionOf(s,w),before={...w.reputation};
  for(const metric of ['community','integrity','influence'])if(effect[metric])
   w.reputation[metric]=clamp(w.reputation[metric]+effect[metric]);
  if(effect.sector)region.sectors[effect.sector]=clamp(region.sectors[effect.sector]+effect.delta);
  // Keep ordinary-life callbacks visible without flooding the journal or creating fake income.
- record(s,ctx,effect.description,'reputation',{source:id});
+ const increased=['community','integrity','influence'].filter(k=>w.reputation[k]>before[k]);const descriptions={community:'community standing',integrity:'integrity',influence:'influence'};const narrative=increased.length?'My '+({work:'work',careertrain:'professional training',volunteer:'volunteering',create:'creative work','business:improve':'business improvements'}[id]||'efforts')+' improved my '+increased.map(k=>descriptions[k]).join(' and ')+'.':'I continued my efforts; my recorded reputation remained stable.';record(s,ctx,effect.description,'reputation',{source:id},narrative);
 }
 export function worldPulseYear(s,ctx){
  if(!s.alive||s.age<15)return;

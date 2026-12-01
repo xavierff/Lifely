@@ -91,7 +91,7 @@ export function romanceAct(s,id,ctx){
  if(action==='parent'){
   const m=ensure(s),h=m.parenting[key]??={lastAge:null,counts:{encourage:0,structure:0,independence:0}};
   parentingPractice(s,p,choice,ctx);h.lastAge=s.age;h.counts[choice]++;
-  record(s,p,'parenting','You chose '+choice+' as a way to support their development.',ctx);return;
+  record(s,p,'parenting','You chose '+choice+' as a way to support their development.',ctx,'I chose to support '+p.name+' through '+({encourage:'encouragement',structure:'a more structured approach',independence:'greater independence'}[choice]||choice)+'.');return;
  }
  const q=profile(s,p);q.lastAction=s.age;q.lastKind=action;
  if(action==='connect'){
