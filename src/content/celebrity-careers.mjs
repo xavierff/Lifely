@@ -32,7 +32,7 @@ const sponsors=[
 const brand=id=>sponsors.find(x=>x.id===id);
 const publicitySpecs={pressure:{title:'Public pressure',prompt:'A demanding period has raised questions about your public image.'},sponsor:{title:'A missed sponsor commitment',prompt:'Your missed contractual obligation has become a public issue. The payment remains forfeited.'},rival:{title:'A public disagreement with a creative rival',prompt:'A competing performer has publicly criticized your work. You can address the disagreement without inventing accusations.'}};
 const ready=s=>s.alive&&s.age>=18&&s.pending===null&&!s.mini&&!s.world?.network?.conversation&&!s.everydayScenes?.active&&!s.careerCampaigns?.active&&!s.hobbyCircuit?.active&&!s.world?.storyDirector?.active&&s.fate?.active?.status!=='playing'&&s.familyStories?.active?.status!=='ready'&&s.workplace?.active?.status!=='ready'&&s.worldPulse?.active?.status!=='ready'&&!(s.justice?.years>0)&&!s.justice?.case;
-function log(s,kind,message,ctx){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-35);ctx.add(s,message,'career');}
+function log(s,kind,message,ctx,narrative){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-35);ctx.add(s,message,'career',narrative);}
 function netPay(s,gross,ctx,immediate){
  const m=ensure(s),a=agent(s),fee=a?money(gross*a.commission/100):0,net=gross-fee;
  m.earned+=net;m.fees+=fee;
@@ -68,7 +68,7 @@ export function celebrityAct(s,id,ctx,c){
  if(!celebrityCommands({...s,actions:s.actions+1},c).some(x=>x.id===id&&x.enabled))throw Error('Celebrity action unavailable.');
  const m=ensure(s),e=ent(s),[,section,verb,key]=id.split(':');
  if(section==='project'){
-  if(verb==='start'){const d=spec(key);ctx.spend(s,money(d.budget*c.cost));m.project={kind:key,path:e.path,startedAge:s.age,dueAge:Math.min(110,s.age+3),stage:0,craft:35,collaboration:35,risk:0,choices:[]};m.lastProject=s.age;log(s,'project','Started '+d.name+'.',ctx);}
+  if(verb==='start'){const d=spec(key);ctx.spend(s,money(d.budget*c.cost));m.project={kind:key,path:e.path,startedAge:s.age,dueAge:Math.min(110,s.age+3),stage:0,craft:35,collaboration:35,risk:0,choices:[]};m.lastProject=s.age;log(s,'project','Started '+d.name+'.',ctx,'I began work on '+d.name.toLowerCase()+'. I invested '+fmt(money(d.budget*c.cost))+' in the project.');}
   else if(verb==='abandon'){m.project=null;log(s,'abandoned','Abandoned the unfinished creative project.',ctx);}
   else{
    const p=m.project,d=spec(p.kind),i=Number(key),skill=s.stats[d.stat],gain=money([19,12,25][i]+(skill-50)*.15+(ctx.rng(s)-.5)*(i===2?25:8));
@@ -79,25 +79,25 @@ export function celebrityAct(s,id,ctx,c){
     const net=netPay(s,gross,ctx,true);m.projects++;if(hit)m.hits++;
     if(success){e.releases++;e.catalog+=d.id==='acting'?0:d.id==='film'?2:1;if(d.id==='acting')e.contracts++;e.fame=cap(e.fame+(hit?16:8));s.audience=(s.audience||0)+(hit?1800:700);m.trust=cap(m.trust+5);}
     else{e.fame=cap(e.fame-6);m.trust=cap(m.trust-3);}
-    if(hit&&score>=85){e.awards++;log(s,'award',d.name+' earned an industry award.',ctx);}
-    m.project=null;log(s,hit?'hit':success?'release':'flop',d.name+' — '+(hit?'breakthrough':success?'successful release':'mixed reception')+'; net earnings '+fmt(net)+'.',ctx);
+    if(hit&&score>=85){e.awards++;log(s,'award',d.name+' earned an industry award.',ctx,'My '+d.name.toLowerCase()+' earned an industry award.');}
+    m.project=null;log(s,hit?'hit':success?'release':'flop',d.name+' — '+(hit?'breakthrough':success?'successful release':'mixed reception')+'; net earnings '+fmt(net)+'.',ctx,'I completed my '+d.name.toLowerCase()+'. '+p.choices.map((choice,j)=>'During '+d.rounds[j][0].toLowerCase()+', my approach was to '+d.rounds[j][2][choice].replace(/^./,c=>c.toLowerCase())+'.').join(' ')+' '+(hit?'The project became a breakthrough.':success?'The release was successful.':'The project received a mixed reception.')+' I earned '+fmt(net)+' after agent commission.');
    }
   }
  }
  if(section==='offer'){
-  if(verb==='request'){const b=brand(key),a=agent(s);m.offer={brand:key,path:e.path,fee:money(b.base*c.salary*(1+(a?.network||0)*.002)),minFame:b.fame,minTrust:b.trust,dueAge:Math.min(110,s.age+2),countered:false};m.lastOffer=s.age;log(s,'offer',b.name+' offered a sponsorship.',ctx);}
+  if(verb==='request'){const b=brand(key),a=agent(s);m.offer={brand:key,path:e.path,fee:money(b.base*c.salary*(1+(a?.network||0)*.002)),minFame:b.fame,minTrust:b.trust,dueAge:Math.min(110,s.age+2),countered:false};m.lastOffer=s.age;log(s,'offer',b.name+' offered a sponsorship.',ctx,'I received a sponsorship offer from '+b.name+(a?' through my agent '+a.name:'')+'. The proposed annual compensation was '+fmt(m.offer.fee)+', subject to meeting the agreement requirements.');}
   else if(verb==='decline'){m.offer=null;log(s,'declined','Declined the sponsorship offer.',ctx);}
-  else if(verb==='counter'){const o=m.offer;o.countered=true;if(e.fame>=o.minFame+10&&m.trust>=o.minTrust+5){o.fee=money(o.fee*1.25);o.minFame=cap(o.minFame+10);log(s,'counter','The sponsor accepted higher compensation with a stricter fame requirement.',ctx);}else log(s,'counter','The sponsor declined the counteroffer; the original offer remains.',ctx);}
-  else{const o=m.offer;m.sponsor={brand:o.brand,path:o.path,fee:o.fee,minFame:o.minFame,minTrust:o.minTrust,startAge:s.age,endAge:s.age+2,deliveredAge:null,paid:0,missed:0};m.offer=null;m.contracts++;e.deals++;log(s,'contract','Signed a two-year sponsorship with '+brand(o.brand).name+'.',ctx);}
+  else if(verb==='counter'){const o=m.offer;o.countered=true;if(e.fame>=o.minFame+10&&m.trust>=o.minTrust+5){o.fee=money(o.fee*1.25);o.minFame=cap(o.minFame+10);log(s,'counter','The sponsor accepted higher compensation with a stricter fame requirement.',ctx,'I negotiated a better sponsorship offer from '+brand(o.brand).name+'. They agreed to '+fmt(o.fee)+' in annual compensation, but raised their required fame level.');}else log(s,'counter','The sponsor declined the counteroffer; the original offer remains.',ctx);}
+  else{const o=m.offer;m.sponsor={brand:o.brand,path:o.path,fee:o.fee,minFame:o.minFame,minTrust:o.minTrust,startAge:s.age,endAge:s.age+2,deliveredAge:null,paid:0,missed:0};m.offer=null;m.contracts++;e.deals++;log(s,'contract','Signed a two-year sponsorship with '+brand(o.brand).name+'.',ctx,'I signed a two-year sponsorship agreement with '+brand(o.brand).name+'. I would earn '+fmt(o.fee)+' per year if I met the appearance and eligibility requirements.');}
  }
  if(section==='sponsor'){
-  if(verb==='deliver'){m.sponsor.deliveredAge=s.age;ctx.change(s,'stress',3);m.trust=cap(m.trust+3);log(s,'appearance','Completed the sponsor appearance for this year.',ctx);}
+  if(verb==='deliver'){m.sponsor.deliveredAge=s.age;ctx.change(s,'stress',3);m.trust=cap(m.trust+3);log(s,'appearance','Completed the sponsor appearance for this year.',ctx,'I completed my annual sponsor appearance for '+brand(m.sponsor.brand).name+'.');}
   else{m.sponsor=null;m.failed++;log(s,'terminated','Ended sponsorship early; future compensation was forfeited.',ctx);}
  }
  if(section==='publicity'){
   m.lastPublicity=s.age;
   if(verb==='interview'){m.trust=cap(m.trust+6);e.fame=cap(e.fame+3);ctx.change(s,'reputation',3);log(s,'interview','Gave a media interview about your work.',ctx);}
-  else{const crisis=m.publicity;m.publicity=null;const p=crisis.kind==='rival'?(s.spotlight?.peers||[]).find(x=>x.id===crisis.peerId):null;if(p&&verb==='account'){p.respect=cap(p.respect+8);p.rivalry=cap(p.rivalry-15);}m.trust=cap(m.trust+({account:15,work:9,silence:5}[verb]));e.fame=cap(e.fame+({account:2,work:5,silence:-3}[verb]));ctx.change(s,'stress',verb==='silence'?-8:-2);log(s,'response','Responded to '+publicitySpecs[crisis.kind].title.toLowerCase()+' through '+verb+'.',ctx);}
+  else{const crisis=m.publicity;m.publicity=null;const p=crisis.kind==='rival'?(s.spotlight?.peers||[]).find(x=>x.id===crisis.peerId):null;if(p&&verb==='account'){p.respect=cap(p.respect+8);p.rivalry=cap(p.rivalry-15);}m.trust=cap(m.trust+({account:15,work:9,silence:5}[verb]));e.fame=cap(e.fame+({account:2,work:5,silence:-3}[verb]));ctx.change(s,'stress',verb==='silence'?-8:-2);log(s,'response','Responded to '+publicitySpecs[crisis.kind].title.toLowerCase()+' through '+verb+'.',ctx,'I responded to '+(p?'the disagreement with '+p.name:publicitySpecs[crisis.kind].title.toLowerCase())+'. '+({account:'I addressed the issue publicly and took responsibility for my part.',work:'I chose to focus on improving my work.',silence:'I stepped away from the public discussion.'})[verb]);}
  }
  m.peakFame=Math.max(m.peakFame,e.fame);
 }
@@ -117,8 +117,8 @@ export function celebrityYear(s,ctx,c){
   if(!e?.path||e.path!==o.path){m.sponsor=null;m.failed++;log(s,'terminated','Sponsorship ended because the career changed.',ctx);}
   else{
    const ok=!ctx.inCustody&&o.deliveredAge===s.age-1&&e.fame>=o.minFame&&m.trust>=o.minTrust;
-   if(ok){income=netPay(s,o.fee,ctx,false);o.paid++;log(s,'payment','Sponsor obligation fulfilled; net compensation '+fmt(income)+'.',ctx);}
-   else{o.missed++;missedSponsor=true;m.trust=cap(m.trust-6);log(s,'missed','Sponsor obligation was missed; no compensation earned.',ctx);}
+   if(ok){income=netPay(s,o.fee,ctx,false);o.paid++;log(s,'payment','Sponsor obligation fulfilled; net compensation '+fmt(income)+'.',ctx,'I fulfilled my sponsorship obligations to '+brand(o.brand).name+' and earned '+fmt(income)+' after agent commission.');}
+   else{o.missed++;missedSponsor=true;m.trust=cap(m.trust-6);log(s,'missed','Sponsor obligation was missed; no compensation earned.',ctx,'I did not meet the requirements of my sponsorship agreement with '+brand(o.brand).name+'. I forfeited this year’s compensation.');}
    if(s.age>=o.endAge){if(o.missed===0){m.fulfilled++;log(s,'fulfilled','Completed every year of the sponsorship agreement.',ctx);}else m.failed++;m.sponsor=null;}
   }
  }
@@ -128,7 +128,7 @@ export function celebrityYear(s,ctx,c){
  const rival=(s.spotlight?.peers||[]).filter(p=>p.path===e.path&&p.rivalry>=65&&p.respect<=50).sort((a,b)=>b.rivalry-a.rivalry||a.id.localeCompare(b.id))[0];
  if(!m.publicity&&!ctx.inCustody&&e.fame>=50&&s.age<=108&&!m.history.some(x=>x.kind==='controversy'&&s.age-x.age<4)){
   const kind=missedSponsor?'sponsor':rival&&m.trust<=70?'rival':s.stats.stress>=70&&m.trust<=65?'pressure':null;
-  if(kind){m.publicity={kind,startedAge:s.age,dueAge:s.age+2,...(kind==='rival'?{peerId:rival.id}: {})};m.trust=cap(m.trust-(kind==='sponsor'?10:8));e.fame=cap(e.fame-5);log(s,'controversy',publicitySpecs[kind].title+'.',ctx);}
+  if(kind){m.publicity={kind,startedAge:s.age,dueAge:s.age+2,...(kind==='rival'?{peerId:rival.id}: {})};m.trust=cap(m.trust-(kind==='sponsor'?10:8));e.fame=cap(e.fame-5);log(s,'controversy',publicitySpecs[kind].title+'.',ctx,kind==='rival'?'My creative rival '+rival.name+' publicly criticized my work. I had to consider how to respond.':kind==='sponsor'?'My missed sponsorship commitment became a public issue. I had already forfeited the payment.':'A demanding period in my career brought scrutiny of my public image.');}
  }
  if(m.peakFame>=65&&e.fame<=m.peakFame-25)m.inDecline=true;
  if(m.inDecline&&e.fame>=m.peakFame-10&&m.trust>=70){m.inDecline=false;m.comebacks++;log(s,'comeback','Rebuilt public confidence after a career decline.',ctx);}

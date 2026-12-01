@@ -17,7 +17,7 @@ const state=s=>s.spotlight||empty(),ent=s=>s.world?.entertainment;
 const initialPeers=()=>roster.map(([id,name,path],i)=>({id,name,path,fame:40+i*5,craft:52+i*5,respect:50,rivalry:20,projects:0,lastAction:null}));
 function ensure(s){const m=s.spotlight??=empty();if(!m.peers.length)m.peers=initialPeers();return m;}
 const ready=s=>s.alive&&s.age>=18&&s.pending===null&&!s.mini&&!s.world?.network?.conversation&&!s.everydayScenes?.active&&!s.careerCampaigns?.active&&!s.hobbyCircuit?.active&&!s.world?.storyDirector?.active&&s.fate?.active?.status!=='playing'&&s.familyStories?.active?.status!=='ready'&&s.workplace?.active?.status!=='ready'&&s.worldPulse?.active?.status!=='ready'&&!(s.justice?.years>0)&&!s.justice?.case;
-function log(s,kind,message,ctx){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-30);ctx.add(s,message,'career');}
+function log(s,kind,message,ctx,narrative){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-30);ctx.add(s,message,'career',narrative);}
 export function spotlightCommands(s,c){
  const e=ent(s);if(!ready(s)||!e?.path)return [];
  const m=state(s),out=[],put=(id,label,detail,ok=true)=>out.push({id:'spotlight:'+id,label,detail,enabled:!!(s.actions>0&&ok)});
@@ -47,22 +47,22 @@ export function spotlightAct(s,id,ctx,c){
  const m=ensure(s),e=ent(s),[,section,verb,key]=id.split(':');
  if(section==='peer'){
   const p=m.peers.find(x=>x.id===key);p.lastAction=s.age;
-  if(verb==='collaborate'){ctx.spend(s,800);p.respect=cap(p.respect+14);p.rivalry=cap(p.rivalry-8);p.craft=cap(p.craft+3);ctx.change(s,'creativity',3);e.fame=cap(e.fame+3);log(s,'collaboration','Worked with '+p.name+' on a creative exchange.',ctx);}
-  else{ctx.spend(s,500);const won=s.stats.creativity*.55+e.fame*.45+ctx.rng(s)*20>=p.craft*.55+p.fame*.45+ctx.rng(s)*20;p.rivalry=cap(p.rivalry+10);p.respect=cap(p.respect+(won?4:1));e.fame=cap(e.fame+(won?6:-3));p.fame=cap(p.fame+(won?1:6));log(s,'competition',(won?'Your release gained more attention than ':'Your peer gained more attention: ')+p.name+'.',ctx);}
+  if(verb==='collaborate'){ctx.spend(s,800);p.respect=cap(p.respect+14);p.rivalry=cap(p.rivalry-8);p.craft=cap(p.craft+3);ctx.change(s,'creativity',3);e.fame=cap(e.fame+3);log(s,'collaboration','Worked with '+p.name+' on a creative exchange.',ctx,'I spent $800 on a creative exchange with '+p.name+'. Our mutual respect grew as we worked together.');}
+  else{ctx.spend(s,500);const won=s.stats.creativity*.55+e.fame*.45+ctx.rng(s)*20>=p.craft*.55+p.fame*.45+ctx.rng(s)*20;p.rivalry=cap(p.rivalry+10);p.respect=cap(p.respect+(won?4:1));e.fame=cap(e.fame+(won?6:-3));p.fame=cap(p.fame+(won?1:6));log(s,'competition',(won?'Your release gained more attention than ':'Your peer gained more attention: ')+p.name+'.',ctx,'I spent $500 competing with '+p.name+' for attention for our work. '+(won?'My release drew more attention this time.':p.name+' drew more attention than I did.')+' The rivalry intensified.');}
  }
  if(section==='tour'){
-  if(verb==='start'){const d=spec(key);ctx.spend(s,money(d.cost*c.cost));m.tour={route:key,stage:0,startedAge:s.age,dueAge:s.age+2,fatigue:15,receipts:0,stops:[]};m.lastTour=s.age;log(s,'tour','Started '+d.name+'.',ctx);}
+  if(verb==='start'){const d=spec(key);ctx.spend(s,money(d.cost*c.cost));m.tour={route:key,stage:0,startedAge:s.age,dueAge:s.age+2,fatigue:15,receipts:0,stops:[]};m.lastTour=s.age;log(s,'tour','Started '+d.name+'.',ctx,'I began my '+d.name.toLowerCase()+', with planned appearances at '+d.stops.join(', ')+'. The initial tour budget cost '+fmt(money(d.cost*c.cost))+'.');}
   else if(verb==='cancel'){m.tour=null;log(s,'cancelled','Cancelled the remaining tour dates.',ctx);}
   else{
    const t=m.tour,d=spec(t.route),index=t.stage,quality=cap(s.stats.creativity*.40+e.fame*.40+(s.skills.art||0)*.20+({polish:13,connect:6,bold:18}[key])-t.fatigue*.18+(ctx.rng(s)-.5)*(key==='bold'?30:12));
    const attendance=money(d.capacity[index]*(.25+quality*.0075)),gross=money(attendance*(d.id==='international'?18:12)*c.salary),net=payout(s,gross);
    t.receipts+=net;t.fatigue=cap(t.fatigue+({polish:15,connect:5,bold:23}[key]));t.stops.push({venue:d.stops[index],attendance,quality,net});t.stage++;
    if(quality>=65){m.successfulStops++;e.fame=cap(e.fame+4);s.audience=(s.audience||0)+money(attendance*.20);}else e.fame=cap(e.fame-2);
-   ctx.change(s,'stress',key==='bold'?7:key==='connect'?2:4);log(s,'performance',d.stops[index]+' — '+attendance+' attendees; net '+fmt(net)+'.',ctx);
-   if(t.stage===3){m.tours++;m.tour=null;log(s,'completed','Completed '+d.name+' with net ticket receipts of '+fmt(t.receipts)+'.',ctx);}
+   ctx.change(s,'stress',key==='bold'?7:key==='connect'?2:4);log(s,'performance',d.stops[index]+' — '+attendance+' attendees; net '+fmt(net)+'.',ctx,'I performed at '+d.stops[index]+' in front of '+attendance.toLocaleString('en-US')+' people. '+({polish:'I concentrated on a polished performance.',connect:'I made an effort to connect with the audience.',bold:'I attempted a bold performance.'})[key]+' '+(quality>=65?'The performance went well.':'The performance fell short of my hopes.')+' I earned '+fmt(net)+' after agent commission.');
+   if(t.stage===3){m.tours++;m.tour=null;log(s,'completed','Completed '+d.name+' with net ticket receipts of '+fmt(t.receipts)+'.',ctx,'I finished my '+d.name.toLowerCase()+'. Across the three stops, '+t.stops.reduce((n,x)=>n+x.attendance,0).toLocaleString('en-US')+' people attended. My ticket receipts after agent commission totaled '+fmt(t.receipts)+'.');}
   }
  }
- if(section==='award'){m.awardSeen=e.awards;ctx.change(s,'reputation',4);ctx.change(s,'happiness',5);log(s,'ceremony','Celebrated existing industry recognition at an award ceremony.',ctx);}
+ if(section==='award'){m.awardSeen=e.awards;ctx.change(s,'reputation',4);ctx.change(s,'happiness',5);log(s,'ceremony','Celebrated existing industry recognition at an award ceremony.',ctx,'I attended an industry award ceremony to celebrate recognition I had already earned for my work.');}
 }
 export function spotlightLeave(s,ctx){if(s.spotlight?.tour){s.spotlight.tour=null;log(s,'cancelled','The tour ended when you left the career.',ctx);}}
 export function spotlightYear(s,ctx){
