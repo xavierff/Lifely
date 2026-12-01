@@ -236,3 +236,18 @@ export function rippleOutcomeNarrative(title,outcome,choices,why){
  const status=outcome==='fulfilled'?'I fulfilled my earlier commitment.':outcome==='complicated'?'The outcome was complicated.':'My earlier commitment went unfulfilled.';
  return title+': '+status+(why==='deadline'?' I had allowed the final opportunity to pass.':choices.length?' My final decision was: '+clean(choices.at(-1).label)+'.':'');
 }
+
+export function npcAmbitionNarrative(a,phase,detail=''){
+ const goal=a.goal.toLowerCase(),years=Math.max(0,(a.endedAge??a.lastAge??a.startedAge)-a.startedAge);
+ if(phase==='start')return a.name+' began pursuing a new goal: '+goal+'. They planned to work toward it over the coming years.';
+ if(phase==='progress')return a.name+' was still working toward '+goal+' after '+years+' years. Their priorities may have changed since they started.';
+ if(phase==='finish')return a.finalLine+(years>0?' The effort had unfolded over '+years+' years.':'');
+ if(phase==='discussion'){const decision=a.decisions.at(-1);return 'I discussed '+goal+' with '+a.name+'. My approach was to '+decision.label.charAt(0).toLowerCase()+decision.label.slice(1)+'. '+(decision.trustChange>0?'Their trust in me increased.':decision.trustChange<0?'Our conversation strained their trust in me.':'Their trust in me remained unchanged.');}
+ return detail;
+}
+export function groupEventNarrative(event,a,b,success){
+ return 'I heard that '+a.name+' and '+b.name+' had held their '+event.label.toLowerCase()+'. '+(success?'The gathering went well and cooperation between the groups improved.':'The gathering was contested and tensions between the groups increased.');
+}
+export function crossroadsDecisionNarrative(inv,choice,actual){
+ return 'I responded to the situation involving '+inv.aName+' and '+inv.bName+'. My choice: '+choice.title+'. '+(actual.trust>0?'Trust between them improved.':actual.trust<0?'Trust between them declined.':'Their trust in each other stayed the same.');
+}

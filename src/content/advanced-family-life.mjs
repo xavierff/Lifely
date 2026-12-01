@@ -26,7 +26,7 @@ const issues=[
 ];
 const issue=id=>issues.find(i=>i.id===id);
 const traditions=[['meal','Annual family meal'],['service','Community service'],['stories','Family storytelling']];
-function finishCourtship(s,q,d,status,ctx){d.status=status;d.ended=at(s);note(s,q,d.names.join(' and ')+(status==='married'?' chose to marry.':' ended their courtship.'),ctx);}
+function finishCourtship(s,q,d,status,ctx){d.status=status;d.ended=at(s);note(s,q,d.names.join(' and ')+(status==='married'?' chose to marry.':' ended their courtship.'),ctx,'I learned that '+d.names.join(' and ')+(status==='married'?' had chosen to marry':' had ended their courtship')+' after '+(d.ended-d.started)+' years of dating.');}
 export function familyLifeYear(s,ctx){
  if(!s.alive||s.age<18&&!state(s))return;
  const q=s.familyLife??=blank(),year=at(s);if(q.lastYear===year)return;q.lastYear=year;
@@ -36,7 +36,7 @@ export function familyLifeYear(s,ctx){
   const [a,b]=d.ids.map(id=>living(s,id));
   if(!free(s,a)||!free(s,b)||familyRelated(s,a.id,b.id)){finishCourtship(s,q,d,'ended',ctx);continue;}
   d.affinity=cap(d.affinity+(roll(d.id,'affinity')<.65?5:-7));if(d.affinity<30||roll(d.id,'end')<.04){finishCourtship(s,q,d,'ended',ctx);continue;}
-  if(d.status==='dating'&&year>d.started&&d.affinity>=60&&roll(d.id,'engagement')<.7){d.status='engaged';d.engaged=year;note(s,q,d.names.join(' and ')+' announced their engagement.',ctx);continue;}
+  if(d.status==='dating'&&year>d.started&&d.affinity>=60&&roll(d.id,'engagement')<.7){d.status='engaged';d.engaged=year;note(s,q,d.names.join(' and ')+' announced their engagement.',ctx,d.names.join(' and ')+' announced their engagement after '+(year-d.started)+' years of dating.');continue;}
   if(d.status==='engaged'&&year>d.engaged&&world&&world.unions.length<64&&roll(d.id,'wedding')<.8){
    const u={id:++world.serial,adults:d.ids.slice(),names:d.names.slice(),children:[],status:'married',startedAge:year,endedAge:null,lastChildAge:year,bond:d.affinity,lastChildCost:0};world.unions.push(u);world.news.push({age:year,kind:'wedding',unionId:u.id,text:d.names.join(' & ')+' got married after their engagement.',guests:[]});world.news=world.news.slice(-40);finishCourtship(s,q,d,'married',ctx);syncPlayerKinship(s);
   }
