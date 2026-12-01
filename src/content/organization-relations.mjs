@@ -133,7 +133,7 @@ function activeEventTick(s,l,a,b,ctx){
  l.competition=cap(l.competition+(success?-2:3));
  history(l,s,'public-event',ev.label,outcome);
  l.publicEventsHeld=Math.min(99,l.publicEventsHeld+1);
- announce(s,ctx,ev.label+' hosted by '+a.name+' and '+b.name+' was '+outcome+'.',groupEventNarrative(ev,a,b,success));
+ announce(s,ctx,ev.label+' hosted by '+a.name+' and '+b.name+' was '+outcome+'.',groupEventNarrative(ev,a,b,success)+' This was their '+l.publicEventsHeld+' recorded joint event.');
  l.event=publicEvent(s,l,Math.min(110,l.publicEventsHeld+1));
 }
 function evolve(s,l,ctx){

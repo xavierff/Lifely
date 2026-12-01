@@ -100,11 +100,11 @@ function projectFor(s,g,sequence=1){
  return {id:g.id+'-project-'+sequence,mission:missions[g.kind][index],
   startedAge:s.age,dueAge:Math.min(110,s.age+4),progress:12,status:'active'};
 }
-function news(s,ctx,text){
+function news(s,ctx,text,narrative){
  const state=ensure(s),msg=line(text,225);
  state.news.push({age:s.age,text:msg});
  state.news=state.news.slice(-MAX_NEWS);
- ctx?.add?.(s,msg,'people');
+ ctx?.add?.(s,msg,'people',narrative);
 }
 function createGroup(s,type,people,ctx){
  const m=ensure(s),representative=people[0],id='circle-g'+s.generation+'-'+(++m.serial);
@@ -117,7 +117,7 @@ function createGroup(s,type,people,ctx){
  const scores=groupScores(s,g);g.cohesion=scores.cohesion;g.tension=scores.tension;
  g.project=projectFor(s,g,1);
  m.groups.push(g);m.lastGroupAge=s.age;
- news(s,ctx,g.name+' organized around '+g.project.mission.toLowerCase()+'.');
+ news(s,ctx,g.name+' organized around '+g.project.mission.toLowerCase()+'.','I learned that '+g.name+' had begun a new initiative: '+g.project.mission.toLowerCase()+'.');
  return g;
 }
 function selectGroup(s){
@@ -186,7 +186,7 @@ function tickProject(s,g,ctx){
    'Conflicting priorities left this initiative unfinished.'});
  g.history=g.history.slice(-8);
  g.completedProjects=Math.min(99,g.completedProjects+1);
- news(s,ctx,g.name+': '+project.mission+' ended in '+result+'.');
+ news(s,ctx,g.name+': '+project.mission+' ended in '+result+'.','I heard about the outcome of '+g.name+'’s '+project.mission.toLowerCase()+'. '+(success?'The members achieved their shared milestone.':'Conflicting priorities left the initiative unfinished.'));
  g.projectNumber=Math.min(120,g.projectNumber+1);
  g.project=projectFor(s,g,g.projectNumber);
 }
@@ -259,7 +259,7 @@ function tickGovernance(s,g,ctx){
  if(candidateScore(challenger)+10<candidateScore(incumbent)&&g.tension<45){gov.lastReview=s.age;return;}
  gov.election={id:'succession-'+g.id+'-'+s.age,incumbent:incumbent.id,challenger:challenger.id,
   startedAge:s.age,dueAge:s.age+2,incumbentSupport:0,challengerSupport:0,response:null};
- news(s,ctx,challenger.name+' challenged '+incumbent.name+' for leadership of '+g.name+'.');
+ news(s,ctx,challenger.name+' challenged '+incumbent.name+' for leadership of '+g.name+'.','I learned that '+challenger.name+' had challenged '+incumbent.name+' for leadership of '+g.name+'. A decision was expected at age '+gov.election.dueAge+'.');
 }
 function successionCommands(s){
  return socialCirclesState(s).groups.flatMap(g=>{
@@ -280,7 +280,7 @@ function successionAct(s,id,ctx){
   const favored=i===0?e.incumbent:e.challenger,other=i===0?e.challenger:e.incumbent;
   touch(s,favored,3,-1,'Leadership endorsement');touch(s,other,-2,3,'Leadership endorsement');
  }
- news(s,ctx,'You responded to the leadership contest in '+g.name+'.');
+ news(s,ctx,'You responded to the leadership contest in '+g.name+'.','I responded to the leadership contest in '+g.name+'. '+(i===2?'I stayed neutral.':'I endorsed '+(actor(s,i===0?e.incumbent:e.challenger)?.name||'one candidate')+'.'));
  return e;
 }
 // A primary institution may found a separate, real-member breakaway. The
@@ -376,7 +376,7 @@ function fractureAct(s,id,ctx){
  i.crisis.response=['mediate','reform','neutral'][n];
  if(n===0){i.strain=cap(i.strain-20);g.tension=cap(g.tension-8);}
  if(n===1){i.strain=cap(i.strain+15);g.tension=cap(g.tension+5);}
- news(s,ctx,'You responded to the reform challenge in '+g.name+'.');
+ news(s,ctx,'You responded to the reform challenge in '+g.name+'.','I considered the reform dispute in '+g.name+'. '+['I tried to mediate.','I backed reform.','I remained neutral.'][n]);
  return i.crisis;
 }
 function evolveGroup(s,g,ctx){
@@ -574,7 +574,7 @@ export function socialCirclesAct(s,id,ctx){
  o.decisions.push(actual);
  if(o.status==='open'){
   o.stage=1;o.status='waiting';o.dueAge=Math.min(110,s.age+2);
-  news(s,ctx,'You spoke with '+o.personName+' about '+g.name+'. The members continue their own plans.');
+  news(s,ctx,'You spoke with '+o.personName+' about '+g.name+'. The members continue their own plans.','I spoke with '+o.personName+' about the future of '+g.name+'. My choice: '+choice.label+'. The members continued making their own plans.');
  }else{ o.stage=2;finish(s,o,ctx); }
  return actual;
 }

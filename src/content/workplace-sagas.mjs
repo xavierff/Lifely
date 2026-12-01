@@ -84,7 +84,7 @@ function archive(s,a,status,ctx){
   if(s.job?.id===a.jobId)s.job.experience=clamp((s.job.experience||0)+(result==='breakthrough'?12:6));
   const message=firm.title+' concluded as '+result+'. Bonus: $'+bonus.toLocaleString('en-US')+'.';
   w.completed.push(record);w.completed=w.completed.slice(-24);
-  ctx.add(s,message,'career');w.news.push({age:s.age,text:message});
+  ctx.add(s,message,'career','My workplace chapter, '+firm.title+', concluded with '+result+'. I received a bonus of $'+bonus.toLocaleString('en-US')+'.');w.news.push({age:s.age,text:message});
  }else{
   w.unfulfilled.push(record);w.unfulfilled=w.unfulfilled.slice(-18);
   if(status==='neglected'){w.standing=clamp(w.standing-6);ctx.change(s,'reputation',-2);}
@@ -123,7 +123,7 @@ export function workplaceStart(s,id,ctx){
  if(id==='workplace:leave'){archive(s,w.active,'interrupted',ctx);return;}
  if(id==='workplace:continue'){
   if(w.active?.status!=='waiting'||w.active.nextAge>s.age||w.active.jobId!==s.job.id)throw Error('Story chapter is not yet available.');
-  w.active.status='ready';ctx.add(s,w.active.jobTitle+' colleagues are ready for the next chapter.','career');return;
+  w.active.status='ready';ctx.add(s,w.active.jobTitle+' colleagues are ready for the next chapter.','career','I returned to my ongoing workplace situation with '+w.active.lead+' and '+w.active.rival+'. We were ready for chapter '+(w.active.stage+1)+'.');return;
  }
  throw Error('Invalid workplace action.');
 }
@@ -197,7 +197,7 @@ export function workplaceYear(s,ctx){
   if(s.age>a.nextAge+2){archive(s,a,'neglected',ctx);return;}
   if(s.age===a.nextAge){
    const message=a.rival+' has advanced while you were away. Chapter '+(a.stage+1)+' of '+firms.find(x=>x.id===a.track).title+' is ready.';
-   w.news.push({age:s.age,text:message});w.news=w.news.slice(-30);ctx.add(s,message,'career');
+   w.news.push({age:s.age,text:message});w.news=w.news.slice(-30);ctx.add(s,message,'career','I learned that '+a.rival+' had advanced while I was away. The next chapter of '+firms.find(x=>x.id===a.track).title+' was ready.');
   }
  }
 }

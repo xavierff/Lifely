@@ -251,3 +251,10 @@ export function groupEventNarrative(event,a,b,success){
 export function crossroadsDecisionNarrative(inv,choice,actual){
  return 'I responded to the situation involving '+inv.aName+' and '+inv.bName+'. My choice: '+choice.title+'. '+(actual.trust>0?'Trust between them improved.':actual.trust<0?'Trust between them declined.':'Their trust in each other stayed the same.');
 }
+
+export function familyTransitionNarrative(kind,message,detail={}){
+ const first=message.match(/^(Separated from|Updated the parenting plan with|Discussed child care with|Opened a family property discussion over|Left the|Kept the|Settled|Spent meaningful time with|Talked with) /);
+ if(first)return 'I '+message.charAt(0).toLowerCase()+message.slice(1);
+ if(kind==='youth'&&detail.mode==='self-chosen')return 'I learned about an independent decision: '+message;
+ return message;
+}
