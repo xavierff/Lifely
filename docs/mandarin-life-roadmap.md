@@ -18,3 +18,7 @@ New Lifely character artwork: original generated illustration simplified into a 
 ## Optional recall practice
 
 Saved words can be reviewed in short rounds of ten. Hanzi and Pinyin appear first; reveal English before self-rating. A remembered word advances through 1, 3, 7, 14 and 30 day intervals; a missed word is due after ten minutes. Review data persists with the Mandarin notebook, remains separate from simulation difficulty and saves, and is not a certified mastery measure. Existing notebooks migrate without data loss. Storage read failures prevent overwrites; write failures expose a retry action. Native pronunciation remains pending.
+
+## Listening and recognition
+
+Optional ten-question contextual practice alternates listening and Hanzi recognition, with four unique meaning options and immediate feedback. Native device speech uses Expo Speech SDK 58 with explicit Mandarin voice preference, normal and slower playback, cancellation and an accessible text alternative. Listen to authored choices outside simulation choice buttons. Device voices vary; no naturalness, offline availability, silent-mode playback or native-device verification claimed. Practice scores are session-only and do not affect character state.
