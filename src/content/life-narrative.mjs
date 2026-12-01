@@ -274,3 +274,12 @@ export function professionalStandingNarrative(job,before,after){
  const label=job?' in my work as '+job:' through my work';
  return 'My efforts'+label+' strengthened my '+improvements.join(' and ')+'.';
 }
+
+export function matchNarrative(record,home,away){
+ const outcome=record.forfeit?'I forfeited the match.':record.homeScore>record.awayScore?'We won.':record.homeScore===record.awayScore?'The match ended in a draw.':'We lost.';
+ return 'I played for '+home+' against '+away+' in a '+record.sport.toLowerCase()+' league match. The final score was '+record.homeScore+'–'+record.awayScore+'. '+outcome+(record.forfeit?'':' I recorded '+record.shots+' shots, '+record.passes+' passes and '+record.saves+' saves.')+(record.prize>0?' I received '+dollars(record.prize)+' in prize money.':'');
+}
+export function conversationNarrative(record,transcript){
+ const outcome={trusted:'The conversation built trust.',strained:'The conversation left our relationship strained.',understood:'We came away with a better understanding of each other.'}[record.outcome]||'';
+ return 'I '+(record.reunionFrom?'reconnected':'spoke')+' with '+record.speaker+' about '+record.theme.toLowerCase()+'. '+transcript.map(t=>'I chose to respond: '+clean(t.text)+'.').join(' ')+' '+outcome;
+}

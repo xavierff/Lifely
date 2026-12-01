@@ -96,7 +96,7 @@ function finish(s,inv,ending,explanation,ctx){
  inv.status='completed';inv.ending=ending;inv.endedAge=s.age;inv.finalLine=text(explanation,240);
  x.open=x.open.filter(y=>y.id!==inv.id);
  x.completed.push(inv);x.completed=x.completed.slice(-MAX_HISTORY);
- announcement(s,inv.aName+' and '+inv.bName+': '+explanation,ctx);
+ announcement(s,inv.aName+' and '+inv.bName+': '+explanation,ctx,'The situation involving '+inv.aName+' and '+inv.bName+' reached a conclusion. '+explanation);
 }
 function offer(s,{source,link,status},ctx){
  const data=persons(s,link);if(!data)return;
@@ -218,7 +218,7 @@ export function crossroadsYear(s,ctx={}){
    finish(s,inv,'unanswered','An invitation passed without your involvement; their lives continued.',ctx);
   }else if(inv.status==='waiting'&&s.age>=inv.dueAge){
    inv.status='ready';inv.lastTrust=asNum(link.trust);
-   announcement(s,inv.aName+' and '+inv.bName+' have reached a new chapter. The trust between them has changed since your decision.',ctx);
+   announcement(s,inv.aName+' and '+inv.bName+' have reached a new chapter. The trust between them has changed since your decision.',ctx,'I heard more news about '+inv.aName+' and '+inv.bName+'. Their relationship had entered another chapter since my earlier decision.');
   }else if(inv.status==='ready'&&s.age-inv.dueAge>=4){
    finish(s,inv,'unanswered','The chance to revisit their relationship passed without another intervention.',ctx);
   }

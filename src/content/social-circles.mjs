@@ -238,7 +238,7 @@ function closeElection(s,g,e,ctx,reason=null){
  g.history.push({age:s.age,kind:'relationship',title:'Leadership succession',outcome,
   description:winner?line(actor(s,winner).name+' won the internal member ballot.',240):'Leadership contest ended because the original candidates became unavailable.'});
  g.history=g.history.slice(-8);
- news(s,ctx,g.name+': '+(winner?actor(s,winner).name+' became the elected representative.':'the leadership contest ended without a vote.'));
+ news(s,ctx,g.name+': '+(winner?actor(s,winner).name+' became the elected representative.':'the leadership contest ended without a vote.'),'I heard the outcome of the leadership contest in '+g.name+'. '+(winner?actor(s,winner).name+' was elected representative.':'The contest ended without a vote.'));
 }
 function tickGovernance(s,g,ctx){
  const gov=governance(g);
@@ -461,7 +461,7 @@ function makeOffer(s,g,ctx){
   dueAge:Math.min(110,s.age+2),status:'open',stage:0,
   decisions:[],ending:null,endedAge:null,finalLine:null};
  m.invites.push(o);m.lastOfferAge=s.age;
- news(s,ctx,p.name+' invited you to consider the future of '+g.name+'.');
+ news(s,ctx,p.name+' invited you to consider the future of '+g.name+'.',p.name+' invited me to discuss the future of '+g.name+'. I could decide whether to become involved.');
 }
 function touch(s,id,trust,rivalry,label){
  const p=actor(s,id);
@@ -510,7 +510,7 @@ function finish(s,o,ctx,reason=null){
    outcome:ending,description:messages[ending]});
   g.history=g.history.slice(-8);
  }
- news(s,ctx,o.finalLine);
+ news(s,ctx,o.finalLine,'The shared future involving '+o.personName+' and '+(g?.name||'the organization')+' reached a conclusion. '+messages[ending]);
  return ending;
 }
 export function socialCirclesYear(s,ctx={}){
