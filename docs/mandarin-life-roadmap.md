@@ -34,3 +34,7 @@ Five additional authored culture situations (13 total; 52 complete routes). Note
 ## Linked bilingual story arcs
 
 Authored cards 90–119 cover 15 long-term story arcs and follow-up events. Added 30 story descriptions and 60 choice phrases; total authored choice cards 120. English remains visible in Beginner. A story translation appears only for an exact source-prompt match, avoiding inaccurate translations of personalized prompts; other prompts retain English and contextual vocabulary. Existing engine, arc delays, choices and effects remain unchanged. Journal narrative translation is separate unfinished work.
+
+## Original opening stories
+
+All 90 opening-card English prompts now have exact-source authored Simplified Chinese and Pinyin descriptions. Together with linked cards 90–119, this brings prompt and choice coverage to 120 original cards. This is a source-identity and completeness pass, not independent human linguistic certification. Dynamic narrative and life-journal translations remain pending.

@@ -5324,7 +5324,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "请求帮助",
         "pinyin": "qǐngqiú bāngzhù"
       }
-    ]
+    ],
+    "story": {
+      "english": "You wobble toward a toy while your family watches.",
+      "hanzi": "家人看着你摇摇晃晃地走向一个玩具。",
+      "pinyin": "Jiārén kànzhe nǐ yáoyáohuànghuàng de zǒuxiàng yí ge wánjù."
+    }
   },
   {
     "id": 1,
@@ -5345,7 +5350,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "保留自己的空间",
         "pinyin": "bǎoliú zìjǐ de kōngjiān"
       }
-    ]
+    ],
+    "story": {
+      "english": "A younger cousin is staying with your family and wants your attention.",
+      "hanzi": "一个年纪比你小的表亲暂住在你家，希望你陪着玩。",
+      "pinyin": "Yí ge niánjì bǐ nǐ xiǎo de biǎoqīn zànzhù zài nǐ jiā, xīwàng nǐ péizhe wán."
+    }
   },
   {
     "id": 2,
@@ -5367,7 +5377,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "自己玩游戏",
         "pinyin": "zìjǐ wán yóuxì"
       }
-    ]
+    ],
+    "story": {
+      "english": "A lonely child sits apart from the group.",
+      "hanzi": "一个孤单的孩子独自坐在一旁。",
+      "pinyin": "Yí ge gūdān de háizi dúzì zuò zài yì páng."
+    }
   },
   {
     "id": 3,
@@ -5386,7 +5401,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "把碎片藏起来",
         "pinyin": "bǎ suìpiàn cáng qǐlai"
       }
-    ]
+    ],
+    "story": {
+      "english": "You accidentally knock over something precious.",
+      "hanzi": "你不小心碰倒了一件珍贵的东西。",
+      "pinyin": "Nǐ bù xiǎoxīn pèngdǎo le yí jiàn zhēnguì de dōngxi."
+    }
   },
   {
     "id": 4,
@@ -5408,7 +5428,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "问明天能不能出去玩",
         "pinyin": "wèn míngtiān néng bu néng chūqu wán"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your family offers to read another story.",
+      "hanzi": "家人愿意再给你读一个故事。",
+      "pinyin": "Jiārén yuànyì zài gěi nǐ dú yí ge gùshi."
+    }
   },
   {
     "id": 5,
@@ -5429,7 +5454,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "在后台帮忙",
         "pinyin": "zài hòutái bāngmáng"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your teacher invites you to perform in front of the class.",
+      "hanzi": "老师邀请你在全班同学面前表演。",
+      "pinyin": "Lǎoshī yāoqǐng nǐ zài quánbān tóngxué miànqián biǎoyǎn."
+    }
   },
   {
     "id": 6,
@@ -5451,7 +5481,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "找老师",
         "pinyin": "zhǎo lǎoshī"
       }
-    ]
+    ],
+    "story": {
+      "english": "A classmate forgot their lunch.",
+      "hanzi": "一位同学忘了带午饭。",
+      "pinyin": "Yí wèi tóngxué wàng le dài wǔfàn."
+    }
   },
   {
     "id": 7,
@@ -5471,7 +5506,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "参加活动俱乐部",
         "pinyin": "cānjiā huódòng jùlèbù"
       }
-    ]
+    ],
+    "story": {
+      "english": "The local library offers you a free card.",
+      "hanzi": "当地的图书馆为你提供一张免费的借书证。",
+      "pinyin": "Dāngdì de túshūguǎn wèi nǐ tígōng yì zhāng miǎnfèi de jièshūzhèng."
+    }
   },
   {
     "id": 8,
@@ -5492,7 +5532,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "支持别人",
         "pinyin": "zhīchí biérén"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your coach asks you to lead the team.",
+      "hanzi": "教练请你带领球队。",
+      "pinyin": "Jiàoliàn qǐng nǐ dàilǐng qiúduì."
+    }
   },
   {
     "id": 9,
@@ -5515,7 +5560,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "好好睡一觉",
         "pinyin": "hǎohāo shuì yí jiào"
       }
-    ]
+    ],
+    "story": {
+      "english": "A difficult exam is approaching.",
+      "hanzi": "一场很难的考试快到了。",
+      "pinyin": "Yì chǎng hěn nán de kǎoshì kuài dào le."
+    }
   },
   {
     "id": 10,
@@ -5536,7 +5586,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "告诉大家",
         "pinyin": "gàosu dàjiā"
       }
-    ]
+    ],
+    "story": {
+      "english": "A friend trusts you with something embarrassing.",
+      "hanzi": "一位朋友信任你，告诉你一件让人尴尬的事。",
+      "pinyin": "Yí wèi péngyou xìnrèn nǐ, gàosu nǐ yí jiàn ràng rén gāngà de shì."
+    }
   },
   {
     "id": 11,
@@ -5557,7 +5612,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "主动帮忙组织",
         "pinyin": "zhǔdòng bāngmáng zǔzhī"
       }
-    ]
+    ],
+    "story": {
+      "english": "You can enter a school invention contest.",
+      "hanzi": "你可以参加学校的发明比赛。",
+      "pinyin": "Nǐ kěyǐ cānjiā xuéxiào de fāmíng bǐsài."
+    }
   },
   {
     "id": 12,
@@ -5579,7 +5639,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "说说自己的担心",
         "pinyin": "shuōshuo zìjǐ de dānxīn"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your family is considering a move.",
+      "hanzi": "家人正在考虑搬家。",
+      "pinyin": "Jiārén zhèngzài kǎolǜ bānjiā."
+    }
   },
   {
     "id": 13,
@@ -5601,7 +5666,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "帮忙制作海报",
         "pinyin": "bāngmáng zhìzuò hǎibào"
       }
-    ]
+    ],
+    "story": {
+      "english": "A friend asks you to join their music group.",
+      "hanzi": "一位朋友邀请你加入他们的音乐小组。",
+      "pinyin": "Yí wèi péngyou yāoqǐng nǐ jiārù tāmen de yīnyuè xiǎozǔ."
+    }
   },
   {
     "id": 14,
@@ -5621,7 +5691,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "转身离开",
         "pinyin": "zhuǎnshēn líkāi"
       }
-    ]
+    ],
+    "story": {
+      "english": "A rumor about you spreads through school.",
+      "hanzi": "学校里流传着关于你的谣言。",
+      "pinyin": "Xuéxiào li liúchuánzhe guānyú nǐ de yáoyán."
+    }
   },
   {
     "id": 15,
@@ -5643,7 +5718,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "陪家人",
         "pinyin": "péi jiārén"
       }
-    ]
+    ],
+    "story": {
+      "english": "A neighbor offers you a small paid job.",
+      "hanzi": "邻居给你提供一份有报酬的小工作。",
+      "pinyin": "Línjū gěi nǐ tígōng yí fèn yǒu bàochou de xiǎo gōngzuò."
+    }
   },
   {
     "id": 16,
@@ -5663,7 +5743,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "不理会反馈",
         "pinyin": "bù lǐhuì fǎnkuì"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your teacher gives you tough feedback.",
+      "hanzi": "老师对你提出了严厉的意见。",
+      "pinyin": "Lǎoshī duì nǐ tíchū le yánlì de yìjiàn."
+    }
   },
   {
     "id": 17,
@@ -5685,7 +5770,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "帮助朋友申请",
         "pinyin": "bāngzhù péngyou shēnqǐng"
       }
-    ]
+    ],
+    "story": {
+      "english": "A local foundation offers a small education prize.",
+      "hanzi": "当地一家基金会提供一笔小额教育奖金。",
+      "pinyin": "Dāngdì yì jiā jījīnhuì tígōng yì bǐ xiǎo'é jiàoyù jiǎngjīn."
+    }
   },
   {
     "id": 18,
@@ -5705,7 +5795,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "给自己一点时间",
         "pinyin": "gěi zìjǐ yìdiǎn shíjiān"
       }
-    ]
+    ],
+    "story": {
+      "english": "You want to get to know someone better.",
+      "hanzi": "你想进一步了解某个人。",
+      "pinyin": "Nǐ xiǎng jìnyíbù liǎojiě mǒu ge rén."
+    }
   },
   {
     "id": 19,
@@ -5726,7 +5821,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "坚持原来的计划",
         "pinyin": "jiānchí yuánlái de jìhuà"
       }
-    ]
+    ],
+    "story": {
+      "english": "A friend suggests a career you never considered.",
+      "hanzi": "一位朋友推荐了一种你从未考虑过的职业。",
+      "pinyin": "Yí wèi péngyou tuījiàn le yì zhǒng nǐ cóngwèi kǎolǜ guo de zhíyè."
+    }
   },
   {
     "id": 20,
@@ -5748,7 +5848,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "表示感谢并婉拒",
         "pinyin": "biǎoshì gǎnxiè bìng wǎnjù"
       }
-    ]
+    ],
+    "story": {
+      "english": "An experienced person offers to mentor you.",
+      "hanzi": "一位有经验的人愿意指导你。",
+      "pinyin": "Yí wèi yǒu jīngyàn de rén yuànyì zhǐdǎo nǐ."
+    }
   },
   {
     "id": 21,
@@ -5769,7 +5874,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "安排分期付款",
         "pinyin": "ānpái fēnqī fùkuǎn"
       }
-    ]
+    ],
+    "story": {
+      "english": "An essential repair costs more than expected.",
+      "hanzi": "一项必要的维修比预期更贵。",
+      "pinyin": "Yí xiàng bìyào de wéixiū bǐ yùqī gèng guì."
+    }
   },
   {
     "id": 22,
@@ -5789,7 +5899,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "把想法写下来",
         "pinyin": "bǎ xiǎngfǎ xiě xiàlai"
       }
-    ]
+    ],
+    "story": {
+      "english": "You have an idea for a small creative project.",
+      "hanzi": "你有了一个小型创意项目的想法。",
+      "pinyin": "Nǐ yǒu le yí ge xiǎoxíng chuàngyì xiàngmù de xiǎngfǎ."
+    }
   },
   {
     "id": 23,
@@ -5811,7 +5926,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "专注于目前的发展方向",
         "pinyin": "zhuānzhù yú mùqián de fāzhǎn fāngxiàng"
       }
-    ]
+    ],
+    "story": {
+      "english": "A friend offers to introduce you to an employer.",
+      "hanzi": "一位朋友愿意把你介绍给雇主。",
+      "pinyin": "Yí wèi péngyou yuànyì bǎ nǐ jièshào gěi gùzhǔ."
+    }
   },
   {
     "id": 24,
@@ -5831,7 +5951,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "算了",
         "pinyin": "suàn le"
       }
-    ]
+    ],
+    "story": {
+      "english": "A colleague receives praise for your contribution.",
+      "hanzi": "同事因为你的贡献受到了表扬。",
+      "pinyin": "Tóngshì yīnwèi nǐ de gòngxiàn shòudào le biǎoyáng."
+    }
   },
   {
     "id": 25,
@@ -5852,7 +5977,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "设定一个兼顾各方面的目标",
         "pinyin": "shèdìng yí ge jiāngù gè fāngmiàn de mùbiāo"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your supervisor asks about your goals.",
+      "hanzi": "主管询问你的目标。",
+      "pinyin": "Zhǔguǎn xúnwèn nǐ de mùbiāo."
+    }
   },
   {
     "id": 26,
@@ -5874,7 +6004,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "保证休息时间",
         "pinyin": "bǎozhèng xiūxi shíjiān"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your team needs help on a weekend.",
+      "hanzi": "你的团队周末需要人帮忙。",
+      "pinyin": "Nǐ de tuánduì zhōumò xūyào rén bāngmáng."
+    }
   },
   {
     "id": 27,
@@ -5895,7 +6030,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "专注于自己的任务",
         "pinyin": "zhuānzhù yú zìjǐ de rènwu"
       }
-    ]
+    ],
+    "story": {
+      "english": "A new hire is struggling with their duties.",
+      "hanzi": "一位新员工难以完成自己的工作。",
+      "pinyin": "Yí wèi xīn yuángōng nányǐ wánchéng zìjǐ de gōngzuò."
+    }
   },
   {
     "id": 28,
@@ -5915,7 +6055,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "优先考虑稳定",
         "pinyin": "yōuxiān kǎolǜ wěndìng"
       }
-    ]
+    ],
+    "story": {
+      "english": "A recruiter offers a role far from home.",
+      "hanzi": "招聘人员提供了一份离家很远的工作。",
+      "pinyin": "Zhāopìn rényuán tígōng le yí fèn lí jiā hěn yuǎn de gōngzuò."
+    }
   },
   {
     "id": 29,
@@ -5936,7 +6081,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "帮忙准备幻灯片",
         "pinyin": "bāngmáng zhǔnbèi huàndēngpiàn"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your team needs someone to present an idea.",
+      "hanzi": "你的团队需要有人介绍一个想法。",
+      "pinyin": "Nǐ de tuánduì xūyào yǒu rén jièshào yí ge xiǎngfǎ."
+    }
   },
   {
     "id": 30,
@@ -5958,7 +6108,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "保持原来的习惯",
         "pinyin": "bǎochí yuánlái de xíguàn"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your commute is taking a toll.",
+      "hanzi": "上下班的路程让你越来越疲惫。",
+      "pinyin": "Shàngxiàbān de lùchéng ràng nǐ yuèláiyuè píbèi."
+    }
   },
   {
     "id": 31,
@@ -5980,7 +6135,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "不再看新闻",
         "pinyin": "bú zài kàn xīnwén"
       }
-    ]
+    ],
+    "story": {
+      "english": "Financial headlines make everyone nervous.",
+      "hanzi": "财经新闻的头条让大家感到紧张。",
+      "pinyin": "Cáijīng xīnwén de tóutiáo ràng dàjiā gǎndào jǐnzhāng."
+    }
   },
   {
     "id": 32,
@@ -6002,7 +6162,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "捐赠物资",
         "pinyin": "juānzèng wùzī"
       }
-    ]
+    ],
+    "story": {
+      "english": "Neighbors are starting a shared garden.",
+      "hanzi": "邻居们正在建立一个共享花园。",
+      "pinyin": "Línjūmen zhèngzài jiànlì yí ge gòngxiǎng huāyuán."
+    }
   },
   {
     "id": 33,
@@ -6024,7 +6189,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "发一句简短的问候",
         "pinyin": "fā yí jù jiǎnduǎn de wènhòu"
       }
-    ]
+    ],
+    "story": {
+      "english": "A childhood friend sends you a message.",
+      "hanzi": "一位儿时的朋友给你发来消息。",
+      "pinyin": "Yí wèi érshí de péngyou gěi nǐ fā lái xiāoxi."
+    }
   },
   {
     "id": 34,
@@ -6046,7 +6216,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "简单庆祝一下",
         "pinyin": "jiǎndān qìngzhù yíxià"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your partner wants to celebrate a milestone.",
+      "hanzi": "你的伴侣想庆祝一个重要的时刻。",
+      "pinyin": "Nǐ de bànlǚ xiǎng qìngzhù yí ge zhòngyào de shíkè."
+    }
   },
   {
     "id": 35,
@@ -6068,7 +6243,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "坚持自己的看法",
         "pinyin": "jiānchí zìjǐ de kànfǎ"
       }
-    ]
+    ],
+    "story": {
+      "english": "You and your partner disagree about priorities.",
+      "hanzi": "你和伴侣对什么事情更重要有不同意见。",
+      "pinyin": "Nǐ hé bànlǚ duì shénme shìqing gèng zhòngyào yǒu bùtóng yìjiàn."
+    }
   },
   {
     "id": 36,
@@ -6090,7 +6270,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "回避这个话题",
         "pinyin": "huíbì zhège huàtí"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your partner suggests discussing household spending.",
+      "hanzi": "伴侣建议讨论一下家庭开支。",
+      "pinyin": "Bànlǚ jiànyì tǎolùn yíxià jiātíng kāizhī."
+    }
   },
   {
     "id": 37,
@@ -6112,7 +6297,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "改为打电话",
         "pinyin": "gǎi wéi dǎ diànhuà"
       }
-    ]
+    ],
+    "story": {
+      "english": "Relatives invite you to a gathering.",
+      "hanzi": "亲戚邀请你参加一次聚会。",
+      "pinyin": "Qīnqi yāoqǐng nǐ cānjiā yí cì jùhuì."
+    }
   },
   {
     "id": 38,
@@ -6134,7 +6324,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "建议一起寻找答案",
         "pinyin": "jiànyì yìqǐ xúnzhǎo dá'àn"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your child asks a difficult question about life.",
+      "hanzi": "你的孩子问了一个关于人生的难题。",
+      "pinyin": "Nǐ de háizi wèn le yí ge guānyú rénshēng de nántí."
+    }
   },
   {
     "id": 39,
@@ -6156,7 +6351,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "找一个互助小组",
         "pinyin": "zhǎo yí ge hùzhù xiǎozǔ"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your child is struggling with schoolwork.",
+      "hanzi": "你的孩子在学习上遇到了困难。",
+      "pinyin": "Nǐ de háizi zài xuéxí shang yùdào le kùnnan."
+    }
   },
   {
     "id": 40,
@@ -6177,7 +6377,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "为孩子庆祝，不施加压力",
         "pinyin": "wèi háizi qìngzhù, bù shījiā yālì"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your child discovers a new hobby.",
+      "hanzi": "你的孩子发现了一个新的爱好。",
+      "pinyin": "Nǐ de háizi fāxiàn le yí ge xīn de àihào."
+    }
   },
   {
     "id": 41,
@@ -6199,7 +6404,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "建立一个简单的仪式",
         "pinyin": "jiànlì yí ge jiǎndān de yíshì"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your family wants to start a new annual tradition.",
+      "hanzi": "家人想建立一个新的年度传统。",
+      "pinyin": "Jiārén xiǎng jiànlì yí ge xīn de niándù chuántǒng."
+    }
   },
   {
     "id": 42,
@@ -6221,7 +6431,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "咬牙坚持",
         "pinyin": "yǎoyá jiānchí"
       }
-    ]
+    ],
+    "story": {
+      "english": "You feel exhausted after a demanding period.",
+      "hanzi": "经过一段辛苦的时期，你感到筋疲力尽。",
+      "pinyin": "Jīngguò yí duàn xīnkǔ de shíqī, nǐ gǎndào jīnpílìjìn."
+    }
   },
   {
     "id": 43,
@@ -6243,7 +6458,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "以后再安排",
         "pinyin": "yǐhòu zài ānpái"
       }
-    ]
+    ],
+    "story": {
+      "english": "A clinic offers a preventive health appointment.",
+      "hanzi": "一家诊所提供预防性健康检查预约。",
+      "pinyin": "Yì jiā zhěnsuǒ tígōng yùfángxìng jiànkāng jiǎnchá yùyuē."
+    }
   },
   {
     "id": 44,
@@ -6265,7 +6485,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "安静地度过一天",
         "pinyin": "ānjìng de dùguò yì tiān"
       }
-    ]
+    ],
+    "story": {
+      "english": "Friends invite you on a scenic hike.",
+      "hanzi": "朋友们邀请你去风景优美的地方徒步。",
+      "pinyin": "Péngyoumen yāoqǐng nǐ qù fēngjǐng yōuměi de dìfang túbù."
+    }
   },
   {
     "id": 45,
@@ -6287,7 +6512,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "请对方写下菜谱",
         "pinyin": "qǐng duìfāng xiěxià càipǔ"
       }
-    ]
+    ],
+    "story": {
+      "english": "A relative offers to teach you a beloved recipe.",
+      "hanzi": "一位亲戚愿意教你一道深受喜爱的菜的做法。",
+      "pinyin": "Yí wèi qīnqi yuànyì jiāo nǐ yí dào shēn shòu xǐ'ài de cài de zuòfǎ."
+    }
   },
   {
     "id": 46,
@@ -6309,7 +6539,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "在家阅读相关资料",
         "pinyin": "zài jiā yuèdú xiāngguān zīliào"
       }
-    ]
+    ],
+    "story": {
+      "english": "A community center offers a course in a new subject.",
+      "hanzi": "社区中心开设了一门新学科的课程。",
+      "pinyin": "Shèqū zhōngxīn kāishè le yì mén xīn xuékē de kèchéng."
+    }
   },
   {
     "id": 47,
@@ -6331,7 +6566,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "抽时间做志愿者",
         "pinyin": "chōu shíjiān zuò zhìyuànzhě"
       }
-    ]
+    ],
+    "story": {
+      "english": "A local community organization needs help.",
+      "hanzi": "当地一个社区组织需要帮助。",
+      "pinyin": "Dāngdì yí ge shèqū zǔzhī xūyào bāngzhù."
+    }
   },
   {
     "id": 48,
@@ -6353,7 +6593,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "留在现在的住处",
         "pinyin": "liú zài xiànzài de zhùchù"
       }
-    ]
+    ],
+    "story": {
+      "english": "A friend tells you about a less expensive neighborhood.",
+      "hanzi": "一位朋友告诉你有个生活成本较低的街区。",
+      "pinyin": "Yí wèi péngyou gàosu nǐ yǒu ge shēnghuó chéngběn jiào dī de jiēqū."
+    }
   },
   {
     "id": 49,
@@ -6375,7 +6620,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "祝对方一切顺利",
         "pinyin": "zhù duìfāng yíqiè shùnlì"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your neighbor needs help carrying groceries.",
+      "hanzi": "邻居需要有人帮忙搬刚买的食品和日用品。",
+      "pinyin": "Línjū xūyào yǒu rén bāngmáng bān gāng mǎi de shípǐn hé rìyòngpǐn."
+    }
   },
   {
     "id": 50,
@@ -6397,7 +6647,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "参观展览",
         "pinyin": "cānguān zhǎnlǎn"
       }
-    ]
+    ],
+    "story": {
+      "english": "A local exhibition invites amateur artwork.",
+      "hanzi": "当地的展览征集业余艺术家的作品。",
+      "pinyin": "Dāngdì de zhǎnlǎn zhēngjí yèyú yìshùjiā de zuòpǐn."
+    }
   },
   {
     "id": 51,
@@ -6419,7 +6674,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "设定一个新目标",
         "pinyin": "shèdìng yí ge xīn mùbiāo"
       }
-    ]
+    ],
+    "story": {
+      "english": "You reflect on the person you have become.",
+      "hanzi": "你回顾自己如今成为了怎样的人。",
+      "pinyin": "Nǐ huígù zìjǐ rújīn chéngwéi le zěnyàng de rén."
+    }
   },
   {
     "id": 52,
@@ -6441,7 +6701,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "安排社区援助",
         "pinyin": "ānpái shèqū yuánzhù"
       }
-    ]
+    ],
+    "story": {
+      "english": "An older relative needs more support.",
+      "hanzi": "一位年长的亲戚需要更多照顾。",
+      "pinyin": "Yí wèi niánzhǎng de qīnqi xūyào gèng duō zhàogù."
+    }
   },
   {
     "id": 53,
@@ -6463,7 +6728,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "享受独处时光",
         "pinyin": "xiǎngshòu dúchǔ shíguāng"
       }
-    ]
+    ],
+    "story": {
+      "english": "You realize some friendships have faded.",
+      "hanzi": "你意识到有些友谊已经渐渐淡了。",
+      "pinyin": "Nǐ yìshí dào yǒuxiē yǒuyì yǐjīng jiànjiàn dàn le."
+    }
   },
   {
     "id": 54,
@@ -6485,7 +6755,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "多陪伴亲近的人",
         "pinyin": "duō péibàn qīnjìn de rén"
       }
-    ]
+    ],
+    "story": {
+      "english": "You consider how to spend your later years.",
+      "hanzi": "你考虑怎样度过晚年。",
+      "pinyin": "Nǐ kǎolǜ zěnyàng dùguò wǎnnián."
+    }
   },
   {
     "id": 55,
@@ -6507,7 +6782,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "发一条真诚的留言",
         "pinyin": "fā yì tiáo zhēnchéng de liúyán"
       }
-    ]
+    ],
+    "story": {
+      "english": "Former classmates are organizing a reunion.",
+      "hanzi": "以前的同学正在组织同学聚会。",
+      "pinyin": "Yǐqián de tóngxué zhèngzài zǔzhī tóngxué jùhuì."
+    }
   },
   {
     "id": 56,
@@ -6529,7 +6809,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "按自己的节奏散步",
         "pinyin": "àn zìjǐ de jiézòu sànbù"
       }
-    ]
+    ],
+    "story": {
+      "english": "Neighbors invite you to walk with them regularly.",
+      "hanzi": "邻居邀请你定期和他们一起散步。",
+      "pinyin": "Línjū yāoqǐng nǐ dìngqī hé tāmen yìqǐ sànbù."
+    }
   },
   {
     "id": 57,
@@ -6551,7 +6836,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "分享自己的成功经历",
         "pinyin": "fēnxiǎng zìjǐ de chénggōng jīnglì"
       }
-    ]
+    ],
+    "story": {
+      "english": "A younger person asks what you learned in life.",
+      "hanzi": "一位年轻人问你从人生中学到了什么。",
+      "pinyin": "Yí wèi niánqīngrén wèn nǐ cóng rénshēng zhōng xué dào le shénme."
+    }
   },
   {
     "id": 58,
@@ -6573,7 +6863,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "把回忆写下来留给自己",
         "pinyin": "bǎ huíyì xiě xiàlai liú gěi zìjǐ"
       }
-    ]
+    ],
+    "story": {
+      "english": "You discover a box of family photographs.",
+      "hanzi": "你发现了一盒家庭照片。",
+      "pinyin": "Nǐ fāxiàn le yì hé jiātíng zhàopiàn."
+    }
   },
   {
     "id": 59,
@@ -6595,7 +6890,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "享受片刻的宁静",
         "pinyin": "xiǎngshòu piànkè de níngjìng"
       }
-    ]
+    ],
+    "story": {
+      "english": "You have a free afternoon in a beautiful park.",
+      "hanzi": "你可以在美丽的公园里度过一个悠闲的下午。",
+      "pinyin": "Nǐ kěyǐ zài měilì de gōngyuán li dùguò yí ge yōuxián de xiàwǔ."
+    }
   },
   {
     "id": 60,
@@ -6617,7 +6917,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "捐赠书籍",
         "pinyin": "juānzèng shūjí"
       }
-    ]
+    ],
+    "story": {
+      "english": "A local library needs a volunteer.",
+      "hanzi": "当地的图书馆需要一名志愿者。",
+      "pinyin": "Dāngdì de túshūguǎn xūyào yì míng zhìyuànzhě."
+    }
   },
   {
     "id": 61,
@@ -6639,7 +6944,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "给他们写一封信",
         "pinyin": "gěi tāmen xiě yì fēng xìn"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your family wants to celebrate your story.",
+      "hanzi": "家人想为你的人生故事举行庆祝活动。",
+      "pinyin": "Jiārén xiǎng wèi nǐ de rénshēng gùshi jǔxíng qìngzhù huódòng."
+    }
   },
   {
     "id": 62,
@@ -6660,7 +6970,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "另约一天",
         "pinyin": "lìng yuē yì tiān"
       }
-    ]
+    ],
+    "story": {
+      "english": "Someone you care about wants to catch up.",
+      "hanzi": "你在乎的人想和你聊聊近况。",
+      "pinyin": "Nǐ zàihu de rén xiǎng hé nǐ liáoliao jìnkuàng."
+    }
   },
   {
     "id": 63,
@@ -6682,7 +6997,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "休息，听雨声",
         "pinyin": "xiūxi, tīng yǔshēng"
       }
-    ]
+    ],
+    "story": {
+      "english": "Unexpected rain changes your plans.",
+      "hanzi": "突如其来的雨改变了你的计划。",
+      "pinyin": "Tūrúqílái de yǔ gǎibiàn le nǐ de jìhuà."
+    }
   },
   {
     "id": 64,
@@ -6704,7 +7024,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "给对方留些空间",
         "pinyin": "gěi duìfāng liú xiē kōngjiān"
       }
-    ]
+    ],
+    "story": {
+      "english": "You notice someone struggling with an everyday task.",
+      "hanzi": "你注意到有人做一件日常小事时遇到了困难。",
+      "pinyin": "Nǐ zhùyì dào yǒurén zuò yí jiàn rìcháng xiǎoshì shí yùdào le kùnnan."
+    }
   },
   {
     "id": 65,
@@ -6726,7 +7051,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "也夸奖对方",
         "pinyin": "yě kuājiǎng duìfāng"
       }
-    ]
+    ],
+    "story": {
+      "english": "Someone notices a quality you did not recognize in yourself.",
+      "hanzi": "有人发现了一个你自己没有意识到的优点。",
+      "pinyin": "Yǒurén fāxiàn le yí ge nǐ zìjǐ méiyǒu yìshí dào de yōudiǎn."
+    }
   },
   {
     "id": 66,
@@ -6748,7 +7078,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "避开这个话题",
         "pinyin": "bìkāi zhège huàtí"
       }
-    ]
+    ],
+    "story": {
+      "english": "You forgot to do something you promised.",
+      "hanzi": "你忘了做一件答应过的事。",
+      "pinyin": "Nǐ wàng le zuò yí jiàn dāying guo de shì."
+    }
   },
   {
     "id": 67,
@@ -6770,7 +7105,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "先观察学习",
         "pinyin": "xiān guānchá xuéxí"
       }
-    ]
+    ],
+    "story": {
+      "english": "You see someone enjoying a hobby you have never tried.",
+      "hanzi": "你看到有人很享受一种你从未尝试过的爱好。",
+      "pinyin": "Nǐ kàndào yǒurén hěn xiǎngshòu yì zhǒng nǐ cóngwèi chángshì guo de àihào."
+    }
   },
   {
     "id": 68,
@@ -6792,7 +7132,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "休息一下",
         "pinyin": "xiūxi yíxià"
       }
-    ]
+    ],
+    "story": {
+      "english": "Nothing seems to go quite as planned.",
+      "hanzi": "事情似乎都没有按照计划进行。",
+      "pinyin": "Shìqing sìhū dōu méiyǒu ànzhào jìhuà jìnxíng."
+    }
   },
   {
     "id": 69,
@@ -6813,7 +7158,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "把时间留给自己",
         "pinyin": "bǎ shíjiān liú gěi zìjǐ"
       }
-    ]
+    ],
+    "story": {
+      "english": "You discover a free community event.",
+      "hanzi": "你发现了一个免费的社区活动。",
+      "pinyin": "Nǐ fāxiàn le yí ge miǎnfèi de shèqū huódòng."
+    }
   },
   {
     "id": 70,
@@ -6835,7 +7185,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "分享收容所的信息",
         "pinyin": "fēnxiǎng shōuróngsuǒ de xìnxī"
       }
-    ]
+    ],
+    "story": {
+      "english": "An animal shelter is hosting a community open day.",
+      "hanzi": "一家动物收容所正在举办社区开放日。",
+      "pinyin": "Yì jiā dòngwù shōuróngsuǒ zhèngzài jǔbàn shèqū kāifàngrì."
+    }
   },
   {
     "id": 71,
@@ -6857,7 +7212,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "研究双方的论点",
         "pinyin": "yánjiū shuāngfāng de lùndiǎn"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your class is debating a local issue.",
+      "hanzi": "你的班级正在辩论一个当地的问题。",
+      "pinyin": "Nǐ de bānjí zhèngzài biànlùn yí ge dāngdì de wèntí."
+    }
   },
   {
     "id": 72,
@@ -6879,7 +7239,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "申请延期",
         "pinyin": "shēnqǐng yánqī"
       }
-    ]
+    ],
+    "story": {
+      "english": "You discover that an assignment is overdue.",
+      "hanzi": "你发现一项作业已经超过了截止日期。",
+      "pinyin": "Nǐ fāxiàn yí xiàng zuòyè yǐjīng chāoguò le jiézhǐ rìqī."
+    }
   },
   {
     "id": 73,
@@ -6901,7 +7266,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "独自学习",
         "pinyin": "dúzì xuéxí"
       }
-    ]
+    ],
+    "story": {
+      "english": "A few classmates invite you to study together.",
+      "hanzi": "几位同学邀请你一起学习。",
+      "pinyin": "Jǐ wèi tóngxué yāoqǐng nǐ yìqǐ xuéxí."
+    }
   },
   {
     "id": 74,
@@ -6923,7 +7293,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "休息一天，调整状态",
         "pinyin": "xiūxi yì tiān, tiáozhěng zhuàngtài"
       }
-    ]
+    ],
+    "story": {
+      "english": "An interview leaves you feeling uncertain.",
+      "hanzi": "一次面试让你心里没底。",
+      "pinyin": "Yí cì miànshì ràng nǐ xīnli méi dǐ."
+    }
   },
   {
     "id": 75,
@@ -6945,7 +7320,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "专心学习新技能",
         "pinyin": "zhuānxīn xuéxí xīn jìnéng"
       }
-    ]
+    ],
+    "story": {
+      "english": "You find out that another employer pays more for similar work.",
+      "hanzi": "你发现另一家雇主给类似工作的工资更高。",
+      "pinyin": "Nǐ fāxiàn lìng yì jiā gùzhǔ gěi lèisì gōngzuò de gōngzī gèng gāo."
+    }
   },
   {
     "id": 76,
@@ -6967,7 +7347,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "向同事请教",
         "pinyin": "xiàng tóngshì qǐngjiào"
       }
-    ]
+    ],
+    "story": {
+      "english": "A client is unhappy about a delay.",
+      "hanzi": "一位客户对延误感到不满。",
+      "pinyin": "Yí wèi kèhù duì yánwù gǎndào bùmǎn."
+    }
   },
   {
     "id": 77,
@@ -6989,7 +7374,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "阅读已发表的资料",
         "pinyin": "yuèdú yǐ fābiǎo de zīliào"
       }
-    ]
+    ],
+    "story": {
+      "english": "An industry event has a low-cost community session.",
+      "hanzi": "一场行业活动提供低价的社区交流场次。",
+      "pinyin": "Yì chǎng hángyè huódòng tígōng dījià de shèqū jiāoliú chǎngcì."
+    }
   },
   {
     "id": 78,
@@ -7011,7 +7401,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "用这笔钱体验有意义的活动",
         "pinyin": "yòng zhè bǐ qián tǐyàn yǒu yìyì de huódòng"
       }
-    ]
+    ],
+    "story": {
+      "english": "A relative gives you a modest gift for a special occasion.",
+      "hanzi": "一位亲戚在特别的日子送你一份小礼物。",
+      "pinyin": "Yí wèi qīnqi zài tèbié de rìzi sòng nǐ yí fèn xiǎo lǐwù."
+    }
   },
   {
     "id": 79,
@@ -7033,7 +7428,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "花钱省事",
         "pinyin": "huā qián shěngshì"
       }
-    ]
+    ],
+    "story": {
+      "english": "A repair shop quotes more than you expected.",
+      "hanzi": "一家维修店的报价比你预期的高。",
+      "pinyin": "Yì jiā wéixiūdiàn de bàojià bǐ nǐ yùqī de gāo."
+    }
   },
   {
     "id": 80,
@@ -7055,7 +7455,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "安排视频通话",
         "pinyin": "ānpái shìpín tōnghuà"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your relatives suggest a shared holiday.",
+      "hanzi": "亲戚们提议一起度假。",
+      "pinyin": "Qīnqimen tíyì yìqǐ dùjià."
+    }
   },
   {
     "id": 81,
@@ -7077,7 +7482,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "帮忙安排交通",
         "pinyin": "bāngmáng ānpái jiāotōng"
       }
-    ]
+    ],
+    "story": {
+      "english": "An older family member asks for help with appointments.",
+      "hanzi": "一位年长的家人请你帮忙处理预约事宜。",
+      "pinyin": "Yí wèi niánzhǎng de jiārén qǐng nǐ bāngmáng chǔlǐ yùyuē shìyí."
+    }
   },
   {
     "id": 82,
@@ -7099,7 +7509,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "计划一次小型庆祝活动",
         "pinyin": "jìhuà yí cì xiǎoxíng qìngzhù huódòng"
       }
-    ]
+    ],
+    "story": {
+      "english": "A friend is celebrating a personal achievement.",
+      "hanzi": "一位朋友正在庆祝个人取得的成就。",
+      "pinyin": "Yí wèi péngyou zhèngzài qìngzhù gèrén qǔdé de chéngjiù."
+    }
   },
   {
     "id": 83,
@@ -7121,7 +7536,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "接受道歉，但保持距离",
         "pinyin": "jiēshòu dàoqiàn, dàn bǎochí jùlí"
       }
-    ]
+    ],
+    "story": {
+      "english": "Someone apologizes for a past disagreement.",
+      "hanzi": "有人为以前的一次分歧向你道歉。",
+      "pinyin": "Yǒurén wèi yǐqián de yí cì fēnqí xiàng nǐ dàoqiàn."
+    }
   },
   {
     "id": 84,
@@ -7143,7 +7563,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "浏览馆藏书籍",
         "pinyin": "liúlǎn guǎncáng shūjí"
       }
-    ]
+    ],
+    "story": {
+      "english": "A small community library is collecting books.",
+      "hanzi": "一家小型社区图书馆正在收集书籍。",
+      "pinyin": "Yì jiā xiǎoxíng shèqū túshūguǎn zhèngzài shōují shūjí."
+    }
   },
   {
     "id": 85,
@@ -7165,7 +7590,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "修好后继续使用",
         "pinyin": "xiūhǎo hòu jìxù shǐyòng"
       }
-    ]
+    ],
+    "story": {
+      "english": "Your old device is slowing down.",
+      "hanzi": "你的旧设备运行得越来越慢。",
+      "pinyin": "Nǐ de jiù shèbèi yùnxíng de yuèláiyuè màn."
+    }
   },
   {
     "id": 86,
@@ -7187,7 +7617,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "请家人分担家务",
         "pinyin": "qǐng jiārén fēndān jiāwù"
       }
-    ]
+    ],
+    "story": {
+      "english": "Household responsibilities are piling up.",
+      "hanzi": "家里的各种事务越积越多。",
+      "pinyin": "Jiāli de gè zhǒng shìwù yuè jī yuè duō."
+    }
   },
   {
     "id": 87,
@@ -7209,7 +7644,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "再给原来的目标一些时间",
         "pinyin": "zài gěi yuánlái de mùbiāo yìxiē shíjiān"
       }
-    ]
+    ],
+    "story": {
+      "english": "You reconsider a goal you once thought was important.",
+      "hanzi": "你重新考虑一个曾经认为重要的目标。",
+      "pinyin": "Nǐ chóngxīn kǎolǜ yí ge céngjīng rènwéi zhòngyào de mùbiāo."
+    }
   },
   {
     "id": 88,
@@ -7231,7 +7671,12 @@ export const authoredLessons=Object.freeze([
         "hanzi": "写下自己的想法",
         "pinyin": "xiě xià zìjǐ de xiǎngfǎ"
       }
-    ]
+    ],
+    "story": {
+      "english": "You wake early with time to yourself.",
+      "hanzi": "你早早醒来，有一些属于自己的时间。",
+      "pinyin": "Nǐ zǎozǎo xǐnglái, yǒu yìxiē shǔyú zìjǐ de shíjiān."
+    }
   },
   {
     "id": 89,
@@ -7253,666 +7698,671 @@ export const authoredLessons=Object.freeze([
         "hanzi": "静静地感受节日气氛",
         "pinyin": "jìngjìng de gǎnshòu jiérì qìfēn"
       }
+    ],
+    "story": {
+      "english": "Your community holds a yearly cultural festival.",
+      "hanzi": "你的社区举办一年一度的文化节。",
+      "pinyin": "Nǐ de shèqū jǔbàn yì nián yí dù de wénhuàjié."
+    }
+  },
+  {
+    "id": 90,
+    "title": "The reading challenge",
+    "words": [],
+    "story": {
+      "english": "Your teacher offers a year-long reading challenge.",
+      "hanzi": "老师邀请你参加为期一年的阅读挑战。",
+      "pinyin": "Lǎoshī yāoqǐng nǐ cānjiā wéiqī yì nián de yuèdú tiǎozhàn."
+    },
+    "choices": [
+      {
+        "english": "Commit to the challenge",
+        "hanzi": "接受挑战",
+        "pinyin": "Jiēshòu tiǎozhàn"
+      },
+      {
+        "english": "Try a shorter project",
+        "hanzi": "尝试较短的项目",
+        "pinyin": "Chángshì jiào duǎn de xiàngmù"
+      }
     ]
   },
-{
-  "id": 90,
-  "title": "The reading challenge",
-  "words": [],
-  "story": {
-    "english": "Your teacher offers a year-long reading challenge.",
-    "hanzi": "老师邀请你参加为期一年的阅读挑战。",
-    "pinyin": "Lǎoshī yāoqǐng nǐ cānjiā wéiqī yì nián de yuèdú tiǎozhàn."
-  },
-  "choices": [
-    {
-      "english": "Commit to the challenge",
-      "hanzi": "接受挑战",
-      "pinyin": "Jiēshòu tiǎozhàn"
+  {
+    "id": 91,
+    "title": "A year of reading",
+    "words": [],
+    "story": {
+      "english": "The library recognizes your effort. You can mentor a younger reader.",
+      "hanzi": "图书馆认可你的努力。你可以指导一位年纪较小的读者。",
+      "pinyin": "Túshūguǎn rènkě nǐ de nǔlì. Nǐ kěyǐ zhǐdǎo yí wèi niánjì jiào xiǎo de dúzhě."
     },
-    {
-      "english": "Try a shorter project",
-      "hanzi": "尝试较短的项目",
-      "pinyin": "Chángshì jiào duǎn de xiàngmù"
-    }
-  ]
-},
-{
-  "id": 91,
-  "title": "A year of reading",
-  "words": [],
-  "story": {
-    "english": "The library recognizes your effort. You can mentor a younger reader.",
-    "hanzi": "图书馆认可你的努力。你可以指导一位年纪较小的读者。",
-    "pinyin": "Túshūguǎn rènkě nǐ de nǔlì. Nǐ kěyǐ zhǐdǎo yí wèi niánjì jiào xiǎo de dúzhě."
+    "choices": [
+      {
+        "english": "Mentor the reader",
+        "hanzi": "指导这位读者",
+        "pinyin": "Zhǐdǎo zhè wèi dúzhě"
+      },
+      {
+        "english": "Celebrate quietly",
+        "hanzi": "低调地庆祝",
+        "pinyin": "Dīdiào de qìngzhù"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Mentor the reader",
-      "hanzi": "指导这位读者",
-      "pinyin": "Zhǐdǎo zhè wèi dúzhě"
+  {
+    "id": 92,
+    "title": "A borrowed instrument",
+    "words": [],
+    "story": {
+      "english": "A community music group lends instruments to beginners.",
+      "hanzi": "一个社区音乐团体把乐器借给初学者。",
+      "pinyin": "Yí ge shèqū yīnyuè tuántǐ bǎ yuèqì jiè gěi chūxuézhě."
     },
-    {
-      "english": "Celebrate quietly",
-      "hanzi": "低调地庆祝",
-      "pinyin": "Dīdiào de qìngzhù"
-    }
-  ]
-},
-{
-  "id": 92,
-  "title": "A borrowed instrument",
-  "words": [],
-  "story": {
-    "english": "A community music group lends instruments to beginners.",
-    "hanzi": "一个社区音乐团体把乐器借给初学者。",
-    "pinyin": "Yí ge shèqū yīnyuè tuántǐ bǎ yuèqì jiè gěi chūxuézhě."
+    "choices": [
+      {
+        "english": "Practice regularly",
+        "hanzi": "定期练习",
+        "pinyin": "Dìngqī liànxí"
+      },
+      {
+        "english": "Return the instrument",
+        "hanzi": "归还乐器",
+        "pinyin": "Guīhuán yuèqì"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Practice regularly",
-      "hanzi": "定期练习",
-      "pinyin": "Dìngqī liànxí"
+  {
+    "id": 93,
+    "title": "The first concert",
+    "words": [],
+    "story": {
+      "english": "Your practice group invites you to play at its next concert.",
+      "hanzi": "你的练习小组邀请你参加下一场音乐会。",
+      "pinyin": "Nǐ de liànxí xiǎozǔ yāoqǐng nǐ cānjiā xià yì chǎng yīnyuèhuì."
     },
-    {
-      "english": "Return the instrument",
-      "hanzi": "归还乐器",
-      "pinyin": "Guīhuán yuèqì"
-    }
-  ]
-},
-{
-  "id": 93,
-  "title": "The first concert",
-  "words": [],
-  "story": {
-    "english": "Your practice group invites you to play at its next concert.",
-    "hanzi": "你的练习小组邀请你参加下一场音乐会。",
-    "pinyin": "Nǐ de liànxí xiǎozǔ yāoqǐng nǐ cānjiā xià yì chǎng yīnyuèhuì."
+    "choices": [
+      {
+        "english": "Perform on stage",
+        "hanzi": "登台表演",
+        "pinyin": "Dēngtái biǎoyǎn"
+      },
+      {
+        "english": "Help the group prepare",
+        "hanzi": "帮小组做准备",
+        "pinyin": "Bāng xiǎozǔ zuò zhǔnbèi"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Perform on stage",
-      "hanzi": "登台表演",
-      "pinyin": "Dēngtái biǎoyǎn"
+  {
+    "id": 94,
+    "title": "A season of training",
+    "words": [],
+    "story": {
+      "english": "Your coach offers a place in a year-long training program.",
+      "hanzi": "教练给你一个参加全年训练计划的机会。",
+      "pinyin": "Jiàoliàn gěi nǐ yí ge cānjiā quánnián xùnliàn jìhuà de jīhuì."
     },
-    {
-      "english": "Help the group prepare",
-      "hanzi": "帮小组做准备",
-      "pinyin": "Bāng xiǎozǔ zuò zhǔnbèi"
-    }
-  ]
-},
-{
-  "id": 94,
-  "title": "A season of training",
-  "words": [],
-  "story": {
-    "english": "Your coach offers a place in a year-long training program.",
-    "hanzi": "教练给你一个参加全年训练计划的机会。",
-    "pinyin": "Jiàoliàn gěi nǐ yí ge cānjiā quánnián xùnliàn jìhuà de jīhuì."
+    "choices": [
+      {
+        "english": "Join the program",
+        "hanzi": "参加训练计划",
+        "pinyin": "Cānjiā xùnliàn jìhuà"
+      },
+      {
+        "english": "Play casually",
+        "hanzi": "随意玩玩",
+        "pinyin": "Suíyì wánwan"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Join the program",
-      "hanzi": "参加训练计划",
-      "pinyin": "Cānjiā xùnliàn jìhuà"
+  {
+    "id": 95,
+    "title": "The season finale",
+    "words": [],
+    "story": {
+      "english": "Your team is one game away from its best result.",
+      "hanzi": "你的球队只差一场比赛就能取得最佳成绩。",
+      "pinyin": "Nǐ de qiúduì zhǐ chà yì chǎng bǐsài jiù néng qǔdé zuìjiā chéngjì."
     },
-    {
-      "english": "Play casually",
-      "hanzi": "随意玩玩",
-      "pinyin": "Suíyì wánwan"
-    }
-  ]
-},
-{
-  "id": 95,
-  "title": "The season finale",
-  "words": [],
-  "story": {
-    "english": "Your team is one game away from its best result.",
-    "hanzi": "你的球队只差一场比赛就能取得最佳成绩。",
-    "pinyin": "Nǐ de qiúduì zhǐ chà yì chǎng bǐsài jiù néng qǔdé zuìjiā chéngjì."
+    "choices": [
+      {
+        "english": "Support the team",
+        "hanzi": "支持球队",
+        "pinyin": "Zhīchí qiúduì"
+      },
+      {
+        "english": "Focus on personal growth",
+        "hanzi": "专注于个人成长",
+        "pinyin": "Zhuānzhù yú gèrén chéngzhǎng"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Support the team",
-      "hanzi": "支持球队",
-      "pinyin": "Zhīchí qiúduì"
+  {
+    "id": 96,
+    "title": "A scholarship application",
+    "words": [],
+    "story": {
+      "english": "A scholarship committee invites you to submit a proposal.",
+      "hanzi": "奖学金委员会邀请你提交一份申请方案。",
+      "pinyin": "Jiǎngxuéjīn wěiyuánhuì yāoqǐng nǐ tíjiāo yí fèn shēnqǐng fāng'àn."
     },
-    {
-      "english": "Focus on personal growth",
-      "hanzi": "专注于个人成长",
-      "pinyin": "Zhuānzhù yú gèrén chéngzhǎng"
-    }
-  ]
-},
-{
-  "id": 96,
-  "title": "A scholarship application",
-  "words": [],
-  "story": {
-    "english": "A scholarship committee invites you to submit a proposal.",
-    "hanzi": "奖学金委员会邀请你提交一份申请方案。",
-    "pinyin": "Jiǎngxuéjīn wěiyuánhuì yāoqǐng nǐ tíjiāo yí fèn shēnqǐng fāng'àn."
+    "choices": [
+      {
+        "english": "Prepare a full application",
+        "hanzi": "准备完整的申请材料",
+        "pinyin": "Zhǔnbèi wánzhěng de shēnqǐng cáiliào"
+      },
+      {
+        "english": "Decline politely",
+        "hanzi": "礼貌地拒绝",
+        "pinyin": "Lǐmào de jùjué"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Prepare a full application",
-      "hanzi": "准备完整的申请材料",
-      "pinyin": "Zhǔnbèi wánzhěng de shēnqǐng cáiliào"
+  {
+    "id": 97,
+    "title": "The scholarship result",
+    "words": [],
+    "story": {
+      "english": "Your application has been shortlisted for an educational award.",
+      "hanzi": "你的申请已入围一项教育奖项。",
+      "pinyin": "Nǐ de shēnqǐng yǐ rùwéi yí xiàng jiàoyù jiǎngxiàng."
     },
-    {
-      "english": "Decline politely",
-      "hanzi": "礼貌地拒绝",
-      "pinyin": "Lǐmào de jùjué"
-    }
-  ]
-},
-{
-  "id": 97,
-  "title": "The scholarship result",
-  "words": [],
-  "story": {
-    "english": "Your application has been shortlisted for an educational award.",
-    "hanzi": "你的申请已入围一项教育奖项。",
-    "pinyin": "Nǐ de shēnqǐng yǐ rùwéi yí xiàng jiàoyù jiǎngxiàng."
+    "choices": [
+      {
+        "english": "Accept the award",
+        "hanzi": "接受这个奖项",
+        "pinyin": "Jiēshòu zhè ge jiǎngxiàng"
+      },
+      {
+        "english": "Pass the award to another candidate",
+        "hanzi": "把奖项让给另一位候选人",
+        "pinyin": "Bǎ jiǎngxiàng ràng gěi lìng yí wèi hòuxuǎnrén"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Accept the award",
-      "hanzi": "接受这个奖项",
-      "pinyin": "Jiēshòu zhè ge jiǎngxiàng"
+  {
+    "id": 98,
+    "title": "A career mentor",
+    "words": [],
+    "story": {
+      "english": "A professional offers to meet quarterly and share their experience.",
+      "hanzi": "一位专业人士愿意每季度和你见面，分享经验。",
+      "pinyin": "Yí wèi zhuānyè rénshì yuànyì měi jìdù hé nǐ jiànmiàn, fēnxiǎng jīngyàn."
     },
-    {
-      "english": "Pass the award to another candidate",
-      "hanzi": "把奖项让给另一位候选人",
-      "pinyin": "Bǎ jiǎngxiàng ràng gěi lìng yí wèi hòuxuǎnrén"
-    }
-  ]
-},
-{
-  "id": 98,
-  "title": "A career mentor",
-  "words": [],
-  "story": {
-    "english": "A professional offers to meet quarterly and share their experience.",
-    "hanzi": "一位专业人士愿意每季度和你见面，分享经验。",
-    "pinyin": "Yí wèi zhuānyè rénshì yuànyì měi jìdù hé nǐ jiànmiàn, fēnxiǎng jīngyàn."
+    "choices": [
+      {
+        "english": "Build the mentorship",
+        "hanzi": "建立导师关系",
+        "pinyin": "Jiànlì dǎoshī guānxì"
+      },
+      {
+        "english": "Keep in touch casually",
+        "hanzi": "偶尔联系",
+        "pinyin": "Ǒu'ěr liánxì"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Build the mentorship",
-      "hanzi": "建立导师关系",
-      "pinyin": "Jiànlì dǎoshī guānxì"
+  {
+    "id": 99,
+    "title": "A mentor's introduction",
+    "words": [],
+    "story": {
+      "english": "Your mentor introduces you to a professional network.",
+      "hanzi": "你的导师把你介绍给一个专业人脉圈。",
+      "pinyin": "Nǐ de dǎoshī bǎ nǐ jièshào gěi yí ge zhuānyè rénmài quān."
     },
-    {
-      "english": "Keep in touch casually",
-      "hanzi": "偶尔联系",
-      "pinyin": "Ǒu'ěr liánxì"
-    }
-  ]
-},
-{
-  "id": 99,
-  "title": "A mentor's introduction",
-  "words": [],
-  "story": {
-    "english": "Your mentor introduces you to a professional network.",
-    "hanzi": "你的导师把你介绍给一个专业人脉圈。",
-    "pinyin": "Nǐ de dǎoshī bǎ nǐ jièshào gěi yí ge zhuānyè rénmài quān."
+    "choices": [
+      {
+        "english": "Take the opportunity",
+        "hanzi": "抓住这个机会",
+        "pinyin": "Zhuāzhù zhè ge jīhuì"
+      },
+      {
+        "english": "Thank them for their time",
+        "hanzi": "感谢导师抽出时间",
+        "pinyin": "Gǎnxiè dǎoshī chōuchū shíjiān"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Take the opportunity",
-      "hanzi": "抓住这个机会",
-      "pinyin": "Zhuāzhù zhè ge jīhuì"
+  {
+    "id": 100,
+    "title": "An idea notebook",
+    "words": [],
+    "story": {
+      "english": "You notice a problem that a small business might solve.",
+      "hanzi": "你发现一个小企业也许能解决的问题。",
+      "pinyin": "Nǐ fāxiàn yí ge xiǎo qǐyè yěxǔ néng jiějué de wèntí."
     },
-    {
-      "english": "Thank them for their time",
-      "hanzi": "感谢导师抽出时间",
-      "pinyin": "Gǎnxiè dǎoshī chōuchū shíjiān"
-    }
-  ]
-},
-{
-  "id": 100,
-  "title": "An idea notebook",
-  "words": [],
-  "story": {
-    "english": "You notice a problem that a small business might solve.",
-    "hanzi": "你发现一个小企业也许能解决的问题。",
-    "pinyin": "Nǐ fāxiàn yí ge xiǎo qǐyè yěxǔ néng jiějué de wèntí."
+    "choices": [
+      {
+        "english": "Spend time researching",
+        "hanzi": "花时间做研究",
+        "pinyin": "Huā shíjiān zuò yánjiū"
+      },
+      {
+        "english": "Save it for later",
+        "hanzi": "留到以后再说",
+        "pinyin": "Liú dào yǐhòu zài shuō"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Spend time researching",
-      "hanzi": "花时间做研究",
-      "pinyin": "Huā shíjiān zuò yánjiū"
+  {
+    "id": 101,
+    "title": "A promising prototype",
+    "words": [],
+    "story": {
+      "english": "A potential customer asks to try the concept.",
+      "hanzi": "一位潜在客户想试试你的创意。",
+      "pinyin": "Yí wèi qiánzài kèhù xiǎng shìshi nǐ de chuàngyì."
     },
-    {
-      "english": "Save it for later",
-      "hanzi": "留到以后再说",
-      "pinyin": "Liú dào yǐhòu zài shuō"
-    }
-  ]
-},
-{
-  "id": 101,
-  "title": "A promising prototype",
-  "words": [],
-  "story": {
-    "english": "A potential customer asks to try the concept.",
-    "hanzi": "一位潜在客户想试试你的创意。",
-    "pinyin": "Yí wèi qiánzài kèhù xiǎng shìshi nǐ de chuàngyì."
+    "choices": [
+      {
+        "english": "Develop a pilot",
+        "hanzi": "开展试点项目",
+        "pinyin": "Kāizhǎn shìdiǎn xiàngmù"
+      },
+      {
+        "english": "Share the idea openly",
+        "hanzi": "公开分享想法",
+        "pinyin": "Gōngkāi fēnxiǎng xiǎngfǎ"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Develop a pilot",
-      "hanzi": "开展试点项目",
-      "pinyin": "Kāizhǎn shìdiǎn xiàngmù"
+  {
+    "id": 102,
+    "title": "A friendship pact",
+    "words": [],
+    "story": {
+      "english": "A friend proposes a yearly tradition of meeting up.",
+      "hanzi": "一位朋友提议每年都聚一次。",
+      "pinyin": "Yí wèi péngyou tíyì měi nián dōu jù yí cì."
     },
-    {
-      "english": "Share the idea openly",
-      "hanzi": "公开分享想法",
-      "pinyin": "Gōngkāi fēnxiǎng xiǎngfǎ"
-    }
-  ]
-},
-{
-  "id": 102,
-  "title": "A friendship pact",
-  "words": [],
-  "story": {
-    "english": "A friend proposes a yearly tradition of meeting up.",
-    "hanzi": "一位朋友提议每年都聚一次。",
-    "pinyin": "Yí wèi péngyou tíyì měi nián dōu jù yí cì."
+    "choices": [
+      {
+        "english": "Promise to make time",
+        "hanzi": "答应抽出时间",
+        "pinyin": "Dāying chōuchū shíjiān"
+      },
+      {
+        "english": "Keep things spontaneous",
+        "hanzi": "顺其自然",
+        "pinyin": "Shùn qí zìrán"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Promise to make time",
-      "hanzi": "答应抽出时间",
-      "pinyin": "Dāying chōuchū shíjiān"
+  {
+    "id": 103,
+    "title": "Keeping your promise",
+    "words": [],
+    "story": {
+      "english": "Your friend reminds you of the tradition you started.",
+      "hanzi": "朋友提醒你们以前定下的传统。",
+      "pinyin": "Péngyou tíxǐng nǐmen yǐqián dìng xià de chuántǒng."
     },
-    {
-      "english": "Keep things spontaneous",
-      "hanzi": "顺其自然",
-      "pinyin": "Shùn qí zìrán"
-    }
-  ]
-},
-{
-  "id": 103,
-  "title": "Keeping your promise",
-  "words": [],
-  "story": {
-    "english": "Your friend reminds you of the tradition you started.",
-    "hanzi": "朋友提醒你们以前定下的传统。",
-    "pinyin": "Péngyou tíxǐng nǐmen yǐqián dìng xià de chuántǒng."
+    "choices": [
+      {
+        "english": "Make the time",
+        "hanzi": "抽出时间赴约",
+        "pinyin": "Chōuchū shíjiān fùyuē"
+      },
+      {
+        "english": "Explain that plans changed",
+        "hanzi": "解释计划有变",
+        "pinyin": "Jiěshì jìhuà yǒu biàn"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Make the time",
-      "hanzi": "抽出时间赴约",
-      "pinyin": "Chōuchū shíjiān fùyuē"
+  {
+    "id": 104,
+    "title": "A craft apprenticeship",
+    "words": [],
+    "story": {
+      "english": "A local craftsperson offers a few months of lessons.",
+      "hanzi": "当地一位手艺人愿意教你几个月。",
+      "pinyin": "Dāngdì yí wèi shǒuyìrén yuànyì jiāo nǐ jǐ ge yuè."
     },
-    {
-      "english": "Explain that plans changed",
-      "hanzi": "解释计划有变",
-      "pinyin": "Jiěshì jìhuà yǒu biàn"
-    }
-  ]
-},
-{
-  "id": 104,
-  "title": "A craft apprenticeship",
-  "words": [],
-  "story": {
-    "english": "A local craftsperson offers a few months of lessons.",
-    "hanzi": "当地一位手艺人愿意教你几个月。",
-    "pinyin": "Dāngdì yí wèi shǒuyìrén yuànyì jiāo nǐ jǐ ge yuè."
+    "choices": [
+      {
+        "english": "Learn the craft",
+        "hanzi": "学习这门手艺",
+        "pinyin": "Xuéxí zhè mén shǒuyì"
+      },
+      {
+        "english": "Observe a demonstration",
+        "hanzi": "观看示范",
+        "pinyin": "Guānkàn shìfàn"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Learn the craft",
-      "hanzi": "学习这门手艺",
-      "pinyin": "Xuéxí zhè mén shǒuyì"
+  {
+    "id": 105,
+    "title": "Your first commission",
+    "words": [],
+    "story": {
+      "english": "Someone asks you to make something using your new skill.",
+      "hanzi": "有人请你用新学的技能制作一件东西。",
+      "pinyin": "Yǒurén qǐng nǐ yòng xīn xué de jìnéng zhìzuò yí jiàn dōngxi."
     },
-    {
-      "english": "Observe a demonstration",
-      "hanzi": "观看示范",
-      "pinyin": "Guānkàn shìfàn"
-    }
-  ]
-},
-{
-  "id": 105,
-  "title": "Your first commission",
-  "words": [],
-  "story": {
-    "english": "Someone asks you to make something using your new skill.",
-    "hanzi": "有人请你用新学的技能制作一件东西。",
-    "pinyin": "Yǒurén qǐng nǐ yòng xīn xué de jìnéng zhìzuò yí jiàn dōngxi."
+    "choices": [
+      {
+        "english": "Accept the commission",
+        "hanzi": "接受委托",
+        "pinyin": "Jiēshòu wěituō"
+      },
+      {
+        "english": "Make a gift instead",
+        "hanzi": "改做一份礼物",
+        "pinyin": "Gǎi zuò yí fèn lǐwù"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Accept the commission",
-      "hanzi": "接受委托",
-      "pinyin": "Jiēshòu wěituō"
+  {
+    "id": 106,
+    "title": "A neighborhood idea",
+    "words": [],
+    "story": {
+      "english": "Neighbors are discussing how to make their street friendlier.",
+      "hanzi": "邻居们正在讨论怎样让街区更友好。",
+      "pinyin": "Línjūmen zhèngzài tǎolùn zěnyàng ràng jiēqū gèng yǒuhǎo."
     },
-    {
-      "english": "Make a gift instead",
-      "hanzi": "改做一份礼物",
-      "pinyin": "Gǎi zuò yí fèn lǐwù"
-    }
-  ]
-},
-{
-  "id": 106,
-  "title": "A neighborhood idea",
-  "words": [],
-  "story": {
-    "english": "Neighbors are discussing how to make their street friendlier.",
-    "hanzi": "邻居们正在讨论怎样让街区更友好。",
-    "pinyin": "Línjūmen zhèngzài tǎolùn zěnyàng ràng jiēqū gèng yǒuhǎo."
+    "choices": [
+      {
+        "english": "Organize a small project",
+        "hanzi": "组织一个小项目",
+        "pinyin": "Zǔzhī yí ge xiǎo xiàngmù"
+      },
+      {
+        "english": "Listen to their ideas",
+        "hanzi": "听听他们的想法",
+        "pinyin": "Tīngting tāmen de xiǎngfǎ"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Organize a small project",
-      "hanzi": "组织一个小项目",
-      "pinyin": "Zǔzhī yí ge xiǎo xiàngmù"
+  {
+    "id": 107,
+    "title": "The neighborhood celebration",
+    "words": [],
+    "story": {
+      "english": "The community has noticed your project's progress.",
+      "hanzi": "社区居民注意到了你项目的进展。",
+      "pinyin": "Shèqū jūmín zhùyì dào le nǐ xiàngmù de jìnzhǎn."
     },
-    {
-      "english": "Listen to their ideas",
-      "hanzi": "听听他们的想法",
-      "pinyin": "Tīngting tāmen de xiǎngfǎ"
-    }
-  ]
-},
-{
-  "id": 107,
-  "title": "The neighborhood celebration",
-  "words": [],
-  "story": {
-    "english": "The community has noticed your project's progress.",
-    "hanzi": "社区居民注意到了你项目的进展。",
-    "pinyin": "Shèqū jūmín zhùyì dào le nǐ xiàngmù de jìnzhǎn."
+    "choices": [
+      {
+        "english": "Celebrate with everyone",
+        "hanzi": "和大家一起庆祝",
+        "pinyin": "Hé dàjiā yìqǐ qìngzhù"
+      },
+      {
+        "english": "Give credit to the volunteers",
+        "hanzi": "肯定志愿者的贡献",
+        "pinyin": "Kěndìng zhìyuànzhě de gòngxiàn"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Celebrate with everyone",
-      "hanzi": "和大家一起庆祝",
-      "pinyin": "Hé dàjiā yìqǐ qìngzhù"
+  {
+    "id": 108,
+    "title": "A fitness promise",
+    "words": [],
+    "story": {
+      "english": "You consider setting a long-term movement goal.",
+      "hanzi": "你考虑设定一个长期运动目标。",
+      "pinyin": "Nǐ kǎolǜ shèdìng yí ge chángqī yùndòng mùbiāo."
     },
-    {
-      "english": "Give credit to the volunteers",
-      "hanzi": "肯定志愿者的贡献",
-      "pinyin": "Kěndìng zhìyuànzhě de gòngxiàn"
-    }
-  ]
-},
-{
-  "id": 108,
-  "title": "A fitness promise",
-  "words": [],
-  "story": {
-    "english": "You consider setting a long-term movement goal.",
-    "hanzi": "你考虑设定一个长期运动目标。",
-    "pinyin": "Nǐ kǎolǜ shèdìng yí ge chángqī yùndòng mùbiāo."
+    "choices": [
+      {
+        "english": "Follow a steady routine",
+        "hanzi": "坚持规律运动",
+        "pinyin": "Jiānchí guīlǜ yùndòng"
+      },
+      {
+        "english": "Keep it flexible",
+        "hanzi": "灵活安排",
+        "pinyin": "Línghuó ānpái"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Follow a steady routine",
-      "hanzi": "坚持规律运动",
-      "pinyin": "Jiānchí guīlǜ yùndòng"
+  {
+    "id": 109,
+    "title": "A year of progress",
+    "words": [],
+    "story": {
+      "english": "Your routine is beginning to feel natural.",
+      "hanzi": "你开始习惯自己的运动安排。",
+      "pinyin": "Nǐ kāishǐ xíguàn zìjǐ de yùndòng ānpái."
     },
-    {
-      "english": "Keep it flexible",
-      "hanzi": "灵活安排",
-      "pinyin": "Línghuó ānpái"
-    }
-  ]
-},
-{
-  "id": 109,
-  "title": "A year of progress",
-  "words": [],
-  "story": {
-    "english": "Your routine is beginning to feel natural.",
-    "hanzi": "你开始习惯自己的运动安排。",
-    "pinyin": "Nǐ kāishǐ xíguàn zìjǐ de yùndòng ānpái."
+    "choices": [
+      {
+        "english": "Set a fresh goal",
+        "hanzi": "设定新目标",
+        "pinyin": "Shèdìng xīn mùbiāo"
+      },
+      {
+        "english": "Enjoy the progress",
+        "hanzi": "享受已经取得的进步",
+        "pinyin": "Xiǎngshòu yǐjīng qǔdé de jìnbù"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Set a fresh goal",
-      "hanzi": "设定新目标",
-      "pinyin": "Shèdìng xīn mùbiāo"
+  {
+    "id": 110,
+    "title": "A book in progress",
+    "words": [],
+    "story": {
+      "english": "You begin writing something inspired by your experiences.",
+      "hanzi": "你开始根据自己的经历创作一部作品。",
+      "pinyin": "Nǐ kāishǐ gēnjù zìjǐ de jīnglì chuàngzuò yí bù zuòpǐn."
     },
-    {
-      "english": "Enjoy the progress",
-      "hanzi": "享受已经取得的进步",
-      "pinyin": "Xiǎngshòu yǐjīng qǔdé de jìnbù"
-    }
-  ]
-},
-{
-  "id": 110,
-  "title": "A book in progress",
-  "words": [],
-  "story": {
-    "english": "You begin writing something inspired by your experiences.",
-    "hanzi": "你开始根据自己的经历创作一部作品。",
-    "pinyin": "Nǐ kāishǐ gēnjù zìjǐ de jīnglì chuàngzuò yí bù zuòpǐn."
+    "choices": [
+      {
+        "english": "Commit to a draft",
+        "hanzi": "下定决心完成初稿",
+        "pinyin": "Xiàdìng juéxīn wánchéng chūgǎo"
+      },
+      {
+        "english": "Keep a private journal",
+        "hanzi": "写私人日记",
+        "pinyin": "Xiě sīrén rìjì"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Commit to a draft",
-      "hanzi": "下定决心完成初稿",
-      "pinyin": "Xiàdìng juéxīn wánchéng chūgǎo"
+  {
+    "id": 111,
+    "title": "A completed draft",
+    "words": [],
+    "story": {
+      "english": "You finally finish the project and can share it.",
+      "hanzi": "你终于完成了作品，可以与别人分享。",
+      "pinyin": "Nǐ zhōngyú wánchéng le zuòpǐn, kěyǐ yǔ biérén fēnxiǎng."
     },
-    {
-      "english": "Keep a private journal",
-      "hanzi": "写私人日记",
-      "pinyin": "Xiě sīrén rìjì"
-    }
-  ]
-},
-{
-  "id": 111,
-  "title": "A completed draft",
-  "words": [],
-  "story": {
-    "english": "You finally finish the project and can share it.",
-    "hanzi": "你终于完成了作品，可以与别人分享。",
-    "pinyin": "Nǐ zhōngyú wánchéng le zuòpǐn, kěyǐ yǔ biérén fēnxiǎng."
+    "choices": [
+      {
+        "english": "Share it with readers",
+        "hanzi": "与读者分享",
+        "pinyin": "Yǔ dúzhě fēnxiǎng"
+      },
+      {
+        "english": "Keep it for yourself",
+        "hanzi": "留给自己",
+        "pinyin": "Liú gěi zìjǐ"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Share it with readers",
-      "hanzi": "与读者分享",
-      "pinyin": "Yǔ dúzhě fēnxiǎng"
+  {
+    "id": 112,
+    "title": "The travel jar",
+    "words": [],
+    "story": {
+      "english": "You set aside time to plan a future trip.",
+      "hanzi": "你抽出时间计划未来的一次旅行。",
+      "pinyin": "Nǐ chōuchū shíjiān jìhuà wèilái de yí cì lǚxíng."
     },
-    {
-      "english": "Keep it for yourself",
-      "hanzi": "留给自己",
-      "pinyin": "Liú gěi zìjǐ"
-    }
-  ]
-},
-{
-  "id": 112,
-  "title": "The travel jar",
-  "words": [],
-  "story": {
-    "english": "You set aside time to plan a future trip.",
-    "hanzi": "你抽出时间计划未来的一次旅行。",
-    "pinyin": "Nǐ chōuchū shíjiān jìhuà wèilái de yí cì lǚxíng."
+    "choices": [
+      {
+        "english": "Plan a modest adventure",
+        "hanzi": "计划一次简单的探险旅行",
+        "pinyin": "Jìhuà yí cì jiǎndān de tànxiǎn lǚxíng"
+      },
+      {
+        "english": "Explore locally instead",
+        "hanzi": "改为探索附近的地方",
+        "pinyin": "Gǎi wéi tànsuǒ fùjìn de dìfang"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Plan a modest adventure",
-      "hanzi": "计划一次简单的探险旅行",
-      "pinyin": "Jìhuà yí cì jiǎndān de tànxiǎn lǚxíng"
+  {
+    "id": 113,
+    "title": "The long-planned trip",
+    "words": [],
+    "story": {
+      "english": "The trip you planned is finally within reach.",
+      "hanzi": "你计划已久的旅行终于可以实现了。",
+      "pinyin": "Nǐ jìhuà yǐ jiǔ de lǚxíng zhōngyú kěyǐ shíxiàn le."
     },
-    {
-      "english": "Explore locally instead",
-      "hanzi": "改为探索附近的地方",
-      "pinyin": "Gǎi wéi tànsuǒ fùjìn de dìfang"
-    }
-  ]
-},
-{
-  "id": 113,
-  "title": "The long-planned trip",
-  "words": [],
-  "story": {
-    "english": "The trip you planned is finally within reach.",
-    "hanzi": "你计划已久的旅行终于可以实现了。",
-    "pinyin": "Nǐ jìhuà yǐ jiǔ de lǚxíng zhōngyú kěyǐ shíxiàn le."
+    "choices": [
+      {
+        "english": "Go on the trip",
+        "hanzi": "出发去旅行",
+        "pinyin": "Chūfā qù lǚxíng"
+      },
+      {
+        "english": "Take a local break",
+        "hanzi": "在附近休息度假",
+        "pinyin": "Zài fùjìn xiūxi dùjià"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Go on the trip",
-      "hanzi": "出发去旅行",
-      "pinyin": "Chūfā qù lǚxíng"
+  {
+    "id": 114,
+    "title": "A family history project",
+    "words": [],
+    "story": {
+      "english": "A relative suggests recording family stories.",
+      "hanzi": "一位亲戚建议记录家族故事。",
+      "pinyin": "Yí wèi qīnqi jiànyì jìlù jiāzú gùshi."
     },
-    {
-      "english": "Take a local break",
-      "hanzi": "在附近休息度假",
-      "pinyin": "Zài fùjìn xiūxi dùjià"
-    }
-  ]
-},
-{
-  "id": 114,
-  "title": "A family history project",
-  "words": [],
-  "story": {
-    "english": "A relative suggests recording family stories.",
-    "hanzi": "一位亲戚建议记录家族故事。",
-    "pinyin": "Yí wèi qīnqi jiànyì jìlù jiāzú gùshi."
+    "choices": [
+      {
+        "english": "Record the interviews",
+        "hanzi": "录下访谈",
+        "pinyin": "Lù xià fǎngtán"
+      },
+      {
+        "english": "Ask for written memories",
+        "hanzi": "请亲戚写下回忆",
+        "pinyin": "Qǐng qīnqi xiě xià huíyì"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Record the interviews",
-      "hanzi": "录下访谈",
-      "pinyin": "Lù xià fǎngtán"
+  {
+    "id": 115,
+    "title": "The family archive",
+    "words": [],
+    "story": {
+      "english": "Your collection is ready for relatives to see.",
+      "hanzi": "你整理的资料已经可以给亲戚看了。",
+      "pinyin": "Nǐ zhěnglǐ de zīliào yǐjīng kěyǐ gěi qīnqi kàn le."
     },
-    {
-      "english": "Ask for written memories",
-      "hanzi": "请亲戚写下回忆",
-      "pinyin": "Qǐng qīnqi xiě xià huíyì"
-    }
-  ]
-},
-{
-  "id": 115,
-  "title": "The family archive",
-  "words": [],
-  "story": {
-    "english": "Your collection is ready for relatives to see.",
-    "hanzi": "你整理的资料已经可以给亲戚看了。",
-    "pinyin": "Nǐ zhěnglǐ de zīliào yǐjīng kěyǐ gěi qīnqi kàn le."
+    "choices": [
+      {
+        "english": "Host a sharing evening",
+        "hanzi": "举办一个分享之夜",
+        "pinyin": "Jǔbàn yí ge fēnxiǎng zhī yè"
+      },
+      {
+        "english": "Make a private family copy",
+        "hanzi": "制作家族内部保存的副本",
+        "pinyin": "Zhìzuò jiāzú nèibù bǎocún de fùběn"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Host a sharing evening",
-      "hanzi": "举办一个分享之夜",
-      "pinyin": "Jǔbàn yí ge fēnxiǎng zhī yè"
+  {
+    "id": 116,
+    "title": "A long-term garden",
+    "words": [],
+    "story": {
+      "english": "You find a neglected patch of soil that could become a garden.",
+      "hanzi": "你发现一块荒废的土地，可以把它变成花园。",
+      "pinyin": "Nǐ fāxiàn yí kuài huāngfèi de tǔdì, kěyǐ bǎ tā biàn chéng huāyuán."
     },
-    {
-      "english": "Make a private family copy",
-      "hanzi": "制作家族内部保存的副本",
-      "pinyin": "Zhìzuò jiāzú nèibù bǎocún de fùběn"
-    }
-  ]
-},
-{
-  "id": 116,
-  "title": "A long-term garden",
-  "words": [],
-  "story": {
-    "english": "You find a neglected patch of soil that could become a garden.",
-    "hanzi": "你发现一块荒废的土地，可以把它变成花园。",
-    "pinyin": "Nǐ fāxiàn yí kuài huāngfèi de tǔdì, kěyǐ bǎ tā biàn chéng huāyuán."
+    "choices": [
+      {
+        "english": "Cultivate the garden",
+        "hanzi": "打理这个花园",
+        "pinyin": "Dǎlǐ zhè ge huāyuán"
+      },
+      {
+        "english": "Plant one pot",
+        "hanzi": "只种一盆植物",
+        "pinyin": "Zhǐ zhòng yì pén zhíwù"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Cultivate the garden",
-      "hanzi": "打理这个花园",
-      "pinyin": "Dǎlǐ zhè ge huāyuán"
+  {
+    "id": 117,
+    "title": "A growing garden",
+    "words": [],
+    "story": {
+      "english": "The first season of careful work has produced results.",
+      "hanzi": "第一季的精心劳动已经有了成果。",
+      "pinyin": "Dì yí jì de jīngxīn láodòng yǐjīng yǒu le chéngguǒ."
     },
-    {
-      "english": "Plant one pot",
-      "hanzi": "只种一盆植物",
-      "pinyin": "Zhǐ zhòng yì pén zhíwù"
-    }
-  ]
-},
-{
-  "id": 117,
-  "title": "A growing garden",
-  "words": [],
-  "story": {
-    "english": "The first season of careful work has produced results.",
-    "hanzi": "第一季的精心劳动已经有了成果。",
-    "pinyin": "Dì yí jì de jīngxīn láodòng yǐjīng yǒu le chéngguǒ."
+    "choices": [
+      {
+        "english": "Share the harvest",
+        "hanzi": "分享收获",
+        "pinyin": "Fēnxiǎng shōuhuò"
+      },
+      {
+        "english": "Save seeds for next season",
+        "hanzi": "留种子给下一季",
+        "pinyin": "Liú zhǒngzi gěi xià yí jì"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Share the harvest",
-      "hanzi": "分享收获",
-      "pinyin": "Fēnxiǎng shōuhuò"
+  {
+    "id": 118,
+    "title": "A language course",
+    "words": [],
+    "story": {
+      "english": "A local group offers lessons in another language.",
+      "hanzi": "当地一个团体开设了另一种语言的课程。",
+      "pinyin": "Dāngdì yí ge tuántǐ kāishè le lìng yì zhǒng yǔyán de kèchéng."
     },
-    {
-      "english": "Save seeds for next season",
-      "hanzi": "留种子给下一季",
-      "pinyin": "Liú zhǒngzi gěi xià yí jì"
-    }
-  ]
-},
-{
-  "id": 118,
-  "title": "A language course",
-  "words": [],
-  "story": {
-    "english": "A local group offers lessons in another language.",
-    "hanzi": "当地一个团体开设了另一种语言的课程。",
-    "pinyin": "Dāngdì yí ge tuántǐ kāishè le lìng yì zhǒng yǔyán de kèchéng."
+    "choices": [
+      {
+        "english": "Study regularly",
+        "hanzi": "定期学习",
+        "pinyin": "Dìngqī xuéxí"
+      },
+      {
+        "english": "Learn a few phrases",
+        "hanzi": "学几个短语",
+        "pinyin": "Xué jǐ ge duǎnyǔ"
+      }
+    ]
   },
-  "choices": [
-    {
-      "english": "Study regularly",
-      "hanzi": "定期学习",
-      "pinyin": "Dìngqī xuéxí"
+  {
+    "id": 119,
+    "title": "A new conversation",
+    "words": [],
+    "story": {
+      "english": "You meet a visitor who speaks the language you studied.",
+      "hanzi": "你遇到一位会说你所学语言的访客。",
+      "pinyin": "Nǐ yùdào yí wèi huì shuō nǐ suǒ xué de yǔyán de fǎngkè."
     },
-    {
-      "english": "Learn a few phrases",
-      "hanzi": "学几个短语",
-      "pinyin": "Xué jǐ ge duǎnyǔ"
-    }
-  ]
-},
-{
-  "id": 119,
-  "title": "A new conversation",
-  "words": [],
-  "story": {
-    "english": "You meet a visitor who speaks the language you studied.",
-    "hanzi": "你遇到一位会说你所学语言的访客。",
-    "pinyin": "Nǐ yùdào yí wèi huì shuō nǐ suǒ xué de yǔyán de fǎngkè."
-  },
-  "choices": [
-    {
-      "english": "Try a conversation",
-      "hanzi": "试着进行对话",
-      "pinyin": "Shìzhe jìnxíng duìhuà"
-    },
-    {
-      "english": "Ask for learning advice",
-      "hanzi": "请教学习方法",
-      "pinyin": "Qǐngjiào xuéxí fāngfǎ"
-    }
-  ]
-}
+    "choices": [
+      {
+        "english": "Try a conversation",
+        "hanzi": "试着进行对话",
+        "pinyin": "Shìzhe jìnxíng duìhuà"
+      },
+      {
+        "english": "Ask for learning advice",
+        "hanzi": "请教学习方法",
+        "pinyin": "Qǐngjiào xuéxí fāngfǎ"
+      }
+    ]
+  }
 ]);
