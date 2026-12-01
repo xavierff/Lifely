@@ -1,3 +1,4 @@
+import {makeTravelComplication,travelComplicationOptions,resolveTravelComplication,expireTravelComplications,complicationTitle} from './travel-complications.mjs';
 import {travelExperience,travelNarrative,tripDetails} from './life-narrative.mjs';
 // Lifely fictional living-world systems. Compatible with version-2 save records.
 // All game values are deliberately fictional; no real politics, royals or financial offers.
@@ -130,6 +131,7 @@ export function worldCommands(s,ctx){
      const cost=Math.round((destination.country===s.country?550:1550)*destination.cost*c.cost);
      put('world:travel:visit:'+destination.id,'Visit '+destination.name,'$'+cost.toLocaleString('en-US')+' · '+destination.theme,affordable(s,cost));
    }
+   const latestTrip=v.trips.at(-1);for(const choice of travelComplicationOptions(s,latestTrip,c))put('world:travel:respond:'+choice.id,choice.label,choice.title+(choice.cost?' · $'+choice.cost.toLocaleString('en-US'):' · Free'),choice.enabled);
    if(v.stamps.length>=3&&v.passport<3)put('world:travel:passport','Complete a travel journal','Improve passport experience · once per year',v.lastJournalAge!==s.age);
    put('world:dynasty:archive','Record your family history','Preserve family standing and intergenerational memories',s.people.some(x=>x.alive&&x.role==='parent'||x.role==='child'));
    if(s.cash>=2000)put('world:dynasty:fund','Contribute $2,000 to family trust','Transfers cash into inherited family assets',true);
@@ -214,9 +216,10 @@ export function worldAct(s,id,ctx){
   else throw Error('Unknown royal activity.');
  }else if(domain==='travel'){
   if(verb==='visit'){const dest=destinations.find(x=>x.id===arg);if(!dest)throw Error('Invalid destination.');
-    const cost=Math.round((dest.country===s.country?550:1550)*dest.cost*c.cost);cash(s,cost);const first=!v.stamps.includes(dest.id);v.lastTripAge=s.age;const experience=travelExperience(dest,s.age,v.trips.length,s.rng),details=tripDetails(s,dest,v.trips.length);v.trips.push({age:s.age,id:dest.id,country:dest.country,theme:dest.theme,cost,experience,details});if(details.companion){const guest=s.people.find(p=>p.id===details.companion.id&&p.alive);if(guest)ctx.bond(s,guest,3,'Trip to '+dest.name+': '+details.incident.text);}if(v.trips.length>90)v.trips.shift();if(!v.stamps.includes(dest.id))v.stamps.push(dest.id);if(!v.visitedCountries.includes(dest.country))v.visitedCountries.push(dest.country);
+    const cost=Math.round((dest.country===s.country?550:1550)*dest.cost*c.cost);cash(s,cost);const first=!v.stamps.includes(dest.id);v.lastTripAge=s.age;const experience=travelExperience(dest,s.age,v.trips.length,s.rng),details=tripDetails(s,dest,v.trips.length);const complication=makeTravelComplication(s,dest.id,v.trips.length);v.trips.push({age:s.age,id:dest.id,country:dest.country,theme:dest.theme,cost,experience,details,...(complication?{complication}:{})});if(details.companion){const guest=s.people.find(p=>p.id===details.companion.id&&p.alive);if(guest)ctx.bond(s,guest,3,'Trip to '+dest.name+': '+details.incident.text);}if(v.trips.length>90)v.trips.shift();if(!v.stamps.includes(dest.id))v.stamps.push(dest.id);if(!v.visitedCountries.includes(dest.country))v.visitedCountries.push(dest.country);
     v.culture=cl(v.culture+(first?7:3));change(s,'knowledge',3);change(s,'happiness',5);change(s,'stress',-4);if(/art|design|museum|theater|craft/i.test(dest.theme))change(s,'creativity',4);else if(/nature|coast|outdoor|environment/i.test(dest.theme))change(s,'health',3);else change(s,'social',3);if(w.entertainment.path){w.entertainment.fame=cl(w.entertainment.fame+2);change(s,'creativity',3);}
-    news(s,'Visited '+dest.name+' for '+dest.theme.toLowerCase()+'.',ctx,'travel',travelNarrative(dest,ctx.countries?.[dest.country]?.name,cost,first,experience,details));}
+    news(s,'Visited '+dest.name+' for '+dest.theme.toLowerCase()+'.',ctx,'travel',travelNarrative(dest,ctx.countries?.[dest.country]?.name,cost,first,experience,details));if(complication)news(s,'Travel decision: '+complicationTitle(complication)+'.',ctx,'travel','During my trip to '+dest.name+', an unexpected complication came up: '+complicationTitle(complication).toLowerCase()+'.');}
+  else if(verb==='respond'){const trip=v.trips.at(-1),q=resolveTravelComplication(s,trip,arg,ctx),dest=destinations.find(x=>x.id===trip.id);news(s,'Resolved a travel complication in '+dest.name+'.',ctx,'travel','During my trip to '+dest.name+', '+q.narrative.charAt(0).toLowerCase()+q.narrative.slice(1));}
   else if(verb==='passport'){v.passport++;v.lastJournalAge=s.age;v.culture=cl(v.culture+7);change(s,'knowledge',4);announce('Completed a personal travel journal.');}
   else throw Error('Unknown travel activity.');
  }else if(domain==='dynasty'){
@@ -230,7 +233,7 @@ export function worldAct(s,id,ctx){
 }
 export function worldYear(s,ctx){
  const w=ensureWorld(s),e=w.entertainment,t=w.sports,p=w.politics,r=w.royalty,d=w.dynasty,c=ctx.country(s),rng=ctx.rng,cl=ctx.clamp;
- let income=0,trustInterest=0;const inCustody=!!ctx.inCustody;
+ let income=0,trustInterest=0;const inCustody=!!ctx.inCustody;expireTravelComplications(s,w.travel.trips);
  for(const trip of w.travel.trips){if(trip.age+2!==s.age||!trip.details?.companion||trip.details.revisited)continue;const guest=s.people.find(x=>x.id===trip.details.companion.id&&x.alive);if(!guest)continue;const dest=destinations.find(x=>x.id===trip.id);if(!dest)continue;trip.details.revisited=true;ctx.bond?.(s,guest,2,'Remembered our trip to '+dest.name);news(s,'Remembered a trip to '+dest.name+' with '+guest.name+'.',ctx,'travel','I caught up with '+guest.name+' and we reminisced about our '+trip.details.days+'-day trip to '+dest.name+'. '+trip.details.incident.text+' We still remember it.');}
  if(e.path||e.releases){e.fame=cl(e.fame-(e.path?2:5));const royalty=Math.round(e.catalog*340*c.salary*(.5+e.fame/75));income+=royalty;if(e.path&&e.fame>=65&&rng(s)<.08){e.awards++;news(s,'Your latest creative work received industry recognition.',ctx,'entertainment');}}
  if(t.sport){t.form=cl(t.form-3);if(t.injury)t.injury--;if(s.sportContracts?.active)income+=sportContractYear(s,ctx);else if(t.contractYears){if(!inCustody)income+=Math.round((8000+t.rank*4000)*c.salary);t.contractYears--;}else if(s.sportContracts)sportContractYear(s,ctx);if(s.age>47){t.sport=null;t.contractYears=0;news(s,'Ended active sporting career after years of competition.',ctx,'sports');}}
