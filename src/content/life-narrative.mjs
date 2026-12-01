@@ -215,3 +215,24 @@ export function familyGatheringNarrative(kind,guests,cost){
 
 export function spendingNarrative(text,cost){return text+(cost?' I spent '+dollars(cost)+'.':'');}
 export function healthOnsetNarrative(name){const details={'Persistent fatigue':'I found myself feeling unusually tired.','Recurring joint pain':'I noticed that discomfort in my joints kept returning.','Sleep difficulty':'I was having trouble getting a good night’s sleep.'};return (details[name]||'I started experiencing '+name.toLowerCase()+'.')+' It became a recurring health concern.';}
+
+export function invitationArrivalNarrative(row,host,guests,label){
+ const occasion=row.kind==='birthday'&&host?'a celebration for their '+host.age+'th birthday':row.kind==='conversation'?'a conversation':row.kind==='reunion'?'a reunion with old friends':label.toLowerCase();
+ return row.hostName+' invited me to '+occasion+'.'+(guests.length?' Other invited guests included '+guests.map(p=>p.name).join(', ')+'.':'')+(row.context?' '+row.context:'');
+}
+export function independentFamilyNarrative(kind,union,text,year){
+ const names=union.names.join(' and ');
+ if(kind==='wedding')return 'I learned that '+names+' got married.';
+ if(kind==='anniversary')return names+' celebrated '+(year-union.startedAge)+' years of marriage.';
+ if(kind==='divorce')return 'I learned that '+names+' had divorced.'+(union.children.length?' They would be raising their children separately.':'');
+ if(kind==='child')return 'I received family news: '+text.replaceAll(' & ',' and ');
+ return text.replaceAll(' & ',' and ');
+}
+export function propertyVacancyNarrative(property,owner,tenant){
+ const whose=property.playerOwned?'My rental property':owner?owner.name+'’s property':'The property';
+ return whose+', '+property.name+', became vacant.'+(tenant?' '+tenant.name+' was no longer its tenant.':'')+(property.playerOwned?' I would need to find another tenant before collecting rent again.':'');
+}
+export function rippleOutcomeNarrative(title,outcome,choices,why){
+ const status=outcome==='fulfilled'?'I fulfilled my earlier commitment.':outcome==='complicated'?'The outcome was complicated.':'My earlier commitment went unfulfilled.';
+ return title+': '+status+(why==='deadline'?' I had allowed the final opportunity to pass.':choices.length?' My final decision was: '+clean(choices.at(-1).label)+'.':'');
+}

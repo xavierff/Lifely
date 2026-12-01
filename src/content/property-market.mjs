@@ -1,3 +1,4 @@
+import {propertyVacancyNarrative} from './life-narrative.mjs';
 import {localPropertyCity,propertyInitialFactor,propertyRegionalGrowth,assetCityCountry} from './connected-economy.mjs';
 // Independent property assets. Legacy property menu remains a separate inventory.
 const MAX=30,cap=(n,a,b)=>Math.min(b,Math.max(a,n)),money=n=>Math.max(0,Math.round(n)),integer=n=>Number.isSafeInteger(n)&&n>=0;
@@ -23,7 +24,7 @@ const asking=p=>p.offer?.price??p.value;
 const rentDue=p=>money(p.value*spec(p).yield*p.rentLevel/100*(.65+p.condition/285));
 const rate=q=>q.phase==='crash'?8:q.phase==='boom'?7:5;
 const fee=(s,ctx,n)=>money(n*ctx.country(s).cost);
-function notify(s,q,p,text,ctx,force=false){q.news.push({year:clock(s),propertyId:p.id,text});q.news=q.news.slice(-40);if(force||p.playerOwned||(person(s,p.ownerId)?.bond||0)>=65)ctx.add(s,text,'finance');}
+function notify(s,q,p,text,ctx,force=false,narrative){q.news.push({year:clock(s),propertyId:p.id,text});q.news=q.news.slice(-40);if(force||p.playerOwned||(person(s,p.ownerId)?.bond||0)>=65)ctx.add(s,text,'finance',narrative);}
 function listing(q,k,value){const id=++q.serial;return {id,kind:k.id,name:k.name+' #'+id,value,condition:75,ownerId:null,playerOwned:false,mortgage:null,tenantId:null,rentLevel:100,lastRent:0,offer:null,offeredYear:null,project:null,upgrades:0,foreclosed:false};}
 function createListing(s,q,ctx,roll){if(q.properties.length>=MAX)return;const k=kinds[Math.floor(roll(q.serial+1,'kind')*kinds.length)%kinds.length];const id=localPropertyCity(s,q.serial+1),target=id?assetCityCountry(s,id):s.country;const p=listing(q,k,money(k.base*(ctx.countries?.[target]?.cost??ctx.country(s).cost)*(id?propertyInitialFactor(s,id):q.priceIndex/100)));if(id)p.cityId=id;q.properties.push(p);}
 function availableTenant(s,p){const q=state(s),rent=rentDue(p);return s.people.filter(n=>n.alive&&n.age>=18&&n.age<80&&n.id!==p.ownerId&&n.world&&n.world.cash>=rent&&!q.properties.some(h=>h.tenantId===n.id)&&!q.properties.some(h=>h.ownerId===n.id)).sort((a,b)=>b.bond-a.bond||a.id-b.id);}
@@ -62,7 +63,7 @@ export function propertyMarketYear(s,ctx){
   const tenant=person(s,p.tenantId);
   if(tenant?.alive&&tenant.age>=18&&tenant.world.cash>=rentDue(p)&&p.condition>=35&&roll(p.id,'leave')>=.05+(p.rentLevel>110?.18:0)){
     const rent=rentDue(p);tenant.world.cash-=rent;o.cash+=rent;p.lastRent=rent;if(p.playerOwned)q.annual.rent+=rent;
-  }else if(p.tenantId!==null){p.tenantId=null;notify(s,q,p,p.name+' became vacant.',ctx);}
+  }else if(p.tenantId!==null){p.tenantId=null;notify(s,q,p,p.name+' became vacant.',ctx,false,propertyVacancyNarrative(p,person(s,p.ownerId),tenant));}
   if(p.tenantId===null&&!p.playerOwned&&roll(p.id,'lease')<.5){const n=availableTenant(s,p)[0];if(n)p.tenantId=n.id;}
   const maint=money(p.value*spec(p).maintenance);
   if(o.cash>=maint){o.cash-=maint;if(p.playerOwned)q.annual.maintenance+=maint;}else p.condition=cap(p.condition-8,0,100);

@@ -1,3 +1,4 @@
+import {independentFamilyNarrative} from './life-narrative.mjs';
 import {familySupportYear,familySupportView,validateFamilySupport} from './family-support.mjs';
 // Annual, bounded family simulation. All members are real people in the existing cast.
 import {familyClock,familyPerson,familyRelated,societyYear,societyView,validateSociety,syncPlayerKinship} from './persistent-society.mjs';
@@ -10,7 +11,7 @@ const eligible=p=>p.alive&&p.age>=22&&p.age<=65&&['friend','child','sibling','ex
 const hash=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296;};
 const bounded=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const amount=n=>Math.max(0,Math.round(n));
-function record(s,q,kind,u,text,ctx,guests=[]){q.news.push({age:familyClock(s),kind,unionId:u.id,text,guests});q.news=q.news.slice(-40);if(u.adults.some(id=>(live(s,id)?.bond||0)>=55))ctx.add(s,text,'people');}
+function record(s,q,kind,u,text,ctx,guests=[]){q.news.push({age:familyClock(s),kind,unionId:u.id,text,guests});q.news=q.news.slice(-40);if(u.adults.some(id=>(live(s,id)?.bond||0)>=55))ctx.add(s,text,'people',independentFamilyNarrative(kind,u,text,familyClock(s)));}
 function charge(p,n){const w=p.world;if(!w)return;const paid=Math.min(w.cash,n);w.cash-=paid;w.debt+=n-paid;}
 function newMember(s,q,ctx,age){if(q.generated.length>=MAX_NEW)return null;const p=ctx.person(s,'community',age);p.bond=35;s.people.push(p);q.generated.push(p.id);return p;}
 function pairKey(a,b){return [a,b].sort((x,y)=>x-y).join(':');}

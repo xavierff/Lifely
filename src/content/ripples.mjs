@@ -1,3 +1,4 @@
+import {rippleOutcomeNarrative} from './life-narrative.mjs';
 // Lifely Ripple Engine — original, authored follow-up stories with measurable consequences.
 // Saved on the character (version 2). Never depends on remote services or extra RNG.
 // Each story is born from a real scenario choice, then requires further choices over years.
@@ -183,7 +184,7 @@ const rippleFinish=(s,t,outcome,ctx,why)=>{
  if(outcome==="neglected"){ctx.change(s,"stress",4);ctx.change(s,"reputation",-4);}
  s.world??={};s.world.news??=[];
  s.world.news.push({age:s.age,text:record.title+" — "+outcome,domain:"ripples"});s.world.news=s.world.news.slice(-32);
- ctx.add(s,def.title+": "+outcome+".","ripple");
+ ctx.add(s,def.title+": "+outcome+".","ripple",rippleOutcomeNarrative(def.title,outcome,t.choices,why));
 };
 export function rippleAct(s,id,ctx){
  const r=ensureRipples(s),parts=id.split(":"),thread=parts[1],n=Number(parts[2]);
@@ -200,7 +201,7 @@ export function rippleAct(s,id,ctx){
   else ctx.change(s,k,v);
  }
  t.choices.push({age:s.age,stage:t.stage,index:n,label,points});t.score+=points;t.stage++;
- ctx.add(s,t.title+" — "+label+".","ripple");
+ ctx.add(s,t.title+" — "+label+".","ripple",t.title+": I chose to "+label.charAt(0).toLowerCase()+label.slice(1).replace(/[.!?]+$/,"")+".");
  if(t.stage>=3){rippleFinish(s,t,t.score>=4?"fulfilled":t.score>=0?"complicated":"neglected",ctx,"player");}
  else{t.nextAge=s.age+2;r.journal.push({id:t.id,age:s.age,text:t.title+": chapter "+t.stage+" completed. Next due at age "+t.nextAge+"."});r.journal=r.journal.slice(-70);}
  return s;
