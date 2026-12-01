@@ -1,0 +1,36 @@
+import {vocabulary,authoredLessons} from './catalog.mjs';
+export const learningLevels=Object.freeze([
+ {id:'beginner',label:'Beginner',description:'English story · Hanzi, Pinyin and English vocabulary always visible',available:true,policy:{story:'english',hanzi:true,pinyin:true,meaning:true}},
+ {id:'elementary',label:'Elementary',description:'Simple bilingual sentences',available:false,policy:{story:'bilingual',hanzi:true,pinyin:true,meaning:true}},
+ {id:'intermediate',label:'Intermediate',description:'Mandarin reading with Pinyin and optional meaning',available:false,policy:{story:'mandarin',hanzi:true,pinyin:true,meaning:false}},
+ {id:'advanced',label:'Advanced',description:'Complex Mandarin; reveal help on request',available:false,policy:{story:'mandarin',hanzi:true,pinyin:false,meaning:false}},
+ {id:'immersion',label:'Immersion',description:'Natural Mandarin with optional help',available:false,policy:{story:'natural',hanzi:true,pinyin:false,meaning:false}}
+]);
+export const learningLevel=id=>learningLevels.find(x=>x.id===id)||learningLevels[0];
+export const modeStorage=(experience='classic')=>experience==='mandarin'?{save:'lifely.mandarin.save.v1',slot:'lifely.mandarin.active.slot.v1',profile:'lifely.mandarin.player.profile.v1'}:{save:'lifely.save.v2',slot:'lifely.active.slot',profile:'lifely.player.profile.v1'};
+export const lifeSlotKey=(experience,slot)=>modeStorage(experience).save+(slot===1?'':'.'+slot);
+export const learnerKey='lifely.mandarin.learning.v1';
+const byId=new Map(vocabulary.map(v=>[v.id,v]));
+const byScenario=new Map(authoredLessons.map(v=>[v.id,v]));
+export const wordById=id=>byId.get(id)||null;
+const normalize=text=>String(text||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' -]+/g,' ').replace(/\s+/g,' ').trim();
+const matchers=vocabulary.flatMap(word=>word.aliases.map(alias=>({word,alias:normalize(alias)}))).sort((a,b)=>b.alias.length-a.alias.length);
+export function wordsForText(text,limit=5){
+ const source=' '+normalize(text)+' ',selected=[],seen=new Set();let remaining=source;
+ for(const {word,alias} of matchers){if(seen.has(word.id)||!remaining.includes(' '+alias+' '))continue;selected.push(word);seen.add(word.id);remaining=remaining.replaceAll(' '+alias+' ',' ');if(selected.length>=limit)break;}
+ return selected;
+}
+export function authoredLesson(event){
+ const a=byScenario.get(event?.id);return a&&a.title===event.title&&a.choices.length===event.choices?.length&&a.choices.every((c,i)=>c.english===event.choices[i].text)?a:null;
+}
+export function scenarioLearning(event,prompt){
+ const lesson=authoredLesson(event),matched=wordsForText([event?.title,prompt,...(event?.choices||[]).map(c=>c.text)].join(' '),5);
+ const words=[...new Map([...(lesson?.words||[]).map(wordById).filter(Boolean),...matched].map(v=>[v.id,v])).values()].slice(0,5);
+ return {words:words.length?words:[wordById('choice')],authored:!!lesson,choices:(event?.choices||[]).map((c,i)=>({phrase:lesson?.choices[i]||null,words:wordsForText(c.text,2)}))};
+}
+export function encounteredVocabulary(history){
+ const ids=new Set();for(const h of history||[]){if(h?.presentation==='redundant')continue;for(const w of wordsForText(h.narrative||h.text,5))ids.add(w.id);}
+ return [...ids].map(wordById).filter(Boolean);
+}
+export function learnerSettings(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return {level:learningLevels.some(l=>l.id===o?.level&&l.available)?o.level:'beginner',saved:[...new Set(Array.isArray(o?.saved)?o.saved.filter(id=>byId.has(id)):[])]};}catch{return {level:'beginner',saved:[]};}}
+export function coverageAudit(events){return {scenarios:events.length,authored:events.filter(e=>!!authoredLesson(e)).length,starterVocabulary:vocabulary.length,withContext:events.filter(e=>wordsForText([e.title,e.prompt,...e.choices.map(c=>c.text)].join(' '),1).length).length};}

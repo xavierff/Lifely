@@ -1,0 +1,12 @@
+# Mandarin Life — development contract
+
+Release target 2.3.0 (114), draft only. Preserve Classic Life and Alternate Destinies, the realistic engine, scenario IDs, effects, random stream, and existing save keys. Mandarin Life has its own three slots and profile. The learning notebook is shared only across Mandarin lives. Beginner always shows English context and complete Hanzi/Pinyin/English vocabulary. The five-level policy is established now; later levels remain clearly unavailable until their authored content is complete.
+
+1. Continue Classic Life narrative, design and meaningful choice improvements, with shared engine changes benefiting Mandarin Life.
+2. Three-mode navigation, independent saves and learning settings (initial implementation).
+3. Bilingual scenarios, choice phrases, journal vocabulary, tappable word details; translate all original scenario cards in stable-ID batches, verify choices against source. Distinguish curated lexical matching from authored translations; do not count a fallback as a full translation.
+4. Pronunciation, spaced active recall and adaptive suggestions; never penalize help or change the simulation outcome. Native voice verification required.
+5. Immersive interactive conversations and everyday life activities through existing simulation systems.
+6. Cultural content, learning analytics and opt-in Hanzi Screen vocabulary integration.
+
+Beginner first; expand to 500+ reviewed words and full scenario coverage before calling it complete. Subsequent levels share the same gameplay, with progressively richer language. Review human-readable Pinyin, natural Chinese and meaning accuracy; no HSK-equivalence claim. No network service or paid API required for the initial vocabulary layer.
