@@ -42,3 +42,7 @@ All 90 opening-card English prompts now have exact-source authored Simplified Ch
 ## 200-card bilingual milestone
 
 Cards 120–199 add 80 exact-source story descriptions and 200 authored choice phrases (40 two-choice cards and 40 three-choice cards). Total 200 bilingual cards and 440 translated choices. Original effects, IDs and all choices remain unchanged. Automated coverage tests verify structure and source identity, not independent language certification.
+
+## Complete static journey batch
+
+Cards 200–277 add 78 bilingual prompts and 186 translated options, including all 12 four-card branching journeys (preparation, assessment, success and setback). Totals: 278 cards and 626 translated choices. Cards from 278 onward introduce personalized saga templates; their runtime name substitution requires separate translation support. No engine changes or independent linguistic certification.
