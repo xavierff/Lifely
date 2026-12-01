@@ -720,6 +720,467 @@ export const conversations=Object.freeze([
       }
     ]
   }
+,
+{
+  "id": "new-year",
+  "title": "Lunar New Year visit",
+  "speaker": "Relative",
+  "hanzi": "亲戚",
+  "goal": "Practice seasonal greetings.",
+  "note": "Many families exchange good wishes and gather during Spring Festival; traditions vary by region and household.",
+  "category": "culture",
+  "opening": {
+    "hanzi": "新年快乐！最近怎么样？",
+    "pinyin": "Xīnnián kuàilè! Zuìjìn zěnmeyàng?",
+    "english": "Happy New Year! How have you been?"
+  },
+  "branches": [
+    {
+      "reply": {
+        "hanzi": "新年快乐！我很好。",
+        "pinyin": "Xīnnián kuàilè! Wǒ hěn hǎo.",
+        "english": "Happy New Year! I'm well."
+      },
+      "followup": {
+        "hanzi": "那就好！来吃点东西吧。",
+        "pinyin": "Nà jiù hǎo! Lái chī diǎn dōngxi ba.",
+        "english": "That's good! Come have something to eat."
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "谢谢，我来帮忙。",
+            "pinyin": "Xièxie, wǒ lái bāngmáng.",
+            "english": "Thanks, I'll help."
+          },
+          "ending": {
+            "hanzi": "好，你帮我拿一下碗吧。",
+            "pinyin": "Hǎo, nǐ bāng wǒ ná yíxià wǎn ba.",
+            "english": "Okay, please help me get the bowls."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "好啊，我们一起吃吧。",
+            "pinyin": "Hǎo a, wǒmen yìqǐ chī ba.",
+            "english": "Sure, let's eat together."
+          },
+          "ending": {
+            "hanzi": "好，大家一起吃！",
+            "pinyin": "Hǎo, dàjiā yìqǐ chī!",
+            "english": "Okay, let's all eat together!"
+          }
+        }
+      ]
+    },
+    {
+      "reply": {
+        "hanzi": "祝您身体健康！",
+        "pinyin": "Zhù nín shēntǐ jiànkāng!",
+        "english": "Wishing you good health!"
+      },
+      "followup": {
+        "hanzi": "谢谢！来吃点东西吧。",
+        "pinyin": "Xièxie! Lái chī diǎn dōngxi ba.",
+        "english": "Thank you! Come have something to eat."
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "谢谢，我来帮忙。",
+            "pinyin": "Xièxie, wǒ lái bāngmáng.",
+            "english": "Thanks, I'll help."
+          },
+          "ending": {
+            "hanzi": "好，你帮我拿一下碗吧。",
+            "pinyin": "Hǎo, nǐ bāng wǒ ná yíxià wǎn ba.",
+            "english": "Okay, please help me get the bowls."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "好啊，我们一起吃吧。",
+            "pinyin": "Hǎo a, wǒmen yìqǐ chī ba.",
+            "english": "Sure, let's eat together."
+          },
+          "ending": {
+            "hanzi": "好，大家一起吃！",
+            "pinyin": "Hǎo, dàjiā yìqǐ chī!",
+            "english": "Okay, let's all eat together!"
+          }
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "moon-festival",
+  "title": "Mid-Autumn evening",
+  "speaker": "Friend",
+  "hanzi": "朋友",
+  "goal": "Talk about mooncakes and the moon.",
+  "note": "Mooncakes and appreciating the moon are common Mid-Autumn traditions, though not everyone celebrates in the same way.",
+  "category": "culture",
+  "opening": {
+    "hanzi": "中秋节快乐！你想吃月饼吗？",
+    "pinyin": "Zhōngqiūjié kuàilè! Nǐ xiǎng chī yuèbǐng ma?",
+    "english": "Happy Mid-Autumn Festival! Would you like a mooncake?"
+  },
+  "branches": [
+    {
+      "reply": {
+        "hanzi": "想，我想尝一小块。",
+        "pinyin": "Xiǎng, wǒ xiǎng cháng yì xiǎo kuài.",
+        "english": "Yes, I'd like to try a small piece."
+      },
+      "followup": {
+        "hanzi": "好，我给你切一块。今晚的月亮真圆！",
+        "pinyin": "Hǎo, wǒ gěi nǐ qiē yí kuài. Jīnwǎn de yuèliang zhēn yuán!",
+        "english": "Okay, I'll cut you a piece. The moon is so round tonight!"
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "我们出去看看月亮吧。",
+            "pinyin": "Wǒmen chūqu kànkan yuèliang ba.",
+            "english": "Let's go outside and look at the moon."
+          },
+          "ending": {
+            "hanzi": "好，一起去吧。",
+            "pinyin": "Hǎo, yìqǐ qù ba.",
+            "english": "Okay, let's go together."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "我们拍张照片吧。",
+            "pinyin": "Wǒmen pāi zhāng zhàopiàn ba.",
+            "english": "Let's take a photo."
+          },
+          "ending": {
+            "hanzi": "好主意！",
+            "pinyin": "Hǎo zhǔyi!",
+            "english": "Good idea!"
+          }
+        }
+      ]
+    },
+    {
+      "reply": {
+        "hanzi": "谢谢，我现在不太饿。",
+        "pinyin": "Xièxie, wǒ xiànzài bú tài è.",
+        "english": "Thanks, I'm not very hungry right now."
+      },
+      "followup": {
+        "hanzi": "没关系。今晚的月亮真圆！",
+        "pinyin": "Méi guānxi. Jīnwǎn de yuèliang zhēn yuán!",
+        "english": "No problem. The moon is so round tonight!"
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "我们出去看看月亮吧。",
+            "pinyin": "Wǒmen chūqu kànkan yuèliang ba.",
+            "english": "Let's go outside and look at the moon."
+          },
+          "ending": {
+            "hanzi": "好，一起去吧。",
+            "pinyin": "Hǎo, yìqǐ qù ba.",
+            "english": "Okay, let's go together."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "我们拍张照片吧。",
+            "pinyin": "Wǒmen pāi zhāng zhàopiàn ba.",
+            "english": "Let's take a photo."
+          },
+          "ending": {
+            "hanzi": "好主意！",
+            "pinyin": "Hǎo zhǔyi!",
+            "english": "Good idea!"
+          }
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "red-envelope",
+  "title": "Receive a red envelope",
+  "speaker": "Relative",
+  "hanzi": "亲戚",
+  "goal": "Thank a relative politely.",
+  "note": "Red envelopes may contain money and symbolize good wishes; who gives them, when and how much varies.",
+  "category": "culture",
+  "opening": {
+    "hanzi": "来，这是给你的红包。",
+    "pinyin": "Lái, zhè shì gěi nǐ de hóngbāo.",
+    "english": "Here, this red envelope is for you."
+  },
+  "branches": [
+    {
+      "reply": {
+        "hanzi": "谢谢您的红包！",
+        "pinyin": "Xièxie nín de hóngbāo!",
+        "english": "Thank you for the red envelope!"
+      },
+      "followup": {
+        "hanzi": "不客气，祝你天天开心！",
+        "pinyin": "Bú kèqi, zhù nǐ tiāntiān kāixīn!",
+        "english": "You're welcome. Wishing you happiness every day!"
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "我会把钱存起来。",
+            "pinyin": "Wǒ huì bǎ qián cún qǐlai.",
+            "english": "I'll save the money."
+          },
+          "ending": {
+            "hanzi": "好，存钱是个好习惯。",
+            "pinyin": "Hǎo, cúnqián shì ge hǎo xíguàn.",
+            "english": "Good, saving money is a good habit."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "我想买一本书。",
+            "pinyin": "Wǒ xiǎng mǎi yì běn shū.",
+            "english": "I'd like to buy a book."
+          },
+          "ending": {
+            "hanzi": "好，选一本你喜欢的书。",
+            "pinyin": "Hǎo, xuǎn yì běn nǐ xǐhuan de shū.",
+            "english": "Okay, choose a book you like."
+          }
+        }
+      ]
+    },
+    {
+      "reply": {
+        "hanzi": "谢谢！祝您新年快乐！",
+        "pinyin": "Xièxie! Zhù nín xīnnián kuàilè!",
+        "english": "Thank you! Happy New Year!"
+      },
+      "followup": {
+        "hanzi": "谢谢，也祝你新年快乐！",
+        "pinyin": "Xièxie, yě zhù nǐ xīnnián kuàilè!",
+        "english": "Thanks, happy New Year to you too!"
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "我会把钱存起来。",
+            "pinyin": "Wǒ huì bǎ qián cún qǐlai.",
+            "english": "I'll save the money."
+          },
+          "ending": {
+            "hanzi": "好，存钱是个好习惯。",
+            "pinyin": "Hǎo, cúnqián shì ge hǎo xíguàn.",
+            "english": "Good, saving money is a good habit."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "我想买一本书。",
+            "pinyin": "Wǒ xiǎng mǎi yì běn shū.",
+            "english": "I'd like to buy a book."
+          },
+          "ending": {
+            "hanzi": "好，选一本你喜欢的书。",
+            "pinyin": "Hǎo, xuǎn yì běn nǐ xǐhuan de shū.",
+            "english": "Okay, choose a book you like."
+          }
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "shared-meal",
+  "title": "A shared family meal",
+  "speaker": "Host",
+  "hanzi": "主人",
+  "goal": "Offer food and decline politely.",
+  "note": "Shared dishes are common at family meals; using serving utensils and following the host's lead are considerate choices.",
+  "category": "culture",
+  "opening": {
+    "hanzi": "来，尝尝这道菜。",
+    "pinyin": "Lái, chángchang zhè dào cài.",
+    "english": "Here, try this dish."
+  },
+  "branches": [
+    {
+      "reply": {
+        "hanzi": "谢谢，看起来很好吃。",
+        "pinyin": "Xièxie, kàn qǐlai hěn hǎochī.",
+        "english": "Thanks, it looks delicious."
+      },
+      "followup": {
+        "hanzi": "喜欢就多吃点儿。",
+        "pinyin": "Xǐhuan jiù duō chī diǎnr.",
+        "english": "Have some more if you like it."
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "您也吃吧。",
+            "pinyin": "Nín yě chī ba.",
+            "english": "Please have some too."
+          },
+          "ending": {
+            "hanzi": "好，大家一起吃。",
+            "pinyin": "Hǎo, dàjiā yìqǐ chī.",
+            "english": "Okay, let's all eat together."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "谢谢，我吃饱了。",
+            "pinyin": "Xièxie, wǒ chī bǎo le.",
+            "english": "Thank you, I'm full."
+          },
+          "ending": {
+            "hanzi": "好，不用勉强。",
+            "pinyin": "Hǎo, bú yòng miǎnqiǎng.",
+            "english": "Okay, no need to force yourself."
+          }
+        }
+      ]
+    },
+    {
+      "reply": {
+        "hanzi": "谢谢，我先吃一点儿。",
+        "pinyin": "Xièxie, wǒ xiān chī yìdiǎnr.",
+        "english": "Thanks, I'll have a little first."
+      },
+      "followup": {
+        "hanzi": "好，慢慢吃。",
+        "pinyin": "Hǎo, mànmàn chī.",
+        "english": "Okay, take your time."
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "您也吃吧。",
+            "pinyin": "Nín yě chī ba.",
+            "english": "Please have some too."
+          },
+          "ending": {
+            "hanzi": "好，大家一起吃。",
+            "pinyin": "Hǎo, dàjiā yìqǐ chī.",
+            "english": "Okay, let's all eat together."
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "谢谢，我吃饱了。",
+            "pinyin": "Xièxie, wǒ chī bǎo le.",
+            "english": "Thank you, I'm full."
+          },
+          "ending": {
+            "hanzi": "好，不用勉强。",
+            "pinyin": "Hǎo, bú yòng miǎnqiǎng.",
+            "english": "Okay, no need to force yourself."
+          }
+        }
+      ]
+    }
+  ]
+},
+{
+  "id": "lantern-festival",
+  "title": "Lantern Festival outing",
+  "speaker": "Friend",
+  "hanzi": "朋友",
+  "goal": "Choose a festival activity.",
+  "note": "Lantern displays, riddles and sweet rice balls are associated with Lantern Festival; customs differ locally.",
+  "category": "culture",
+  "opening": {
+    "hanzi": "元宵节快乐！你想去哪儿？",
+    "pinyin": "Yuánxiāojié kuàilè! Nǐ xiǎng qù nǎr?",
+    "english": "Happy Lantern Festival! Where would you like to go?"
+  },
+  "branches": [
+    {
+      "reply": {
+        "hanzi": "我想去看花灯。",
+        "pinyin": "Wǒ xiǎng qù kàn huādēng.",
+        "english": "I'd like to see the lanterns."
+      },
+      "followup": {
+        "hanzi": "好，公园里有很多花灯。",
+        "pinyin": "Hǎo, gōngyuán li yǒu hěn duō huādēng.",
+        "english": "Okay, there are lots of lanterns in the park."
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "我们现在出发吧。",
+            "pinyin": "Wǒmen xiànzài chūfā ba.",
+            "english": "Let's leave now."
+          },
+          "ending": {
+            "hanzi": "走吧！",
+            "pinyin": "Zǒu ba!",
+            "english": "Let's go!"
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "我们等朋友一起来吧。",
+            "pinyin": "Wǒmen děng péngyou yìqǐ lái ba.",
+            "english": "Let's wait for our friends to join us."
+          },
+          "ending": {
+            "hanzi": "好，我给他们发消息。",
+            "pinyin": "Hǎo, wǒ gěi tāmen fā xiāoxi.",
+            "english": "Okay, I'll message them."
+          }
+        }
+      ]
+    },
+    {
+      "reply": {
+        "hanzi": "我想去吃汤圆。",
+        "pinyin": "Wǒ xiǎng qù chī tāngyuán.",
+        "english": "I'd like to eat sweet rice balls."
+      },
+      "followup": {
+        "hanzi": "好，附近有一家小店。",
+        "pinyin": "Hǎo, fùjìn yǒu yì jiā xiǎodiàn.",
+        "english": "Okay, there's a little shop nearby."
+      },
+      "choices": [
+        {
+          "reply": {
+            "hanzi": "我们现在出发吧。",
+            "pinyin": "Wǒmen xiànzài chūfā ba.",
+            "english": "Let's leave now."
+          },
+          "ending": {
+            "hanzi": "走吧！",
+            "pinyin": "Zǒu ba!",
+            "english": "Let's go!"
+          }
+        },
+        {
+          "reply": {
+            "hanzi": "我们等朋友一起来吧。",
+            "pinyin": "Wǒmen děng péngyou yìqǐ lái ba.",
+            "english": "Let's wait for our friends to join us."
+          },
+          "ending": {
+            "hanzi": "好，我给他们发消息。",
+            "pinyin": "Hǎo, wǒ gěi tāmen fā xiāoxi.",
+            "english": "Okay, I'll message them."
+          }
+        }
+      ]
+    }
+  ]
+}
 ]);
 export const conversationById=id=>conversations.find(c=>c.id===id)||null;
 export function startConversation(id){return conversationById(id)?{id,branch:null,choice:null}:null;}

@@ -26,3 +26,7 @@ Optional ten-question contextual practice alternates listening and Hanzi recogni
 ## Everyday conversation activities
 
 Eight authored situations, two choices per turn, 32 complete routes. Every line includes Hanzi, Pinyin and English with optional device speech. Both responses are valid role-play decisions, not right/wrong questions. Completion is tracked in the shared Mandarin learning notebook; replay is allowed. Activities are optional and do not change life statistics or random outcomes. Market dialogue uses mainland Chinese jin (500 g). These are curated conversations, not open-ended AI or actual NPC interactions.
+
+## Progress and cultural practice
+
+Five additional authored culture situations (13 total; 52 complete routes). Notes describe common customs without treating them as universal. Conversations are ordered by character age, employment and unfinished practice; all remain available. A progress panel shows saved and reviewed words, due words, completed situations and a five-activity local-day goal. Review ratings, answered practice questions and completed conversations count as activities, not verified mastery; replay counts toward daily practice but unique completion remains deduplicated. Daily counts retain 60 date keys. No change to engine outcomes.

@@ -1,6 +1,7 @@
 import {vocabulary,authoredLessons} from './catalog.mjs';
 import {sanitizeReview} from './review.mjs';
 import {sanitizeCompleted} from './conversations.mjs';
+import {sanitizeActivity} from './progress.mjs';
 export const learningLevels=Object.freeze([
  {id:'beginner',label:'Beginner',description:'English story · Hanzi, Pinyin and English vocabulary always visible',available:true,policy:{story:'english',hanzi:true,pinyin:true,meaning:true}},
  {id:'elementary',label:'Elementary',description:'Simple bilingual sentences',available:false,policy:{story:'bilingual',hanzi:true,pinyin:true,meaning:true}},
@@ -34,5 +35,5 @@ export function encounteredVocabulary(history){
  const ids=new Set();for(const h of history||[]){if(h?.presentation==='redundant')continue;for(const w of wordsForText(h.narrative||h.text,5))ids.add(w.id);}
  return [...ids].map(wordById).filter(Boolean);
 }
-export function learnerSettings(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return {level:learningLevels.some(l=>l.id===o?.level&&l.available)?o.level:'beginner',saved:[...new Set(Array.isArray(o?.saved)?o.saved.filter(id=>byId.has(id)):[])],review:sanitizeReview(o?.review,byId.keys()),completedConversations:sanitizeCompleted(o?.completedConversations)};}catch{return {level:'beginner',saved:[],review:{},completedConversations:[]};}}
+export function learnerSettings(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return {level:learningLevels.some(l=>l.id===o?.level&&l.available)?o.level:'beginner',saved:[...new Set(Array.isArray(o?.saved)?o.saved.filter(id=>byId.has(id)):[])],review:sanitizeReview(o?.review,byId.keys()),completedConversations:sanitizeCompleted(o?.completedConversations),activity:sanitizeActivity(o?.activity)};}catch{return {level:'beginner',saved:[],review:{},completedConversations:[],activity:{}};}}
 export function coverageAudit(events){return {scenarios:events.length,authored:events.filter(e=>!!authoredLesson(e)).length,starterVocabulary:vocabulary.length,withContext:events.filter(e=>wordsForText([e.title,e.prompt,...e.choices.map(c=>c.text)].join(' '),1).length).length};}

@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {learnerSettings} from '../src/mandarin/learning.mjs';
+import {localDay,recordActivity,sanitizeActivity,learningSnapshot,recommendedConversations} from '../src/mandarin/progress.mjs';
+test('daily activity counts are local, bounded, migrated and independent of life stats',()=>{const now=new Date(2026,10,30,12).getTime();const p=learnerSettings({saved:['friend']});assert.equal(learningSnapshot(p,now).today,0);const first=recordActivity(p.activity,now),second=recordActivity(first,now);assert.equal(first[localDay(now)],1);assert.equal(second[localDay(now)],2);assert.equal(learningSnapshot({...p,activity:second},now).today,2);assert.equal(learningSnapshot({...p,activity:second},new Date(2026,11,1,12).getTime()).today,0);assert.equal(learningSnapshot(p,now).total,13);assert.deepEqual(sanitizeActivity({'2026-11-30':-2,invalid:3}),{});});
+test('recommendations reflect age and work without blocking other conversations',()=>{assert.equal(recommendedConversations({age:7})[0].id,'school');assert.equal(recommendedConversations({age:30,working:true})[0].id,'career');assert.equal(recommendedConversations({age:3})[0].id,'family');assert.ok(!recommendedConversations({age:7},['school']).some(c=>c.id==='school'));});
