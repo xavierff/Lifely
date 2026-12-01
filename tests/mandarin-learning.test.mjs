@@ -25,3 +25,5 @@ test('old notebooks migrate safely and malformed or unknown review records are d
  assert.deepEqual(learnerSettings(JSON.stringify({saved:['work'],review:{work:good}})).review,{work:good});
  assert.deepEqual(dueWords([], {work:good},123),[]);
 });
+
+test('linked story cards 90–119 include exact source prompts and complete bilingual choices',()=>{for(let id=90;id<120;id++){const event=E.events[id],lesson=authoredLesson(event),view=scenarioLearning(event,event.prompt);assert.ok(lesson&&view.story,'Missing story '+id);assert.equal(view.story.english,event.prompt);assert.match(view.story.hanzi,/\p{Script=Han}/u);assert.ok(view.story.pinyin);assert.equal(scenarioLearning(event,'Personalized prompt').story,null);for(const c of lesson.choices){assert.match(c.hanzi,/\p{Script=Han}/u);assert.ok(c.pinyin);}}assert.equal(coverageAudit(E.events).bilingualStories,30);});

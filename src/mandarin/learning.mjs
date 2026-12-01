@@ -29,11 +29,11 @@ export function authoredLesson(event){
 export function scenarioLearning(event,prompt){
  const lesson=authoredLesson(event),matched=wordsForText([event?.title,prompt,...(event?.choices||[]).map(c=>c.text)].join(' '),5);
  const words=[...new Map([...(lesson?.words||[]).map(wordById).filter(Boolean),...matched].map(v=>[v.id,v])).values()].slice(0,5);
- return {words:words.length?words:[wordById('choice')],authored:!!lesson,choices:(event?.choices||[]).map((c,i)=>({phrase:lesson?.choices[i]||null,words:wordsForText(c.text,2)}))};
+ return {words:words.length?words:[wordById('choice')],authored:!!lesson,story:lesson?.story?.english===prompt?lesson.story:null,choices:(event?.choices||[]).map((c,i)=>({phrase:lesson?.choices[i]||null,words:wordsForText(c.text,2)}))};
 }
 export function encounteredVocabulary(history){
  const ids=new Set();for(const h of history||[]){if(h?.presentation==='redundant')continue;for(const w of wordsForText(h.narrative||h.text,5))ids.add(w.id);}
  return [...ids].map(wordById).filter(Boolean);
 }
 export function learnerSettings(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return {level:learningLevels.some(l=>l.id===o?.level&&l.available)?o.level:'beginner',saved:[...new Set(Array.isArray(o?.saved)?o.saved.filter(id=>byId.has(id)):[])],review:sanitizeReview(o?.review,byId.keys()),completedConversations:sanitizeCompleted(o?.completedConversations),activity:sanitizeActivity(o?.activity)};}catch{return {level:'beginner',saved:[],review:{},completedConversations:[],activity:{}};}}
-export function coverageAudit(events){return {scenarios:events.length,authored:events.filter(e=>!!authoredLesson(e)).length,starterVocabulary:vocabulary.length,withContext:events.filter(e=>wordsForText([e.title,e.prompt,...e.choices.map(c=>c.text)].join(' '),1).length).length};}
+export function coverageAudit(events){return {scenarios:events.length,authored:events.filter(e=>!!authoredLesson(e)).length,bilingualStories:events.filter(e=>authoredLesson(e)?.story?.english===e.prompt).length,starterVocabulary:vocabulary.length,withContext:events.filter(e=>wordsForText([e.title,e.prompt,...e.choices.map(c=>c.text)].join(' '),1).length).length};}

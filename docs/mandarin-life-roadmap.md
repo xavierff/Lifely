@@ -30,3 +30,7 @@ Eight authored situations, two choices per turn, 32 complete routes. Every line 
 ## Progress and cultural practice
 
 Five additional authored culture situations (13 total; 52 complete routes). Notes describe common customs without treating them as universal. Conversations are ordered by character age, employment and unfinished practice; all remain available. A progress panel shows saved and reviewed words, due words, completed situations and a five-activity local-day goal. Review ratings, answered practice questions and completed conversations count as activities, not verified mastery; replay counts toward daily practice but unique completion remains deduplicated. Daily counts retain 60 date keys. No change to engine outcomes.
+
+## Linked bilingual story arcs
+
+Authored cards 90–119 cover 15 long-term story arcs and follow-up events. Added 30 story descriptions and 60 choice phrases; total authored choice cards 120. English remains visible in Beginner. A story translation appears only for an exact source-prompt match, avoiding inaccurate translations of personalized prompts; other prompts retain English and contextual vocabulary. Existing engine, arc delays, choices and effects remain unchanged. Journal narrative translation is separate unfinished work.
