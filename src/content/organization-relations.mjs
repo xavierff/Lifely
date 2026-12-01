@@ -1,3 +1,4 @@
+import {groupEventNarrative} from './life-narrative.mjs';
 // Lifely 1.22.0 — autonomous inter-organization relationships.
 // Every group and representative is a live record in socialCircles/people/alumni.
 // Deterministic public initiatives, optional player choices; no extra RNG or money.
@@ -55,10 +56,10 @@ function history(link,s,kind,label,outcome){
  link.history.push({age:s.age,kind,label:trim(label,130),outcome:trim(outcome,35)});
  link.history=link.history.slice(-LIMIT_HISTORY);
 }
-function announce(s,ctx,message){
+function announce(s,ctx,message,narrative){
  const m=ensure(s),line=trim(message,235);
  m.news.push({age:s.age,text:line});m.news=m.news.slice(-LIMIT_NEWS);
- ctx?.add?.(s,line,'people');
+ ctx?.add?.(s,line,'people',narrative);
 }
 function startLink(s,a,b,ctx){
  const m=ensure(s),id='org-link-'+a.id+'-'+b.id;
@@ -74,7 +75,7 @@ function startLink(s,a,b,ctx){
  link.status=interpret(link);
  link.event=publicEvent(s,link,1);
  m.links.push(link);m.lastLinkAge=s.age;
- announce(s,ctx,a.name+' and '+b.name+' began a '+(contest?'competitive':'cooperative')+' dialogue.');
+ announce(s,ctx,a.name+' and '+b.name+' began a '+(contest?'competitive':'cooperative')+' dialogue.','I learned that '+a.name+' and '+b.name+' had opened a dialogue. '+(contest?'The two groups were competing for influence.':'They were exploring ways to cooperate.')+' Their first planned event was '+link.event.label.toLowerCase()+'.');
  return link;
 }
 function interpret(l){
@@ -132,7 +133,7 @@ function activeEventTick(s,l,a,b,ctx){
  l.competition=cap(l.competition+(success?-2:3));
  history(l,s,'public-event',ev.label,outcome);
  l.publicEventsHeld=Math.min(99,l.publicEventsHeld+1);
- announce(s,ctx,ev.label+' hosted by '+a.name+' and '+b.name+' was '+outcome+'.');
+ announce(s,ctx,ev.label+' hosted by '+a.name+' and '+b.name+' was '+outcome+'.',groupEventNarrative(ev,a,b,success)+' This was their '+l.publicEventsHeld+' recorded joint event.');
  l.event=publicEvent(s,l,Math.min(110,l.publicEventsHeld+1));
 }
 function evolve(s,l,ctx){
@@ -203,7 +204,7 @@ function openEvent(s,l,ctx){
   firstTrust:l.trust,firstCompetition:l.competition,
   initialA:reps.one.id,initialB:reps.two.id};
  m.active=scene;m.lastOfferAge=s.age;
- announce(s,ctx,reps.a.name+' and '+reps.b.name+' are preparing a shared public gathering. Your involvement is optional.');
+ announce(s,ctx,reps.a.name+' and '+reps.b.name+' are preparing a shared public gathering. Your involvement is optional.','I heard that '+reps.a.name+' and '+reps.b.name+' were preparing a shared public gathering. '+reps.one.name+' and '+reps.two.name+' were representing the groups. I could choose whether to get involved.');
 }
 const choices=(s,scene)=>{
  const a=scene.aName,b=scene.bName,followup=scene.stage===1;

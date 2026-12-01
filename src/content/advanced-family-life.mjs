@@ -1,3 +1,4 @@
+import {familyGatheringNarrative} from './life-narrative.mjs';
 // A family chronicle layered over the existing cast, household ledger and union records.
 import {familyClock,familyRelated,syncPlayerKinship} from './persistent-society.mjs';
 import {corporatePlayerValue} from './corporate-empires.mjs';
@@ -15,7 +16,7 @@ const pair=p=>p.ids.slice().sort((a,b)=>a-b).join(':');
 const free=(s,p)=>p?.alive&&p.age>=22&&p.age<=65&&['friend','community','sibling','child','ex'].includes(p.role)&&!s.npcFamilies?.unions.some(u=>['married','player'].includes(u.status)&&u.adults.includes(p.id));
 const hash=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296;};
 const fee=(s,ctx,n)=>cash(n*ctx.country(s).cost);
-function note(s,q,text,ctx){q.news.push({year:at(s),text});q.news=q.news.slice(-30);ctx.add(s,text,'family');}
+function note(s,q,text,ctx,narrative){q.news.push({year:at(s),text});q.news=q.news.slice(-30);ctx.add(s,text,'family',narrative);}
 function memory(s,q,text){q.memories.push({year:at(s),text});q.memories=q.memories.slice(-30);}
 const childProfile=p=>({personId:p.id,temperament:({Driven:'ambitious',Independent:'independent',Supportive:'empathetic',Cautious:'thoughtful'})[p.world?.personality]||'curious',confidence:50,independence:45,lastDecision:null,issue:null,resolved:0});
 const issues=[
@@ -25,7 +26,7 @@ const issues=[
 ];
 const issue=id=>issues.find(i=>i.id===id);
 const traditions=[['meal','Annual family meal'],['service','Community service'],['stories','Family storytelling']];
-function finishCourtship(s,q,d,status,ctx){d.status=status;d.ended=at(s);note(s,q,d.names.join(' and ')+(status==='married'?' chose to marry.':' ended their courtship.'),ctx);}
+function finishCourtship(s,q,d,status,ctx){d.status=status;d.ended=at(s);note(s,q,d.names.join(' and ')+(status==='married'?' chose to marry.':' ended their courtship.'),ctx,'I learned that '+d.names.join(' and ')+(status==='married'?' had chosen to marry':' had ended their courtship')+' after '+(d.ended-d.started)+' years of dating.');}
 export function familyLifeYear(s,ctx){
  if(!s.alive||s.age<18&&!state(s))return;
  const q=s.familyLife??=blank(),year=at(s);if(q.lastYear===year)return;q.lastYear=year;
@@ -35,7 +36,7 @@ export function familyLifeYear(s,ctx){
   const [a,b]=d.ids.map(id=>living(s,id));
   if(!free(s,a)||!free(s,b)||familyRelated(s,a.id,b.id)){finishCourtship(s,q,d,'ended',ctx);continue;}
   d.affinity=cap(d.affinity+(roll(d.id,'affinity')<.65?5:-7));if(d.affinity<30||roll(d.id,'end')<.04){finishCourtship(s,q,d,'ended',ctx);continue;}
-  if(d.status==='dating'&&year>d.started&&d.affinity>=60&&roll(d.id,'engagement')<.7){d.status='engaged';d.engaged=year;note(s,q,d.names.join(' and ')+' announced their engagement.',ctx);continue;}
+  if(d.status==='dating'&&year>d.started&&d.affinity>=60&&roll(d.id,'engagement')<.7){d.status='engaged';d.engaged=year;note(s,q,d.names.join(' and ')+' announced their engagement.',ctx,d.names.join(' and ')+' announced their engagement after '+(year-d.started)+' years of dating.');continue;}
   if(d.status==='engaged'&&year>d.engaged&&world&&world.unions.length<64&&roll(d.id,'wedding')<.8){
    const u={id:++world.serial,adults:d.ids.slice(),names:d.names.slice(),children:[],status:'married',startedAge:year,endedAge:null,lastChildAge:year,bond:d.affinity,lastChildCost:0};world.unions.push(u);world.news.push({age:year,kind:'wedding',unionId:u.id,text:d.names.join(' & ')+' got married after their engagement.',guests:[]});world.news=world.news.slice(-40);finishCourtship(s,q,d,'married',ctx);syncPlayerKinship(s);
   }
@@ -68,10 +69,10 @@ export function familyLifeCommands(s,ctx){
 export function familyLifeAct(s,id,ctx){
  if(!familyLifeCommands({...s,actions:s.actions+1},ctx).some(x=>x.id===id&&x.enabled))throw Error('Family decision unavailable.');
  const [,tag,arg,extra]=id.split(':'),q=state(s),year=at(s);
- if(tag==='gather'){const guests=relatives(s).slice(0,8),amount=fee(s,ctx,{meal:250,outing:500,quiet:60}[arg]);ctx.spend(s,amount);for(const p of guests)ctx.bond(s,p,arg==='outing'?6:4,'Shared a family gathering');q.gatherings.push({year,type:arg,guests:guests.map(p=>p.id),cost:amount,due:year+1});q.gatherings=q.gatherings.slice(-20);q.lastGathering=year;q.goals.reunions++;ctx.change(s,'happiness',5);note(s,q,'Hosted a '+arg+' family gathering.',ctx);}
+ if(tag==='gather'){const guests=relatives(s).slice(0,8),amount=fee(s,ctx,{meal:250,outing:500,quiet:60}[arg]);ctx.spend(s,amount);for(const p of guests)ctx.bond(s,p,arg==='outing'?6:4,'Shared a family gathering');q.gatherings.push({year,type:arg,guests:guests.map(p=>p.id),cost:amount,due:year+1});q.gatherings=q.gatherings.slice(-20);q.lastGathering=year;q.goals.reunions++;ctx.change(s,'happiness',5);note(s,q,'Hosted a '+arg+' family gathering.',ctx,familyGatheringNarrative(arg,guests,amount));}
  if(tag==='tradition'){q.tradition=arg;note(s,q,'Established '+traditions.find(x=>x[0]===arg)[1].toLowerCase()+' as a family tradition.',ctx);}
  if(tag==='anniversary'){const p=partner(s);ctx.spend(s,fee(s,ctx,arg==='event'?400:50));ctx.bond(s,p,arg==='event'?7:5,'Celebrated our anniversary');q.lastAnniversary=year;memory(s,q,'Celebrated another anniversary with '+p.name+'.');ctx.change(s,'happiness',4);}
- if(tag==='child'){const p=living(s,Number(arg)),h=q.children[arg],x=issue(h.issue.type).choices.find(x=>x.id===extra);h.confidence=cap(h.confidence+x.confidence);h.independence=cap(h.independence+x.independence);if(p.world)p.world.talent=cap(p.world.talent+x.talent);ctx.bond(s,p,x.bond,'Listened and supported a childhood decision');h.lastDecision=year;h.issue.status='resolved';h.issue.choice=extra;h.issue.due=year+1;q.goals.childrenHelped++;note(s,q,p.name+' received support with '+issue(h.issue.type).title.toLowerCase()+'.',ctx);}
+ if(tag==='child'){const p=living(s,Number(arg)),h=q.children[arg],x=issue(h.issue.type).choices.find(x=>x.id===extra);h.confidence=cap(h.confidence+x.confidence);h.independence=cap(h.independence+x.independence);if(p.world)p.world.talent=cap(p.world.talent+x.talent);ctx.bond(s,p,x.bond,'Listened and supported a childhood decision');h.lastDecision=year;h.issue.status='resolved';h.issue.choice=extra;h.issue.due=year+1;q.goals.childrenHelped++;note(s,q,p.name+' received support with '+issue(h.issue.type).title.toLowerCase()+'.',ctx,'My child '+p.name+' needed support with '+issue(h.issue.type).title.toLowerCase()+'. My choice: '+(x.label||x.id)+'.');}
  if(tag==='succession'){q.plans[arg]=Number(extra);note(s,q,'Planned a future company succession for '+person(s,Number(extra)).name+'.',ctx);}
  if(tag==='cancel')delete q.plans[arg];
 }

@@ -159,9 +159,9 @@ function observe(s){
    'professional',value,a.npcId||null);
  }
 }
-function signal(s,message,ctx){
+function signal(s,message,ctx,narrative){
  const m=ensure(s);m.news.push({age:s.age,text:clip(message,230)});
- m.news=m.news.slice(-MAX_NEWS);ctx?.add?.(s,message,'people');
+ m.news=m.news.slice(-MAX_NEWS);ctx?.add?.(s,message,'people',narrative);
 }
 const legacyEcho=(s,group)=>socialInfluenceState(s).legacy?.echoes?.[group]||0;
 const effective=(s,group)=>cap(socialInfluenceState(s).scores[group]+legacyEcho(s,group)+
@@ -245,7 +245,7 @@ function offer(s,ctx){
   startedAge:s.age,dueAge:s.age+3,scoreAtOffer:selected.score,
   priorTrust:person(s,p.id)?.trust??50,priorRivalry:person(s,p.id)?.rivalry??0,
   status:'open',choice:null,ending:null,endedAge:null,finalLine:null};
- signal(s,p.name+' has responded to your long-term '+selected.group+' reputation.',ctx);
+ signal(s,p.name+' has responded to your long-term '+selected.group+' reputation.',ctx,p.name+(selected.tone==='repair'?' wanted to discuss how my earlier conflicts had affected other people.':' had noticed my earlier decisions in '+selected.group+' life and was willing to discuss the next step.')+' I had until age '+m.active.dueAge+' to respond.');
 }
 function resolve(s,o,ending,ctx){
  const m=ensure(s);
@@ -260,7 +260,7 @@ function resolve(s,o,ending,ctx){
   interrupted:'The person is no longer available to continue the conversation.'
  }[ending]||'Your choices have a lasting effect.'),240);
  m.completed.push({...o});m.completed=m.completed.slice(-MAX_COMPLETED);
- m.active=null;signal(s,o.finalLine,ctx);
+ m.active=null;signal(s,o.finalLine,ctx,'My earlier decisions in '+o.group+' life had brought me into a new situation with '+o.name+'. '+({earned:'Our relationship grew through my actions.',strained:'My self-serving choice made my influence less dependable.',repaired:'I acknowledged earlier damage; restoring trust would take time.',dismissed:'The damage to my standing grew harder to repair.',independent:'We continued our separate lives.',unanswered:'I let the invitation pass without intervening.',interrupted:'The person was no longer available to continue the conversation.'}[ending]||'The outcome was '+ending+'.'));
 }
 export function socialInfluenceYear(s,ctx={}){
  if(!s.alive||s.age<18)return;

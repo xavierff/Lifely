@@ -1,3 +1,4 @@
+import {sceneNarrative} from './life-narrative.mjs';
 import {schoolSocialCommands,schoolSocialAct,schoolSocialYear,schoolSocialView,schoolSocialObserve} from './school-social.mjs';
 import {examCommands,beginExam,examView,answerExam} from './academic-challenges.mjs';
 import {outingCommands,beginOuting,outingView,playOuting,outingStats} from './playful-life.mjs';
@@ -199,7 +200,7 @@ export function replyEveryday(s,index,ctx){
   e.callbacks.push({id:'callback-'+a.id,title:a.type==='bond'?'The day '+a.personName+' remembered':'The '+a.track+' reunion',type:a.type,startedAge:s.age,dueAge:s.age+(a.type==='school'?1:2),personId:a.personId,classmateId:a.classmateId,personName:a.personName,grade,status:'scheduled'});
   e.callbacks=e.callbacks.slice(-24);
  }
- ctx.add(s,(a.type==='court'?'Fictional courtroom concluded: '+record.verdict:a.type==='school'?a.track+' ended with '+grade:'Relationship day with '+a.personName+' ended with '+grade)+'.','milestone');
+ ctx.add(s,(a.type==='court'?'Fictional courtroom concluded: '+record.verdict:a.type==='school'?a.track+' ended with '+grade:'Relationship day with '+a.personName+' ended with '+grade)+'.','milestone',sceneNarrative(record));
  return record;
 }
 export function everydayYear(s,ctx){

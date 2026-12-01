@@ -1,3 +1,4 @@
+import {crossroadsDecisionNarrative} from './life-narrative.mjs';
 // Lifely 1.17.0 — social crossroads. Observes actual autonomous NPC links
 // and offers optional player responses. No new random rolls, money, or blocking scenes.
 const MAX_OPEN=3,MAX_HISTORY=24,MAX_NEWS=24,MAX_SEEN=48,MAX_ANCESTORS=8;
@@ -86,16 +87,16 @@ function candidates(s){
  return result.sort((a,b)=>b.priority-a.priority||(boost[b.status]||0)-(boost[a.status]||0)||
   String(a.link.id||a.link.key).localeCompare(String(b.link.id||b.link.key)));
 }
-function announcement(s,message,ctx){
+function announcement(s,message,ctx,narrative){
  const x=ensure(s);x.news.push({age:s.age,text:text(message,230)});x.news=x.news.slice(-MAX_NEWS);
- ctx?.add?.(s,message,'people');
+ ctx?.add?.(s,message,'people',narrative);
 }
 function finish(s,inv,ending,explanation,ctx){
  const x=ensure(s);
  inv.status='completed';inv.ending=ending;inv.endedAge=s.age;inv.finalLine=text(explanation,240);
  x.open=x.open.filter(y=>y.id!==inv.id);
  x.completed.push(inv);x.completed=x.completed.slice(-MAX_HISTORY);
- announcement(s,inv.aName+' and '+inv.bName+': '+explanation,ctx);
+ announcement(s,inv.aName+' and '+inv.bName+': '+explanation,ctx,'The situation involving '+inv.aName+' and '+inv.bName+' reached a conclusion. '+explanation);
 }
 function offer(s,{source,link,status},ctx){
  const data=persons(s,link);if(!data)return;
@@ -108,7 +109,7 @@ function offer(s,{source,link,status},ctx){
   firstTrust:asNum(link.trust),lastTrust:asNum(link.trust),firstRivalry:rivalryFor(link,source)};
  x.open.push(inv);
  x.seen.push({source,key,status,age:s.age});x.seen=x.seen.slice(-MAX_SEEN);
- announcement(s,data.a.name+' and '+data.b.name+' have a new crossroads: '+description.title+'.',ctx);
+ announcement(s,data.a.name+' and '+data.b.name+' have a new crossroads: '+description.title+'.',ctx,inv.introduction);
 }
 function eligibleSource(s,c){
  const key=c.link.id||c.link.key,x=crossroadsState(s);
@@ -217,7 +218,7 @@ export function crossroadsYear(s,ctx={}){
    finish(s,inv,'unanswered','An invitation passed without your involvement; their lives continued.',ctx);
   }else if(inv.status==='waiting'&&s.age>=inv.dueAge){
    inv.status='ready';inv.lastTrust=asNum(link.trust);
-   announcement(s,inv.aName+' and '+inv.bName+' have reached a new chapter. The trust between them has changed since your decision.',ctx);
+   announcement(s,inv.aName+' and '+inv.bName+' have reached a new chapter. The trust between them has changed since your decision.',ctx,'I heard more news about '+inv.aName+' and '+inv.bName+'. Their relationship had entered another chapter since my earlier decision.');
   }else if(inv.status==='ready'&&s.age-inv.dueAge>=4){
    finish(s,inv,'unanswered','The chance to revisit their relationship passed without another intervention.',ctx);
   }
@@ -261,7 +262,7 @@ export function crossroadsAct(s,id,ctx){
  inv.steps.push(record);
  if(phase==='open'){
   inv.status='waiting';inv.dueAge=Math.min(110,s.age+2);
-  announcement(s,'You responded to '+inv.aName+' and '+inv.bName+'. Their trust '+(actual.trust>=0?'grew or held':'fell')+'. The consequences may return.',ctx);
+  announcement(s,'You responded to '+inv.aName+' and '+inv.bName+'. Their trust '+(actual.trust>=0?'grew or held':'fell')+'. The consequences may return.',ctx,crossroadsDecisionNarrative(inv,choice,actual));
  }else outcome(s,inv,ctx);
  return record;
 }

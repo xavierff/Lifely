@@ -1,3 +1,4 @@
+import {familyTransitionNarrative} from './life-narrative.mjs';
 // Lifely 1.11 — authored family transitions using the existing NPC economy.
 // This is fictional gameplay, not financial, legal, parenting, or care guidance.
 // No background services and no invented transfers between living characters.
@@ -20,7 +21,7 @@ function history(s,kind,message,ctx,detail={}){
  t.records.push(item);t.records=t.records.slice(-36);
  if(kind!=='youth'||detail.mode!=='self-chosen')t.decisions++;
  t.news.push({age:s.age,text:message});t.news=t.news.slice(-28);
- ctx.add(s,message,'family');
+ ctx.add(s,message,'family',familyTransitionNarrative(kind,message,detail));
 }
 export function transitionSeparation(s,p,ctx){
  if(!p||!p.alive||p.role!=='partner')return;

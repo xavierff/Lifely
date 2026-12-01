@@ -1,3 +1,4 @@
+import {relationshipStory} from './life-narrative.mjs';
 // Real adult partners and ex-partners; ordinary actions, no forced romance.
 import {parentingPractice} from './family-dynasty.mjs';
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)));
@@ -20,9 +21,9 @@ function profile(s,p){const m=ensure(s),key=String(p.id);if(!m.profiles[key]){
   if(Object.keys(m.profiles).length>=24){const keyToRemove=Object.keys(m.profiles).find(k=>!alive(s).some(x=>String(x.id)===k&&x.role==='partner'));if(keyToRemove)delete m.profiles[keyToRemove];else throw Error('Relationship capacity reached.');}
   m.profiles[key]=initial(s,p);
  }return m.profiles[key];}
-function record(s,p,kind,description,ctx){
+function record(s,p,kind,description,ctx,narrative){
  const m=ensure(s);const h={id:++m.serial,age:s.age,personId:p.id,name:text(p.name,70),kind,description:text(description,200)};
- m.history.push(h);m.history=m.history.slice(-40);ctx.add(s,p.name+': '+description,'family');return h;
+ m.history.push(h);m.history=m.history.slice(-40);ctx.add(s,p.name+': '+description,'family',narrative||relationshipStory(p,kind,description));return h;
 }
 function eligible(s){return s.alive&&s.age>=18&&s.pending===null&&!s.mini&&!s.world?.network?.conversation&&!s.everydayScenes?.active&&!s.careerCampaigns?.active&&!s.world?.storyDirector?.active&&!s.hobbyCircuit?.active&&s.fate?.active?.status!=='playing'&&s.familyStories?.active?.status!=='ready'&&s.workplace?.active?.status!=='ready'&&s.worldPulse?.active?.status!=='ready'&&!(s.justice?.years>0);}
 const steps=[
@@ -90,27 +91,27 @@ export function romanceAct(s,id,ctx){
  if(action==='parent'){
   const m=ensure(s),h=m.parenting[key]??={lastAge:null,counts:{encourage:0,structure:0,independence:0}};
   parentingPractice(s,p,choice,ctx);h.lastAge=s.age;h.counts[choice]++;
-  record(s,p,'parenting','You chose '+choice+' as a way to support their development.',ctx);return;
+  record(s,p,'parenting','You chose '+choice+' as a way to support their development.',ctx,'I chose to support '+p.name+' through '+({encourage:'encouragement',structure:'a more structured approach',independence:'greater independence'}[choice]||choice)+'.');return;
  }
  const q=profile(s,p);q.lastAction=s.age;q.lastKind=action;
  if(action==='connect'){
   const x=steps.find(x=>x.id===choice),fit=choice==='listen'&&preference(p)==='connection'||choice==='adventure'&&['freedom','creativity'].includes(preference(p))||choice==='plan'&&['stability','ambition'].includes(preference(p));
   q.closeness=cap(q.closeness+x.close+(fit?4:0));q.tension=cap(q.tension+x.tension);q.alignment=cap(q.alignment+(fit?5:2));q.meetings++;
   ctx.bond(s,p,x.bond+(fit?2:0),'A thoughtful relationship decision');ctx.change(s,'happiness',2);
-  record(s,p,'connection',fit?'Your partner appreciated how the choice matched their priorities.':'You shared time while learning more about each other.',ctx);
+  record(s,p,'connection',fit?'Your partner appreciated how the choice matched their priorities.':'You shared time while learning more about each other.',ctx,({listen:'I sat down with '+p.name+' to talk about what mattered to each of us.',adventure:'I made plans for a shared adventure with '+p.name+'.',plan:'I discussed our future plans with '+p.name+'.'})[choice]+(fit?' They appreciated that I understood their priorities.':' We learned a little more about each other.'));
  }else if(action==='disclose'){
   q.proposal=null;q.tension=cap(q.tension+24);q.closeness=cap(q.closeness-10);ctx.bond(s,p,-12,'Acknowledged a broken promise');if(p.world)p.world.trust=cap(p.world.trust-9);ctx.change(s,'stress',6);q.conflict={kind:'broken-promise',startedAge:s.age,dueAge:Math.min(110,s.age+2)};record(s,p,'disclosure','You admitted breaking a promise. Your partner needs time to consider what it means.',ctx);
  }else if(action==='conflict')resolveConflict(s,p,q,choice,ctx);
  else if(action==='propose'){
   const accepted=p.bond>=75&&(p.world?.trust??0)>=68&&q.tension<=40&&q.closeness>=65&&q.alignment>=45;
   q.proposal={status:accepted?'engaged':'not-yet',age:s.age};
-  if(accepted)ctx.bond(s,p,4,'A mutual engagement');record(s,p,accepted?'engaged':'not-yet',accepted?'You both agreed to a future wedding.':'They asked for more time. No commitment was forced.',ctx);
+  if(accepted)ctx.bond(s,p,4,'A mutual engagement');record(s,p,accepted?'engaged':'not-yet',accepted?'You both agreed to a future wedding.':'They asked for more time. No commitment was forced.',ctx,'I proposed to '+p.name+'. '+(accepted?'We agreed to get married in the future.':'They asked for more time, and I respected their decision.'));
  }else if(action==='wedding'){
   if(choice==='postpone'){record(s,p,'postponed','You agreed to take more time before the wedding.',ctx);return;}
   if(choice==='celebration')ctx.spend(s,750);
   p.married=true;q.proposal=null;q.weddings++;q.closeness=cap(q.closeness+12);q.tension=cap(q.tension-8);
   ctx.bond(s,p,8,'A mutual wedding commitment');ctx.change(s,'happiness',choice==='celebration'?5:3);
-  record(s,p,'wedding',choice==='celebration'?'You celebrated your wedding with loved ones.':'You chose a small wedding focused on each other.',ctx);
+  record(s,p,'wedding',choice==='celebration'?'You celebrated your wedding with loved ones.':'You chose a small wedding focused on each other.',ctx,'I married '+p.name+'. '+(choice==='celebration'?'We celebrated our wedding. I spent $750 on the celebration.':'We chose a small wedding focused on each other.'));
  }else if(action==='reunite'){
   const accepted=p.bond>=75&&(p.world?.trust??0)>=72&&q.tension<=45;
   if(accepted){

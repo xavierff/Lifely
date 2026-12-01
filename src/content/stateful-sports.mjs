@@ -1,3 +1,4 @@
+import {matchNarrative} from './life-narrative.mjs';
 // Fictional four-team leagues. Each match is a twelve-turn possession simulation.
 const cap=(n,a=0,b=100)=>Math.max(a,Math.min(b,Math.round(n))),int=n=>Number.isSafeInteger(n)&&n>=0;
 export const leagueTeams={Football:[{id:'harbor',name:'Harbor City FC',strength:58},{id:'atlas',name:'Atlas Athletic',strength:72},{id:'forest',name:'Forest Vale',strength:63},{id:'river',name:'Rivergate United',strength:66}],Basketball:[{id:'comets',name:'Northbridge Comets',strength:58},{id:'titans',name:'Meridian Titans',strength:72},{id:'waves',name:'Eastport Waves',strength:63},{id:'owls',name:'Hillcrest Owls',strength:66}]};
@@ -51,7 +52,7 @@ function finish(s,q,a,ctx,forfeit=false){
  s.cash+=prize;const record=q.records.at(-1);record.prize=prize;record.champion=champion&&!forfeit;
  if(prize)ctx.add(s,'League prize received: $'+prize.toLocaleString('en-US')+'.','finance');
  ctx.change(s,'stress',forfeit?3:1);ctx.change(s,'happiness',won?4:draw?1:-1);
- ctx.add(s,team(a.sport,a.home).name+' '+a.homeScore+'–'+a.awayScore+' '+team(a.sport,a.away).name+(forfeit?' (forfeit)':''),'career');
+ ctx.add(s,team(a.sport,a.home).name+' '+a.homeScore+'–'+a.awayScore+' '+team(a.sport,a.away).name+(forfeit?' (forfeit)':''),'career',matchNarrative(record,team(a.sport,a.home).name,team(a.sport,a.away).name));
  if(season.results.length===6){const table=standings(season);if(table[0].id===season.team){ctx.change(s,'reputation',5);ctx.add(s,'Won the '+a.sport+' league title with '+team(a.sport,season.team).name+'.','milestone');}}
 }
 export function matchChoose(s,id,ctx){const q=s.matchLeague,a=q?.active;if(!s.alive||!a||!matchOptions(a).some(x=>x.id===id))throw Error('Match action unavailable.');

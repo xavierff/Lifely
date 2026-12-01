@@ -117,7 +117,7 @@ export function careerAftermathYear(s,ctx){
   if(t.step===3)t.status='completed';
   c.news??=[];c.news.push({age:s.age,type:t.type,message});c.news=c.news.slice(-35);
   s.world??={};s.world.news??=[];s.world.news.push({age:s.age,text:message,domain:'career'});s.world.news=s.world.news.slice(-32);
-  ctx.add(s,message,'career');
+  ctx.add(s,message,'career','My earlier career experience returned through '+t.contact.name+'. '+def[0]+': '+def[1]+' '+(strong?'The preparation I had done earlier gave me a stronger foundation.':'My earlier tradeoffs were still affecting my career.'));
  }
 }
 export function careerSocialHistory(s){
@@ -165,5 +165,5 @@ export function careerAftermathRespond(s,id,ctx){
  }else ctx.change(s,'stress',-3);
  const message='Career follow-up with '+t.contact.name+': '+replies[t.type][choice][0]+'.';
  c.reactions??=[];c.reactions.push({id:id+':'+s.age,age:s.age,type:t.type,source:'follow-up',person:t.contact.name,role:t.contact.role,positive,text:message,trustChange:positive?3:-1,stage:p.phase});c.reactions=c.reactions.slice(-60);
- ctx.add(s,message,'career');return t;
+ ctx.add(s,message,'career','I followed up with '+t.contact.name+', my '+t.contact.role+', about an earlier career experience. My choice: '+replies[t.type][choice][0]+'.');return t;
 }

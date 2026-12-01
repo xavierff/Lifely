@@ -1,7 +1,8 @@
+import {journalQuality} from '../src/content/story-journal.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import E from '../src/engine.mjs';
-import {settle,chooseWorkingAction} from './audit-simulation.mjs';
+import {settle,chooseWorkingAction,auditSimulation} from './audit-simulation.mjs';
 export const profiles=['employed','distressed','unemployed','wealthy','business','film','football','basketball','family'];
 const available=(s,id)=>E.commands(s).find(c=>c.enabled&&c.id===id);
 const act=(s,id)=>{assert.ok(available(s,id),'Unavailable action '+id+' age '+s.age);const n=E.act(s,id);assert.ok(E.validate(n),'Invalid '+id);return n;};
@@ -41,7 +42,8 @@ export function auditPlayer(profile,{years=25,country=0}={}){
   maxBytes=Math.max(maxBytes,Buffer.byteLength(JSON.stringify(s)));maxPeople=Math.max(maxPeople,s.people.length);if(i%3===0)s=snapshot(s);
  }
  const actions=Object.values(count).reduce((a,b)=>a+b,0),top=Object.entries(count).sort((a,b)=>b[1]-a[1])[0];
- return {profile,country,years:times.length,age:s.age,alive:s.alive,startWorth,endWorth:E.worth(s),cash:s.cash,debt:s.debt,health:s.stats.health,happiness:s.stats.happiness,stress:s.stats.stress,job:s.job?.id??null,business:!!s.business,productionsCompleted:releases,successfulReleases:s.creativeProductions?.totals.releases||0,productionNet:s.creativeProductions?s.creativeProductions.totals.gross-s.creativeProductions.totals.fees-s.creativeProductions.totals.spent:0,matchesCompleted:matches,sportWins:s.world.sports.wins,sportLosses:s.world.sports.losses,children:s.people.filter(p=>p.role==='child').length,maxPeople,maxBytes,actions,distinctActions:Object.keys(count).length,mostRepeated:top?{id:top[0],count:top[1],share:top[1]/actions}:null};
+ const journal=journalQuality(s.history);assert.equal(journal.invalidPlaceholders,0,profile+' invalid journal placeholder');
+ return {journal,profile,country,years:times.length,age:s.age,alive:s.alive,startWorth,endWorth:E.worth(s),cash:s.cash,debt:s.debt,health:s.stats.health,happiness:s.stats.happiness,stress:s.stats.stress,job:s.job?.id??null,business:!!s.business,productionsCompleted:releases,successfulReleases:s.creativeProductions?.totals.releases||0,productionNet:s.creativeProductions?s.creativeProductions.totals.gross-s.creativeProductions.totals.fees-s.creativeProductions.totals.spent:0,matchesCompleted:matches,sportWins:s.world.sports.wins,sportLosses:s.world.sports.losses,children:s.people.filter(p=>p.role==='child').length,maxPeople,maxBytes,actions,distinctActions:Object.keys(count).length,mostRepeated:top?{id:top[0],count:top[1],share:top[1]/actions}:null};
 }
 export function auditLineage(){
  let s=E.createLife({seed:177999,mode:'balanced'});s.age=30;s.cash=250000;const history=[];
@@ -58,4 +60,4 @@ export function auditLineage(){
  }
  return history;
 }
-if(process.argv[1]?.endsWith('audit-player-experience.mjs')){const years=Number(process.argv[2]||25);assert.ok(Number.isInteger(years)&&years>=1&&years<=40);console.log(JSON.stringify({profiles:profiles.flatMap(profile=>[0,1].map(country=>auditPlayer(profile,{years,country}))),lineage:auditLineage()},null,2));}
+if(process.argv[1]?.endsWith('audit-player-experience.mjs')){const years=Number(process.argv[2]||25);assert.ok(Number.isInteger(years)&&years>=1&&years<=40);console.log(JSON.stringify({profiles:profiles.flatMap(profile=>[0,1].map(country=>auditPlayer(profile,{years,country}))),lineage:auditLineage(),fullLife:auditSimulation({years:110,strategy:'working',modes:['balanced'],countries:[0]})},null,2));}

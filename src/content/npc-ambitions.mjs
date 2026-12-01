@@ -1,3 +1,4 @@
+import {npcAmbitionNarrative} from './life-narrative.mjs';
 // Lifely 1.18.0 — NPC ambitions: autonomous goals with changing priorities.
 // Uses actual NPC profiles and alumni records, not fabricated careers, assets or partners.
 // The deterministic year loop never consumes the player RNG.
@@ -58,10 +59,10 @@ const obstacles=p=>{
  return cap((p.rivalry||0)*.24+(100-p.trust)*.12+(debt>60000?25:debt>30000?14:0)+
   (p.kind==='family'&&w?.job===null&&raw.age<65?14:0));
 };
-function addNews(s,message,ctx){
+function addNews(s,message,ctx,narrative){
  const m=ensure(s);
  m.news.push({age:s.age,text:clip(message,230)});m.news=m.news.slice(-MAX_NEWS);
- ctx?.add?.(s,message,'people');
+ ctx?.add?.(s,message,'people',narrative);
 }
 const openCount=s=>npcAmbitionState(s).active.filter(x=>x.status==='open'||x.status==='ready').length;
 function launch(s,p,ctx){
@@ -73,7 +74,7 @@ function launch(s,p,ctx){
   startDebt:p.kind==='family'?Math.max(0,p.source.world?.debt||0):0,
   lastAge:s.age,lastProgressAge:s.age,lastTrust:p.trust,ending:null,endedAge:null,finalLine:null};
  m.active.push(record);
- addNews(s,p.name+' began pursuing a long-term goal: '+type.title+'.',ctx);
+ addNews(s,p.name+' began pursuing a long-term goal: '+type.title+'.',ctx,npcAmbitionNarrative(record,'start'));
 }
 const contactUpdate=(p,trust,rivalry,why,age)=>{
  const raw=p.source;
@@ -181,7 +182,7 @@ function resolve(s,p,a,ctx){
    raw.history.push({age:s.age,kind:'ambition',event:clip(note,200)});raw.history=raw.history.slice(-18);
   }
  }
- addNews(s,a.name+': '+a.goal+' ended '+ending+'. '+(effect||''),ctx);
+ addNews(s,a.name+': '+a.goal+' ended '+ending+'. '+(effect||''),ctx,npcAmbitionNarrative(a,'finish'));
 }
 const initialOptions=[
  {index:0,tag:'encourage',title:'Offer practical encouragement',detail:'Help them plan without taking control',trust:7,rivalry:-3,progress:14,stat:'kindness',delta:3},
@@ -229,7 +230,7 @@ export function npcAmbitionAct(s,id,ctx){
  if(a.status==='open'){a.stage=1;a.status='waiting';a.dueAge=a.startedAge+3;}
  else {a.stage=2;a.status='growing';a.dueAge=a.startedAge+5;}
  addNews(s,'You discussed '+a.goal.toLowerCase()+' with '+a.name+
-  '. Their trust changed by '+record.trustChange+'; their plan continued.',ctx);
+  '. Their trust changed by '+record.trustChange+'; their plan continued.',ctx,npcAmbitionNarrative(a,'discussion'));
  return record;
 }
 export function npcAmbitionYear(s,ctx={}){
@@ -255,7 +256,7 @@ export function npcAmbitionYear(s,ctx={}){
   if(a.status==='waiting'&&s.age>=a.dueAge){
    a.status='ready';
    addNews(s,a.name+' has made more progress toward '+a.goal.toLowerCase()+
-    '. Their priorities may have changed while you were apart.',ctx);
+    '. Their priorities may have changed while you were apart.',ctx,npcAmbitionNarrative(a,'progress'));
   }
   if(a.status==='ready'&&s.age>=a.dueAge+2){
    a.stage=2;a.status='growing';a.dueAge=a.startedAge+5;

@@ -1,3 +1,4 @@
+import {outingNarrative} from './life-narrative.mjs';
 import {socialOutings} from './social-outing-content.mjs';
 import {comicOutings} from './comic-outings.mjs';
 // Age-specific playable outings. Authored choices, persistent memories,
@@ -59,7 +60,7 @@ export function beginOuting(s,e,id,ctx,guestId){
   momentum:35,trust:cap(p?.trust??45),composure:65,evidence:0,tension:10,choices:[],last:null,score:0,connection:25};
  if(d.social){const guests=[p,...(d.group?pool.filter(x=>x.id!==p.id).sort((a,b)=>b.trust-a.trust||a.id-b.id).slice(0,2):[])];a.guests=guests.map(x=>{const person=livingGuest(s,x.id);return {id:x.id,name:x.name,preference:guestPreference(person),fit:0};});a.personName=a.guests.map(x=>x.name).join(', ');a.personRole=d.group?'Social group':'Companion';}
  e.active=a;e.used['outing-'+id]=s.age;e.used.outing=s.age;
- ctx.add(s,'Started '+d.title+'.','activity');return a;
+ ctx.add(s,'Started '+d.title+'.','activity',d.id==='first-date'?'I went on a date with '+a.personName+'. I hoped it would be a memorable experience.':'I began '+d.title.toLowerCase()+(a.personName==='On your own'?' on my own':' with '+a.personName)+'.');return a;
 }
 export function outingView(a,s){
  const d=spec(a.activityId),step=d?.rounds[a.stage];if(!step)return null;
@@ -110,7 +111,7 @@ export function playOuting(s,e,index,ctx){
  if(result.collectible){e.outingCollection??=[];if(!e.outingCollection.some(x=>x.activityId===d.id))e.outingCollection.push({activityId:d.id,title:result.collectible,age:s.age});}
  if(a.guests&&s.age<=108){for(const g of a.guests){const guest=livingGuest(s,g.id);if(guest)e.callbacks.push({id:'callback-'+a.id+'-guest-'+g.id,title:'The '+d.title+' memory',type:'bond',startedAge:s.age,dueAge:s.age+2,personId:g.id,classmateId:null,personName:g.name,grade:g.fit>=1||grade!=='mixed'?'progress':'complicated',status:'scheduled'});}e.callbacks=e.callbacks.slice(-24);}else if(p&&s.age<=108){e.callbacks.push({id:'callback-'+a.id,title:'The '+d.title+' memory',type:'bond',startedAge:s.age,dueAge:s.age+2,personId:p.id,classmateId:null,personName:p.name,grade:grade==='mixed'?'complicated':'progress',status:'scheduled'});e.callbacks=e.callbacks.slice(-24);}
  if(peer&&s.age<=18){e.callbacks.push({id:'callback-'+a.id,title:'The '+d.title+' reunion',type:'school',startedAge:s.age,dueAge:s.age+1,personId:null,classmateId:peer.id,personName:peer.name,grade:grade==='mixed'?'complicated':'progress',status:'scheduled'});e.callbacks=e.callbacks.slice(-24);}
- ctx.add(s,d.title+' — '+(result.collectible||grade.replaceAll('-',' '))+'.','milestone');return result;
+ ctx.add(s,d.title+' — '+(result.collectible||grade.replaceAll('-',' '))+'.','milestone',outingNarrative(result));return result;
 }
 export function validateOutingCollections(e){
  const valid=x=>x&&!!spec(x.activityId)&&x.title===spec(x.activityId).rare&&Number.isInteger(x.age)&&x.age>=6&&x.age<=105;

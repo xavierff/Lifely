@@ -63,9 +63,9 @@ function contextStill(s,a){
  return familyTies(p)&&p.role===a.contextId;
 }
 const keyFor=(p,goal,kind)=>p.id+'|'+kind+'|'+goal.id;
-function announce(s,message,ctx){
+function announce(s,message,ctx,narrative){
  const m=ensure(s);m.news.push({age:s.age,text:clip(message)});
- m.news=m.news.slice(-MAX_NEWS);ctx?.add?.(s,message,'people');
+ m.news=m.news.slice(-MAX_NEWS);ctx?.add?.(s,message,'people',narrative);
 }
 function eligible(s,person,goal,match){
  const m=competingFuturesState(s);
@@ -247,7 +247,7 @@ function complete(s,a,ctx,forced=null){
  a.finalLine=clip(a.personName+': '+endings[ending],260);
  m.active=m.active.filter(x=>x.id!==a.id);
  m.completed.push({...a});m.completed=m.completed.slice(-MAX_COMPLETE);
- announce(s,a.finalLine,ctx);
+ announce(s,a.finalLine,ctx,'After '+(a.endedAge-a.startedAge)+' years, our overlapping ambitions reached a conclusion. '+a.finalLine);
  return {ending,first:first?.tag||null,second:second?.tag||null};
 }
 export function competingFuturesYear(s,ctx={}){
@@ -317,7 +317,7 @@ export function competingFuturesAct(s,id,ctx){
  a.latestBusinessDemand=s.business?cap(s.business.demand??50):null;
  if(a.stage===0){
   a.stage=1;a.status='waiting';a.dueAge=a.startedAge+2;
-  announce(s,'You chose to '+o.label.toLowerCase()+' with '+a.personName+'. This shared future may change again.',ctx);
+  announce(s,'You chose to '+o.label.toLowerCase()+' with '+a.personName+'. This shared future may change again.',ctx,'I faced a decision involving '+a.personName+' and our overlapping ambitions. My choice: '+o.label+'. '+(record.cashDelta<0?'I spent $'+Math.abs(record.cashDelta).toLocaleString('en-US')+'. ':record.cashDelta>0?'I received $'+record.cashDelta.toLocaleString('en-US')+'. ':'')+'We would revisit the situation in two years.');
  }else{
   a.stage=2;complete(s,a,ctx);
  }

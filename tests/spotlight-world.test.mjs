@@ -31,3 +31,5 @@ test('1.39: leaving entertainment cancels the tour immediately, heir receives no
  const heir=musician(139005);spotlightInheritance(heir,n);assert.equal(heir.spotlight.tour,null);assert.equal(heir.spotlight.net,0);assert.ok(E.validate(heir));
  const bad=structuredClone(s);bad.spotlight.tour.stage=4;assert.equal(E.validate(bad),false);
 });
+
+test('tour autobiography records actual venue attendance and financial proceeds',()=>{let s=E.act(musician(139010),'spotlight:tour:start:regional');s=E.act(s,'spotlight:tour:play:connect');const stop=s.spotlight.tour.stops[0],h=s.history.findLast(h=>h.text.includes('attendees; net'));assert.ok(h.narrative.includes(stop.venue));assert.ok(h.narrative.includes(stop.attendance.toLocaleString('en-US')));assert.ok(h.narrative.includes(stop.net.toLocaleString('en-US')));assert.match(h.narrative,/connect with the audience/);assert.ok(E.validate(s));});

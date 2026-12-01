@@ -1,3 +1,4 @@
+import {campaignOutcomeNarrative} from './life-narrative.mjs';
 // Lifely 1.0 — authored profession simulations, deterministic offline state.
 // Four distinct steps per profession; results connect to the existing simulation.
 import {choosePhasePlan} from './phase-plans.mjs';
@@ -126,7 +127,7 @@ export function campaignBegin(s,type,jobTitle,ctx){
   spend:def.entry,choices:[],playfield:initialCareerPlayfield(type),stakeholder:rival?.name||null,stakeholderId:rival?.id||null,sector:s.business?.sector||null,
   theme:type==='film'?(w.entertainment?.path||'Film actor'):type==='sports'?(w.sports?.sport||'Athletics'):type==='election'?(w.politics?.party||'Civic campaign'):type==='medical'?(jobTitle||'Medical specialist'):(s.business?.sector||'Company')};
  active.contact=careerContact(s,active);active.reactions=[];
- c.active=active;ctx.add(s,'Started '+def.title.toLowerCase()+'.','career');return active;
+ c.active=active;ctx.add(s,'Started '+def.title.toLowerCase()+'.','career','I began '+def.title.toLowerCase()+'. I committed $'+active.spend.toLocaleString('en-US')+' to the project.'+(active.contact?.name?' My contact for this project was '+active.contact.name+'.':''));return active;
 }
 export function campaignView(s){
  const c=careerCampaignState(s),a=c.active;if(!a)return null;
@@ -206,7 +207,7 @@ export function campaignReply(s,selection,ctx){
  const c=ensureCareerCampaign(s),a=c.active,def=careerCampaignTypes.find(t=>t.id===a?.type);if(!s.alive||!a||!def)throw Error('No career project is active.');
  if(selection==='abandon'){
   const record={...a,status:'abandoned',outcome:'abandoned',endedAge:s.age,result:{gross:0,fee:0,net:0,message:'Project abandoned; the initial budget remains spent.'}};
-  c.completed.push(record);c.completed=c.completed.slice(-50);c.active=null;ctx.change(s,'stress',3);ctx.add(s,'Abandoned '+def.title.toLowerCase()+'.','career');return record;
+  c.completed.push(record);c.completed=c.completed.slice(-50);c.active=null;ctx.change(s,'stress',3);ctx.add(s,'Abandoned '+def.title.toLowerCase()+'.','career','I decided not to continue '+def.title.toLowerCase()+'. The $'+a.spend.toLocaleString('en-US')+' already spent could not be recovered.');return record;
  }
  if(!Number.isInteger(selection)||selection<0||selection>2)throw Error('Select an available project decision.');
  const choice=def.stages[a.stage]?.choices[selection];if(!choice||s.cash<choice.cost)throw Error('Insufficient project cash or invalid step.');
@@ -224,7 +225,7 @@ export function campaignReply(s,selection,ctx){
    scheduleCareerAftermath(s,a,result);
   c.news.push({age:s.age,type:a.type,message:result.message});c.news=c.news.slice(-25);
   s.world??={};s.world.news??=[];s.world.news.push({age:s.age,text:result.message,domain:'career'});s.world.news=s.world.news.slice(-32);
-  ctx.add(s,def.title+': '+result.grade+' ('+result.rating+'/100). '+result.message,'career');
+  ctx.add(s,def.title+': '+result.grade+' ('+result.rating+'/100). '+result.message,'career',campaignOutcomeNarrative(def.title,a,result));
   return rec;
  }
  return a;

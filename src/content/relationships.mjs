@@ -1,3 +1,4 @@
+import {conversationNarrative} from './life-narrative.mjs';
 // Offline, version-2-save-compatible dialogue and autonomous social graph.
 import {emotionalReadyFor,emotionalRecordConversation,emotionalState} from './emotional-memory.mjs';
 // Branches are authored rather than generated remotely. The engine owns validation and saving.
@@ -250,7 +251,7 @@ export function replyDialogue(s,index,ctx){
   const memory=emotionalRecordConversation(s,record,networkProfile(s,d.id),{reunionId:d.reunionId});
   n.lastEvent={age:s.age,text:d.speaker+(d.reunionId?' reunited with you and left feeling ':' left your conversation feeling ')+outcome+'.',kind:d.reunionId?'reunion':'dialogue'};
   if(memory&&d.reunionId)n.lastEvent.text+=' This memory may resurface again years later.';
-  ctx.add(s,n.lastEvent.text,"people");
+  ctx.add(s,n.lastEvent.text,"people",conversationNarrative(record,d.transcript));
   n.conversation=null;
  }
  return s;
@@ -260,7 +261,7 @@ const pairKey=(a,b)=>[a,b].sort().join("|");
 function pushNews(s,record,ctx){
  const n=ensureNetwork(s);n.news.push(record);n.news=n.news.slice(-55);n.lastEvent=record;
  s.world.news??=[];s.world.news.push({age:s.age,text:record.text,domain:"relationships"});s.world.news=s.world.news.slice(-32);
- ctx.add(s,record.text,"world");
+ ctx.add(s,record.text,"world","I learned that "+record.text);
 }
 export function relationshipYear(s,ctx){
  if(s.age<13)return s;

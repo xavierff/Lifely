@@ -1,3 +1,4 @@
+import {journalQuality} from '../src/content/story-journal.mjs';
 import E from '../src/engine.mjs';
 import {performance} from 'node:perf_hooks';
 import assert from 'node:assert/strict';
@@ -49,7 +50,7 @@ export function auditSimulation({strategy='passive',years=60,modes=['balanced','
    const raw=JSON.stringify(s);maxBytes=Math.max(maxBytes,Buffer.byteLength(raw));maxPeople=Math.max(maxPeople,s.people.length);
    if(s.age%5===0){const n=JSON.parse(raw);assert.ok(E.validate(n));assert.equal(E.worth(n),E.worth(s));s=n;}
   }
-  totalYears+=count;results.push({strategy,mode,country,years:count,age:s.age,alive:s.alive,netWorth:E.worth(s),cash:s.cash,debt:s.debt,health:s.stats.health,maxBytes,maxPeople});
+  const journal=journalQuality(s.history);assert.equal(journal.invalidPlaceholders,0,mode+' country '+country+' invalid journal placeholder');totalYears+=count;results.push({strategy,mode,country,years:count,age:s.age,alive:s.alive,netWorth:E.worth(s),cash:s.cash,debt:s.debt,health:s.stats.health,maxBytes,maxPeople,journal});
  }
  const sorted=times.sort((a,b)=>a-b),p=q=>Math.round((sorted[Math.floor((sorted.length-1)*q)]||0)*100)/100;
  return {strategy,runs:results.length,totalYears,maxSaveBytes:Math.max(0,...results.map(r=>r.maxBytes)),maxNPCs:Math.max(0,...results.map(r=>r.maxPeople)),ageUpMs:{median:p(.5),p95:p(.95),max:p(1)},results};

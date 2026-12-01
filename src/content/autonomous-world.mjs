@@ -38,10 +38,10 @@ const socialDescriptors={
 export const emptyAutonomy=()=>({version:1,alumni:[],links:[],arcs:[],completed:[],news:[],lastStartedAge:null,used:{},archive:[]});
 export const autonomyState=s=>s.world?.autonomy||emptyAutonomy();
 const ensure=s=>{s.world??={};return s.world.autonomy??=emptyAutonomy();};
-function news(s,ctx,msg,kind='people'){
+function news(s,ctx,msg,kind='people',narrative){
  const a=ensure(s),item={age:s.age,text:msg,kind};a.news.push(item);a.news=a.news.slice(-50);
  s.world.news??=[];s.world.news.push({age:s.age,text:msg,domain:'relationships'});s.world.news=s.world.news.slice(-32);
- if(ctx?.add)ctx.add(s,msg,'world');
+ if(ctx?.add)ctx.add(s,msg,'world',narrative);
 }
 const personFor=(s,id)=>{
  const a=autonomyState(s);
@@ -114,7 +114,7 @@ function evolveNPCLinks(s,ctx){
    p.children++;q.children++;
    const message=p.name+' and '+q.name+' welcomed a child into their family.';
    link.history.push({age:s.age,status:'family',kind:'romantic',text:message});link.history=link.history.slice(-8);
-   news(s,ctx,message,'family');
+   news(s,ctx,message,'family','I received news about '+p.name+' and '+q.name+': they had welcomed a child into their family.');
   }
   if(previous==='partners'&&link.status!=='partners'){
    if(p.partnerId===q.id)p.partnerId=null;if(q.partnerId===p.id)q.partnerId=null;
@@ -124,7 +124,7 @@ function evolveNPCLinks(s,ctx){
    link.history.push({age:s.age,status:link.status,kind:link.kind,text:msg});link.history=link.history.slice(-8);
    updatePerson(p,link.status==='partners'?3:link.status==='rivals'?-3:1,link.status==='rivals'?4:-1,s.age,msg);
    updatePerson(q,link.status==='partners'?3:link.status==='rivals'?-3:1,link.status==='rivals'?4:-1,s.age,msg);
-   news(s,ctx,msg,'network');
+   news(s,ctx,msg,'network','I learned that '+p.name+' and '+q.name+' '+socialDescriptors[link.status]+'.');
   }
   // Keep the preexisting relationship graph informed; no duplicate contact IDs.
   s.world.network??={version:1,edges:[],news:[],dialogues:[],histories:{},talked:{},lastEvent:null,archives:[],conversation:null};
