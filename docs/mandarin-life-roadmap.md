@@ -14,3 +14,7 @@ Beginner first; expand to 500+ reviewed words and full scenario coverage before 
 ## Character branding and original opening-card translation pass
 
 New Lifely character artwork: original generated illustration simplified into a limited-palette asset for clarity at small sizes. iOS opaque RGB PNG and Android transparent foreground PNG at 1024 × 1024. The existing launch screen imports the updated icon. Existing 538 vocabulary entries preserved. Added 20 authored choice-translation cards (stable IDs 70–89), now 90 total. Corrected browser regression selectors to scope them to the active independent life. Native icon appearance and Mandarin pronunciation require device testing.
+
+## Optional recall practice
+
+Saved words can be reviewed in short rounds of ten. Hanzi and Pinyin appear first; reveal English before self-rating. A remembered word advances through 1, 3, 7, 14 and 30 day intervals; a missed word is due after ten minutes. Review data persists with the Mandarin notebook, remains separate from simulation difficulty and saves, and is not a certified mastery measure. Existing notebooks migrate without data loss. Storage read failures prevent overwrites; write failures expose a retry action. Native pronunciation remains pending.

@@ -10,3 +10,18 @@ test('all existing scenarios remain playable with truthful vocabulary fallback; 
 test('vocabulary notebook is deduplicated and journal exposure is derived without asserting mastery',()=>{assert.deepEqual(learnerSettings({level:'beginner',saved:['work','work','invalid']}).saved,['work']);assert.equal(encounteredVocabulary([{text:'Job'},{text:'Job'},{text:'Hospital',presentation:'redundant'}]).filter(w=>w.id==='work').length,1);assert.ok(!encounteredVocabulary([{text:'Hospital',presentation:'redundant'}]).length);});
 
 test('all ninety original opening cards retain exact authored choice identities',()=>{for(let id=0;id<90;id++)assert.ok(authoredLesson(E.events[id]),'Missing authored lesson '+id);});
+
+import {DAY,AGAIN,dueWords,rateWord} from '../src/mandarin/review.mjs';
+test('recall starts with saved words, schedules successes and retries without simulation changes',()=>{
+ const now=1700000000000;assert.deepEqual(dueWords(['work','work','family'],{},now),['work','family']);
+ let r=rateWord(undefined,'known',now);assert.deepEqual(r,{stage:1,dueAt:now+DAY});
+ assert.deepEqual(dueWords(['work','family'],{work:r},now),['family']);assert.deepEqual(dueWords(['work'],{work:r},now+DAY),['work']);
+ r=rateWord(r,'known',now+DAY);assert.deepEqual(r,{stage:2,dueAt:now+4*DAY});
+ assert.deepEqual(rateWord(r,'again',now),{stage:0,dueAt:now+AGAIN});assert.equal(rateWord({stage:5},'known',now).dueAt,now+30*DAY);assert.throws(()=>rateWord(r,'other',now));
+});
+test('old notebooks migrate safely and malformed or unknown review records are discarded',()=>{
+ assert.deepEqual(learnerSettings({saved:['work']}).review,{});const good={stage:2,dueAt:123};
+ assert.deepEqual(learnerSettings({saved:['work'],review:{work:good,unknown:good,family:{stage:99,dueAt:123},school:{stage:1,dueAt:-1}}}).review,{work:good});
+ assert.deepEqual(learnerSettings(JSON.stringify({saved:['work'],review:{work:good}})).review,{work:good});
+ assert.deepEqual(dueWords([], {work:good},123),[]);
+});
