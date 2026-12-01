@@ -22,3 +22,7 @@ Saved words can be reviewed in short rounds of ten. Hanzi and Pinyin appear firs
 ## Listening and recognition
 
 Optional ten-question contextual practice alternates listening and Hanzi recognition, with four unique meaning options and immediate feedback. Native device speech uses Expo Speech SDK 58 with explicit Mandarin voice preference, normal and slower playback, cancellation and an accessible text alternative. Listen to authored choices outside simulation choice buttons. Device voices vary; no naturalness, offline availability, silent-mode playback or native-device verification claimed. Practice scores are session-only and do not affect character state.
+
+## Everyday conversation activities
+
+Eight authored situations, two choices per turn, 32 complete routes. Every line includes Hanzi, Pinyin and English with optional device speech. Both responses are valid role-play decisions, not right/wrong questions. Completion is tracked in the shared Mandarin learning notebook; replay is allowed. Activities are optional and do not change life statistics or random outcomes. Market dialogue uses mainland Chinese jin (500 g). These are curated conversations, not open-ended AI or actual NPC interactions.
