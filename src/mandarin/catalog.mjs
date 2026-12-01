@@ -4629,6 +4629,677 @@ export const vocabulary=Object.freeze([
       "punishment",
       "punishments"
     ]
+  },
+  {
+    "id": "person",
+    "hanzi": "人",
+    "pinyin": "rén",
+    "meaning": "person",
+    "aliases": [
+      "person",
+      "people"
+    ]
+  },
+  {
+    "id": "name",
+    "hanzi": "名字",
+    "pinyin": "míngzi",
+    "meaning": "name",
+    "aliases": [
+      "first name",
+      "given name"
+    ]
+  },
+  {
+    "id": "life",
+    "hanzi": "人生",
+    "pinyin": "rénshēng",
+    "meaning": "a person's life",
+    "aliases": [
+      "life story",
+      "human life"
+    ]
+  },
+  {
+    "id": "day",
+    "hanzi": "天",
+    "pinyin": "tiān",
+    "meaning": "day",
+    "aliases": [
+      "day",
+      "days"
+    ]
+  },
+  {
+    "id": "place",
+    "hanzi": "地方",
+    "pinyin": "dìfang",
+    "meaning": "place",
+    "aliases": [
+      "place",
+      "places"
+    ]
+  },
+  {
+    "id": "number",
+    "hanzi": "数字",
+    "pinyin": "shùzì",
+    "meaning": "number; numeral",
+    "aliases": [
+      "number",
+      "numbers"
+    ]
+  },
+  {
+    "id": "color",
+    "hanzi": "颜色",
+    "pinyin": "yánsè",
+    "meaning": "color",
+    "aliases": [
+      "color",
+      "colour",
+      "colors",
+      "colours"
+    ]
+  },
+  {
+    "id": "red",
+    "hanzi": "红色",
+    "pinyin": "hóngsè",
+    "meaning": "red",
+    "aliases": [
+      "red color",
+      "red colour"
+    ]
+  },
+  {
+    "id": "blue",
+    "hanzi": "蓝色",
+    "pinyin": "lánsè",
+    "meaning": "blue",
+    "aliases": [
+      "blue color",
+      "blue colour"
+    ]
+  },
+  {
+    "id": "green",
+    "hanzi": "绿色",
+    "pinyin": "lǜsè",
+    "meaning": "green",
+    "aliases": [
+      "green color",
+      "green colour"
+    ]
+  },
+  {
+    "id": "white",
+    "hanzi": "白色",
+    "pinyin": "báisè",
+    "meaning": "white",
+    "aliases": [
+      "white color",
+      "white colour"
+    ]
+  },
+  {
+    "id": "black",
+    "hanzi": "黑色",
+    "pinyin": "hēisè",
+    "meaning": "black",
+    "aliases": [
+      "black color",
+      "black colour"
+    ]
+  },
+  {
+    "id": "yellow",
+    "hanzi": "黄色",
+    "pinyin": "huángsè",
+    "meaning": "yellow",
+    "aliases": [
+      "yellow color",
+      "yellow colour"
+    ]
+  },
+  {
+    "id": "left",
+    "hanzi": "左边",
+    "pinyin": "zuǒbian",
+    "meaning": "left side",
+    "aliases": [
+      "left side",
+      "on the left"
+    ]
+  },
+  {
+    "id": "right",
+    "hanzi": "右边",
+    "pinyin": "yòubian",
+    "meaning": "right side",
+    "aliases": [
+      "right side",
+      "on the right"
+    ]
+  },
+  {
+    "id": "near",
+    "hanzi": "附近",
+    "pinyin": "fùjìn",
+    "meaning": "nearby",
+    "aliases": [
+      "nearby"
+    ]
+  },
+  {
+    "id": "far",
+    "hanzi": "远",
+    "pinyin": "yuǎn",
+    "meaning": "far",
+    "aliases": [
+      "far away"
+    ]
+  },
+  {
+    "id": "inside",
+    "hanzi": "里面",
+    "pinyin": "lǐmiàn",
+    "meaning": "inside",
+    "aliases": [
+      "inside"
+    ]
+  },
+  {
+    "id": "outside",
+    "hanzi": "外面",
+    "pinyin": "wàimiàn",
+    "meaning": "outside",
+    "aliases": [
+      "outside"
+    ]
+  },
+  {
+    "id": "open-door",
+    "hanzi": "开门",
+    "pinyin": "kāi mén",
+    "meaning": "to open a door",
+    "aliases": [
+      "open the door"
+    ]
+  },
+  {
+    "id": "close-door",
+    "hanzi": "关门",
+    "pinyin": "guān mén",
+    "meaning": "to close a door",
+    "aliases": [
+      "close the door"
+    ]
+  },
+  {
+    "id": "morning-meal",
+    "hanzi": "早饭",
+    "pinyin": "zǎofàn",
+    "meaning": "breakfast",
+    "aliases": [
+      "morning meal"
+    ]
+  },
+  {
+    "id": "soup",
+    "hanzi": "汤",
+    "pinyin": "tāng",
+    "meaning": "soup",
+    "aliases": [
+      "soup"
+    ]
+  },
+  {
+    "id": "chicken",
+    "hanzi": "鸡肉",
+    "pinyin": "jīròu",
+    "meaning": "chicken meat",
+    "aliases": [
+      "chicken meat",
+      "chicken dish"
+    ]
+  },
+  {
+    "id": "beef",
+    "hanzi": "牛肉",
+    "pinyin": "niúròu",
+    "meaning": "beef",
+    "aliases": [
+      "beef"
+    ]
+  },
+  {
+    "id": "sugar",
+    "hanzi": "糖",
+    "pinyin": "táng",
+    "meaning": "sugar",
+    "aliases": [
+      "sugar"
+    ]
+  },
+  {
+    "id": "salt",
+    "hanzi": "盐",
+    "pinyin": "yán",
+    "meaning": "salt",
+    "aliases": [
+      "salt"
+    ]
+  },
+  {
+    "id": "umbrella",
+    "hanzi": "雨伞",
+    "pinyin": "yǔsǎn",
+    "meaning": "umbrella",
+    "aliases": [
+      "umbrella",
+      "umbrellas"
+    ]
+  },
+  {
+    "id": "bottle",
+    "hanzi": "瓶子",
+    "pinyin": "píngzi",
+    "meaning": "bottle",
+    "aliases": [
+      "bottle",
+      "bottles"
+    ]
+  },
+  {
+    "id": "cup",
+    "hanzi": "杯子",
+    "pinyin": "bēizi",
+    "meaning": "cup",
+    "aliases": [
+      "cup",
+      "cups"
+    ]
+  },
+  {
+    "id": "glasses",
+    "hanzi": "眼镜",
+    "pinyin": "yǎnjìng",
+    "meaning": "eyeglasses",
+    "aliases": [
+      "eyeglasses",
+      "reading glasses"
+    ]
+  },
+  {
+    "id": "watch-clock",
+    "hanzi": "手表",
+    "pinyin": "shǒubiǎo",
+    "meaning": "wristwatch",
+    "aliases": [
+      "wristwatch"
+    ]
+  },
+  {
+    "id": "key",
+    "hanzi": "钥匙",
+    "pinyin": "yàoshi",
+    "meaning": "key (for a lock)",
+    "aliases": [
+      "house key",
+      "door key",
+      "car key"
+    ]
+  },
+  {
+    "id": "wallet",
+    "hanzi": "钱包",
+    "pinyin": "qiánbāo",
+    "meaning": "wallet",
+    "aliases": [
+      "wallet",
+      "wallets"
+    ]
+  },
+  {
+    "id": "gift-wrap",
+    "hanzi": "包装",
+    "pinyin": "bāozhuāng",
+    "meaning": "packaging; to wrap",
+    "aliases": [
+      "gift wrapping"
+    ]
+  },
+  {
+    "id": "queue",
+    "hanzi": "排队",
+    "pinyin": "páiduì",
+    "meaning": "to queue",
+    "aliases": [
+      "wait in line",
+      "queue",
+      "queuing"
+    ]
+  },
+  {
+    "id": "entrance",
+    "hanzi": "入口",
+    "pinyin": "rùkǒu",
+    "meaning": "entrance",
+    "aliases": [
+      "entrance"
+    ]
+  },
+  {
+    "id": "exit",
+    "hanzi": "出口",
+    "pinyin": "chūkǒu",
+    "meaning": "exit",
+    "aliases": [
+      "exit door",
+      "emergency exit"
+    ]
+  },
+  {
+    "id": "floor",
+    "hanzi": "楼层",
+    "pinyin": "lóucéng",
+    "meaning": "floor of a building",
+    "aliases": [
+      "building floor",
+      "second floor"
+    ]
+  },
+  {
+    "id": "elevator",
+    "hanzi": "电梯",
+    "pinyin": "diàntī",
+    "meaning": "elevator",
+    "aliases": [
+      "elevator",
+      "elevators"
+    ]
+  },
+  {
+    "id": "stairs",
+    "hanzi": "楼梯",
+    "pinyin": "lóutī",
+    "meaning": "stairs",
+    "aliases": [
+      "stairs",
+      "staircase"
+    ]
+  },
+  {
+    "id": "stranger",
+    "hanzi": "陌生人",
+    "pinyin": "mòshēngrén",
+    "meaning": "stranger",
+    "aliases": [
+      "stranger",
+      "strangers"
+    ]
+  },
+  {
+    "id": "group",
+    "hanzi": "小组",
+    "pinyin": "xiǎozǔ",
+    "meaning": "small group",
+    "aliases": [
+      "small group",
+      "support group"
+    ]
+  },
+  {
+    "id": "activity",
+    "hanzi": "活动",
+    "pinyin": "huódòng",
+    "meaning": "activity",
+    "aliases": [
+      "activity",
+      "activities"
+    ]
+  },
+  {
+    "id": "free-admission",
+    "hanzi": "免费",
+    "pinyin": "miǎnfèi",
+    "meaning": "free of charge",
+    "aliases": [
+      "free admission",
+      "free of charge"
+    ]
+  },
+  {
+    "id": "greeting",
+    "hanzi": "问候",
+    "pinyin": "wènhòu",
+    "meaning": "greeting",
+    "aliases": [
+      "greeting",
+      "greetings"
+    ]
+  },
+  {
+    "id": "contact",
+    "hanzi": "联系",
+    "pinyin": "liánxì",
+    "meaning": "to contact; keep in touch",
+    "aliases": [
+      "contact someone",
+      "keep in touch"
+    ]
+  },
+  {
+    "id": "meaningful",
+    "hanzi": "有意义",
+    "pinyin": "yǒu yìyì",
+    "meaning": "meaningful",
+    "aliases": [
+      "meaningful"
+    ]
+  },
+  {
+    "id": "celebration",
+    "hanzi": "庆祝活动",
+    "pinyin": "qìngzhù huódòng",
+    "meaning": "celebratory event",
+    "aliases": [
+      "celebrations"
+    ]
+  },
+  {
+    "id": "ritual",
+    "hanzi": "仪式",
+    "pinyin": "yíshì",
+    "meaning": "ritual; ceremony",
+    "aliases": [
+      "ritual",
+      "ceremony"
+    ]
+  },
+  {
+    "id": "encourage",
+    "hanzi": "鼓励",
+    "pinyin": "gǔlì",
+    "meaning": "to encourage",
+    "aliases": [
+      "encourage",
+      "encouraged"
+    ]
+  },
+  {
+    "id": "regularly",
+    "hanzi": "定期",
+    "pinyin": "dìngqī",
+    "meaning": "regularly; at fixed intervals",
+    "aliases": [
+      "regularly"
+    ]
+  },
+  {
+    "id": "pace",
+    "hanzi": "节奏",
+    "pinyin": "jiézòu",
+    "meaning": "pace; rhythm",
+    "aliases": [
+      "own pace",
+      "rhythm"
+    ]
+  },
+  {
+    "id": "solitude",
+    "hanzi": "独处",
+    "pinyin": "dúchǔ",
+    "meaning": "to spend time alone",
+    "aliases": [
+      "solitude"
+    ]
+  },
+  {
+    "id": "care",
+    "hanzi": "照顾",
+    "pinyin": "zhàogù",
+    "meaning": "to take care of",
+    "aliases": [
+      "take care of",
+      "caring for"
+    ]
+  },
+  {
+    "id": "older-person",
+    "hanzi": "老人",
+    "pinyin": "lǎorén",
+    "meaning": "older person",
+    "aliases": [
+      "older person",
+      "elderly person"
+    ]
+  },
+  {
+    "id": "memory-book",
+    "hanzi": "纪念册",
+    "pinyin": "jìniàncè",
+    "meaning": "commemorative album",
+    "aliases": [
+      "memory book"
+    ]
+  },
+  {
+    "id": "experience-event",
+    "hanzi": "经历",
+    "pinyin": "jīnglì",
+    "meaning": "experience; to go through",
+    "aliases": [
+      "life experience",
+      "life experiences"
+    ]
+  },
+  {
+    "id": "indoor",
+    "hanzi": "室内",
+    "pinyin": "shìnèi",
+    "meaning": "indoors",
+    "aliases": [
+      "indoor",
+      "indoors"
+    ]
+  },
+  {
+    "id": "outdoor",
+    "hanzi": "户外",
+    "pinyin": "hùwài",
+    "meaning": "outdoors",
+    "aliases": [
+      "outdoor",
+      "outdoors"
+    ]
+  },
+  {
+    "id": "observe",
+    "hanzi": "观察",
+    "pinyin": "guānchá",
+    "meaning": "to observe",
+    "aliases": [
+      "observe",
+      "observed"
+    ]
+  },
+  {
+    "id": "community-aid",
+    "hanzi": "援助",
+    "pinyin": "yuánzhù",
+    "meaning": "aid; assistance",
+    "aliases": [
+      "community aid"
+    ]
+  },
+  {
+    "id": "supplies",
+    "hanzi": "物资",
+    "pinyin": "wùzī",
+    "meaning": "material supplies",
+    "aliases": [
+      "supplies",
+      "relief supplies"
+    ]
+  },
+  {
+    "id": "device",
+    "hanzi": "设备",
+    "pinyin": "shèbèi",
+    "meaning": "device; equipment",
+    "aliases": [
+      "device",
+      "devices",
+      "equipment"
+    ]
+  },
+  {
+    "id": "transport",
+    "hanzi": "交通工具",
+    "pinyin": "jiāotōng gōngjù",
+    "meaning": "means of transport",
+    "aliases": [
+      "means of transport"
+    ]
+  },
+  {
+    "id": "feedback",
+    "hanzi": "反馈",
+    "pinyin": "fǎnkuì",
+    "meaning": "feedback",
+    "aliases": [
+      "feedback"
+    ]
+  },
+  {
+    "id": "extension",
+    "hanzi": "延期",
+    "pinyin": "yánqī",
+    "meaning": "postponement; extension",
+    "aliases": [
+      "deadline extension"
+    ]
+  },
+  {
+    "id": "shelter",
+    "hanzi": "收容所",
+    "pinyin": "shōuróngsuǒ",
+    "meaning": "shelter",
+    "aliases": [
+      "animal shelter"
+    ]
+  },
+  {
+    "id": "donate-money",
+    "hanzi": "捐款",
+    "pinyin": "juānkuǎn",
+    "meaning": "to donate money",
+    "aliases": [
+      "donate money",
+      "monetary donation"
+    ]
   }
 ]);
 export const authoredLessons=Object.freeze([
