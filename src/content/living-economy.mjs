@@ -101,7 +101,7 @@ export function economyCommands(s,ctx){
 export function economyAct(s,command,ctx){
  const [_,action,cid,jid]=command.split(':'),q=state(s),c=company(s,Number(cid));
  if(!economyCommands({...s,actions:s.actions+1},ctx).some(x=>x.id===command&&x.enabled))throw Error('Company action unavailable.');
- if(action==='apply'){s.job={id:Number(jid),level:0,experience:0,companyId:c.id};q.job={companyId:c.id};s.stats.performance=55;ctx.add(s,'Joined '+c.name+'.','career');}
+ if(action==='apply'){s.job={id:Number(jid),level:0,experience:0,companyId:c.id};q.job={companyId:c.id};s.stats.performance=55;ctx.add(s,'Joined '+c.name+'.','career','I accepted a position as '+ctx.careers[Number(jid)].title+' at '+c.name+'.');}
  if(action==='buy'){const price=quote(c);ctx.spend(s,price);person(s,c.ownerId).world.cash+=price;c.playerOwned=true;c.ownerId=null;c.transfers++;news(s,q,clock(s),c,'You acquired '+c.name+'.',ctx);}
  if(action==='sell'){const buyer=s.people.filter(p=>p.alive&&p.age>=25&&p.world?.cash>=quote(c)).sort((a,b)=>b.world.cash-a.world.cash||a.id-b.id)[0],price=quote(c);buyer.world.cash-=price;s.cash+=price;c.ownerId=buyer.id;c.playerOwned=false;c.transfers++;corporateSale(c);ctx.add(s,'Sold '+c.name+' to '+buyer.name+'.','finance');}
  if(action==='partner'){const fee=money(1000*ctx.country(s).cost);ctx.spend(s,fee);c.cash+=fee;c.demand=clamp(c.demand+5,15,100);s.business.demand=clamp((s.business.demand??60)+5,0,100);c.partnershipYear=clock(s);ctx.add(s,'Formed a commercial partnership with '+c.name+'.','finance');}

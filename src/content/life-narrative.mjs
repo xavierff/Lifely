@@ -16,14 +16,14 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'askhelp':if(p){story='I asked '+personLabel(p)+' for financial help and received '+dollars(500)+'.';if(q?.bond<p.bond)story+=' It put a little strain on our relationship.';break;}return null;
  case 'reconcile':if(p){story='I tried to put my rivalry with '+p.name+' behind me.';if(q?.world?.rivalry<p.world?.rivalry)story+=' Some of the tension between us eased.';break;}return null;
  case 'date':if(newPerson)return 'I started a relationship with '+newPerson.name+', aged '+newPerson.age+'. '+wellbeing(before,after);return null;
- case 'marry':{const partner=after.people.find(x=>x.alive&&x.role==='partner'&&x.married);return partner?'I married '+partner.name+'. We are now spouses.':null;}
+ case 'marry':{const partner=after.people.find(x=>x.alive&&x.role==='partner'&&x.married);return partner?weddingNarrative(after,partner):null;}
  case 'breakup':{const partner=before.people.find(x=>x.alive&&x.role==='partner');return partner?'My relationship with '+partner.name+' came to an end.':null;}
  case 'child':return newPerson?'I welcomed a child named '+newPerson.name+' into my family. '+wellbeing(before,after):null;
  case 'friend':return newPerson?'I made a new friend, '+newPerson.name+', aged '+newPerson.age+'.':null;
  case 'pet':return pet?'I adopted a '+pet.type+' and named it '+pet.name+'.'+money+' '+wellbeing(before,after):null;
  case 'petcare':return oldPet?'I looked after '+oldPet.name+', my '+oldPet.type+'. '+wellbeing(before,after):null;
  case 'clinic':if(before.condition){story='I visited '+doctorName(before)+' for '+before.condition.name.toLowerCase()+'.'+money;if(!after.condition)story+=' The condition cleared up after treatment.';else if(after.condition.severity<before.condition.severity)story+=' My symptoms improved, but I still needed further care.';return story;}return null;
- case 'job':return job?'I accepted a job as '+job+'.'+(oldJob?' I left my previous role as '+oldJob+'.':' This was a new chapter in my working life.'):null;
+ case 'job':return job?'I accepted a job as '+job+employerPhrase(after.job)+'.'+(oldJob?' I left my previous role as '+oldJob+'.':' This was a new chapter in my working life.'):null;
  case 'work':return job?'I worked hard at my job as '+job+'.'+(delta(before,after,'performance')>0?' My performance improved.':'')+(delta(before,after,'stress')>0?' The extra effort was stressful.':''):null;
  case 'careertrain':return job?'I trained to improve my '+(careers[after.job.id]?.skill||'professional')+' skills for my work as '+job+'.':null;
  case 'quit':return oldJob?'I resigned from my job as '+oldJob+'.':null;
@@ -129,3 +129,25 @@ export function outingNarrative(result){
 export function narrativeJournal(history,limit=40){
  const recent=history.slice(-Math.max(1,limit)),groups=new Map();for(const h of recent){if(!groups.has(h.age))groups.set(h.age,[]);groups.get(h.age).push(h);}return [...groups.keys()].sort((a,b)=>b-a).flatMap(age=>groups.get(age));
 }
+
+const employerPrefixes=['Alderbrook','Northmere','Silverfern','Westbridge','Meadowstone','Harborfield','Cedarwell','Oakridge'];
+const employerSuffixes=[
+ [/health|medical|care/i,'Health Services'],[/education|school/i,'Learning Centre'],[/hospitality|service|food/i,'Hospitality'],[/construction|trade/i,'Works'],[/technology|engineering/i,'Systems'],[/finance|account/i,'Financial Services'],[/creative|media|entertainment/i,'Studio'],[/legal|public/i,'Services']
+];
+export function fictionalEmployer(s,career){const suffix=employerSuffixes.find(([re])=>re.test(career.industry||career.title))?.[1]||'Group';return pickDetail(employerPrefixes,(s.lifeId||s.name)+':'+s.country+':'+career.title)+ ' '+suffix;}
+export function employerPhrase(job){return job?.narrativeEmployer?' at '+job.narrativeEmployer:'';}
+const birthdayAges=[6,10,13,16,18,21,30,40,50,60,70,80,90,100];
+const birthdayScenes=['We shared stories about the past year.','We spent time talking about the things I wanted to do next.','We looked back at some of my favorite memories.','We laughed about how much life had changed.'];
+export function birthdayMemory(s){if(!birthdayAges.includes(s.age)||!s.alive)return null;const guests=s.people.filter(p=>p.alive&&p.age>=5&&p.bond>=55&&['parent','sibling','partner','child','friend'].includes(p.role)).sort((a,b)=>b.bond-a.bond||a.id-b.id).slice(0,3);const key=(s.lifeId||s.name)+':birthday:'+s.age;return {guests:guests.map(p=>p.id),text:'I turned '+s.age+'. '+(guests.length?'I marked the occasion with '+guests.map(p=>p.name).join(', ')+'. '+pickDetail(birthdayScenes,key):'I took a moment to mark another year of my life.')};}
+export function weddingNarrative(s,partner){const guests=s.people.filter(p=>p.alive&&p.id!==partner.id&&p.age>=5&&p.bond>=65&&['parent','sibling','child','friend'].includes(p.role)).sort((a,b)=>b.bond-a.bond||a.id-b.id).slice(0,3);const moments=['We exchanged promises for the future.','We took a moment to appreciate how far we had come together.','We talked about the life we hoped to build together.'];return 'I married '+partner.name+'. '+pickDetail(moments,(s.lifeId||s.name)+':wedding:'+partner.id+':'+s.age)+(guests.length?' '+guests.map(p=>p.name).join(', ')+' joined us to celebrate.':'');}
+const cityExperiences={
+ park:['I wandered along the paths and paused to enjoy the surroundings.','I found a quiet spot and took a break from my usual routine.'],
+ cafe:['I sat down for refreshments and watched people passing by.','I spent a little time relaxing over a drink.'],
+ arts:['I looked at creative work and noticed a few details that inspired me.','I explored the displays and considered trying a new creative technique.'],
+ community:['I spent time helping with a local community activity.','I listened to people discuss ways to improve their neighborhood.'],
+ exclusive:['I attended the reception and spent time getting to know other guests.','I listened to conversations at the reception and learned about other people’s work.'],
+ festival:['I wandered among the displays and enjoyed the lively atmosphere.','I watched part of the celebration and stopped to see what people were making.']
+};
+export function localOutingNarrative(s,m,cityName,contact){const key=(s.lifeId||s.name)+':'+s.age+':'+m.city+':'+m.venue;const activity=pickDetail(cityExperiences[m.venue]||['I explored the venue.'],key);return 'I visited '+m.title+' in '+cityName+(m.first?' for the first time':' again')+'. '+activity+(contact?' I spent time with '+contact+'.':'')+(m.cost?' I spent '+dollars(m.cost)+'.':' The outing was free.');}
+export function invitationNarrative(row,status,label){const host=row.hostName;const event=label.toLowerCase();if(status==='attended')return 'I attended '+event+' with '+host+'.'+(row.attendance?.length?' '+row.attendance.join(', ')+' also joined us.':'')+(row.context?' '+row.context:'')+(row.cost>0?' I spent '+dollars(row.cost)+' on the occasion.':'');if(status==='declined')return 'I declined '+host+'’s invitation to '+event+'.';if(status==='missed')return 'I missed '+host+'’s invitation to '+event+'.';if(status==='conversation')return 'I accepted '+host+'’s invitation to talk.';return null;}
+export function workplaceNarrative(a,record,prompt){return 'At work as '+a.jobTitle+', I faced a new challenge involving '+a.lead+' and '+a.rival+'. '+clean(prompt)+'. My decision: '+clean(record.choice)+'. '+record.reaction.replaceAll('Your ','My ').replaceAll('your ','my ');}

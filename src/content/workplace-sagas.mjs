@@ -1,3 +1,4 @@
+import {workplaceNarrative} from './life-narrative.mjs';
 // Original cross-industry workplace sagas for Lifely. No real employers or institutions.
 // Three authored chapters per industry, two persistent colleagues, age-gated callbacks.
 // All simulations are deterministic and offline; older version 2 saves may omit this state.
@@ -117,7 +118,7 @@ export function workplaceStart(s,id,ctx){
   const counter=(w.started||0)+1;w.started=counter;w.lastStartAge=s.age;w.currentJob=s.job.id;
   w.active={id:'workplace-'+firm.id+'-'+counter,track:firm.id,jobId:s.job.id,jobTitle:ctx.careers[s.job.id].title,
    startedAge:s.age,stage:0,status:'ready',nextAge:s.age,impact:0,choices:[],lead:lead.name,rival:rival.name};
-  ctx.add(s,'Career storyline: '+firm.title+'. '+firm.story,'career');return;
+  ctx.add(s,'Career storyline: '+firm.title+'. '+firm.story,'career','I started a new workplace chapter as '+w.active.jobTitle+'. My team lead is '+lead.name+', and '+rival.name+' is a competitive colleague. '+firm.story);return;
  }
  if(id==='workplace:leave'){archive(s,w.active,'interrupted',ctx);return;}
  if(id==='workplace:continue'){
@@ -168,7 +169,7 @@ export function workplaceChoose(s,index,ctx){
  a.choices.push(record);a.stage++;
  lead.history.push({age:s.age,event:title+': '+record.choice});lead.history=lead.history.slice(-8);
  rival.history.push({age:s.age,event:title+': '+record.choice});rival.history=rival.history.slice(-8);
- ctx.add(s,firm.title+' · '+title+': '+reaction,'career');
+ ctx.add(s,firm.title+' · '+title+': '+reaction,'career',workplaceNarrative(a,record,prompt));
  if(a.stage>=3)return archive(s,a,'completed',ctx);
  a.status='waiting';a.nextAge=s.age+2;return record;
 }
