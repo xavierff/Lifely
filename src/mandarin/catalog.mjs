@@ -5302,6 +5302,7 @@ export const vocabulary=Object.freeze([
     ]
   }
 ]);
+
 export const authoredLessons=Object.freeze([
   {
     "id": 0,
@@ -6811,6 +6812,446 @@ export const authoredLessons=Object.freeze([
         "english": "Use the time for yourself",
         "hanzi": "把时间留给自己",
         "pinyin": "bǎ shíjiān liú gěi zìjǐ"
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "title": "A pet adoption day",
+    "words": [
+      "animal",
+      "shelter",
+      "volunteer",
+      "care"
+    ],
+    "choices": [
+      {
+        "english": "Volunteer with the animals",
+        "hanzi": "做志愿服务，照顾动物",
+        "pinyin": "zuò zhìyuàn fúwù, zhàogù dòngwù"
+      },
+      {
+        "english": "Share information about the shelter",
+        "hanzi": "分享收容所的信息",
+        "pinyin": "fēnxiǎng shōuróngsuǒ de xìnxī"
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "title": "The school debate",
+    "words": [
+      "school",
+      "classmate",
+      "debate",
+      "opinion"
+    ],
+    "choices": [
+      {
+        "english": "Speak for your side",
+        "hanzi": "为自己一方发言",
+        "pinyin": "wèi zìjǐ yì fāng fāyán"
+      },
+      {
+        "english": "Research both arguments",
+        "hanzi": "研究双方的论点",
+        "pinyin": "yánjiū shuāngfāng de lùndiǎn"
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "title": "The missing assignment",
+    "words": [
+      "homework",
+      "explain",
+      "finish",
+      "extension"
+    ],
+    "choices": [
+      {
+        "english": "Explain and finish it",
+        "hanzi": "解释情况并完成作业",
+        "pinyin": "jiěshì qíngkuàng bìng wánchéng zuòyè"
+      },
+      {
+        "english": "Ask for an extension",
+        "hanzi": "申请延期",
+        "pinyin": "shēnqǐng yánqī"
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "title": "A study group",
+    "words": [
+      "study-group",
+      "classmate",
+      "study",
+      "alone"
+    ],
+    "choices": [
+      {
+        "english": "Join the group",
+        "hanzi": "加入学习小组",
+        "pinyin": "jiārù xuéxí xiǎozǔ"
+      },
+      {
+        "english": "Study alone",
+        "hanzi": "独自学习",
+        "pinyin": "dúzì xuéxí"
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "title": "A difficult interview",
+    "words": [
+      "interview",
+      "feedback",
+      "nervous",
+      "rest"
+    ],
+    "choices": [
+      {
+        "english": "Ask for feedback",
+        "hanzi": "请求反馈",
+        "pinyin": "qǐngqiú fǎnkuì"
+      },
+      {
+        "english": "Take the day to recover",
+        "hanzi": "休息一天，调整状态",
+        "pinyin": "xiūxi yì tiān, tiáozhěng zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "title": "The small raise",
+    "words": [
+      "employer",
+      "salary",
+      "raise",
+      "skill"
+    ],
+    "choices": [
+      {
+        "english": "Discuss your pay respectfully",
+        "hanzi": "礼貌地讨论自己的工资",
+        "pinyin": "lǐmào de tǎolùn zìjǐ de gōngzī"
+      },
+      {
+        "english": "Focus on learning new skills",
+        "hanzi": "专心学习新技能",
+        "pinyin": "zhuānxīn xuéxí xīn jìnéng"
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "title": "A challenging client",
+    "words": [
+      "client",
+      "colleague",
+      "explain",
+      "advice"
+    ],
+    "choices": [
+      {
+        "english": "Explain what happened and offer a plan",
+        "hanzi": "解释经过并提出解决方案",
+        "pinyin": "jiěshì jīngguò bìng tíchū jiějué fāng'àn"
+      },
+      {
+        "english": "Ask a colleague for advice",
+        "hanzi": "向同事请教",
+        "pinyin": "xiàng tóngshì qǐngjiào"
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "title": "A professional conference",
+    "words": [
+      "industry",
+      "meeting",
+      "read",
+      "contact"
+    ],
+    "choices": [
+      {
+        "english": "Attend and make connections",
+        "hanzi": "参加会议，结识新朋友",
+        "pinyin": "cānjiā huìyì, jiéshí xīn péngyou"
+      },
+      {
+        "english": "Read the published materials",
+        "hanzi": "阅读已发表的资料",
+        "pinyin": "yuèdú yǐ fābiǎo de zīliào"
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "title": "The savings gift",
+    "words": [
+      "relative",
+      "gift",
+      "money",
+      "save-money"
+    ],
+    "choices": [
+      {
+        "english": "Save the money",
+        "hanzi": "把钱存起来",
+        "pinyin": "bǎ qián cún qǐlai"
+      },
+      {
+        "english": "Use it for a meaningful experience",
+        "hanzi": "用这笔钱体验有意义的活动",
+        "pinyin": "yòng zhè bǐ qián tǐyàn yǒu yìyì de huódòng"
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "title": "A repair estimate",
+    "words": [
+      "repair",
+      "price",
+      "compare",
+      "pay"
+    ],
+    "choices": [
+      {
+        "english": "Compare other providers",
+        "hanzi": "比较其他维修商的报价",
+        "pinyin": "bǐjiào qítā wéixiūshāng de bàojià"
+      },
+      {
+        "english": "Pay for the convenience",
+        "hanzi": "花钱省事",
+        "pinyin": "huā qián shěngshì"
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "title": "A family holiday",
+    "words": [
+      "relative",
+      "holiday",
+      "party",
+      "video-call"
+    ],
+    "choices": [
+      {
+        "english": "Organize a modest gathering",
+        "hanzi": "组织一次节俭的家庭聚会",
+        "pinyin": "zǔzhī yí cì jiéjiǎn de jiātíng jùhuì"
+      },
+      {
+        "english": "Arrange a video call",
+        "hanzi": "安排视频通话",
+        "pinyin": "ānpái shìpín tōnghuà"
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "title": "An aging parent",
+    "words": [
+      "parent",
+      "appointment",
+      "transport",
+      "care"
+    ],
+    "choices": [
+      {
+        "english": "Make time to accompany them",
+        "hanzi": "抽时间陪他们去赴约",
+        "pinyin": "chōu shíjiān péi tāmen qù fùyuē"
+      },
+      {
+        "english": "Help arrange transport",
+        "hanzi": "帮忙安排交通",
+        "pinyin": "bāngmáng ānpái jiāotōng"
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "title": "A friend's celebration",
+    "words": [
+      "friend",
+      "success",
+      "message",
+      "celebration"
+    ],
+    "choices": [
+      {
+        "english": "Write a thoughtful message",
+        "hanzi": "写一条贴心的消息",
+        "pinyin": "xiě yì tiáo tiēxīn de xiāoxi"
+      },
+      {
+        "english": "Plan a small celebration",
+        "hanzi": "计划一次小型庆祝活动",
+        "pinyin": "jìhuà yí cì xiǎoxíng qìngzhù huódòng"
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "title": "An unexpected apology",
+    "words": [
+      "apology",
+      "forgive",
+      "accept",
+      "contact"
+    ],
+    "choices": [
+      {
+        "english": "Accept and reconnect",
+        "hanzi": "接受道歉并重新联系",
+        "pinyin": "jiēshòu dàoqiàn bìng chóngxīn liánxì"
+      },
+      {
+        "english": "Accept but keep your distance",
+        "hanzi": "接受道歉，但保持距离",
+        "pinyin": "jiēshòu dàoqiàn, dàn bǎochí jùlí"
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "title": "The neighborhood library",
+    "words": [
+      "library",
+      "book",
+      "share",
+      "read"
+    ],
+    "choices": [
+      {
+        "english": "Share a favorite book",
+        "hanzi": "分享一本自己喜欢的书",
+        "pinyin": "fēnxiǎng yì běn zìjǐ xǐhuan de shū"
+      },
+      {
+        "english": "Browse the collection",
+        "hanzi": "浏览馆藏书籍",
+        "pinyin": "liúlǎn guǎncáng shūjí"
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "title": "A device upgrade",
+    "words": [
+      "device",
+      "buy",
+      "repair",
+      "continue"
+    ],
+    "choices": [
+      {
+        "english": "Buy a replacement",
+        "hanzi": "买一台新设备",
+        "pinyin": "mǎi yì tái xīn shèbèi"
+      },
+      {
+        "english": "Repair and keep using it",
+        "hanzi": "修好后继续使用",
+        "pinyin": "xiūhǎo hòu jìxù shǐyòng"
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "title": "A busy household",
+    "words": [
+      "family",
+      "responsibility",
+      "habit",
+      "housework"
+    ],
+    "choices": [
+      {
+        "english": "Create a simple routine",
+        "hanzi": "制定简单的日常安排",
+        "pinyin": "zhìdìng jiǎndān de rìcháng ānpái"
+      },
+      {
+        "english": "Ask family members to share tasks",
+        "hanzi": "请家人分担家务",
+        "pinyin": "qǐng jiārén fēndān jiāwù"
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "title": "A course correction",
+    "words": [
+      "goal",
+      "meaningful",
+      "time",
+      "decision"
+    ],
+    "choices": [
+      {
+        "english": "Set a more meaningful goal",
+        "hanzi": "设定一个更有意义的目标",
+        "pinyin": "shèdìng yí ge gèng yǒu yìyì de mùbiāo"
+      },
+      {
+        "english": "Give the original goal more time",
+        "hanzi": "再给原来的目标一些时间",
+        "pinyin": "zài gěi yuánlái de mùbiāo yìxiē shíjiān"
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "title": "The quiet morning",
+    "words": [
+      "morning",
+      "walk",
+      "quiet",
+      "journal"
+    ],
+    "choices": [
+      {
+        "english": "Take a walk",
+        "hanzi": "去散步",
+        "pinyin": "qù sànbù"
+      },
+      {
+        "english": "Write about your thoughts",
+        "hanzi": "写下自己的想法",
+        "pinyin": "xiě xià zìjǐ de xiǎngfǎ"
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "title": "A local festival",
+    "words": [
+      "community",
+      "festival",
+      "activity",
+      "celebrate"
+    ],
+    "choices": [
+      {
+        "english": "Participate in an activity",
+        "hanzi": "参加一项活动",
+        "pinyin": "cānjiā yí xiàng huódòng"
+      },
+      {
+        "english": "Enjoy the atmosphere quietly",
+        "hanzi": "静静地感受节日气氛",
+        "pinyin": "jìngjìng de gǎnshòu jiérì qìfēn"
       }
     ]
   }

@@ -10,3 +10,7 @@ Release target 2.3.0 (114), draft only. Preserve Classic Life and Alternate Dest
 6. Cultural content, learning analytics and opt-in Hanzi Screen vocabulary integration.
 
 Beginner first; expand to 500+ reviewed words and full scenario coverage before calling it complete. Subsequent levels share the same gameplay, with progressively richer language. Review human-readable Pinyin, natural Chinese and meaning accuracy; no HSK-equivalence claim. No network service or paid API required for the initial vocabulary layer.
+
+## Character branding and original opening-card translation pass
+
+New Lifely character artwork: original generated illustration simplified into a limited-palette asset for clarity at small sizes. iOS opaque RGB PNG and Android transparent foreground PNG at 1024 × 1024. The existing launch screen imports the updated icon. Existing 538 vocabulary entries preserved. Added 20 authored choice-translation cards (stable IDs 70–89), now 90 total. Corrected browser regression selectors to scope them to the active independent life. Native icon appearance and Mandarin pronunciation require device testing.
