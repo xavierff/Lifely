@@ -1,4 +1,4 @@
-// Original curated starter vocabulary and choice translations. No scenario effects or logic live here.
+// Original curated vocabulary and choice translations. No scenario effects or logic live here.
 export const vocabulary=Object.freeze([
   {
     "id": "family",
@@ -1946,6 +1946,2689 @@ export const vocabulary=Object.freeze([
       "passed away",
       "died"
     ]
+  },
+  {
+    "id": "grandmother",
+    "hanzi": "奶奶",
+    "pinyin": "nǎinai",
+    "meaning": "paternal grandmother",
+    "aliases": [
+      "paternal grandmother"
+    ]
+  },
+  {
+    "id": "grandfather",
+    "hanzi": "爷爷",
+    "pinyin": "yéye",
+    "meaning": "paternal grandfather",
+    "aliases": [
+      "paternal grandfather"
+    ]
+  },
+  {
+    "id": "maternal-grandmother",
+    "hanzi": "外婆",
+    "pinyin": "wàipó",
+    "meaning": "maternal grandmother",
+    "aliases": [
+      "maternal grandmother"
+    ]
+  },
+  {
+    "id": "maternal-grandfather",
+    "hanzi": "外公",
+    "pinyin": "wàigōng",
+    "meaning": "maternal grandfather",
+    "aliases": [
+      "maternal grandfather"
+    ]
+  },
+  {
+    "id": "older-brother",
+    "hanzi": "哥哥",
+    "pinyin": "gēge",
+    "meaning": "older brother",
+    "aliases": [
+      "older brother"
+    ]
+  },
+  {
+    "id": "younger-brother",
+    "hanzi": "弟弟",
+    "pinyin": "dìdi",
+    "meaning": "younger brother",
+    "aliases": [
+      "younger brother"
+    ]
+  },
+  {
+    "id": "older-sister",
+    "hanzi": "姐姐",
+    "pinyin": "jiějie",
+    "meaning": "older sister",
+    "aliases": [
+      "older sister"
+    ]
+  },
+  {
+    "id": "younger-sister",
+    "hanzi": "妹妹",
+    "pinyin": "mèimei",
+    "meaning": "younger sister",
+    "aliases": [
+      "younger sister"
+    ]
+  },
+  {
+    "id": "son",
+    "hanzi": "儿子",
+    "pinyin": "érzi",
+    "meaning": "son",
+    "aliases": [
+      "son",
+      "sons"
+    ]
+  },
+  {
+    "id": "daughter",
+    "hanzi": "女儿",
+    "pinyin": "nǚ'ér",
+    "meaning": "daughter",
+    "aliases": [
+      "daughter",
+      "daughters"
+    ]
+  },
+  {
+    "id": "relative",
+    "hanzi": "亲戚",
+    "pinyin": "qīnqi",
+    "meaning": "relative",
+    "aliases": [
+      "relative",
+      "relatives"
+    ]
+  },
+  {
+    "id": "couple",
+    "hanzi": "夫妻",
+    "pinyin": "fūqī",
+    "meaning": "married couple",
+    "aliases": [
+      "married couple"
+    ]
+  },
+  {
+    "id": "husband",
+    "hanzi": "丈夫",
+    "pinyin": "zhàngfu",
+    "meaning": "husband",
+    "aliases": [
+      "husband"
+    ]
+  },
+  {
+    "id": "wife",
+    "hanzi": "妻子",
+    "pinyin": "qīzi",
+    "meaning": "wife",
+    "aliases": [
+      "wife"
+    ]
+  },
+  {
+    "id": "kindness",
+    "hanzi": "善良",
+    "pinyin": "shànliáng",
+    "meaning": "kindness",
+    "aliases": [
+      "kindness"
+    ]
+  },
+  {
+    "id": "respect",
+    "hanzi": "尊重",
+    "pinyin": "zūnzhòng",
+    "meaning": "respect",
+    "aliases": [
+      "respect",
+      "respectful"
+    ]
+  },
+  {
+    "id": "apology",
+    "hanzi": "道歉",
+    "pinyin": "dàoqiàn",
+    "meaning": "to apologize; apology",
+    "aliases": [
+      "apologise"
+    ]
+  },
+  {
+    "id": "forgive",
+    "hanzi": "原谅",
+    "pinyin": "yuánliàng",
+    "meaning": "to forgive",
+    "aliases": [
+      "forgive",
+      "forgave"
+    ]
+  },
+  {
+    "id": "argue",
+    "hanzi": "争吵",
+    "pinyin": "zhēngchǎo",
+    "meaning": "to quarrel",
+    "aliases": [
+      "quarrel",
+      "quarrels"
+    ]
+  },
+  {
+    "id": "compromise",
+    "hanzi": "妥协",
+    "pinyin": "tuǒxié",
+    "meaning": "to compromise",
+    "aliases": [
+      "compromise",
+      "compromised"
+    ]
+  },
+  {
+    "id": "opinion",
+    "hanzi": "意见",
+    "pinyin": "yìjiàn",
+    "meaning": "opinion",
+    "aliases": [
+      "opinion",
+      "opinions"
+    ]
+  },
+  {
+    "id": "conversation",
+    "hanzi": "聊天",
+    "pinyin": "liáotiān",
+    "meaning": "to chat",
+    "aliases": [
+      "chat",
+      "chatting"
+    ]
+  },
+  {
+    "id": "introduce",
+    "hanzi": "介绍",
+    "pinyin": "jièshào",
+    "meaning": "to introduce",
+    "aliases": [
+      "introduce",
+      "introduced"
+    ]
+  },
+  {
+    "id": "congratulate",
+    "hanzi": "祝贺",
+    "pinyin": "zhùhè",
+    "meaning": "to congratulate",
+    "aliases": [
+      "congratulate",
+      "congratulations"
+    ]
+  },
+  {
+    "id": "compliment",
+    "hanzi": "夸奖",
+    "pinyin": "kuājiǎng",
+    "meaning": "to praise; compliment",
+    "aliases": [
+      "compliment",
+      "compliments"
+    ]
+  },
+  {
+    "id": "reunion",
+    "hanzi": "团聚",
+    "pinyin": "tuánjù",
+    "meaning": "to reunite",
+    "aliases": [
+      "family reunion",
+      "reunite"
+    ]
+  },
+  {
+    "id": "tradition",
+    "hanzi": "传统",
+    "pinyin": "chuántǒng",
+    "meaning": "tradition",
+    "aliases": [
+      "tradition",
+      "traditions"
+    ]
+  },
+  {
+    "id": "hobby",
+    "hanzi": "爱好",
+    "pinyin": "àihào",
+    "meaning": "hobby",
+    "aliases": [
+      "hobby",
+      "hobbies"
+    ]
+  },
+  {
+    "id": "habit",
+    "hanzi": "习惯",
+    "pinyin": "xíguàn",
+    "meaning": "habit",
+    "aliases": [
+      "habit",
+      "habits"
+    ]
+  },
+  {
+    "id": "practice",
+    "hanzi": "练习",
+    "pinyin": "liànxí",
+    "meaning": "to practice",
+    "aliases": [
+      "practice",
+      "practise",
+      "practicing"
+    ]
+  },
+  {
+    "id": "lesson",
+    "hanzi": "课",
+    "pinyin": "kè",
+    "meaning": "lesson; class",
+    "aliases": [
+      "lesson",
+      "lessons"
+    ]
+  },
+  {
+    "id": "course",
+    "hanzi": "课程",
+    "pinyin": "kèchéng",
+    "meaning": "course",
+    "aliases": [
+      "course",
+      "courses"
+    ]
+  },
+  {
+    "id": "subject",
+    "hanzi": "科目",
+    "pinyin": "kēmù",
+    "meaning": "school subject",
+    "aliases": [
+      "school subject",
+      "school subjects"
+    ]
+  },
+  {
+    "id": "grade",
+    "hanzi": "成绩",
+    "pinyin": "chéngjì",
+    "meaning": "academic result; grade",
+    "aliases": [
+      "grades",
+      "exam results"
+    ]
+  },
+  {
+    "id": "notebook",
+    "hanzi": "笔记本",
+    "pinyin": "bǐjìběn",
+    "meaning": "notebook",
+    "aliases": [
+      "notebook",
+      "notebooks"
+    ]
+  },
+  {
+    "id": "pen",
+    "hanzi": "笔",
+    "pinyin": "bǐ",
+    "meaning": "pen; writing instrument",
+    "aliases": [
+      "pen",
+      "pens"
+    ]
+  },
+  {
+    "id": "pencil",
+    "hanzi": "铅笔",
+    "pinyin": "qiānbǐ",
+    "meaning": "pencil",
+    "aliases": [
+      "pencil",
+      "pencils"
+    ]
+  },
+  {
+    "id": "question",
+    "hanzi": "问题",
+    "pinyin": "wèntí",
+    "meaning": "question; problem",
+    "aliases": [
+      "question",
+      "questions",
+      "problem",
+      "problems"
+    ]
+  },
+  {
+    "id": "answer",
+    "hanzi": "答案",
+    "pinyin": "dá'àn",
+    "meaning": "answer",
+    "aliases": [
+      "answer",
+      "answers"
+    ]
+  },
+  {
+    "id": "remember",
+    "hanzi": "记得",
+    "pinyin": "jìde",
+    "meaning": "to remember",
+    "aliases": [
+      "remember",
+      "remembered"
+    ]
+  },
+  {
+    "id": "forget",
+    "hanzi": "忘记",
+    "pinyin": "wàngjì",
+    "meaning": "to forget",
+    "aliases": [
+      "forget",
+      "forgot"
+    ]
+  },
+  {
+    "id": "understand",
+    "hanzi": "明白",
+    "pinyin": "míngbai",
+    "meaning": "to understand",
+    "aliases": [
+      "understand",
+      "understood"
+    ]
+  },
+  {
+    "id": "explain",
+    "hanzi": "解释",
+    "pinyin": "jiěshì",
+    "meaning": "to explain",
+    "aliases": [
+      "explain",
+      "explained",
+      "explanation"
+    ]
+  },
+  {
+    "id": "finish",
+    "hanzi": "完成",
+    "pinyin": "wánchéng",
+    "meaning": "to complete",
+    "aliases": [
+      "finish",
+      "finished",
+      "complete",
+      "completed"
+    ]
+  },
+  {
+    "id": "start",
+    "hanzi": "开始",
+    "pinyin": "kāishǐ",
+    "meaning": "to begin",
+    "aliases": [
+      "begin",
+      "began",
+      "start",
+      "started"
+    ]
+  },
+  {
+    "id": "continue",
+    "hanzi": "继续",
+    "pinyin": "jìxù",
+    "meaning": "to continue",
+    "aliases": [
+      "continue",
+      "continued"
+    ]
+  },
+  {
+    "id": "stop",
+    "hanzi": "停止",
+    "pinyin": "tíngzhǐ",
+    "meaning": "to stop",
+    "aliases": [
+      "stop",
+      "stopped"
+    ]
+  },
+  {
+    "id": "change",
+    "hanzi": "改变",
+    "pinyin": "gǎibiàn",
+    "meaning": "to change",
+    "aliases": [
+      "change",
+      "changed",
+      "changes"
+    ]
+  },
+  {
+    "id": "improve",
+    "hanzi": "提高",
+    "pinyin": "tígāo",
+    "meaning": "to improve; raise a level",
+    "aliases": [
+      "improve",
+      "improved",
+      "improvement"
+    ]
+  },
+  {
+    "id": "skill",
+    "hanzi": "技能",
+    "pinyin": "jìnéng",
+    "meaning": "skill",
+    "aliases": [
+      "skill",
+      "skills"
+    ]
+  },
+  {
+    "id": "knowledge",
+    "hanzi": "知识",
+    "pinyin": "zhīshi",
+    "meaning": "knowledge",
+    "aliases": [
+      "knowledge"
+    ]
+  },
+  {
+    "id": "experience",
+    "hanzi": "经验",
+    "pinyin": "jīngyàn",
+    "meaning": "experience gained through practice",
+    "aliases": [
+      "work experience",
+      "professional experience"
+    ]
+  },
+  {
+    "id": "mistake",
+    "hanzi": "错误",
+    "pinyin": "cuòwù",
+    "meaning": "mistake",
+    "aliases": [
+      "mistake",
+      "mistakes"
+    ]
+  },
+  {
+    "id": "success",
+    "hanzi": "成功",
+    "pinyin": "chénggōng",
+    "meaning": "success; to succeed",
+    "aliases": [
+      "success",
+      "successful",
+      "succeeded"
+    ]
+  },
+  {
+    "id": "failure",
+    "hanzi": "失败",
+    "pinyin": "shībài",
+    "meaning": "failure; to fail",
+    "aliases": [
+      "failure",
+      "failed"
+    ]
+  },
+  {
+    "id": "opportunity",
+    "hanzi": "机会",
+    "pinyin": "jīhuì",
+    "meaning": "opportunity",
+    "aliases": [
+      "opportunity",
+      "opportunities"
+    ]
+  },
+  {
+    "id": "future",
+    "hanzi": "未来",
+    "pinyin": "wèilái",
+    "meaning": "future",
+    "aliases": [
+      "future"
+    ]
+  },
+  {
+    "id": "dream",
+    "hanzi": "梦想",
+    "pinyin": "mèngxiǎng",
+    "meaning": "dream; aspiration",
+    "aliases": [
+      "dreams",
+      "lifelong dream"
+    ]
+  },
+  {
+    "id": "hope",
+    "hanzi": "希望",
+    "pinyin": "xīwàng",
+    "meaning": "hope; to hope",
+    "aliases": [
+      "hope",
+      "hoped"
+    ]
+  },
+  {
+    "id": "effort",
+    "hanzi": "努力",
+    "pinyin": "nǔlì",
+    "meaning": "effort; to work hard",
+    "aliases": [
+      "effort",
+      "efforts",
+      "work hard"
+    ]
+  },
+  {
+    "id": "result",
+    "hanzi": "结果",
+    "pinyin": "jiéguǒ",
+    "meaning": "result",
+    "aliases": [
+      "result",
+      "results"
+    ]
+  },
+  {
+    "id": "reason",
+    "hanzi": "原因",
+    "pinyin": "yuányīn",
+    "meaning": "reason; cause",
+    "aliases": [
+      "reason",
+      "reasons"
+    ]
+  },
+  {
+    "id": "idea",
+    "hanzi": "想法",
+    "pinyin": "xiǎngfǎ",
+    "meaning": "idea",
+    "aliases": [
+      "idea",
+      "ideas"
+    ]
+  },
+  {
+    "id": "advice",
+    "hanzi": "建议",
+    "pinyin": "jiànyì",
+    "meaning": "advice; suggestion",
+    "aliases": [
+      "advice",
+      "suggestion",
+      "suggestions"
+    ]
+  },
+  {
+    "id": "application",
+    "hanzi": "申请",
+    "pinyin": "shēnqǐng",
+    "meaning": "to apply; application",
+    "aliases": [
+      "apply",
+      "applied",
+      "application"
+    ]
+  },
+  {
+    "id": "deadline",
+    "hanzi": "截止日期",
+    "pinyin": "jiézhǐ rìqī",
+    "meaning": "deadline",
+    "aliases": [
+      "deadline",
+      "deadlines"
+    ]
+  },
+  {
+    "id": "debate",
+    "hanzi": "辩论",
+    "pinyin": "biànlùn",
+    "meaning": "debate",
+    "aliases": [
+      "debate",
+      "debates"
+    ]
+  },
+  {
+    "id": "presentation",
+    "hanzi": "演示",
+    "pinyin": "yǎnshì",
+    "meaning": "presentation; demonstration",
+    "aliases": [
+      "presentation",
+      "presentations"
+    ]
+  },
+  {
+    "id": "schedule",
+    "hanzi": "日程",
+    "pinyin": "rìchéng",
+    "meaning": "schedule",
+    "aliases": [
+      "schedule",
+      "schedules"
+    ]
+  },
+  {
+    "id": "appointment",
+    "hanzi": "预约",
+    "pinyin": "yùyuē",
+    "meaning": "appointment; to book",
+    "aliases": [
+      "appointment",
+      "appointments"
+    ]
+  },
+  {
+    "id": "office",
+    "hanzi": "办公室",
+    "pinyin": "bàngōngshì",
+    "meaning": "office",
+    "aliases": [
+      "office",
+      "offices"
+    ]
+  },
+  {
+    "id": "employee",
+    "hanzi": "员工",
+    "pinyin": "yuángōng",
+    "meaning": "employee",
+    "aliases": [
+      "employee",
+      "employees"
+    ]
+  },
+  {
+    "id": "manager",
+    "hanzi": "经理",
+    "pinyin": "jīnglǐ",
+    "meaning": "manager",
+    "aliases": [
+      "manager",
+      "managers"
+    ]
+  },
+  {
+    "id": "leader",
+    "hanzi": "领导",
+    "pinyin": "lǐngdǎo",
+    "meaning": "leader; leadership",
+    "aliases": [
+      "leader",
+      "leaders"
+    ]
+  },
+  {
+    "id": "overtime",
+    "hanzi": "加班",
+    "pinyin": "jiābān",
+    "meaning": "to work overtime",
+    "aliases": [
+      "overtime"
+    ]
+  },
+  {
+    "id": "shift",
+    "hanzi": "班次",
+    "pinyin": "bāncì",
+    "meaning": "work shift",
+    "aliases": [
+      "work shift",
+      "extra shift"
+    ]
+  },
+  {
+    "id": "commute",
+    "hanzi": "通勤",
+    "pinyin": "tōngqín",
+    "meaning": "to commute",
+    "aliases": [
+      "commute",
+      "commuting"
+    ]
+  },
+  {
+    "id": "task",
+    "hanzi": "任务",
+    "pinyin": "rènwu",
+    "meaning": "task",
+    "aliases": [
+      "task",
+      "tasks"
+    ]
+  },
+  {
+    "id": "industry",
+    "hanzi": "行业",
+    "pinyin": "hángyè",
+    "meaning": "industry",
+    "aliases": [
+      "industry",
+      "industries"
+    ]
+  },
+  {
+    "id": "service",
+    "hanzi": "服务",
+    "pinyin": "fúwù",
+    "meaning": "service",
+    "aliases": [
+      "service",
+      "services"
+    ]
+  },
+  {
+    "id": "supplier",
+    "hanzi": "供应商",
+    "pinyin": "gōngyìngshāng",
+    "meaning": "supplier",
+    "aliases": [
+      "supplier",
+      "suppliers"
+    ]
+  },
+  {
+    "id": "discount",
+    "hanzi": "折扣",
+    "pinyin": "zhékòu",
+    "meaning": "discount",
+    "aliases": [
+      "discount",
+      "discounts"
+    ]
+  },
+  {
+    "id": "profit",
+    "hanzi": "利润",
+    "pinyin": "lìrùn",
+    "meaning": "profit",
+    "aliases": [
+      "profit",
+      "profits"
+    ]
+  },
+  {
+    "id": "loss",
+    "hanzi": "亏损",
+    "pinyin": "kuīsǔn",
+    "meaning": "financial loss",
+    "aliases": [
+      "financial loss",
+      "financial losses"
+    ]
+  },
+  {
+    "id": "tax",
+    "hanzi": "税",
+    "pinyin": "shuì",
+    "meaning": "tax",
+    "aliases": [
+      "tax",
+      "taxes"
+    ]
+  },
+  {
+    "id": "bank",
+    "hanzi": "银行",
+    "pinyin": "yínháng",
+    "meaning": "bank",
+    "aliases": [
+      "bank",
+      "banks"
+    ]
+  },
+  {
+    "id": "account",
+    "hanzi": "账户",
+    "pinyin": "zhànghù",
+    "meaning": "account",
+    "aliases": [
+      "bank account",
+      "bank accounts"
+    ]
+  },
+  {
+    "id": "credit-card",
+    "hanzi": "信用卡",
+    "pinyin": "xìnyòngkǎ",
+    "meaning": "credit card",
+    "aliases": [
+      "credit card",
+      "credit cards"
+    ]
+  },
+  {
+    "id": "bonus",
+    "hanzi": "奖金",
+    "pinyin": "jiǎngjīn",
+    "meaning": "bonus; prize money",
+    "aliases": [
+      "bonus",
+      "bonuses",
+      "prize money"
+    ]
+  },
+  {
+    "id": "raise",
+    "hanzi": "加薪",
+    "pinyin": "jiāxīn",
+    "meaning": "pay raise",
+    "aliases": [
+      "pay raise",
+      "salary increase"
+    ]
+  },
+  {
+    "id": "installment",
+    "hanzi": "分期付款",
+    "pinyin": "fēnqī fùkuǎn",
+    "meaning": "payment in installments",
+    "aliases": [
+      "installment",
+      "installments"
+    ]
+  },
+  {
+    "id": "wealth",
+    "hanzi": "财富",
+    "pinyin": "cáifù",
+    "meaning": "wealth",
+    "aliases": [
+      "wealth"
+    ]
+  },
+  {
+    "id": "property",
+    "hanzi": "房产",
+    "pinyin": "fángchǎn",
+    "meaning": "real estate property",
+    "aliases": [
+      "real estate"
+    ]
+  },
+  {
+    "id": "apartment",
+    "hanzi": "公寓",
+    "pinyin": "gōngyù",
+    "meaning": "apartment",
+    "aliases": [
+      "apartment",
+      "apartments"
+    ]
+  },
+  {
+    "id": "landlord",
+    "hanzi": "房东",
+    "pinyin": "fángdōng",
+    "meaning": "landlord",
+    "aliases": [
+      "landlord",
+      "landlords"
+    ]
+  },
+  {
+    "id": "tenant",
+    "hanzi": "租客",
+    "pinyin": "zūkè",
+    "meaning": "tenant",
+    "aliases": [
+      "tenant",
+      "tenants"
+    ]
+  },
+  {
+    "id": "repair",
+    "hanzi": "修理",
+    "pinyin": "xiūlǐ",
+    "meaning": "to repair",
+    "aliases": [
+      "repair",
+      "repaired",
+      "repairs"
+    ]
+  },
+  {
+    "id": "furniture",
+    "hanzi": "家具",
+    "pinyin": "jiājù",
+    "meaning": "furniture",
+    "aliases": [
+      "furniture"
+    ]
+  },
+  {
+    "id": "kitchen",
+    "hanzi": "厨房",
+    "pinyin": "chúfáng",
+    "meaning": "kitchen",
+    "aliases": [
+      "kitchen"
+    ]
+  },
+  {
+    "id": "bedroom",
+    "hanzi": "卧室",
+    "pinyin": "wòshì",
+    "meaning": "bedroom",
+    "aliases": [
+      "bedroom"
+    ]
+  },
+  {
+    "id": "bathroom",
+    "hanzi": "浴室",
+    "pinyin": "yùshì",
+    "meaning": "bathroom",
+    "aliases": [
+      "bathroom"
+    ]
+  },
+  {
+    "id": "door",
+    "hanzi": "门",
+    "pinyin": "mén",
+    "meaning": "door",
+    "aliases": [
+      "door",
+      "doors"
+    ]
+  },
+  {
+    "id": "window",
+    "hanzi": "窗户",
+    "pinyin": "chuānghu",
+    "meaning": "window",
+    "aliases": [
+      "window",
+      "windows"
+    ]
+  },
+  {
+    "id": "table",
+    "hanzi": "桌子",
+    "pinyin": "zhuōzi",
+    "meaning": "table",
+    "aliases": [
+      "dining table",
+      "kitchen table"
+    ]
+  },
+  {
+    "id": "chair",
+    "hanzi": "椅子",
+    "pinyin": "yǐzi",
+    "meaning": "chair",
+    "aliases": [
+      "chair",
+      "chairs"
+    ]
+  },
+  {
+    "id": "bed",
+    "hanzi": "床",
+    "pinyin": "chuáng",
+    "meaning": "bed",
+    "aliases": [
+      "bed",
+      "beds"
+    ]
+  },
+  {
+    "id": "clothes",
+    "hanzi": "衣服",
+    "pinyin": "yīfu",
+    "meaning": "clothes",
+    "aliases": [
+      "clothes",
+      "clothing"
+    ]
+  },
+  {
+    "id": "shoes",
+    "hanzi": "鞋子",
+    "pinyin": "xiézi",
+    "meaning": "shoes",
+    "aliases": [
+      "shoes"
+    ]
+  },
+  {
+    "id": "groceries",
+    "hanzi": "食品杂货",
+    "pinyin": "shípǐn záhuò",
+    "meaning": "groceries",
+    "aliases": [
+      "groceries"
+    ]
+  },
+  {
+    "id": "supermarket",
+    "hanzi": "超市",
+    "pinyin": "chāoshì",
+    "meaning": "supermarket",
+    "aliases": [
+      "supermarket",
+      "supermarkets"
+    ]
+  },
+  {
+    "id": "fruit",
+    "hanzi": "水果",
+    "pinyin": "shuǐguǒ",
+    "meaning": "fruit",
+    "aliases": [
+      "fruit",
+      "fruits"
+    ]
+  },
+  {
+    "id": "vegetables",
+    "hanzi": "蔬菜",
+    "pinyin": "shūcài",
+    "meaning": "vegetables",
+    "aliases": [
+      "vegetables",
+      "vegetable"
+    ]
+  },
+  {
+    "id": "rice",
+    "hanzi": "米饭",
+    "pinyin": "mǐfàn",
+    "meaning": "cooked rice",
+    "aliases": [
+      "cooked rice"
+    ]
+  },
+  {
+    "id": "noodles",
+    "hanzi": "面条",
+    "pinyin": "miàntiáo",
+    "meaning": "noodles",
+    "aliases": [
+      "noodles"
+    ]
+  },
+  {
+    "id": "bread",
+    "hanzi": "面包",
+    "pinyin": "miànbāo",
+    "meaning": "bread",
+    "aliases": [
+      "bread"
+    ]
+  },
+  {
+    "id": "egg",
+    "hanzi": "鸡蛋",
+    "pinyin": "jīdàn",
+    "meaning": "egg",
+    "aliases": [
+      "egg",
+      "eggs"
+    ]
+  },
+  {
+    "id": "milk",
+    "hanzi": "牛奶",
+    "pinyin": "niúnǎi",
+    "meaning": "milk",
+    "aliases": [
+      "milk"
+    ]
+  },
+  {
+    "id": "meat",
+    "hanzi": "肉",
+    "pinyin": "ròu",
+    "meaning": "meat",
+    "aliases": [
+      "meat"
+    ]
+  },
+  {
+    "id": "fish",
+    "hanzi": "鱼",
+    "pinyin": "yú",
+    "meaning": "fish",
+    "aliases": [
+      "fish"
+    ]
+  },
+  {
+    "id": "apple",
+    "hanzi": "苹果",
+    "pinyin": "píngguǒ",
+    "meaning": "apple (fruit)",
+    "aliases": [
+      "apples"
+    ]
+  },
+  {
+    "id": "banana",
+    "hanzi": "香蕉",
+    "pinyin": "xiāngjiāo",
+    "meaning": "banana",
+    "aliases": [
+      "banana",
+      "bananas"
+    ]
+  },
+  {
+    "id": "hungry",
+    "hanzi": "饿",
+    "pinyin": "è",
+    "meaning": "hungry",
+    "aliases": [
+      "hungry"
+    ]
+  },
+  {
+    "id": "thirsty",
+    "hanzi": "渴",
+    "pinyin": "kě",
+    "meaning": "thirsty",
+    "aliases": [
+      "thirsty"
+    ]
+  },
+  {
+    "id": "delicious",
+    "hanzi": "好吃",
+    "pinyin": "hǎochī",
+    "meaning": "delicious",
+    "aliases": [
+      "delicious",
+      "tasty"
+    ]
+  },
+  {
+    "id": "waiter",
+    "hanzi": "服务员",
+    "pinyin": "fúwùyuán",
+    "meaning": "waiter; service attendant",
+    "aliases": [
+      "waiter",
+      "waitress"
+    ]
+  },
+  {
+    "id": "order-food",
+    "hanzi": "点菜",
+    "pinyin": "diǎn cài",
+    "meaning": "to order dishes",
+    "aliases": [
+      "order food",
+      "order dishes"
+    ]
+  },
+  {
+    "id": "eat",
+    "hanzi": "吃",
+    "pinyin": "chī",
+    "meaning": "to eat",
+    "aliases": [
+      "eat",
+      "eating",
+      "ate"
+    ]
+  },
+  {
+    "id": "drink",
+    "hanzi": "喝",
+    "pinyin": "hē",
+    "meaning": "to drink",
+    "aliases": [
+      "drink water",
+      "drinking water"
+    ]
+  },
+  {
+    "id": "street",
+    "hanzi": "街道",
+    "pinyin": "jiēdào",
+    "meaning": "street",
+    "aliases": [
+      "street",
+      "streets"
+    ]
+  },
+  {
+    "id": "road",
+    "hanzi": "道路",
+    "pinyin": "dàolù",
+    "meaning": "road",
+    "aliases": [
+      "road",
+      "roads"
+    ]
+  },
+  {
+    "id": "station",
+    "hanzi": "车站",
+    "pinyin": "chēzhàn",
+    "meaning": "transport station",
+    "aliases": [
+      "bus station"
+    ]
+  },
+  {
+    "id": "subway",
+    "hanzi": "地铁",
+    "pinyin": "dìtiě",
+    "meaning": "subway",
+    "aliases": [
+      "subway",
+      "metro"
+    ]
+  },
+  {
+    "id": "taxi",
+    "hanzi": "出租车",
+    "pinyin": "chūzūchē",
+    "meaning": "taxi",
+    "aliases": [
+      "taxi",
+      "taxis"
+    ]
+  },
+  {
+    "id": "bicycle",
+    "hanzi": "自行车",
+    "pinyin": "zìxíngchē",
+    "meaning": "bicycle",
+    "aliases": [
+      "bicycle",
+      "bicycles",
+      "cycling"
+    ]
+  },
+  {
+    "id": "driver",
+    "hanzi": "司机",
+    "pinyin": "sījī",
+    "meaning": "driver",
+    "aliases": [
+      "driver",
+      "drivers"
+    ]
+  },
+  {
+    "id": "traffic",
+    "hanzi": "交通",
+    "pinyin": "jiāotōng",
+    "meaning": "traffic; transportation",
+    "aliases": [
+      "traffic",
+      "transportation"
+    ]
+  },
+  {
+    "id": "passport",
+    "hanzi": "护照",
+    "pinyin": "hùzhào",
+    "meaning": "passport",
+    "aliases": [
+      "passport",
+      "passports"
+    ]
+  },
+  {
+    "id": "luggage",
+    "hanzi": "行李",
+    "pinyin": "xíngli",
+    "meaning": "luggage",
+    "aliases": [
+      "luggage",
+      "baggage"
+    ]
+  },
+  {
+    "id": "map",
+    "hanzi": "地图",
+    "pinyin": "dìtú",
+    "meaning": "map",
+    "aliases": [
+      "map",
+      "maps"
+    ]
+  },
+  {
+    "id": "museum",
+    "hanzi": "博物馆",
+    "pinyin": "bówùguǎn",
+    "meaning": "museum",
+    "aliases": [
+      "museum",
+      "museums"
+    ]
+  },
+  {
+    "id": "beach",
+    "hanzi": "海滩",
+    "pinyin": "hǎitān",
+    "meaning": "beach",
+    "aliases": [
+      "beach",
+      "beaches"
+    ]
+  },
+  {
+    "id": "mountain",
+    "hanzi": "山",
+    "pinyin": "shān",
+    "meaning": "mountain",
+    "aliases": [
+      "mountain",
+      "mountains"
+    ]
+  },
+  {
+    "id": "river",
+    "hanzi": "河",
+    "pinyin": "hé",
+    "meaning": "river",
+    "aliases": [
+      "river",
+      "rivers"
+    ]
+  },
+  {
+    "id": "festival",
+    "hanzi": "节日",
+    "pinyin": "jiérì",
+    "meaning": "festival; holiday celebration",
+    "aliases": [
+      "festival",
+      "festivals"
+    ]
+  },
+  {
+    "id": "exhibition",
+    "hanzi": "展览",
+    "pinyin": "zhǎnlǎn",
+    "meaning": "exhibition",
+    "aliases": [
+      "exhibition",
+      "exhibitions"
+    ]
+  },
+  {
+    "id": "concert",
+    "hanzi": "音乐会",
+    "pinyin": "yīnyuèhuì",
+    "meaning": "concert",
+    "aliases": [
+      "concert",
+      "concerts"
+    ]
+  },
+  {
+    "id": "camera",
+    "hanzi": "相机",
+    "pinyin": "xiàngjī",
+    "meaning": "camera",
+    "aliases": [
+      "camera",
+      "cameras"
+    ]
+  },
+  {
+    "id": "computer",
+    "hanzi": "电脑",
+    "pinyin": "diànnǎo",
+    "meaning": "computer",
+    "aliases": [
+      "computer",
+      "computers"
+    ]
+  },
+  {
+    "id": "internet",
+    "hanzi": "互联网",
+    "pinyin": "hùliánwǎng",
+    "meaning": "internet",
+    "aliases": [
+      "internet"
+    ]
+  },
+  {
+    "id": "email",
+    "hanzi": "电子邮件",
+    "pinyin": "diànzǐ yóujiàn",
+    "meaning": "email",
+    "aliases": [
+      "email",
+      "emails"
+    ]
+  },
+  {
+    "id": "video-call",
+    "hanzi": "视频通话",
+    "pinyin": "shìpín tōnghuà",
+    "meaning": "video call",
+    "aliases": [
+      "video call",
+      "video calls"
+    ]
+  },
+  {
+    "id": "journal",
+    "hanzi": "日记",
+    "pinyin": "rìjì",
+    "meaning": "diary; personal journal",
+    "aliases": [
+      "diary",
+      "journal entry",
+      "personal journal"
+    ]
+  },
+  {
+    "id": "album",
+    "hanzi": "相册",
+    "pinyin": "xiàngcè",
+    "meaning": "photo album",
+    "aliases": [
+      "photo album",
+      "family album"
+    ]
+  },
+  {
+    "id": "news",
+    "hanzi": "新闻",
+    "pinyin": "xīnwén",
+    "meaning": "news",
+    "aliases": [
+      "news",
+      "headlines"
+    ]
+  },
+  {
+    "id": "exercise",
+    "hanzi": "锻炼",
+    "pinyin": "duànliàn",
+    "meaning": "physical exercise",
+    "aliases": [
+      "physical exercise",
+      "workout",
+      "workouts"
+    ]
+  },
+  {
+    "id": "run",
+    "hanzi": "跑步",
+    "pinyin": "pǎobù",
+    "meaning": "to run for exercise",
+    "aliases": [
+      "running",
+      "go for a run"
+    ]
+  },
+  {
+    "id": "swim",
+    "hanzi": "游泳",
+    "pinyin": "yóuyǒng",
+    "meaning": "to swim",
+    "aliases": [
+      "swim",
+      "swimming"
+    ]
+  },
+  {
+    "id": "coach",
+    "hanzi": "教练",
+    "pinyin": "jiàoliàn",
+    "meaning": "coach",
+    "aliases": [
+      "coach",
+      "coaches"
+    ]
+  },
+  {
+    "id": "score",
+    "hanzi": "比分",
+    "pinyin": "bǐfēn",
+    "meaning": "score in a game",
+    "aliases": [
+      "final score",
+      "match score"
+    ]
+  },
+  {
+    "id": "nurse",
+    "hanzi": "护士",
+    "pinyin": "hùshi",
+    "meaning": "nurse",
+    "aliases": [
+      "nurse",
+      "nurses"
+    ]
+  },
+  {
+    "id": "checkup",
+    "hanzi": "体检",
+    "pinyin": "tǐjiǎn",
+    "meaning": "medical checkup",
+    "aliases": [
+      "checkup",
+      "health screening"
+    ]
+  },
+  {
+    "id": "pain",
+    "hanzi": "疼痛",
+    "pinyin": "téngtòng",
+    "meaning": "pain",
+    "aliases": [
+      "pain"
+    ]
+  },
+  {
+    "id": "fever",
+    "hanzi": "发烧",
+    "pinyin": "fāshāo",
+    "meaning": "to have a fever",
+    "aliases": [
+      "fever"
+    ]
+  },
+  {
+    "id": "cough",
+    "hanzi": "咳嗽",
+    "pinyin": "késou",
+    "meaning": "to cough",
+    "aliases": [
+      "cough",
+      "coughing"
+    ]
+  },
+  {
+    "id": "cold-illness",
+    "hanzi": "感冒",
+    "pinyin": "gǎnmào",
+    "meaning": "common cold",
+    "aliases": [
+      "common cold",
+      "caught a cold"
+    ]
+  },
+  {
+    "id": "injury",
+    "hanzi": "受伤",
+    "pinyin": "shòushāng",
+    "meaning": "to be injured",
+    "aliases": [
+      "injured",
+      "injury"
+    ]
+  },
+  {
+    "id": "emergency",
+    "hanzi": "紧急情况",
+    "pinyin": "jǐnjí qíngkuàng",
+    "meaning": "emergency",
+    "aliases": [
+      "emergency",
+      "emergencies"
+    ]
+  },
+  {
+    "id": "angry",
+    "hanzi": "生气",
+    "pinyin": "shēngqì",
+    "meaning": "angry",
+    "aliases": [
+      "angry"
+    ]
+  },
+  {
+    "id": "afraid",
+    "hanzi": "害怕",
+    "pinyin": "hàipà",
+    "meaning": "afraid",
+    "aliases": [
+      "afraid",
+      "scared"
+    ]
+  },
+  {
+    "id": "lonely",
+    "hanzi": "孤独",
+    "pinyin": "gūdú",
+    "meaning": "lonely",
+    "aliases": [
+      "lonely",
+      "loneliness"
+    ]
+  },
+  {
+    "id": "excited",
+    "hanzi": "兴奋",
+    "pinyin": "xīngfèn",
+    "meaning": "excited",
+    "aliases": [
+      "excited",
+      "excitement"
+    ]
+  },
+  {
+    "id": "surprised",
+    "hanzi": "惊讶",
+    "pinyin": "jīngyà",
+    "meaning": "surprised",
+    "aliases": [
+      "surprised",
+      "astonished"
+    ]
+  },
+  {
+    "id": "disappointed",
+    "hanzi": "失望",
+    "pinyin": "shīwàng",
+    "meaning": "disappointed",
+    "aliases": [
+      "disappointed",
+      "disappointment"
+    ]
+  },
+  {
+    "id": "proud",
+    "hanzi": "自豪",
+    "pinyin": "zìháo",
+    "meaning": "proud",
+    "aliases": [
+      "proud"
+    ]
+  },
+  {
+    "id": "relaxed",
+    "hanzi": "放松",
+    "pinyin": "fàngsōng",
+    "meaning": "relaxed; to relax",
+    "aliases": [
+      "relax",
+      "relaxed",
+      "relaxing"
+    ]
+  },
+  {
+    "id": "bored",
+    "hanzi": "无聊",
+    "pinyin": "wúliáo",
+    "meaning": "bored; boring",
+    "aliases": [
+      "bored",
+      "boring"
+    ]
+  },
+  {
+    "id": "busy",
+    "hanzi": "忙",
+    "pinyin": "máng",
+    "meaning": "busy",
+    "aliases": [
+      "busy"
+    ]
+  },
+  {
+    "id": "quiet",
+    "hanzi": "安静",
+    "pinyin": "ānjìng",
+    "meaning": "quiet",
+    "aliases": [
+      "quiet"
+    ]
+  },
+  {
+    "id": "safe",
+    "hanzi": "安全",
+    "pinyin": "ānquán",
+    "meaning": "safe; safety",
+    "aliases": [
+      "safe",
+      "safety"
+    ]
+  },
+  {
+    "id": "danger",
+    "hanzi": "危险",
+    "pinyin": "wēixiǎn",
+    "meaning": "danger; dangerous",
+    "aliases": [
+      "danger",
+      "dangerous"
+    ]
+  },
+  {
+    "id": "difficult",
+    "hanzi": "困难",
+    "pinyin": "kùnnan",
+    "meaning": "difficult; difficulty",
+    "aliases": [
+      "difficult",
+      "difficulty"
+    ]
+  },
+  {
+    "id": "easy",
+    "hanzi": "容易",
+    "pinyin": "róngyì",
+    "meaning": "easy",
+    "aliases": [
+      "easy",
+      "easier"
+    ]
+  },
+  {
+    "id": "important",
+    "hanzi": "重要",
+    "pinyin": "zhòngyào",
+    "meaning": "important",
+    "aliases": [
+      "important"
+    ]
+  },
+  {
+    "id": "together",
+    "hanzi": "一起",
+    "pinyin": "yìqǐ",
+    "meaning": "together",
+    "aliases": [
+      "together"
+    ]
+  },
+  {
+    "id": "alone",
+    "hanzi": "独自",
+    "pinyin": "dúzì",
+    "meaning": "alone",
+    "aliases": [
+      "alone",
+      "by yourself"
+    ]
+  },
+  {
+    "id": "afternoon",
+    "hanzi": "下午",
+    "pinyin": "xiàwǔ",
+    "meaning": "afternoon",
+    "aliases": [
+      "afternoon"
+    ]
+  },
+  {
+    "id": "evening",
+    "hanzi": "晚上",
+    "pinyin": "wǎnshang",
+    "meaning": "evening",
+    "aliases": [
+      "evening",
+      "evenings"
+    ]
+  },
+  {
+    "id": "yesterday",
+    "hanzi": "昨天",
+    "pinyin": "zuótiān",
+    "meaning": "yesterday",
+    "aliases": [
+      "yesterday"
+    ]
+  },
+  {
+    "id": "week",
+    "hanzi": "星期",
+    "pinyin": "xīngqī",
+    "meaning": "week",
+    "aliases": [
+      "week",
+      "weeks"
+    ]
+  },
+  {
+    "id": "month",
+    "hanzi": "月",
+    "pinyin": "yuè",
+    "meaning": "month",
+    "aliases": [
+      "month",
+      "months"
+    ]
+  },
+  {
+    "id": "minute",
+    "hanzi": "分钟",
+    "pinyin": "fēnzhōng",
+    "meaning": "minute",
+    "aliases": [
+      "minute",
+      "minutes"
+    ]
+  },
+  {
+    "id": "hour",
+    "hanzi": "小时",
+    "pinyin": "xiǎoshí",
+    "meaning": "hour",
+    "aliases": [
+      "hour",
+      "hours"
+    ]
+  },
+  {
+    "id": "season",
+    "hanzi": "季节",
+    "pinyin": "jìjié",
+    "meaning": "season",
+    "aliases": [
+      "season",
+      "seasons"
+    ]
+  },
+  {
+    "id": "spring",
+    "hanzi": "春天",
+    "pinyin": "chūntiān",
+    "meaning": "spring season",
+    "aliases": [
+      "spring season"
+    ]
+  },
+  {
+    "id": "summer",
+    "hanzi": "夏天",
+    "pinyin": "xiàtiān",
+    "meaning": "summer",
+    "aliases": [
+      "summer"
+    ]
+  },
+  {
+    "id": "autumn",
+    "hanzi": "秋天",
+    "pinyin": "qiūtiān",
+    "meaning": "autumn",
+    "aliases": [
+      "autumn",
+      "fall season"
+    ]
+  },
+  {
+    "id": "winter",
+    "hanzi": "冬天",
+    "pinyin": "dōngtiān",
+    "meaning": "winter",
+    "aliases": [
+      "winter"
+    ]
+  },
+  {
+    "id": "snow",
+    "hanzi": "雪",
+    "pinyin": "xuě",
+    "meaning": "snow",
+    "aliases": [
+      "snow",
+      "snowing"
+    ]
+  },
+  {
+    "id": "sunshine",
+    "hanzi": "阳光",
+    "pinyin": "yángguāng",
+    "meaning": "sunshine",
+    "aliases": [
+      "sunshine"
+    ]
+  },
+  {
+    "id": "wind",
+    "hanzi": "风",
+    "pinyin": "fēng",
+    "meaning": "wind",
+    "aliases": [
+      "wind",
+      "windy"
+    ]
+  },
+  {
+    "id": "tree",
+    "hanzi": "树",
+    "pinyin": "shù",
+    "meaning": "tree",
+    "aliases": [
+      "tree",
+      "trees"
+    ]
+  },
+  {
+    "id": "flower",
+    "hanzi": "花",
+    "pinyin": "huā",
+    "meaning": "flower",
+    "aliases": [
+      "flower",
+      "flowers"
+    ]
+  },
+  {
+    "id": "bird",
+    "hanzi": "鸟",
+    "pinyin": "niǎo",
+    "meaning": "bird",
+    "aliases": [
+      "bird",
+      "birds"
+    ]
+  },
+  {
+    "id": "adopt",
+    "hanzi": "领养",
+    "pinyin": "lǐngyǎng",
+    "meaning": "to adopt",
+    "aliases": [
+      "adopt",
+      "adopted",
+      "adoption"
+    ]
+  },
+  {
+    "id": "organization",
+    "hanzi": "组织",
+    "pinyin": "zǔzhī",
+    "meaning": "organization",
+    "aliases": [
+      "organization",
+      "organizations"
+    ]
+  },
+  {
+    "id": "charity",
+    "hanzi": "慈善",
+    "pinyin": "císhàn",
+    "meaning": "charity",
+    "aliases": [
+      "charity",
+      "charitable"
+    ]
+  },
+  {
+    "id": "rule",
+    "hanzi": "规则",
+    "pinyin": "guīzé",
+    "meaning": "rule",
+    "aliases": [
+      "rule",
+      "rules"
+    ]
+  },
+  {
+    "id": "police",
+    "hanzi": "警察",
+    "pinyin": "jǐngchá",
+    "meaning": "police",
+    "aliases": [
+      "police",
+      "police officer"
+    ]
+  },
+  {
+    "id": "lawyer",
+    "hanzi": "律师",
+    "pinyin": "lǜshī",
+    "meaning": "lawyer",
+    "aliases": [
+      "lawyer",
+      "lawyers"
+    ]
+  },
+  {
+    "id": "government",
+    "hanzi": "政府",
+    "pinyin": "zhèngfǔ",
+    "meaning": "government",
+    "aliases": [
+      "government"
+    ]
+  },
+  {
+    "id": "vote",
+    "hanzi": "投票",
+    "pinyin": "tóupiào",
+    "meaning": "to vote",
+    "aliases": [
+      "vote",
+      "voted",
+      "voting"
+    ]
+  },
+  {
+    "id": "citizen",
+    "hanzi": "公民",
+    "pinyin": "gōngmín",
+    "meaning": "citizen",
+    "aliases": [
+      "citizen",
+      "citizens"
+    ]
+  },
+  {
+    "id": "artist",
+    "hanzi": "艺术家",
+    "pinyin": "yìshùjiā",
+    "meaning": "artist",
+    "aliases": [
+      "artist",
+      "artists"
+    ]
+  },
+  {
+    "id": "writer",
+    "hanzi": "作家",
+    "pinyin": "zuòjiā",
+    "meaning": "writer",
+    "aliases": [
+      "writer",
+      "writers"
+    ]
+  },
+  {
+    "id": "engineer",
+    "hanzi": "工程师",
+    "pinyin": "gōngchéngshī",
+    "meaning": "engineer",
+    "aliases": [
+      "engineer",
+      "engineers"
+    ]
+  },
+  {
+    "id": "accountant",
+    "hanzi": "会计",
+    "pinyin": "kuàijì",
+    "meaning": "accountant",
+    "aliases": [
+      "accountant",
+      "accountants"
+    ]
+  },
+  {
+    "id": "chef",
+    "hanzi": "厨师",
+    "pinyin": "chúshī",
+    "meaning": "cook; chef",
+    "aliases": [
+      "chef",
+      "chefs"
+    ]
+  },
+  {
+    "id": "electrician",
+    "hanzi": "电工",
+    "pinyin": "diàngōng",
+    "meaning": "electrician",
+    "aliases": [
+      "electrician",
+      "electricians"
+    ]
+  },
+  {
+    "id": "photographer",
+    "hanzi": "摄影师",
+    "pinyin": "shèyǐngshī",
+    "meaning": "photographer",
+    "aliases": [
+      "photographer",
+      "photographers"
+    ]
+  },
+  {
+    "id": "pilot",
+    "hanzi": "飞行员",
+    "pinyin": "fēixíngyuán",
+    "meaning": "pilot",
+    "aliases": [
+      "airline pilot",
+      "pilots"
+    ]
+  },
+  {
+    "id": "scientist",
+    "hanzi": "科学家",
+    "pinyin": "kēxuéjiā",
+    "meaning": "scientist",
+    "aliases": [
+      "scientist",
+      "scientists"
+    ]
+  },
+  {
+    "id": "journalist",
+    "hanzi": "记者",
+    "pinyin": "jìzhě",
+    "meaning": "journalist; reporter",
+    "aliases": [
+      "journalist",
+      "reporter",
+      "reporters"
+    ]
+  },
+  {
+    "id": "programmer",
+    "hanzi": "程序员",
+    "pinyin": "chéngxùyuán",
+    "meaning": "programmer",
+    "aliases": [
+      "programmer",
+      "programmers"
+    ]
+  },
+  {
+    "id": "designer",
+    "hanzi": "设计师",
+    "pinyin": "shèjìshī",
+    "meaning": "designer",
+    "aliases": [
+      "designer",
+      "designers"
+    ]
+  },
+  {
+    "id": "farmer",
+    "hanzi": "农民",
+    "pinyin": "nóngmín",
+    "meaning": "farmer",
+    "aliases": [
+      "farmer",
+      "farmers"
+    ]
+  },
+  {
+    "id": "singer",
+    "hanzi": "歌手",
+    "pinyin": "gēshǒu",
+    "meaning": "singer",
+    "aliases": [
+      "singer",
+      "singers"
+    ]
+  },
+  {
+    "id": "dancer",
+    "hanzi": "舞者",
+    "pinyin": "wǔzhě",
+    "meaning": "dancer",
+    "aliases": [
+      "dancer",
+      "dancers"
+    ]
+  },
+  {
+    "id": "athlete",
+    "hanzi": "运动员",
+    "pinyin": "yùndòngyuán",
+    "meaning": "athlete",
+    "aliases": [
+      "athlete",
+      "athletes"
+    ]
+  },
+  {
+    "id": "medal",
+    "hanzi": "奖牌",
+    "pinyin": "jiǎngpái",
+    "meaning": "medal",
+    "aliases": [
+      "medal",
+      "medals"
+    ]
+  },
+  {
+    "id": "trophy",
+    "hanzi": "奖杯",
+    "pinyin": "jiǎngbēi",
+    "meaning": "trophy",
+    "aliases": [
+      "trophy",
+      "trophies"
+    ]
+  },
+  {
+    "id": "mentor",
+    "hanzi": "导师",
+    "pinyin": "dǎoshī",
+    "meaning": "mentor",
+    "aliases": [
+      "mentor",
+      "mentors"
+    ]
+  },
+  {
+    "id": "internship",
+    "hanzi": "实习",
+    "pinyin": "shíxí",
+    "meaning": "internship",
+    "aliases": [
+      "internship",
+      "internships"
+    ]
+  },
+  {
+    "id": "certificate",
+    "hanzi": "证书",
+    "pinyin": "zhèngshū",
+    "meaning": "certificate",
+    "aliases": [
+      "certificate",
+      "certificates"
+    ]
+  },
+  {
+    "id": "degree",
+    "hanzi": "学位",
+    "pinyin": "xuéwèi",
+    "meaning": "academic degree",
+    "aliases": [
+      "academic degree",
+      "university degree"
+    ]
+  },
+  {
+    "id": "graduation",
+    "hanzi": "毕业典礼",
+    "pinyin": "bìyè diǎnlǐ",
+    "meaning": "graduation ceremony",
+    "aliases": [
+      "graduation ceremony"
+    ]
+  },
+  {
+    "id": "study-group",
+    "hanzi": "学习小组",
+    "pinyin": "xuéxí xiǎozǔ",
+    "meaning": "study group",
+    "aliases": [
+      "study group"
+    ]
+  },
+  {
+    "id": "bookshop",
+    "hanzi": "书店",
+    "pinyin": "shūdiàn",
+    "meaning": "bookshop",
+    "aliases": [
+      "bookshop",
+      "bookstore"
+    ]
+  },
+  {
+    "id": "schoolbag",
+    "hanzi": "书包",
+    "pinyin": "shūbāo",
+    "meaning": "schoolbag",
+    "aliases": [
+      "schoolbag",
+      "school bag"
+    ]
+  },
+  {
+    "id": "blackboard",
+    "hanzi": "黑板",
+    "pinyin": "hēibǎn",
+    "meaning": "blackboard",
+    "aliases": [
+      "blackboard"
+    ]
+  },
+  {
+    "id": "dictionary",
+    "hanzi": "词典",
+    "pinyin": "cídiǎn",
+    "meaning": "dictionary",
+    "aliases": [
+      "dictionary",
+      "dictionaries"
+    ]
+  },
+  {
+    "id": "character",
+    "hanzi": "汉字",
+    "pinyin": "hànzì",
+    "meaning": "Chinese character",
+    "aliases": [
+      "Chinese character",
+      "Chinese characters"
+    ]
+  },
+  {
+    "id": "mandarin",
+    "hanzi": "普通话",
+    "pinyin": "pǔtōnghuà",
+    "meaning": "standard Mandarin",
+    "aliases": [
+      "Mandarin Chinese"
+    ]
+  },
+  {
+    "id": "pronunciation",
+    "hanzi": "发音",
+    "pinyin": "fāyīn",
+    "meaning": "pronunciation",
+    "aliases": [
+      "pronunciation"
+    ]
+  },
+  {
+    "id": "translation",
+    "hanzi": "翻译",
+    "pinyin": "fānyì",
+    "meaning": "translation; to translate",
+    "aliases": [
+      "translation",
+      "translations"
+    ]
+  },
+  {
+    "id": "sentence",
+    "hanzi": "句子",
+    "pinyin": "jùzi",
+    "meaning": "sentence",
+    "aliases": [
+      "sentence",
+      "sentences"
+    ]
+  },
+  {
+    "id": "vocabulary",
+    "hanzi": "词汇",
+    "pinyin": "cíhuì",
+    "meaning": "vocabulary",
+    "aliases": [
+      "vocabulary"
+    ]
+  },
+  {
+    "id": "grammar",
+    "hanzi": "语法",
+    "pinyin": "yǔfǎ",
+    "meaning": "grammar",
+    "aliases": [
+      "grammar"
+    ]
+  },
+  {
+    "id": "wedding-ring",
+    "hanzi": "结婚戒指",
+    "pinyin": "jiéhūn jièzhi",
+    "meaning": "wedding ring",
+    "aliases": [
+      "wedding ring"
+    ]
+  },
+  {
+    "id": "honeymoon",
+    "hanzi": "蜜月",
+    "pinyin": "mìyuè",
+    "meaning": "honeymoon",
+    "aliases": [
+      "honeymoon"
+    ]
+  },
+  {
+    "id": "childcare",
+    "hanzi": "照顾孩子",
+    "pinyin": "zhàogù háizi",
+    "meaning": "to care for children",
+    "aliases": [
+      "childcare",
+      "child care"
+    ]
+  },
+  {
+    "id": "housework",
+    "hanzi": "家务",
+    "pinyin": "jiāwù",
+    "meaning": "housework",
+    "aliases": [
+      "housework",
+      "household chores"
+    ]
+  },
+  {
+    "id": "laundry",
+    "hanzi": "洗衣服",
+    "pinyin": "xǐ yīfu",
+    "meaning": "to wash clothes",
+    "aliases": [
+      "do laundry",
+      "doing laundry"
+    ]
+  },
+  {
+    "id": "brush-teeth",
+    "hanzi": "刷牙",
+    "pinyin": "shuā yá",
+    "meaning": "to brush one's teeth",
+    "aliases": [
+      "brush teeth",
+      "brushing teeth"
+    ]
+  },
+  {
+    "id": "shower",
+    "hanzi": "洗澡",
+    "pinyin": "xǐzǎo",
+    "meaning": "to bathe; shower",
+    "aliases": [
+      "take a shower",
+      "shower"
+    ]
+  },
+  {
+    "id": "wake",
+    "hanzi": "醒来",
+    "pinyin": "xǐnglái",
+    "meaning": "to wake up",
+    "aliases": [
+      "wake up",
+      "woke up"
+    ]
+  },
+  {
+    "id": "get-up",
+    "hanzi": "起床",
+    "pinyin": "qǐchuáng",
+    "meaning": "to get out of bed",
+    "aliases": [
+      "get up",
+      "got out of bed"
+    ]
+  },
+  {
+    "id": "inheritance",
+    "hanzi": "遗产",
+    "pinyin": "yíchǎn",
+    "meaning": "inheritance; estate",
+    "aliases": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": "funeral",
+    "hanzi": "葬礼",
+    "pinyin": "zànglǐ",
+    "meaning": "funeral",
+    "aliases": [
+      "funeral",
+      "funerals"
+    ]
+  },
+  {
+    "id": "friendship",
+    "hanzi": "友谊",
+    "pinyin": "yǒuyì",
+    "meaning": "friendship",
+    "aliases": [
+      "friendship",
+      "friendships"
+    ]
+  },
+  {
+    "id": "patience",
+    "hanzi": "耐心",
+    "pinyin": "nàixīn",
+    "meaning": "patience",
+    "aliases": [
+      "patience",
+      "patiently"
+    ]
+  },
+  {
+    "id": "responsibility",
+    "hanzi": "责任",
+    "pinyin": "zérèn",
+    "meaning": "responsibility",
+    "aliases": [
+      "responsibility",
+      "responsibilities"
+    ]
+  },
+  {
+    "id": "independence",
+    "hanzi": "独立",
+    "pinyin": "dúlì",
+    "meaning": "independence",
+    "aliases": [
+      "independence",
+      "independent"
+    ]
+  },
+  {
+    "id": "freedom",
+    "hanzi": "自由",
+    "pinyin": "zìyóu",
+    "meaning": "freedom",
+    "aliases": [
+      "freedom"
+    ]
+  },
+  {
+    "id": "privacy",
+    "hanzi": "隐私",
+    "pinyin": "yǐnsī",
+    "meaning": "privacy",
+    "aliases": [
+      "privacy"
+    ]
+  },
+  {
+    "id": "recommend",
+    "hanzi": "推荐",
+    "pinyin": "tuījiàn",
+    "meaning": "to recommend",
+    "aliases": [
+      "recommend",
+      "recommended",
+      "recommendation"
+    ]
+  },
+  {
+    "id": "compare",
+    "hanzi": "比较",
+    "pinyin": "bǐjiào",
+    "meaning": "to compare",
+    "aliases": [
+      "compare",
+      "compared"
+    ]
+  },
+  {
+    "id": "save-money",
+    "hanzi": "存钱",
+    "pinyin": "cún qián",
+    "meaning": "to save money",
+    "aliases": [
+      "save money",
+      "save the money"
+    ]
+  },
+  {
+    "id": "spend-money",
+    "hanzi": "花钱",
+    "pinyin": "huā qián",
+    "meaning": "to spend money",
+    "aliases": [
+      "spend money",
+      "spending money"
+    ]
+  },
+  {
+    "id": "borrow",
+    "hanzi": "借入",
+    "pinyin": "jièrù",
+    "meaning": "to borrow (take on loan)",
+    "aliases": [
+      "borrow money",
+      "borrowed money"
+    ]
+  },
+  {
+    "id": "lend",
+    "hanzi": "借出",
+    "pinyin": "jièchū",
+    "meaning": "to lend",
+    "aliases": [
+      "lend money",
+      "lent money"
+    ]
+  },
+  {
+    "id": "reward",
+    "hanzi": "奖励",
+    "pinyin": "jiǎnglì",
+    "meaning": "reward",
+    "aliases": [
+      "reward",
+      "rewards"
+    ]
+  },
+  {
+    "id": "punishment",
+    "hanzi": "惩罚",
+    "pinyin": "chéngfá",
+    "meaning": "punishment",
+    "aliases": [
+      "punishment",
+      "punishments"
+    ]
   }
 ]);
 export const authoredLessons=Object.freeze([
@@ -2580,6 +5263,883 @@ export const authoredLessons=Object.freeze([
         "english": "Help prepare the slides",
         "hanzi": "帮忙准备幻灯片",
         "pinyin": "bāngmáng zhǔnbèi huàndēngpiàn"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "A bad commute",
+    "words": [
+      "commute",
+      "habit",
+      "change",
+      "stress"
+    ],
+    "choices": [
+      {
+        "english": "Try a different routine",
+        "hanzi": "试试不同的通勤方式",
+        "pinyin": "shìshi bùtóng de tōngqín fāngshì"
+      },
+      {
+        "english": "Keep your habits",
+        "hanzi": "保持原来的习惯",
+        "pinyin": "bǎochí yuánlái de xíguàn"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "title": "A market scare",
+    "words": [
+      "market",
+      "budget",
+      "news",
+      "nervous"
+    ],
+    "choices": [
+      {
+        "english": "Review your budget",
+        "hanzi": "检查自己的预算",
+        "pinyin": "jiǎnchá zìjǐ de yùsuàn"
+      },
+      {
+        "english": "Stop reading the news",
+        "hanzi": "不再看新闻",
+        "pinyin": "bú zài kàn xīnwén"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "title": "The community garden",
+    "words": [
+      "neighbor",
+      "garden",
+      "project",
+      "donate"
+    ],
+    "choices": [
+      {
+        "english": "Join the project",
+        "hanzi": "参加这个项目",
+        "pinyin": "cānjiā zhège xiàngmù"
+      },
+      {
+        "english": "Donate supplies",
+        "hanzi": "捐赠物资",
+        "pinyin": "juānzèng wùzī"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "title": "An old friend",
+    "words": [
+      "friend",
+      "message",
+      "child",
+      "conversation"
+    ],
+    "choices": [
+      {
+        "english": "Reconnect",
+        "hanzi": "重新联系",
+        "pinyin": "chóngxīn liánxì"
+      },
+      {
+        "english": "Send a brief greeting",
+        "hanzi": "发一句简短的问候",
+        "pinyin": "fā yí jù jiǎnduǎn de wènhòu"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "title": "The anniversary",
+    "words": [
+      "partner",
+      "anniversary",
+      "celebrate",
+      "plan"
+    ],
+    "choices": [
+      {
+        "english": "Plan something meaningful",
+        "hanzi": "安排有意义的活动",
+        "pinyin": "ānpái yǒu yìyì de huódòng"
+      },
+      {
+        "english": "Keep it simple",
+        "hanzi": "简单庆祝一下",
+        "pinyin": "jiǎndān qìngzhù yíxià"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "title": "A disagreement",
+    "words": [
+      "partner",
+      "opinion",
+      "listen",
+      "compromise"
+    ],
+    "choices": [
+      {
+        "english": "Listen and compromise",
+        "hanzi": "倾听并作出妥协",
+        "pinyin": "qīngtīng bìng zuòchū tuǒxié"
+      },
+      {
+        "english": "Insist on your view",
+        "hanzi": "坚持自己的看法",
+        "pinyin": "jiānchí zìjǐ de kànfǎ"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Shared savings",
+    "words": [
+      "partner",
+      "savings",
+      "expense",
+      "discuss"
+    ],
+    "choices": [
+      {
+        "english": "Make a plan together",
+        "hanzi": "一起制定计划",
+        "pinyin": "yìqǐ zhìdìng jìhuà"
+      },
+      {
+        "english": "Avoid the discussion",
+        "hanzi": "回避这个话题",
+        "pinyin": "huíbì zhège huàtí"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Family reunion",
+    "words": [
+      "relative",
+      "family",
+      "invite",
+      "reunion"
+    ],
+    "choices": [
+      {
+        "english": "Attend",
+        "hanzi": "参加聚会",
+        "pinyin": "cānjiā jùhuì"
+      },
+      {
+        "english": "Call instead",
+        "hanzi": "改为打电话",
+        "pinyin": "gǎi wéi dǎ diànhuà"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "title": "A child's question",
+    "words": [
+      "child",
+      "question",
+      "answer",
+      "patience"
+    ],
+    "choices": [
+      {
+        "english": "Talk patiently",
+        "hanzi": "耐心地交谈",
+        "pinyin": "nàixīn de jiāotán"
+      },
+      {
+        "english": "Suggest exploring together",
+        "hanzi": "建议一起寻找答案",
+        "pinyin": "jiànyì yìqǐ xúnzhǎo dá'àn"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Parent-teacher meeting",
+    "words": [
+      "child",
+      "teacher",
+      "school",
+      "help"
+    ],
+    "choices": [
+      {
+        "english": "Make time to help",
+        "hanzi": "抽时间帮忙",
+        "pinyin": "chōu shíjiān bāngmáng"
+      },
+      {
+        "english": "Find a support group",
+        "hanzi": "找一个互助小组",
+        "pinyin": "zhǎo yí ge hùzhù xiǎozǔ"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "title": "A child's talent",
+    "words": [
+      "child",
+      "hobby",
+      "practice"
+    ],
+    "choices": [
+      {
+        "english": "Encourage practice",
+        "hanzi": "鼓励孩子练习",
+        "pinyin": "gǔlì háizi liànxí"
+      },
+      {
+        "english": "Celebrate without pressure",
+        "hanzi": "为孩子庆祝，不施加压力",
+        "pinyin": "wèi háizi qìngzhù, bù shījiā yālì"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "title": "A family tradition",
+    "words": [
+      "family",
+      "tradition",
+      "year",
+      "party"
+    ],
+    "choices": [
+      {
+        "english": "Host a gathering",
+        "hanzi": "举办一次聚会",
+        "pinyin": "jǔbàn yí cì jùhuì"
+      },
+      {
+        "english": "Start a simple ritual",
+        "hanzi": "建立一个简单的仪式",
+        "pinyin": "jiànlì yí ge jiǎndān de yíshì"
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Burnout",
+    "words": [
+      "tired",
+      "stress",
+      "rest",
+      "work"
+    ],
+    "choices": [
+      {
+        "english": "Reduce commitments",
+        "hanzi": "减少承担的事务",
+        "pinyin": "jiǎnshǎo chéngdān de shìwù"
+      },
+      {
+        "english": "Push through",
+        "hanzi": "咬牙坚持",
+        "pinyin": "yǎoyá jiānchí"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Health screening",
+    "words": [
+      "health",
+      "clinic",
+      "appointment",
+      "checkup"
+    ],
+    "choices": [
+      {
+        "english": "Book the visit",
+        "hanzi": "预约体检",
+        "pinyin": "yùyuē tǐjiǎn"
+      },
+      {
+        "english": "Schedule it later",
+        "hanzi": "以后再安排",
+        "pinyin": "yǐhòu zài ānpái"
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "title": "A hiking invitation",
+    "words": [
+      "friend",
+      "hike",
+      "invite",
+      "quiet"
+    ],
+    "choices": [
+      {
+        "english": "Join them",
+        "hanzi": "和他们一起去",
+        "pinyin": "hé tāmen yìqǐ qù"
+      },
+      {
+        "english": "Enjoy a quiet day",
+        "hanzi": "安静地度过一天",
+        "pinyin": "ānjìng de dùguò yì tiān"
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "title": "The family recipe",
+    "words": [
+      "family",
+      "relative",
+      "recipe",
+      "cook"
+    ],
+    "choices": [
+      {
+        "english": "Learn it together",
+        "hanzi": "一起学习做法",
+        "pinyin": "yìqǐ xuéxí zuòfǎ"
+      },
+      {
+        "english": "Ask for a written copy",
+        "hanzi": "请对方写下菜谱",
+        "pinyin": "qǐng duìfāng xiěxià càipǔ"
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Learning again",
+    "words": [
+      "community",
+      "course",
+      "study",
+      "read"
+    ],
+    "choices": [
+      {
+        "english": "Enroll",
+        "hanzi": "报名参加课程",
+        "pinyin": "bàomíng cānjiā kèchéng"
+      },
+      {
+        "english": "Read about it at home",
+        "hanzi": "在家阅读相关资料",
+        "pinyin": "zài jiā yuèdú xiāngguān zīliào"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "title": "A charity appeal",
+    "words": [
+      "charity",
+      "community",
+      "donate",
+      "volunteer"
+    ],
+    "choices": [
+      {
+        "english": "Donate",
+        "hanzi": "捐款",
+        "pinyin": "juānkuǎn"
+      },
+      {
+        "english": "Volunteer time",
+        "hanzi": "抽时间做志愿者",
+        "pinyin": "chōu shíjiān zuò zhìyuànzhě"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "title": "The housing decision",
+    "words": [
+      "house",
+      "friend",
+      "price",
+      "cheap"
+    ],
+    "choices": [
+      {
+        "english": "Research the options",
+        "hanzi": "了解其他选择",
+        "pinyin": "liǎojiě qítā xuǎnzé"
+      },
+      {
+        "english": "Stay where you are",
+        "hanzi": "留在现在的住处",
+        "pinyin": "liú zài xiànzài de zhùchù"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "title": "A neighbor in need",
+    "words": [
+      "neighbor",
+      "groceries",
+      "help",
+      "kindness"
+    ],
+    "choices": [
+      {
+        "english": "Offer assistance",
+        "hanzi": "主动帮忙",
+        "pinyin": "zhǔdòng bāngmáng"
+      },
+      {
+        "english": "Wish them well",
+        "hanzi": "祝对方一切顺利",
+        "pinyin": "zhù duìfāng yíqiè shùnlì"
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "title": "An artistic challenge",
+    "words": [
+      "art",
+      "exhibition",
+      "artist",
+      "try"
+    ],
+    "choices": [
+      {
+        "english": "Submit a piece",
+        "hanzi": "提交一件作品",
+        "pinyin": "tíjiāo yí jiàn zuòpǐn"
+      },
+      {
+        "english": "Visit the exhibition",
+        "hanzi": "参观展览",
+        "pinyin": "cānguān zhǎnlǎn"
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "title": "A quiet birthday",
+    "words": [
+      "birthday",
+      "journal",
+      "goal",
+      "quiet"
+    ],
+    "choices": [
+      {
+        "english": "Write a journal entry",
+        "hanzi": "写一篇日记",
+        "pinyin": "xiě yì piān rìjì"
+      },
+      {
+        "english": "Make a new goal",
+        "hanzi": "设定一个新目标",
+        "pinyin": "shèdìng yí ge xīn mùbiāo"
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "title": "Caring responsibilities",
+    "words": [
+      "relative",
+      "support",
+      "visit",
+      "community"
+    ],
+    "choices": [
+      {
+        "english": "Offer regular visits",
+        "hanzi": "定期探望",
+        "pinyin": "dìngqī tànwàng"
+      },
+      {
+        "english": "Arrange community help",
+        "hanzi": "安排社区援助",
+        "pinyin": "ānpái shèqū yuánzhù"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "title": "Changing seasons",
+    "words": [
+      "friendship",
+      "friend",
+      "season",
+      "alone"
+    ],
+    "choices": [
+      {
+        "english": "Reach out to someone",
+        "hanzi": "主动联系某个人",
+        "pinyin": "zhǔdòng liánxì mǒu ge rén"
+      },
+      {
+        "english": "Enjoy solitude",
+        "hanzi": "享受独处时光",
+        "pinyin": "xiǎngshòu dúchǔ shíguāng"
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "title": "The next chapter",
+    "words": [
+      "future",
+      "plan",
+      "family",
+      "goal"
+    ],
+    "choices": [
+      {
+        "english": "Plan new experiences",
+        "hanzi": "计划新的体验",
+        "pinyin": "jìhuà xīn de tǐyàn"
+      },
+      {
+        "english": "Focus on loved ones",
+        "hanzi": "多陪伴亲近的人",
+        "pinyin": "duō péibàn qīnjìn de rén"
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "title": "A reunion invitation",
+    "words": [
+      "classmate",
+      "reunion",
+      "invite",
+      "message"
+    ],
+    "choices": [
+      {
+        "english": "Go and reconnect",
+        "hanzi": "参加聚会并重新联系老同学",
+        "pinyin": "cānjiā jùhuì bìng chóngxīn liánxì lǎo tóngxué"
+      },
+      {
+        "english": "Send a thoughtful note",
+        "hanzi": "发一条真诚的留言",
+        "pinyin": "fā yì tiáo zhēnchéng de liúyán"
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "title": "The walking group",
+    "words": [
+      "neighbor",
+      "walk",
+      "health",
+      "together"
+    ],
+    "choices": [
+      {
+        "english": "Join the group",
+        "hanzi": "加入小组",
+        "pinyin": "jiārù xiǎozǔ"
+      },
+      {
+        "english": "Walk at your own pace",
+        "hanzi": "按自己的节奏散步",
+        "pinyin": "àn zìjǐ de jiézòu sànbù"
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Passing on wisdom",
+    "words": [
+      "age",
+      "experience",
+      "mistake",
+      "success"
+    ],
+    "choices": [
+      {
+        "english": "Share your mistakes",
+        "hanzi": "分享自己犯过的错误",
+        "pinyin": "fēnxiǎng zìjǐ fànguo de cuòwù"
+      },
+      {
+        "english": "Share your successes",
+        "hanzi": "分享自己的成功经历",
+        "pinyin": "fēnxiǎng zìjǐ de chénggōng jīnglì"
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "title": "Old photographs",
+    "words": [
+      "photo",
+      "family",
+      "album",
+      "memory"
+    ],
+    "choices": [
+      {
+        "english": "Organize a family album",
+        "hanzi": "整理家庭相册",
+        "pinyin": "zhěnglǐ jiātíng xiàngcè"
+      },
+      {
+        "english": "Write memories for yourself",
+        "hanzi": "把回忆写下来留给自己",
+        "pinyin": "bǎ huíyì xiě xiàlai liú gěi zìjǐ"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "title": "The garden bench",
+    "words": [
+      "garden",
+      "park",
+      "afternoon",
+      "quiet"
+    ],
+    "choices": [
+      {
+        "english": "Talk with a stranger",
+        "hanzi": "和陌生人聊天",
+        "pinyin": "hé mòshēngrén liáotiān"
+      },
+      {
+        "english": "Enjoy the quiet",
+        "hanzi": "享受片刻的宁静",
+        "pinyin": "xiǎngshòu piànkè de níngjìng"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "title": "A volunteer role",
+    "words": [
+      "library",
+      "volunteer",
+      "book",
+      "week"
+    ],
+    "choices": [
+      {
+        "english": "Help once a week",
+        "hanzi": "每周帮忙一次",
+        "pinyin": "měi zhōu bāngmáng yí cì"
+      },
+      {
+        "english": "Donate books",
+        "hanzi": "捐赠书籍",
+        "pinyin": "juānzèng shūjí"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "title": "A celebration of life",
+    "words": [
+      "family",
+      "celebrate",
+      "memory",
+      "letter"
+    ],
+    "choices": [
+      {
+        "english": "Tell them your memories",
+        "hanzi": "给他们讲自己的回忆",
+        "pinyin": "gěi tāmen jiǎng zìjǐ de huíyì"
+      },
+      {
+        "english": "Write them a letter",
+        "hanzi": "给他们写一封信",
+        "pinyin": "gěi tāmen xiě yì fēng xìn"
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "title": "A long phone call",
+    "words": [
+      "telephone",
+      "time",
+      "conversation"
+    ],
+    "choices": [
+      {
+        "english": "Make time",
+        "hanzi": "抽出时间",
+        "pinyin": "chōuchū shíjiān"
+      },
+      {
+        "english": "Arrange another day",
+        "hanzi": "另约一天",
+        "pinyin": "lìng yuē yì tiān"
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "title": "A rainy afternoon",
+    "words": [
+      "rain",
+      "afternoon",
+      "plan",
+      "rest"
+    ],
+    "choices": [
+      {
+        "english": "Find an indoor activity",
+        "hanzi": "找一项室内活动",
+        "pinyin": "zhǎo yí xiàng shìnèi huódòng"
+      },
+      {
+        "english": "Rest and listen to the rain",
+        "hanzi": "休息，听雨声",
+        "pinyin": "xiūxi, tīng yǔshēng"
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "title": "A small kindness",
+    "words": [
+      "help",
+      "kindness",
+      "task",
+      "alone"
+    ],
+    "choices": [
+      {
+        "english": "Help out",
+        "hanzi": "伸出援手",
+        "pinyin": "shēnchū yuánshǒu"
+      },
+      {
+        "english": "Give them space",
+        "hanzi": "给对方留些空间",
+        "pinyin": "gěi duìfāng liú xiē kōngjiān"
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "title": "A surprising compliment",
+    "words": [
+      "compliment",
+      "accept",
+      "thank",
+      "confidence"
+    ],
+    "choices": [
+      {
+        "english": "Accept it gratefully",
+        "hanzi": "欣然接受并表示感谢",
+        "pinyin": "xīnrán jiēshòu bìng biǎoshì gǎnxiè"
+      },
+      {
+        "english": "Compliment them too",
+        "hanzi": "也夸奖对方",
+        "pinyin": "yě kuājiǎng duìfāng"
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "title": "A forgotten promise",
+    "words": [
+      "forget",
+      "promise",
+      "apology",
+      "trust"
+    ],
+    "choices": [
+      {
+        "english": "Apologize and make it right",
+        "hanzi": "道歉并弥补过失",
+        "pinyin": "dàoqiàn bìng míbǔ guòshī"
+      },
+      {
+        "english": "Avoid the topic",
+        "hanzi": "避开这个话题",
+        "pinyin": "bìkāi zhège huàtí"
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "title": "A new hobby",
+    "words": [
+      "hobby",
+      "try",
+      "study",
+      "practice"
+    ],
+    "choices": [
+      {
+        "english": "Give it a try",
+        "hanzi": "尝试一下",
+        "pinyin": "chángshì yíxià"
+      },
+      {
+        "english": "Watch and learn",
+        "hanzi": "先观察学习",
+        "pinyin": "xiān guānchá xuéxí"
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "title": "A difficult day",
+    "words": [
+      "difficult",
+      "help",
+      "support",
+      "rest"
+    ],
+    "choices": [
+      {
+        "english": "Ask for support",
+        "hanzi": "寻求支持",
+        "pinyin": "xúnqiú zhīchí"
+      },
+      {
+        "english": "Take a break",
+        "hanzi": "休息一下",
+        "pinyin": "xiūxi yíxià"
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "title": "A lucky discovery",
+    "words": [
+      "community",
+      "time",
+      "choice"
+    ],
+    "choices": [
+      {
+        "english": "Attend",
+        "hanzi": "参加活动",
+        "pinyin": "cānjiā huódòng"
+      },
+      {
+        "english": "Use the time for yourself",
+        "hanzi": "把时间留给自己",
+        "pinyin": "bǎ shíjiān liú gěi zìjǐ"
       }
     ]
   }
