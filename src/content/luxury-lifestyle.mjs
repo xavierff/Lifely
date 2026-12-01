@@ -1,3 +1,4 @@
+import {spendingNarrative} from './life-narrative.mjs';
 // Luxury ownership and lifestyle are fictional, offline game systems.
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)));
 const money=n=>Math.max(0,Math.round(n));
@@ -27,7 +28,7 @@ const events=[
  {id:'retreat',name:'Take a luxury retreat',cost:18000,joy:7,rep:1},
  {id:'benefit',name:'Attend a charitable benefit',cost:10000,joy:4,rep:5}
 ];
-function log(s,kind,message,ctx){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-30);ctx.add(s,message,'finance');}
+function log(s,kind,message,ctx,narrative){const m=ensure(s);m.history.push({id:++m.serial,age:s.age,kind,message:message.slice(0,200)});m.history=m.history.slice(-30);ctx.add(s,message,'finance',narrative);}
 export function luxuryCommands(s,c){
  if(!ready(s))return [];
  const m=state(s),out=[],put=(id,label,detail,enabled=true)=>out.push({id:'luxury:'+id,label,detail,enabled:s.actions>0&&enabled});
@@ -51,20 +52,20 @@ export function luxuryCommands(s,c){
 export function luxuryAct(s,id,ctx,c){
  if(!luxuryCommands({...s,actions:s.actions+1},c).some(x=>x.id===id&&x.enabled))throw Error('Luxury activity unavailable.');
  const m=ensure(s),[,action,key]=id.split(':'),d=find(key),h=m.holdings.find(x=>x.id===key);
- if(action==='buy'){const cost=price(d,c);ctx.spend(s,cost);m.holdings.push({id:key,value:cost,condition:100,boughtAge:s.age,lastService:null});const first=!m.ownedEver.includes(key);if(first)m.ownedEver.push(key);ctx.change(s,'happiness',first?d.joy:1);if(first)ctx.change(s,'reputation',d.status);log(s,'purchase','Bought '+d.name+'.',ctx);}
- if(action==='sell'){const proceeds=money(h.value*.92);s.cash+=proceeds;m.holdings=m.holdings.filter(x=>x.id!==key);log(s,'sale','Sold '+d.name+' for '+fmt(proceeds)+'.',ctx);}
- if(action==='service'){ctx.spend(s,Math.max(500,money(price(d,c)*.015)));h.condition=cap(h.condition+25);h.lastService=s.age;log(s,'service','Maintained '+d.name+'.',ctx);}
+ if(action==='buy'){const cost=price(d,c);ctx.spend(s,cost);m.holdings.push({id:key,value:cost,condition:100,boughtAge:s.age,lastService:null});const first=!m.ownedEver.includes(key);if(first)m.ownedEver.push(key);ctx.change(s,'happiness',first?d.joy:1);if(first)ctx.change(s,'reputation',d.status);log(s,'purchase','Bought '+d.name+'.',ctx,spendingNarrative('I bought '+d.name+'. '+(first?'This was the first time I owned one.':'I decided to own one again.'),cost));}
+ if(action==='sell'){const proceeds=money(h.value*.92);s.cash+=proceeds;m.holdings=m.holdings.filter(x=>x.id!==key);log(s,'sale','Sold '+d.name+' for '+fmt(proceeds)+'.',ctx,'I sold my '+d.name+' for '+fmt(proceeds)+'. Its recorded condition was '+h.condition+' out of 100.');}
+ if(action==='service'){const cost=Math.max(500,money(price(d,c)*.015)),before=h.condition;ctx.spend(s,cost);h.condition=cap(h.condition+25);h.lastService=s.age;log(s,'service','Maintained '+d.name+'.',ctx,spendingNarrative('I arranged maintenance for my '+d.name+'. Its condition improved from '+before+' to '+h.condition+' out of 100.',cost));}
  if(action==='renovate'){
   const p=s.properties.find(p=>p.id===key),cost=Math.max(3000,money(p.value*.08));ctx.spend(s,cost);p.value+=money(cost*.72);if(p.rental)p.rental.condition=cap(p.rental.condition+18);
   let r=m.renovations.find(x=>x.id===key);if(!r){r={id:key,lastAge:s.age,count:0,spent:0};m.renovations.push(r);}r.lastAge=s.age;r.count++;r.spent+=cost;
-  ctx.change(s,'happiness',2);log(s,'renovation','Renovated '+key+'; the improvement added value without recovering the full cost.',ctx);
+  ctx.change(s,'happiness',2);log(s,'renovation','Renovated '+key+'; the improvement added value without recovering the full cost.',ctx,spendingNarrative('I renovated my '+key+'. The work increased its recorded value by '+fmt(money(cost*.72))+'.',cost));
  }
  if(action==='club'){if(key==='join'){ctx.spend(s,25000);m.club={joinedAge:s.age};log(s,'club','Joined the private members club.',ctx);}else{m.club=null;log(s,'club','Left the private members club.',ctx);}}
  if(action==='event'){
   const e=events.find(x=>x.id===key);ctx.spend(s,e.cost);m.lastEvent=s.age;m.events++;ctx.change(s,'happiness',e.joy);ctx.change(s,'reputation',e.rep);ctx.change(s,'social',3);
   const p=(s.people||[]).filter(p=>p.alive&&p.age>=18&&['partner','friend','sibling'].includes(p.role)).sort((a,b)=>b.bond-a.bond||a.id-b.id)[0];
   if(p)ctx.bond(s,p,3,'Shared a memorable lifestyle experience');
-  log(s,'event',e.name+(p?' with '+p.name:'')+'.',ctx);
+  log(s,'event',e.name+(p?' with '+p.name:'')+'.',ctx,spendingNarrative('I attended '+e.name+(p?' with '+p.name:' on my own')+'.',e.cost));
  }
 }
 export function luxuryYear(s,ctx,c){

@@ -1,5 +1,5 @@
 import {autobiographyCards,autobiographyNarrative} from './content/autobiography-decisions.mjs';
-import {actionNarrative,npcNarrative,decisionNarrative,annualNarrative,visitExperience,fictionalEmployer,employerPhrase,birthdayMemory,schoolIdentity} from './content/life-narrative.mjs';
+import {actionNarrative,npcNarrative,decisionNarrative,annualNarrative,visitExperience,fictionalEmployer,employerPhrase,birthdayMemory,schoolIdentity,healthOnsetNarrative} from './content/life-narrative.mjs';
 import {ordinaryLifeYear,validateOrdinaryLife} from './content/ordinary-life.mjs';
 import {fortuneCards,fortuneEligible} from './content/fortune-stories.mjs';
 import {wildLifeCards} from './content/wild-life.mjs';
@@ -369,7 +369,7 @@ function makeEngine(){
     if(s.club){let club=clubs.find(c=>c.id===s.club.id);change(s,club.stat,2);}
     for(let pet of s.pets){if(!pet.alive)continue;pet.age++;if(pet.age>=pet.lifespan){pet.alive=false;add(s,pet.name+" passed away.","milestone");change(s,"happiness",-8);}else{pet.bond=clamp(pet.bond-2);if(pet.bond>=75)change(s,"happiness",2);}}
     if(s.audience>0){s.audience=Math.max(0,money(s.audience*(.88+rng(s)*.16)));if(s.audience>10000)change(s,"stress",2);}
-    if(s.age>=25&&!s.condition&&rng(s)<.025+(s.age>=65?.025:0)){s.condition={name:pick(s,["Persistent fatigue","Recurring joint pain","Sleep difficulty"]),severity:1};add(s,"You developed "+s.condition.name.toLowerCase()+".","milestone","I started experiencing "+s.condition.name.toLowerCase()+". It became a recurring health concern.");}
+    if(s.age>=25&&!s.condition&&rng(s)<.025+(s.age>=65?.025:0)){s.condition={name:pick(s,["Persistent fatigue","Recurring joint pain","Sleep difficulty"]),severity:1};add(s,"You developed "+s.condition.name.toLowerCase()+".","milestone",healthOnsetNarrative(s.condition.name));}
     if(s.condition){change(s,"health",-2*s.condition.severity);change(s,"stress",2);if(rng(s)<.15){const recovered=s.condition.name;s.condition=null;add(s,"Recovered from "+recovered.toLowerCase()+".","milestone","My "+recovered.toLowerCase()+" cleared up this year.");}else if(rng(s)<.1){const severity=s.condition.severity;s.condition.severity=Math.min(3,severity+1);if(s.condition.severity>severity)add(s,"Health condition worsened.","story","My "+s.condition.name.toLowerCase()+" became more severe.");}}
     for(let p of s.people)if(p.alive){p.age++;if(p.age>70&&rng(s)<Math.min(.40,(p.age-70)*.008)){p.alive=false;add(s,p.name+" passed away.","milestone","My "+p.role+" "+p.name+" passed away at age "+p.age+".");if(p.role!=="community"||p.bond>=55)change(s,"happiness",-8);}else{if(p.role!=="child"||p.age>=5)p.bond=clamp(p.bond-(rng(s)<.55?1:0));evolvePerson(s,p);}}
     npcFamilyYear(s,{country,careers,npcNews,add,person:(state,role,age)=>{const saved=state.rng;const p=person(state,role,age);state.rng=saved;return p;}});

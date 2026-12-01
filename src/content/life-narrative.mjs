@@ -22,7 +22,7 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'friend':return newPerson?'I made a new friend, '+newPerson.name+', aged '+newPerson.age+'.':null;
  case 'pet':return pet?'I adopted a '+pet.type+' and named it '+pet.name+'.'+money+' '+wellbeing(before,after):null;
  case 'petcare':return oldPet?'I looked after '+oldPet.name+', my '+oldPet.type+'. '+wellbeing(before,after):null;
- case 'clinic':if(before.condition){story='I visited '+doctorName(before)+' for '+before.condition.name.toLowerCase()+'.'+money;if(!after.condition)story+=' The condition cleared up after treatment.';else if(after.condition.severity<before.condition.severity)story+=' My symptoms improved, but I still needed further care.';return story;}return null;
+ case 'clinic':if(before.condition){story='I visited '+doctorName(before)+' for '+before.condition.name.toLowerCase()+'.'+money;if(!after.condition)story+=' The condition cleared up after treatment.';else if(after.condition.severity<before.condition.severity)story+=' My symptoms improved, but I still needed further care. '+(after.condition.severity===1?'The symptoms were now mild.':'The symptoms were still moderate.');return story;}return null;
  case 'job':return job?'I accepted a job as '+job+employerPhrase(after.job)+'.'+(oldJob?' I left my previous role as '+oldJob+'.':' This was a new chapter in my working life.'):null;
  case 'work':return job?'I worked hard at my job as '+job+'.'+(delta(before,after,'performance')>0?' My performance improved.':'')+(delta(before,after,'stress')>0?' The extra effort was stressful.':''):null;
  case 'careertrain':return job?'I trained to improve my '+(careers[after.job.id]?.skill||'professional')+' skills for my work as '+job+'.':null;
@@ -30,8 +30,8 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'retire':return 'I retired after '+after.yearsWorked+' years of work. My annual pension is '+dollars(after.pension)+'.';
  case 'study':return after.study?'I enrolled in '+degrees[after.study.level]+'. The course is scheduled to last '+after.study.remaining+' years.'+money:null;
  case 'move':return 'I moved from '+countries[before.country]?.name+' to '+countries[after.country]?.name+'.'+money+(oldJob?' I left my job as '+oldJob+'.':'');
- case 'buy':return asset?'I purchased '+asset.name+'.'+money:null;
- case 'sell':return asset?'I sold '+asset.name+'.'+money:null;
+ case 'buy':return asset?'I purchased '+asset.name.toLowerCase()+'.'+money+(arg==='car'?' I now had a vehicle of my own.':asset.rent?' I became responsible for managing a rental investment.':' I now owned a place of my own.'):null;
+ case 'sell':return asset?'I sold my '+asset.name.toLowerCase()+'.'+money+((before.properties||[]).find(p=>p.id===arg)?.value? ' Its recorded value before the sale was '+dollars(before.properties.find(p=>p.id===arg).value)+'.':''):null;
  case 'side':return 'I took on some extra work to earn money.'+money+(delta(before,after,'stress')>0?' It added to my stress.':'');
  case 'save':return 'I deposited '+dollars(n)+' into my savings account.';
  case 'unsave':return 'I withdrew '+dollars(n)+' from my savings account.';
@@ -192,3 +192,6 @@ export function familyGatheringNarrative(kind,guests,cost){
  const intro={meal:'I hosted a family meal.',outing:'I organized a family outing.',quiet:'I arranged a quiet family gathering.'}[kind];
  return intro+(guests.length?' I spent time with '+guests.map(p=>p.name).join(', ')+'.':'')+(cost?' It cost me '+dollars(cost)+'.':'');
 }
+
+export function spendingNarrative(text,cost){return text+(cost?' I spent '+dollars(cost)+'.':'');}
+export function healthOnsetNarrative(name){const details={'Persistent fatigue':'I found myself feeling unusually tired.','Recurring joint pain':'I noticed that discomfort in my joints kept returning.','Sleep difficulty':'I was having trouble getting a good night’s sleep.'};return (details[name]||'I started experiencing '+name.toLowerCase()+'.')+' It became a recurring health concern.';}
