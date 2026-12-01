@@ -1,3 +1,4 @@
+import {autobiographyCards,autobiographyNarrative} from './content/autobiography-decisions.mjs';
 import {actionNarrative,npcNarrative,decisionNarrative,annualNarrative,visitExperience,fictionalEmployer,employerPhrase,birthdayMemory,schoolIdentity} from './content/life-narrative.mjs';
 import {ordinaryLifeYear,validateOrdinaryLife} from './content/ordinary-life.mjs';
 import {fortuneCards,fortuneEligible} from './content/fortune-stories.mjs';
@@ -231,7 +232,7 @@ function makeEngine(){
     for(let j=0;j<stages.length;j++){const stage=stages[j],[title,prompt,a,b]=d[stage],id=events.length;sagaCards[d.id][stage]=id;events.push({id,title,prompt,min:stage==="start"?d.min:0,max:stage==="start"?d.max:110,choices:[{text:a,effects:d.effects[j*2]},{text:b,effects:d.effects[j*2+1]}],category:"saga",saga:{id:d.id,stage},requires:stage==="start"?d.role:undefined});}
   }
   // Existing save IDs remain stable: every new card is appended.
-  events.push(...buildScenarioVariants(events.length));events.push(...dramaticCards(events.length));events.push(...worldEventCards(events.length));events.push(...characterEventCards(events.length));events.push(...surpriseCards(events.length));events.push(...socialDramaCards(events.length));events.push(...wildLifeCards(events.length));events.push(...fortuneCards(events.length));
+  events.push(...buildScenarioVariants(events.length));events.push(...dramaticCards(events.length));events.push(...worldEventCards(events.length));events.push(...characterEventCards(events.length));events.push(...surpriseCards(events.length));events.push(...socialDramaCards(events.length));events.push(...wildLifeCards(events.length));events.push(...fortuneCards(events.length));events.push(...autobiographyCards(events.length));
   const statNames=["health","happiness","knowledge","confidence","stress","kindness","social","creativity","reputation","performance"];
   const assets=[{id:'duplex',name:'Rental duplex',cost:200000,upkeep:4000,rate:.03,rent:15000},{id:'commercial',name:'Commercial rental',cost:350000,upkeep:8000,rate:.02,rent:30000},{id:"car",name:"Used car",cost:9000,upkeep:900,rate:-.10},{id:"apartment",name:"Apartment",cost:80000,upkeep:1600,rate:.025},{id:"house",name:"Family house",cost:180000,upkeep:3000,rate:.03},{id:"rental",name:"Rental property",cost:120000,upkeep:2400,rate:.025,rent:7200}];
   const rng=s=>{let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=(x>>>0)||12345;return s.rng/4294967296;};
@@ -353,7 +354,7 @@ function makeEngine(){
     const outcome=s.pendingJourney;if(e.result&&outcome?.id===e.id){if(outcome.ambitious){if(e.result==="success"){change(s,"confidence",6);change(s,"reputation",6);}else{change(s,"confidence",-4);change(s,"stress",5);}}s.pendingJourney=null;}
     s.scenario.last={title:e.title,choice:c.text,category,changes:Object.fromEntries([...statNames,"financialSkill","experience"].filter(k=>(s.stats[k]??s[k]??0)!==before[k]).map(k=>[k,(s.stats[k]??s[k]??0)-before[k]])),netWorth:worth(s)-beforeWorth,bonds:s.people.filter(p=>beforeBonds.has(p.id)&&p.bond!==beforeBonds.get(p.id)).map(p=>({name:p.name,change:p.bond-beforeBonds.get(p.id)}))};
     if(socialOutcome)s.scenario.last.social=socialOutcome;const createdRipple=rippleFromChoice(s,e,i,c,category);if(createdRipple)s.scenario.last.ripple=createdRipple;flowRecordChoice(s,e,category,c);chronicleRecordDecision(s,e,c,s.scenario.last);
-    s.pending=null;add(s,e.title+": "+c.text+".","decision",decisionNarrative(e.title,recordedPrompt,c.text));return finish(s);
+    s.pending=null;add(s,e.title+": "+c.text+".","decision",e.autobiography?autobiographyNarrative(e,c):decisionNarrative(e.title,recordedPrompt,c.text));return finish(s);
   }
   function trialChance(s,e,i){if(!e?.trial)return null;const relevant={knowledge:"technical",performance:"communication",reputation:"communication",creativity:"art",confidence:"communication",kindness:"communication"}[e.trial.stat];const skill=relevant?(s.skills?.[relevant]||0):0;return Math.max(.12,Math.min(.90,.13+s.stats[e.trial.stat]*.0055+skill*.0015+(i===1?.12:0)-Math.max(0,s.stats.stress-45)*.003));}
   function eventCategory(e){return e.category||(e.arcStart||e.arcEnd?"story":({job:"career",business:"business",creator:"fame",partner:"relationship",child:"family",parent:"family",friend:"relationship",pet:"pets"}[e.requires]))||(e.max<=19?"childhood":e.min>=55?"legacy":e.choices.some(c=>Object.keys(c.effects).some(k=>["cash","debt"].includes(k)))?"money":e.choices.some(c=>Object.keys(c.effects).includes("health"))?"health":"personal");}
