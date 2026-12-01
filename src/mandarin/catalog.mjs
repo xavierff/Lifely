@@ -12190,5 +12190,665 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Kǎolǜ qítā jīhuì"
       }
     ]
+  },
+  {
+    "id": 278,
+    "title": "A change at home",
+    "words": [],
+    "story": {
+      "english": "{person} is worried about the family's finances. You can see how the pressure affects daily life.",
+      "hanzi": "{person}正在为家庭财务担忧。你能看到这种压力如何影响日常生活。",
+      "pinyin": "{person} zhèngzài wèi jiātíng cáiwù dānyōu. Nǐ néng kàndào zhè zhǒng yālì rúhé yǐngxiǎng rìcháng shēnghuó."
+    },
+    "choices": [
+      {
+        "english": "Offer encouragement",
+        "hanzi": "给予鼓励",
+        "pinyin": "Jǐyǔ gǔlì"
+      },
+      {
+        "english": "Keep your own routine",
+        "hanzi": "保持自己的日常安排",
+        "pinyin": "Bǎochí zìjǐ de rìcháng ānpái"
+      }
+    ]
+  },
+  {
+    "id": 279,
+    "title": "The difficult years",
+    "words": [],
+    "story": {
+      "english": "Several years have passed. {person} is looking for a more stable future.",
+      "hanzi": "几年过去了。{person}正在寻找更稳定的未来。",
+      "pinyin": "Jǐ nián guòqù le. {person} zhèngzài xúnzhǎo gèng wěndìng de wèilái."
+    },
+    "choices": [
+      {
+        "english": "Help make a practical plan",
+        "hanzi": "帮助制定可行的计划",
+        "pinyin": "Bāngzhù zhìdìng kěxíng de jìhuà"
+      },
+      {
+        "english": "Focus on your own education",
+        "hanzi": "专注于自己的学业",
+        "pinyin": "Zhuānzhù yú zìjǐ de xuéyè"
+      }
+    ]
+  },
+  {
+    "id": 280,
+    "title": "A second opportunity",
+    "words": [],
+    "story": {
+      "english": "{person} has made progress but faces another difficult decision about work and money.",
+      "hanzi": "{person}取得了进展，但又面临一个关于工作和金钱的艰难决定。",
+      "pinyin": "{person} qǔdé le jìnzhǎn, dàn yòu miànlín yí ge guānyú gōngzuò hé jīnqián de jiānnán juédìng."
+    },
+    "choices": [
+      {
+        "english": "Stand by them",
+        "hanzi": "站在对方身边",
+        "pinyin": "Zhàn zài duìfāng shēnbiān"
+      },
+      {
+        "english": "Protect your independence",
+        "hanzi": "保持自己的独立性",
+        "pinyin": "Bǎochí zìjǐ de dúlìxìng"
+      }
+    ]
+  },
+  {
+    "id": 281,
+    "title": "A family rebuilt",
+    "words": [],
+    "story": {
+      "english": "{person} has rebuilt some stability, and remembers your support.",
+      "hanzi": "{person}重新获得了一些稳定，并记得你的支持。",
+      "pinyin": "{person} chóngxīn huòdé le yìxiē wěndìng, bìng jìde nǐ de zhīchí."
+    },
+    "choices": [
+      {
+        "english": "Celebrate together",
+        "hanzi": "一起庆祝",
+        "pinyin": "Yìqǐ qìngzhù"
+      },
+      {
+        "english": "Look ahead independently",
+        "hanzi": "独立地展望未来",
+        "pinyin": "Dúlì de zhǎnwàng wèilái"
+      }
+    ]
+  },
+  {
+    "id": 282,
+    "title": "A complicated recovery",
+    "words": [],
+    "story": {
+      "english": "The difficult years left scars on your relationship with {person}.",
+      "hanzi": "那些艰难的岁月给你与{person}的关系留下了伤痕。",
+      "pinyin": "Nàxiē jiānnán de suìyuè gěi nǐ yǔ {person} de guānxì liúxià le shānghén."
+    },
+    "choices": [
+      {
+        "english": "Rebuild trust slowly",
+        "hanzi": "慢慢重建信任",
+        "pinyin": "Mànmàn chóngjiàn xìnrèn"
+      },
+      {
+        "english": "Accept the distance",
+        "hanzi": "接受彼此的距离",
+        "pinyin": "Jiēshòu bǐcǐ de jùlí"
+      }
+    ]
+  },
+  {
+    "id": 283,
+    "title": "An ambitious friend",
+    "words": [],
+    "story": {
+      "english": "{person} has ambitious plans and asks whether you might collaborate someday.",
+      "hanzi": "{person}有远大的计划，问你将来是否愿意合作。",
+      "pinyin": "{person} yǒu yuǎndà de jìhuà, wèn nǐ jiānglái shìfǒu yuànyì hézuò."
+    },
+    "choices": [
+      {
+        "english": "Build a partnership",
+        "hanzi": "建立合作关系",
+        "pinyin": "Jiànlì hézuò guānxì"
+      },
+      {
+        "english": "Keep the friendship separate from work",
+        "hanzi": "把友谊和工作分开",
+        "pinyin": "Bǎ yǒuyì hé gōngzuò fēnkāi"
+      }
+    ]
+  },
+  {
+    "id": 284,
+    "title": "A growing rivalry",
+    "words": [],
+    "story": {
+      "english": "Your career and {person}'s ambitions are beginning to overlap.",
+      "hanzi": "你的事业与{person}的抱负开始出现重叠。",
+      "pinyin": "Nǐ de shìyè yǔ {person} de bàofù kāishǐ chūxiàn chóngdié."
+    },
+    "choices": [
+      {
+        "english": "Share credit and collaborate",
+        "hanzi": "分享荣誉并合作",
+        "pinyin": "Fēnxiǎng róngyù bìng hézuò"
+      },
+      {
+        "english": "Compete openly",
+        "hanzi": "公开竞争",
+        "pinyin": "Gōngkāi jìngzhēng"
+      }
+    ]
+  },
+  {
+    "id": 285,
+    "title": "The decisive disagreement",
+    "words": [],
+    "story": {
+      "english": "{person} believes your success came at their expense.",
+      "hanzi": "{person}认为你的成功是以对方的利益为代价的。",
+      "pinyin": "{person} rènwéi nǐ de chénggōng shì yǐ duìfāng de lìyì wéi dàijià de."
+    },
+    "choices": [
+      {
+        "english": "Address the disagreement directly",
+        "hanzi": "直接面对分歧",
+        "pinyin": "Zhíjiē miànduì fēnqí"
+      },
+      {
+        "english": "Draw a firm boundary",
+        "hanzi": "明确划定界限",
+        "pinyin": "Míngquè huàdìng jièxiàn"
+      }
+    ]
+  },
+  {
+    "id": 286,
+    "title": "A renewed alliance",
+    "words": [],
+    "story": {
+      "english": "After years of competition, you and {person} find common ground.",
+      "hanzi": "经过多年的竞争，你和{person}找到了共同点。",
+      "pinyin": "Jīngguò duō nián de jìngzhēng, nǐ hé {person} zhǎodào le gòngtóngdiǎn."
+    },
+    "choices": [
+      {
+        "english": "Work together again",
+        "hanzi": "再次合作",
+        "pinyin": "Zàicì hézuò"
+      },
+      {
+        "english": "Maintain a respectful friendship",
+        "hanzi": "保持相互尊重的友谊",
+        "pinyin": "Bǎochí xiānghù zūnzhòng de yǒuyì"
+      }
+    ]
+  },
+  {
+    "id": 287,
+    "title": "Separate roads",
+    "words": [],
+    "story": {
+      "english": "The rivalry with {person} has become difficult to repair.",
+      "hanzi": "你和{person}之间的竞争关系已经很难修复。",
+      "pinyin": "Nǐ hé {person} zhījiān de jìngzhēng guānxì yǐjīng hěn nán xiūfù."
+    },
+    "choices": [
+      {
+        "english": "Offer one final reconciliation",
+        "hanzi": "最后尝试一次和解",
+        "pinyin": "Zuìhòu chángshì yí cì héjiě"
+      },
+      {
+        "english": "Move on",
+        "hanzi": "继续自己的生活",
+        "pinyin": "Jìxù zìjǐ de shēnghuó"
+      }
+    ]
+  },
+  {
+    "id": 288,
+    "title": "The shared dream",
+    "words": [],
+    "story": {
+      "english": "{person} wants to build a future together but your priorities are not quite aligned.",
+      "hanzi": "{person}想和你一起创造未来，但你们的优先事项不太一致。",
+      "pinyin": "{person} xiǎng hé nǐ yìqǐ chuàngzào wèilái, dàn nǐmen de yōuxiān shìxiàng bú tài yízhì."
+    },
+    "choices": [
+      {
+        "english": "Make a shared plan",
+        "hanzi": "制定共同计划",
+        "pinyin": "Zhìdìng gòngtóng jìhuà"
+      },
+      {
+        "english": "Keep separate goals",
+        "hanzi": "保持各自的目标",
+        "pinyin": "Bǎochí gèzì de mùbiāo"
+      }
+    ]
+  },
+  {
+    "id": 289,
+    "title": "The opportunity abroad",
+    "words": [],
+    "story": {
+      "english": "An opportunity could change the life you and {person} are building.",
+      "hanzi": "一个机会可能改变你和{person}正在共同建立的生活。",
+      "pinyin": "Yí ge jīhuì kěnéng gǎibiàn nǐ hé {person} zhèngzài gòngtóng jiànlì de shēnghuó."
+    },
+    "choices": [
+      {
+        "english": "Discuss the sacrifices together",
+        "hanzi": "一起讨论需要作出的牺牲",
+        "pinyin": "Yìqǐ tǎolùn xūyào zuòchū de xīshēng"
+      },
+      {
+        "english": "Prioritize your own plans",
+        "hanzi": "优先考虑自己的计划",
+        "pinyin": "Yōuxiān kǎolǜ zìjǐ de jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 290,
+    "title": "The years of pressure",
+    "words": [],
+    "story": {
+      "english": "{person} feels that everyday obligations have crowded out your shared dream.",
+      "hanzi": "{person}觉得日常责任已经挤占了你们共同梦想的空间。",
+      "pinyin": "{person} juéde rìcháng zérèn yǐjīng jǐzhàn le nǐmen gòngtóng mèngxiǎng de kōngjiān."
+    },
+    "choices": [
+      {
+        "english": "Make time to reconnect",
+        "hanzi": "抽时间重新增进感情",
+        "pinyin": "Chōu shíjiān chóngxīn zēngjìn gǎnqíng"
+      },
+      {
+        "english": "Maintain separate routines",
+        "hanzi": "保持各自的生活习惯",
+        "pinyin": "Bǎochí gèzì de shēnghuó xíguàn"
+      }
+    ]
+  },
+  {
+    "id": 291,
+    "title": "The future you chose",
+    "words": [],
+    "story": {
+      "english": "Years of patient decisions have strengthened your relationship with {person}.",
+      "hanzi": "多年来耐心作出的决定加强了你与{person}的关系。",
+      "pinyin": "Duō nián lái nàixīn zuòchū de juédìng jiāqiáng le nǐ yǔ {person} de guānxì."
+    },
+    "choices": [
+      {
+        "english": "Celebrate your partnership",
+        "hanzi": "庆祝你们的伴侣关系",
+        "pinyin": "Qìngzhù nǐmen de bànlǚ guānxì"
+      },
+      {
+        "english": "Set another shared goal",
+        "hanzi": "设定另一个共同目标",
+        "pinyin": "Shèdìng lìng yí ge gòngtóng mùbiāo"
+      }
+    ]
+  },
+  {
+    "id": 292,
+    "title": "An uncertain future",
+    "words": [],
+    "story": {
+      "english": "Your relationship with {person} has changed in ways neither expected.",
+      "hanzi": "你和{person}的关系发生了双方都没有预料到的变化。",
+      "pinyin": "Nǐ hé {person} de guānxì fāshēng le shuāngfāng dōu méiyǒu yùliào dào de biànhuà."
+    },
+    "choices": [
+      {
+        "english": "Have an honest conversation",
+        "hanzi": "坦诚地交谈",
+        "pinyin": "Tǎnchéng de jiāotán"
+      },
+      {
+        "english": "Accept the changed relationship",
+        "hanzi": "接受关系的变化",
+        "pinyin": "Jiēshòu guānxì de biànhuà"
+      }
+    ]
+  },
+  {
+    "id": 293,
+    "title": "An emerging talent",
+    "words": [],
+    "story": {
+      "english": "{person} is discovering a talent and needs encouragement.",
+      "hanzi": "{person}正在发现自己的天赋，需要鼓励。",
+      "pinyin": "{person} zhèngzài fāxiàn zìjǐ de tiānfù, xūyào gǔlì."
+    },
+    "choices": [
+      {
+        "english": "Support their interest",
+        "hanzi": "支持孩子的兴趣",
+        "pinyin": "Zhīchí háizi de xìngqù"
+      },
+      {
+        "english": "Encourage a balanced childhood",
+        "hanzi": "鼓励均衡的童年生活",
+        "pinyin": "Gǔlì jūnhéng de tóngnián shēnghuó"
+      }
+    ]
+  },
+  {
+    "id": 294,
+    "title": "A difficult choice",
+    "words": [],
+    "story": {
+      "english": "{person} is considering an educational opportunity that might change their future.",
+      "hanzi": "{person}正在考虑一个可能改变未来的教育机会。",
+      "pinyin": "{person} zhèngzài kǎolǜ yí ge kěnéng gǎibiàn wèilái de jiàoyù jīhuì."
+    },
+    "choices": [
+      {
+        "english": "Help them explore the options",
+        "hanzi": "帮助了解各种选择",
+        "pinyin": "Bāngzhù liǎojiě gè zhǒng xuǎnzé"
+      },
+      {
+        "english": "Let them make their own choice",
+        "hanzi": "让孩子自己选择",
+        "pinyin": "Ràng háizi zìjǐ xuǎnzé"
+      }
+    ]
+  },
+  {
+    "id": 295,
+    "title": "A turning point",
+    "words": [],
+    "story": {
+      "english": "{person} asks for advice after an unexpected setback.",
+      "hanzi": "{person}在遭遇意外挫折后向你寻求建议。",
+      "pinyin": "{person} zài zāoyù yìwài cuòzhé hòu xiàng nǐ xúnqiú jiànyì."
+    },
+    "choices": [
+      {
+        "english": "Offer patient support",
+        "hanzi": "耐心地给予支持",
+        "pinyin": "Nàixīn de jǐyǔ zhīchí"
+      },
+      {
+        "english": "Encourage them to find their own path",
+        "hanzi": "鼓励孩子找到自己的道路",
+        "pinyin": "Gǔlì háizi zhǎodào zìjǐ de dàolù"
+      }
+    ]
+  },
+  {
+    "id": 296,
+    "title": "A new generation thrives",
+    "words": [],
+    "story": {
+      "english": "{person} has found a path that suits their interests and abilities.",
+      "hanzi": "{person}找到了适合自己兴趣和能力的道路。",
+      "pinyin": "{person} zhǎodào le shìhé zìjǐ xìngqù hé nénglì de dàolù."
+    },
+    "choices": [
+      {
+        "english": "Celebrate their progress",
+        "hanzi": "庆祝孩子的进步",
+        "pinyin": "Qìngzhù háizi de jìnbù"
+      },
+      {
+        "english": "Give them space to grow",
+        "hanzi": "给孩子成长的空间",
+        "pinyin": "Gěi háizi chéngzhǎng de kōngjiān"
+      }
+    ]
+  },
+  {
+    "id": 297,
+    "title": "The unfinished dream",
+    "words": [],
+    "story": {
+      "english": "{person} is still searching for a direction after several disappointments.",
+      "hanzi": "经历几次失望之后，{person}仍在寻找自己的方向。",
+      "pinyin": "Jīnglì jǐ cì shīwàng zhīhòu, {person} réng zài xúnzhǎo zìjǐ de fāngxiàng."
+    },
+    "choices": [
+      {
+        "english": "Keep supporting them",
+        "hanzi": "继续给予支持",
+        "pinyin": "Jìxù jǐyǔ zhīchí"
+      },
+      {
+        "english": "Respect their independence",
+        "hanzi": "尊重孩子的独立性",
+        "pinyin": "Zūnzhòng háizi de dúlìxìng"
+      }
+    ]
+  },
+  {
+    "id": 298,
+    "title": "The mentor offer",
+    "words": [],
+    "story": {
+      "english": "{person} offers to exchange professional advice and help you develop a long-term plan.",
+      "hanzi": "{person}愿意与你交流职业建议，并帮助你制定长期计划。",
+      "pinyin": "{person} yuànyì yǔ nǐ jiāoliú zhíyè jiànyì, bìng bāngzhù nǐ zhìdìng chángqī jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Commit to regular conversations",
+        "hanzi": "承诺定期交流",
+        "pinyin": "Chéngnuò dìngqī jiāoliú"
+      },
+      {
+        "english": "Keep the friendship informal",
+        "hanzi": "保持轻松的友谊",
+        "pinyin": "Bǎochí qīngsōng de yǒuyì"
+      }
+    ]
+  },
+  {
+    "id": 299,
+    "title": "A career crossroads",
+    "words": [],
+    "story": {
+      "english": "{person} is facing a major career change and asks for your perspective.",
+      "hanzi": "{person}面临重大的职业变化，想听听你的看法。",
+      "pinyin": "{person} miànlín zhòngdà de zhíyè biànhuà, xiǎng tīngting nǐ de kànfǎ."
+    },
+    "choices": [
+      {
+        "english": "Offer thoughtful advice",
+        "hanzi": "提供经过思考的建议",
+        "pinyin": "Tígōng jīngguò sīkǎo de jiànyì"
+      },
+      {
+        "english": "Focus on your own work",
+        "hanzi": "专注于自己的工作",
+        "pinyin": "Zhuānzhù yú zìjǐ de gōngzuò"
+      }
+    ]
+  },
+  {
+    "id": 300,
+    "title": "Returning the favor",
+    "words": [],
+    "story": {
+      "english": "{person} has an opportunity to help you advance, but it will take commitment.",
+      "hanzi": "{person}有机会帮助你进步，但这需要你的投入。",
+      "pinyin": "{person} yǒu jīhuì bāngzhù nǐ jìnbù, dàn zhè xūyào nǐ de tóurù."
+    },
+    "choices": [
+      {
+        "english": "Accept the challenge",
+        "hanzi": "接受挑战",
+        "pinyin": "Jiēshòu tiǎozhàn"
+      },
+      {
+        "english": "Decline the extra pressure",
+        "hanzi": "拒绝额外的压力",
+        "pinyin": "Jùjué éwài de yālì"
+      }
+    ]
+  },
+  {
+    "id": 301,
+    "title": "A lasting professional bond",
+    "words": [],
+    "story": {
+      "english": "Your years of mutual support have paid off for you and {person}.",
+      "hanzi": "你和{person}多年来互相支持的努力有了回报。",
+      "pinyin": "Nǐ hé {person} duō nián lái hùxiāng zhīchí de nǔlì yǒu le huíbào."
+    },
+    "choices": [
+      {
+        "english": "Share the achievement",
+        "hanzi": "分享成就",
+        "pinyin": "Fēnxiǎng chéngjiù"
+      },
+      {
+        "english": "Mentor someone else",
+        "hanzi": "指导其他人",
+        "pinyin": "Zhǐdǎo qítā rén"
+      }
+    ]
+  },
+  {
+    "id": 302,
+    "title": "A path diverges",
+    "words": [],
+    "story": {
+      "english": "You and {person} have taken different paths despite your early plans.",
+      "hanzi": "尽管早有计划，你和{person}还是走上了不同的道路。",
+      "pinyin": "Jǐnguǎn zǎo yǒu jìhuà, nǐ hé {person} háishi zǒushàng le bùtóng de dàolù."
+    },
+    "choices": [
+      {
+        "english": "Keep in touch",
+        "hanzi": "保持联系",
+        "pinyin": "Bǎochí liánxì"
+      },
+      {
+        "english": "Close this chapter",
+        "hanzi": "结束这个篇章",
+        "pinyin": "Jiéshù zhè ge piānzhāng"
+      }
+    ]
+  },
+  {
+    "id": 303,
+    "title": "A proposal from an old friend",
+    "words": [],
+    "story": {
+      "english": "{person} sees promise in your business and suggests collaborating.",
+      "hanzi": "{person}看好你的生意，建议与你合作。",
+      "pinyin": "{person} kànhǎo nǐ de shēngyi, jiànyì yǔ nǐ hézuò."
+    },
+    "choices": [
+      {
+        "english": "Explore the proposal",
+        "hanzi": "了解这个提议",
+        "pinyin": "Liǎojiě zhè ge tíyì"
+      },
+      {
+        "english": "Keep ownership independent",
+        "hanzi": "保持独立所有权",
+        "pinyin": "Bǎochí dúlì suǒyǒuquán"
+      }
+    ]
+  },
+  {
+    "id": 304,
+    "title": "The partnership strains",
+    "words": [],
+    "story": {
+      "english": "{person} disagrees with the direction your business is taking.",
+      "hanzi": "{person}不同意你的企业发展方向。",
+      "pinyin": "{person} bù tóngyì nǐ de qǐyè fāzhǎn fāngxiàng."
+    },
+    "choices": [
+      {
+        "english": "Share financial expectations",
+        "hanzi": "交流财务预期",
+        "pinyin": "Jiāoliú cáiwù yùqī"
+      },
+      {
+        "english": "Keep decisions in your hands",
+        "hanzi": "把决定权留在自己手中",
+        "pinyin": "Bǎ juédìngquán liú zài zìjǐ shǒuzhōng"
+      }
+    ]
+  },
+  {
+    "id": 305,
+    "title": "The critical negotiation",
+    "words": [],
+    "story": {
+      "english": "Years of tension lead to a difficult negotiation with {person}.",
+      "hanzi": "多年的紧张关系导致你与{person}进行一场艰难的谈判。",
+      "pinyin": "Duō nián de jǐnzhāng guānxì dǎozhì nǐ yǔ {person} jìnxíng yì chǎng jiānnán de tánpàn."
+    },
+    "choices": [
+      {
+        "english": "Seek a transparent agreement",
+        "hanzi": "寻求透明的协议",
+        "pinyin": "Xúnqiú tòumíng de xiéyì"
+      },
+      {
+        "english": "End the collaboration",
+        "hanzi": "结束合作",
+        "pinyin": "Jiéshù hézuò"
+      }
+    ]
+  },
+  {
+    "id": 306,
+    "title": "A sustainable agreement",
+    "words": [],
+    "story": {
+      "english": "You and {person} have found a way to work together without sacrificing independence.",
+      "hanzi": "你和{person}找到了既能合作又能保持独立的方法。",
+      "pinyin": "Nǐ hé {person} zhǎodào le jì néng hézuò yòu néng bǎochí dúlì de fāngfǎ."
+    },
+    "choices": [
+      {
+        "english": "Celebrate the agreement",
+        "hanzi": "庆祝达成协议",
+        "pinyin": "Qìngzhù dáchéng xiéyì"
+      },
+      {
+        "english": "Preserve the business relationship",
+        "hanzi": "维护商业关系",
+        "pinyin": "Wéihù shāngyè guānxì"
+      }
+    ]
+  },
+  {
+    "id": 307,
+    "title": "The partnership ends",
+    "words": [],
+    "story": {
+      "english": "Your business relationship with {person} did not survive the disagreement.",
+      "hanzi": "你与{person}的商业关系没能经受住这次分歧。",
+      "pinyin": "Nǐ yǔ {person} de shāngyè guānxì méi néng jīngshòuzhù zhè cì fēnqí."
+    },
+    "choices": [
+      {
+        "english": "Part on respectful terms",
+        "hanzi": "相互尊重地结束合作",
+        "pinyin": "Xiānghù zūnzhòng de jiéshù hézuò"
+      },
+      {
+        "english": "Focus on rebuilding alone",
+        "hanzi": "专注于独立重建",
+        "pinyin": "Zhuānzhù yú dúlì chóngjiàn"
+      }
+    ]
   }
 ]);

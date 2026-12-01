@@ -26,10 +26,25 @@ export function wordsForText(text,limit=5){
 export function authoredLesson(event){
  const a=byScenario.get(event?.id);return a&&a.title===event.title&&a.choices.length===event.choices?.length&&a.choices.every((c,i)=>c.english===event.choices[i].text)?a:null;
 }
-export function scenarioLearning(event,prompt){
+// Translate only a verified source paragraph; never infer an NPC's identity from free text.
+export function storyForPrompt(lesson,event,prompt,personName){
+ const story=lesson?.story;if(!story||story.english!==event?.prompt)return null;
+ if(story.english===prompt)return story;
+ if(!event.saga||!story.english.includes('{person}')||typeof personName!=='string'||!personName.trim())return null;
+ const base=story.english.replaceAll('{person}',()=>personName);
+ const former=' Your relationship has since ended, but this chapter still concerns your former partner.';
+ const first=String(prompt||'').split('\n\n')[0];
+ if(first!==base&&first!==base+former)return null;
+ const fallback=personName==='someone close to you';
+ let hanzi=story.hanzi.replaceAll('{person}',()=>fallback?'你亲近的人':personName);
+ let pinyin=story.pinyin.replaceAll('{person}',()=>fallback?'nǐ qīnjìn de rén':personName);
+ if(first===base+former){hanzi+=' 你们的关系后来结束了，但这段故事仍与前任伴侣有关。';pinyin+=' Nǐmen de guānxì hòulái jiéshù le, dàn zhè duàn gùshi réng yǔ qiánrèn bànlǚ yǒuguān.';}
+ return {english:first,hanzi,pinyin,partial:prompt!==first};
+}
+export function scenarioLearning(event,prompt,personName){
  const lesson=authoredLesson(event),matched=wordsForText([event?.title,prompt,...(event?.choices||[]).map(c=>c.text)].join(' '),5);
  const words=[...new Map([...(lesson?.words||[]).map(wordById).filter(Boolean),...matched].map(v=>[v.id,v])).values()].slice(0,5);
- return {words:words.length?words:[wordById('choice')],authored:!!lesson,story:lesson?.story?.english===prompt?lesson.story:null,choices:(event?.choices||[]).map((c,i)=>({phrase:lesson?.choices[i]||null,words:wordsForText(c.text,2)}))};
+ return {words:words.length?words:[wordById('choice')],authored:!!lesson,story:storyForPrompt(lesson,event,prompt,personName),choices:(event?.choices||[]).map((c,i)=>({phrase:lesson?.choices[i]||null,words:wordsForText(c.text,2)}))};
 }
 export function encounteredVocabulary(history){
  const ids=new Set();for(const h of history||[]){if(h?.presentation==='redundant')continue;for(const w of wordsForText(h.narrative||h.text,5))ids.add(w.id);}

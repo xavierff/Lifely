@@ -39,13 +39,13 @@ export function StoryTimeline({history,age,dark,onHistory,blocked,suggestions,on
  </View>;
 }
 const headings={People:['Relationships','Family, friends and the people who shape your story'],Work:['Work & education','Build your future, one decision at a time'],World:['Activities & world','Discover experiences, places and new opportunities'],Money:['Money & assets','Manage the resources you earn throughout your life'],More:['Your life collection','Achievements, settings, saves and alternate lives']};
-export function StoryChoice({event,category,age,prompt,choices,dark,onChoice}){
- const c=shellPalette(dark),mandarin=useMandarin(),learning=mandarin?scenarioLearning(event,prompt):null;
+export function StoryChoice({event,category,age,prompt,personName,choices,dark,onChoice}){
+ const c=shellPalette(dark),mandarin=useMandarin(),learning=mandarin?scenarioLearning(event,prompt,personName):null;
  return <View testID="life-decision" style={[S.choiceRoot,{backgroundColor:c.page}]}>
  <EventSceneHeader event={event} category={category} age={age} light={!dark}/>
  <Text accessibilityRole="header" style={[S.sectionTitle,{color:c.text}]}>{event.title}</Text>
  {event.saga||event.socialStage==='start'?<Text style={[S.meta,{color:c.muted}]}>Long-running story · choices may return years later</Text>:null}
- <Text style={[S.choicePrompt,{color:c.text}]}>{prompt}</Text>{learning?.story?<View style={{gap:4}}><Text style={[S.choicePrompt,{color:c.green}]}>{learning.story.hanzi}</Text><Text style={[S.meta,{color:c.muted}]}>{learning.story.pinyin}</Text></View>:null}{learning?<MandarinWords words={learning.words} heading={learning.authored?'Vocabulary from this experience':'Useful vocabulary · English story preserved'} dark={dark}/>:null}
+ <Text style={[S.choicePrompt,{color:c.text}]}>{prompt}</Text>{learning?.story?<View style={{gap:4}}>{learning.story.partial?<Text style={[S.meta,{color:c.muted}]}>Mandarin story · additional life context above remains in English</Text>:null}<Text style={[S.choicePrompt,{color:c.green}]}>{learning.story.hanzi}</Text><Text style={[S.meta,{color:c.muted}]}>{learning.story.pinyin}</Text></View>:null}{learning?<MandarinWords words={learning.words} heading={learning.authored?'Vocabulary from this experience':'Useful vocabulary · English story preserved'} dark={dark}/>:null}
  {event.trial?<Text style={[S.meta,{color:c.muted}]}>Preparation and your character's ability influence success. The ambitious route offers extra confidence and reputation if you succeed, but costs more wellbeing if you fail.</Text>:null}
  <Text style={[S.eyebrow,{color:c.green}]}>WHAT WILL YOU DO?</Text>
  {learning?.authored?<Pressable accessibilityRole="button" onPress={()=>mandarin.listenChoices(learning.choices,dark)}><Text style={[S.link,{color:c.green}]}>Listen to translated choices</Text></Pressable>:null}

@@ -46,3 +46,7 @@ Cards 120–199 add 80 exact-source story descriptions and 200 authored choice p
 ## Complete static journey batch
 
 Cards 200–277 add 78 bilingual prompts and 186 translated options, including all 12 four-card branching journeys (preparation, assessment, success and setback). Totals: 278 cards and 626 translated choices. Cards from 278 onward introduce personalized saga templates; their runtime name substitution requires separate translation support. No engine changes or independent linguistic certification.
+
+## Personalized saga translation
+
+All six five-stage saga templates (IDs 278–307) are authored: 30 prompts, 60 choices; totals 308 prompts and 686 choices. The UI uses the engine's actual saga participant name and verifies the rendered English source paragraph before substituting the name in Mandarin/Pinyin. Names remain unchanged rather than inventing Chinese transliterations. Former-partner suffix has an authored translation; appended dynamic life context remains explicitly English-only. Gameplay decisions, effects, RNG and saves are unchanged. Runtime matching and independent linguistic review still require verification.
