@@ -50,3 +50,7 @@ Cards 200–277 add 78 bilingual prompts and 186 translated options, including a
 ## Personalized saga translation
 
 All six five-stage saga templates (IDs 278–307) are authored: 30 prompts, 60 choices; totals 308 prompts and 686 choices. The UI uses the engine's actual saga participant name and verifies the rendered English source paragraph before substituting the name in Mandarin/Pinyin. Names remain unchanged rather than inventing Chinese transliterations. Former-partner suffix has an authored translation; appended dynamic life context remains explicitly English-only. Gameplay decisions, effects, RNG and saves are unchanged. Runtime matching and independent linguistic review still require verification.
+
+## 500-card milestone: activity variants
+
+48 authored task translations across childhood, school, education and career, composed with four shared scenario structures and 13 translated decision phrases. This covers 192 generated cards (IDs 308–499) and 576 decision occurrences, not 192 independently written narratives. Total 500 bilingual cards, 1,262 translated decision occurrences. Exact source matching tests cover each generated card. Static story translations now also render when the original paragraph is followed by separate English-only life context, explicitly marked partial. No engine changes. Linguistic and native-device review remain pending.

@@ -12850,5 +12850,5189 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Zhuānzhù yú dúlì chóngjiàn"
       }
     ]
+  },
+  {
+    "id": 308,
+    "title": "A puppet show — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to make a puppet for the neighborhood show. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为社区演出制作一个木偶。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi shèqū yǎnchū zhìzuò yí ge mù'ǒu. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 309,
+    "title": "A puppet show — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to make a puppet for the neighborhood show has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算为社区演出制作一个木偶，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi shèqū yǎnchū zhìzuò yí ge mù'ǒu, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 310,
+    "title": "A puppet show — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to make a puppet for the neighborhood show, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为社区演出制作一个木偶时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi shèqū yǎnchū zhìzuò yí ge mù'ǒu shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 311,
+    "title": "A puppet show — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to make a puppet for the neighborhood show has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为社区演出制作一个木偶，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi shèqū yǎnchū zhìzuò yí ge mù'ǒu, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 312,
+    "title": "The missing crayon — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to share limited art supplies. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会分享有限的美术用品。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì fēnxiǎng yǒuxiàn de měishù yòngpǐn. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 313,
+    "title": "The missing crayon — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to share limited art supplies has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算分享有限的美术用品，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn fēnxiǎng yǒuxiàn de měishù yòngpǐn, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 314,
+    "title": "The missing crayon — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to share limited art supplies, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备分享有限的美术用品时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi fēnxiǎng yǒuxiàn de měishù yòngpǐn shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 315,
+    "title": "The missing crayon — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to share limited art supplies has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定分享有限的美术用品，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng fēnxiǎng yǒuxiàn de měishù yòngpǐn, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 316,
+    "title": "A rainy birthday — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to plan a celebration indoors. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会在室内安排庆祝活动。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zài shìnèi ānpái qìngzhù huódòng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 317,
+    "title": "A rainy birthday — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to plan a celebration indoors has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算在室内安排庆祝活动，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zài shìnèi ānpái qìngzhù huódòng, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 318,
+    "title": "A rainy birthday — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to plan a celebration indoors, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备在室内安排庆祝活动时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zài shìnèi ānpái qìngzhù huódòng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 319,
+    "title": "A rainy birthday — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to plan a celebration indoors has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定在室内安排庆祝活动，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zài shìnèi ānpái qìngzhù huódòng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 320,
+    "title": "The sandcastle contest — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to build a sandcastle with other children. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会和其他孩子一起堆沙堡。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì hé qítā háizi yìqǐ duī shābǎo. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 321,
+    "title": "The sandcastle contest — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to build a sandcastle with other children has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算和其他孩子一起堆沙堡，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn hé qítā háizi yìqǐ duī shābǎo, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 322,
+    "title": "The sandcastle contest — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to build a sandcastle with other children, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备和其他孩子一起堆沙堡时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi hé qítā háizi yìqǐ duī shābǎo shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 323,
+    "title": "The sandcastle contest — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to build a sandcastle with other children has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定和其他孩子一起堆沙堡，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng hé qítā háizi yìqǐ duī shābǎo, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 324,
+    "title": "The classroom pet — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to help look after the classroom animal. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会帮助照顾班里的小动物。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì bāngzhù zhàogù bān li de xiǎo dòngwù. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 325,
+    "title": "The classroom pet — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to help look after the classroom animal has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算帮助照顾班里的小动物，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn bāngzhù zhàogù bān li de xiǎo dòngwù, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 326,
+    "title": "The classroom pet — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to help look after the classroom animal, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备帮助照顾班里的小动物时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi bāngzhù zhàogù bān li de xiǎo dòngwù shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 327,
+    "title": "The classroom pet — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to help look after the classroom animal has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定帮助照顾班里的小动物，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng bāngzhù zhàogù bān li de xiǎo dòngwù, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 328,
+    "title": "A new board game — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to learn the rules with friends. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会和朋友一起学习游戏规则。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì hé péngyou yìqǐ xuéxí yóuxì guīzé. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 329,
+    "title": "A new board game — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to learn the rules with friends has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算和朋友一起学习游戏规则，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn hé péngyou yìqǐ xuéxí yóuxì guīzé, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 330,
+    "title": "A new board game — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to learn the rules with friends, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备和朋友一起学习游戏规则时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi hé péngyou yìqǐ xuéxí yóuxì guīzé shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 331,
+    "title": "A new board game — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to learn the rules with friends has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定和朋友一起学习游戏规则，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng hé péngyou yìqǐ xuéxí yóuxì guīzé, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 332,
+    "title": "The garden discovery — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to look after a small plant. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会照顾一株小植物。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zhàogù yì zhū xiǎo zhíwù. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 333,
+    "title": "The garden discovery — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to look after a small plant has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算照顾一株小植物，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zhàogù yì zhū xiǎo zhíwù, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 334,
+    "title": "The garden discovery — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to look after a small plant, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备照顾一株小植物时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zhàogù yì zhū xiǎo zhíwù shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 335,
+    "title": "The garden discovery — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to look after a small plant has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定照顾一株小植物，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zhàogù yì zhū xiǎo zhíwù, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 336,
+    "title": "The first sleepover — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to spend a night away from home. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会在外面过夜。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zài wàimiàn guòyè. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 337,
+    "title": "The first sleepover — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to spend a night away from home has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算在外面过夜，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zài wàimiàn guòyè, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 338,
+    "title": "The first sleepover — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to spend a night away from home, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备在外面过夜时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zài wàimiàn guòyè shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 339,
+    "title": "The first sleepover — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to spend a night away from home has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定在外面过夜，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zài wàimiàn guòyè, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 340,
+    "title": "A handmade kite — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to make a kite with family. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会和家人一起做风筝。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì hé jiārén yìqǐ zuò fēngzheng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 341,
+    "title": "A handmade kite — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to make a kite with family has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算和家人一起做风筝，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn hé jiārén yìqǐ zuò fēngzheng, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 342,
+    "title": "A handmade kite — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to make a kite with family, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备和家人一起做风筝时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi hé jiārén yìqǐ zuò fēngzheng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 343,
+    "title": "A handmade kite — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to make a kite with family has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定和家人一起做风筝，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng hé jiārén yìqǐ zuò fēngzheng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 344,
+    "title": "The playground queue — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to wait for a turn on the swings. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会排队等着玩秋千。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì páiduì děngzhe wán qiūqiān. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 345,
+    "title": "The playground queue — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to wait for a turn on the swings has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算排队等着玩秋千，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn páiduì děngzhe wán qiūqiān, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 346,
+    "title": "The playground queue — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to wait for a turn on the swings, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备排队等着玩秋千时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi páiduì děngzhe wán qiūqiān shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 347,
+    "title": "The playground queue — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to wait for a turn on the swings has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定排队等着玩秋千，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng páiduì děngzhe wán qiūqiān, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 348,
+    "title": "A paper boat race — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to make a paper boat for a friendly race. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为友谊赛做一艘纸船。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi yǒuyìsài zuò yì sōu zhǐchuán. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 349,
+    "title": "A paper boat race — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to make a paper boat for a friendly race has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算为友谊赛做一艘纸船，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi yǒuyìsài zuò yì sōu zhǐchuán, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 350,
+    "title": "A paper boat race — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to make a paper boat for a friendly race, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为友谊赛做一艘纸船时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi yǒuyìsài zuò yì sōu zhǐchuán shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 351,
+    "title": "A paper boat race — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to make a paper boat for a friendly race has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为友谊赛做一艘纸船，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi yǒuyìsài zuò yì sōu zhǐchuán, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 352,
+    "title": "The picture book — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to invent a story from drawings. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会根据图画编一个故事。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì gēnjù túhuà biān yí ge gùshi. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 353,
+    "title": "The picture book — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to invent a story from drawings has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算根据图画编一个故事，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn gēnjù túhuà biān yí ge gùshi, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 354,
+    "title": "The picture book — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to invent a story from drawings, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备根据图画编一个故事时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi gēnjù túhuà biān yí ge gùshi shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 355,
+    "title": "The picture book — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to invent a story from drawings has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定根据图画编一个故事，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng gēnjù túhuà biān yí ge gùshi, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 356,
+    "title": "The mathematics team — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to prepare for a mathematics contest. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为数学竞赛做准备。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi shùxué jìngsài zuò zhǔnbèi. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 357,
+    "title": "The mathematics team — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to prepare for a mathematics contest has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算为数学竞赛做准备，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi shùxué jìngsài zuò zhǔnbèi, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 358,
+    "title": "The mathematics team — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to prepare for a mathematics contest, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为数学竞赛做准备时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi shùxué jìngsài zuò zhǔnbèi shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 359,
+    "title": "The mathematics team — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to prepare for a mathematics contest has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为数学竞赛做准备，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi shùxué jìngsài zuò zhǔnbèi, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 360,
+    "title": "The history exhibition — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to research a local history display. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为当地历史展览做研究。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi dāngdì lìshǐ zhǎnlǎn zuò yánjiū. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 361,
+    "title": "The history exhibition — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to research a local history display has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算为当地历史展览做研究，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi dāngdì lìshǐ zhǎnlǎn zuò yánjiū, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 362,
+    "title": "The history exhibition — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to research a local history display, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为当地历史展览做研究时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi dāngdì lìshǐ zhǎnlǎn zuò yánjiū shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 363,
+    "title": "The history exhibition — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to research a local history display has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为当地历史展览做研究，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi dāngdì lìshǐ zhǎnlǎn zuò yánjiū, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 364,
+    "title": "The class newspaper — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to write a report for the school newspaper. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为校报写一篇报道。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi xiàobào xiě yì piān bàodào. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 365,
+    "title": "The class newspaper — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to write a report for the school newspaper has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算为校报写一篇报道，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi xiàobào xiě yì piān bàodào, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 366,
+    "title": "The class newspaper — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to write a report for the school newspaper, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为校报写一篇报道时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi xiàobào xiě yì piān bàodào shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 367,
+    "title": "The class newspaper — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to write a report for the school newspaper has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为校报写一篇报道，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi xiàobào xiě yì piān bàodào, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 368,
+    "title": "A geography quiz — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to study for the geography challenge. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为地理挑战赛学习。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi dìlǐ tiǎozhànsài xuéxí. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 369,
+    "title": "A geography quiz — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to study for the geography challenge has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算为地理挑战赛学习，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi dìlǐ tiǎozhànsài xuéxí, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 370,
+    "title": "A geography quiz — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to study for the geography challenge, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为地理挑战赛学习时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi dìlǐ tiǎozhànsài xuéxí shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 371,
+    "title": "A geography quiz — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to study for the geography challenge has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为地理挑战赛学习，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi dìlǐ tiǎozhànsài xuéxí, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 372,
+    "title": "The robotics club — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to assemble a small classroom robot. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会组装一个课堂用的小机器人。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zǔzhuāng yí ge kètáng yòng de xiǎo jīqìrén. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 373,
+    "title": "The robotics club — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to assemble a small classroom robot has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算组装一个课堂用的小机器人，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zǔzhuāng yí ge kètáng yòng de xiǎo jīqìrén, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 374,
+    "title": "The robotics club — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to assemble a small classroom robot, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备组装一个课堂用的小机器人时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zǔzhuāng yí ge kètáng yòng de xiǎo jīqìrén shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 375,
+    "title": "The robotics club — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to assemble a small classroom robot has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定组装一个课堂用的小机器人，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zǔzhuāng yí ge kètáng yòng de xiǎo jīqìrén, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 376,
+    "title": "A laboratory assignment — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to complete a supervised classroom experiment. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会在指导下完成课堂实验。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zài zhǐdǎo xià wánchéng kètáng shíyàn. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 377,
+    "title": "A laboratory assignment — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to complete a supervised classroom experiment has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算在指导下完成课堂实验，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zài zhǐdǎo xià wánchéng kètáng shíyàn, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 378,
+    "title": "A laboratory assignment — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to complete a supervised classroom experiment, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备在指导下完成课堂实验时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zài zhǐdǎo xià wánchéng kètáng shíyàn shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 379,
+    "title": "A laboratory assignment — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to complete a supervised classroom experiment has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定在指导下完成课堂实验，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zài zhǐdǎo xià wánchéng kètáng shíyàn, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 380,
+    "title": "The reading contest — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to finish a reading challenge. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会完成一项阅读挑战。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wánchéng yí xiàng yuèdú tiǎozhàn. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 381,
+    "title": "The reading contest — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to finish a reading challenge has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算完成一项阅读挑战，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wánchéng yí xiàng yuèdú tiǎozhàn, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 382,
+    "title": "The reading contest — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to finish a reading challenge, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备完成一项阅读挑战时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wánchéng yí xiàng yuèdú tiǎozhàn shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 383,
+    "title": "The reading contest — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to finish a reading challenge has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定完成一项阅读挑战，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wánchéng yí xiàng yuèdú tiǎozhàn, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 384,
+    "title": "A spelling tournament — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to practice unfamiliar words. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会练习不熟悉的单词。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì liànxí bù shúxī de dāncí. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 385,
+    "title": "A spelling tournament — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to practice unfamiliar words has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算练习不熟悉的单词，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn liànxí bù shúxī de dāncí, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 386,
+    "title": "A spelling tournament — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to practice unfamiliar words, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备练习不熟悉的单词时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi liànxí bù shúxī de dāncí shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 387,
+    "title": "A spelling tournament — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to practice unfamiliar words has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定练习不熟悉的单词，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng liànxí bù shúxī de dāncí, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 388,
+    "title": "The school orchestra — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to practice a new piece with classmates. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会和同学一起练习一首新曲子。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì hé tóngxué yìqǐ liànxí yì shǒu xīn qǔzi. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 389,
+    "title": "The school orchestra — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to practice a new piece with classmates has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算和同学一起练习一首新曲子，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn hé tóngxué yìqǐ liànxí yì shǒu xīn qǔzi, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 390,
+    "title": "The school orchestra — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to practice a new piece with classmates, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备和同学一起练习一首新曲子时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi hé tóngxué yìqǐ liànxí yì shǒu xīn qǔzi shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 391,
+    "title": "The school orchestra — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to practice a new piece with classmates has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定和同学一起练习一首新曲子，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng hé tóngxué yìqǐ liànxí yì shǒu xīn qǔzi, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 392,
+    "title": "The student garden — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to organize a school garden. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会组织建设校园花园。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zǔzhī jiànshè xiàoyuán huāyuán. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 393,
+    "title": "The student garden — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to organize a school garden has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算组织建设校园花园，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zǔzhī jiànshè xiàoyuán huāyuán, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 394,
+    "title": "The student garden — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to organize a school garden, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备组织建设校园花园时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zǔzhī jiànshè xiàoyuán huāyuán shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 395,
+    "title": "The student garden — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to organize a school garden has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定组织建设校园花园，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zǔzhī jiànshè xiàoyuán huāyuán, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 396,
+    "title": "The language exchange — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to practice conversation with a visiting class. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会和来访的班级练习对话。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì hé láifǎng de bānjí liànxí duìhuà. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 397,
+    "title": "The language exchange — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to practice conversation with a visiting class has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算和来访的班级练习对话，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn hé láifǎng de bānjí liànxí duìhuà, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 398,
+    "title": "The language exchange — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to practice conversation with a visiting class, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备和来访的班级练习对话时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi hé láifǎng de bānjí liànxí duìhuà shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 399,
+    "title": "The language exchange — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to practice conversation with a visiting class has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定和来访的班级练习对话，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng hé láifǎng de bānjí liànxí duìhuà, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 400,
+    "title": "The school fundraiser — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to coordinate a small school fundraiser. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会协调学校的小型筹款活动。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì xiétiáo xuéxiào de xiǎoxíng chóukuǎn huódòng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 401,
+    "title": "The school fundraiser — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to coordinate a small school fundraiser has run into a shortage of time and materials. You need to adapt.",
+      "hanzi": "你原本打算协调学校的小型筹款活动，但时间和材料不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn xiétiáo xuéxiào de xiǎoxíng chóukuǎn huódòng, dàn shíjiān hé cáiliào bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Ask an adult for help",
+        "hanzi": "向大人求助",
+        "pinyin": "Xiàng dàrén qiúzhù"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 402,
+    "title": "The school fundraiser — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to coordinate a small school fundraiser, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备协调学校的小型筹款活动时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi xiétiáo xuéxiào de xiǎoxíng chóukuǎn huódòng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "title": "The school fundraiser — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to coordinate a small school fundraiser has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定协调学校的小型筹款活动，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng xiétiáo xuéxiào de xiǎoxíng chóukuǎn huódòng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "title": "The design portfolio — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to assemble a portfolio for a training program. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为培训项目准备作品集。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi péixùn xiàngmù zhǔnbèi zuòpǐnjí. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "title": "The design portfolio — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to assemble a portfolio for a training program has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算为培训项目准备作品集，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi péixùn xiàngmù zhǔnbèi zuòpǐnjí, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "title": "The design portfolio — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to assemble a portfolio for a training program, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为培训项目准备作品集时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi péixùn xiàngmù zhǔnbèi zuòpǐnjí shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 407,
+    "title": "The design portfolio — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to assemble a portfolio for a training program has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为培训项目准备作品集，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi péixùn xiàngmù zhǔnbèi zuòpǐnjí, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 408,
+    "title": "The college application — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to prepare an application for further study. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会准备继续深造的申请。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zhǔnbèi jìxù shēnzào de shēnqǐng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 409,
+    "title": "The college application — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to prepare an application for further study has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算准备继续深造的申请，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zhǔnbèi jìxù shēnzào de shēnqǐng, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 410,
+    "title": "The college application — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to prepare an application for further study, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备准备继续深造的申请时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zhǔnbèi jìxù shēnzào de shēnqǐng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 411,
+    "title": "The college application — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to prepare an application for further study has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定准备继续深造的申请，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zhǔnbèi jìxù shēnzào de shēnqǐng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 412,
+    "title": "A vocational workshop — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to learn a trade in a supervised workshop. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会在有指导的工坊学习一门技术。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zài yǒu zhǐdǎo de gōngfāng xuéxí yì mén jìshù. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 413,
+    "title": "A vocational workshop — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to learn a trade in a supervised workshop has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算在有指导的工坊学习一门技术，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zài yǒu zhǐdǎo de gōngfāng xuéxí yì mén jìshù, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 414,
+    "title": "A vocational workshop — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to learn a trade in a supervised workshop, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备在有指导的工坊学习一门技术时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zài yǒu zhǐdǎo de gōngfāng xuéxí yì mén jìshù shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 415,
+    "title": "A vocational workshop — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to learn a trade in a supervised workshop has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定在有指导的工坊学习一门技术，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zài yǒu zhǐdǎo de gōngfāng xuéxí yì mén jìshù, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 416,
+    "title": "The research poster — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to present a small research project. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会展示一个小型研究项目。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zhǎnshì yí ge xiǎoxíng yánjiū xiàngmù. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 417,
+    "title": "The research poster — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to present a small research project has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算展示一个小型研究项目，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zhǎnshì yí ge xiǎoxíng yánjiū xiàngmù, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 418,
+    "title": "The research poster — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to present a small research project, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备展示一个小型研究项目时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zhǎnshì yí ge xiǎoxíng yánjiū xiàngmù shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 419,
+    "title": "The research poster — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to present a small research project has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定展示一个小型研究项目，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zhǎnshì yí ge xiǎoxíng yánjiū xiàngmù, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 420,
+    "title": "A technical certification — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to study for a professional certification. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为职业资格认证学习。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi zhíyè zīgé rènzhèng xuéxí. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 421,
+    "title": "A technical certification — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to study for a professional certification has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算为职业资格认证学习，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi zhíyè zīgé rènzhèng xuéxí, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 422,
+    "title": "A technical certification — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to study for a professional certification, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为职业资格认证学习时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi zhíyè zīgé rènzhèng xuéxí shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 423,
+    "title": "A technical certification — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to study for a professional certification has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为职业资格认证学习，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi zhíyè zīgé rènzhèng xuéxí, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 424,
+    "title": "A night course — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to fit an evening course around other obligations. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会在其他事务之余安排晚间课程。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zài qítā shìwù zhīyú ānpái wǎnjiān kèchéng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 425,
+    "title": "A night course — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to fit an evening course around other obligations has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算在其他事务之余安排晚间课程，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zài qítā shìwù zhīyú ānpái wǎnjiān kèchéng, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 426,
+    "title": "A night course — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to fit an evening course around other obligations, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备在其他事务之余安排晚间课程时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zài qítā shìwù zhīyú ānpái wǎnjiān kèchéng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 427,
+    "title": "A night course — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to fit an evening course around other obligations has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定在其他事务之余安排晚间课程，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zài qítā shìwù zhīyú ānpái wǎnjiān kèchéng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 428,
+    "title": "The internship placement — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to complete a short supervised placement. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会在指导下完成短期实习。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zài zhǐdǎo xià wánchéng duǎnqī shíxí. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 429,
+    "title": "The internship placement — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to complete a short supervised placement has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算在指导下完成短期实习，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zài zhǐdǎo xià wánchéng duǎnqī shíxí, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 430,
+    "title": "The internship placement — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to complete a short supervised placement, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备在指导下完成短期实习时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zài zhǐdǎo xià wánchéng duǎnqī shíxí shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 431,
+    "title": "The internship placement — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to complete a short supervised placement has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定在指导下完成短期实习，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zài zhǐdǎo xià wánchéng duǎnqī shíxí, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 432,
+    "title": "A thesis proposal — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to develop a long-form research proposal. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会制定一份长篇研究方案。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zhìdìng yí fèn chángpiān yánjiū fāng'àn. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 433,
+    "title": "A thesis proposal — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to develop a long-form research proposal has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算制定一份长篇研究方案，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zhìdìng yí fèn chángpiān yánjiū fāng'àn, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 434,
+    "title": "A thesis proposal — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to develop a long-form research proposal, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备制定一份长篇研究方案时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zhìdìng yí fèn chángpiān yánjiū fāng'àn shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 435,
+    "title": "A thesis proposal — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to develop a long-form research proposal has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定制定一份长篇研究方案，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zhìdìng yí fèn chángpiān yánjiū fāng'àn, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 436,
+    "title": "A language qualification — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to prepare for a language proficiency test. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会准备语言水平考试。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zhǔnbèi yǔyán shuǐpíng kǎoshì. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 437,
+    "title": "A language qualification — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to prepare for a language proficiency test has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算准备语言水平考试，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zhǔnbèi yǔyán shuǐpíng kǎoshì, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 438,
+    "title": "A language qualification — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to prepare for a language proficiency test, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备准备语言水平考试时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zhǔnbèi yǔyán shuǐpíng kǎoshì shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 439,
+    "title": "A language qualification — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to prepare for a language proficiency test has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定准备语言水平考试，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zhǔnbèi yǔyán shuǐpíng kǎoshì, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 440,
+    "title": "A peer tutoring group — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to help other learners prepare for assessments. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会帮助其他学习者准备考核。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì bāngzhù qítā xuéxízhě zhǔnbèi kǎohé. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 441,
+    "title": "A peer tutoring group — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to help other learners prepare for assessments has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算帮助其他学习者准备考核，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn bāngzhù qítā xuéxízhě zhǔnbèi kǎohé, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 442,
+    "title": "A peer tutoring group — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to help other learners prepare for assessments, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备帮助其他学习者准备考核时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi bāngzhù qítā xuéxízhě zhǔnbèi kǎohé shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 443,
+    "title": "A peer tutoring group — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to help other learners prepare for assessments has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定帮助其他学习者准备考核，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng bāngzhù qítā xuéxízhě zhǔnbèi kǎohé, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 444,
+    "title": "An open lecture — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to attend a public lecture series. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会参加一系列公开讲座。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì cānjiā yí xìliè gōngkāi jiǎngzuò. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 445,
+    "title": "An open lecture — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to attend a public lecture series has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算参加一系列公开讲座，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn cānjiā yí xìliè gōngkāi jiǎngzuò, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 446,
+    "title": "An open lecture — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to attend a public lecture series, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备参加一系列公开讲座时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi cānjiā yí xìliè gōngkāi jiǎngzuò shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 447,
+    "title": "An open lecture — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to attend a public lecture series has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定参加一系列公开讲座，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng cānjiā yí xìliè gōngkāi jiǎngzuò, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 448,
+    "title": "The graduate seminar — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to prepare a discussion for an academic seminar. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为学术研讨会准备讨论内容。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi xuéshù yántǎohuì zhǔnbèi tǎolùn nèiróng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 449,
+    "title": "The graduate seminar — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to prepare a discussion for an academic seminar has run into a shortage of time and resources. You need to adapt.",
+      "hanzi": "你原本打算为学术研讨会准备讨论内容，但时间和资源不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi xuéshù yántǎohuì zhǔnbèi tǎolùn nèiróng, dàn shíjiān hé zīyuán bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 450,
+    "title": "The graduate seminar — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to prepare a discussion for an academic seminar, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为学术研讨会准备讨论内容时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi xuéshù yántǎohuì zhǔnbèi tǎolùn nèiróng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 451,
+    "title": "The graduate seminar — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to prepare a discussion for an academic seminar has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为学术研讨会准备讨论内容，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi xuéshù yántǎohuì zhǔnbèi tǎolùn nèiróng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 452,
+    "title": "A client briefing — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to prepare a briefing for a client. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为客户准备简报。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi kèhù zhǔnbèi jiǎnbào. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 453,
+    "title": "A client briefing — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to prepare a briefing for a client has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算为客户准备简报，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi kèhù zhǔnbèi jiǎnbào, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 454,
+    "title": "A client briefing — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to prepare a briefing for a client, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为客户准备简报时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi kèhù zhǔnbèi jiǎnbào shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 455,
+    "title": "A client briefing — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to prepare a briefing for a client has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为客户准备简报，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi kèhù zhǔnbèi jiǎnbào, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 456,
+    "title": "The handover — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to complete a careful handover to a colleague. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会认真完成与同事的工作交接。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì rènzhēn wánchéng yǔ tóngshì de gōngzuò jiāojiē. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 457,
+    "title": "The handover — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to complete a careful handover to a colleague has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算认真完成与同事的工作交接，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn rènzhēn wánchéng yǔ tóngshì de gōngzuò jiāojiē, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 458,
+    "title": "The handover — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to complete a careful handover to a colleague, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备认真完成与同事的工作交接时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi rènzhēn wánchéng yǔ tóngshì de gōngzuò jiāojiē shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 459,
+    "title": "The handover — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to complete a careful handover to a colleague has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定认真完成与同事的工作交接，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng rènzhēn wánchéng yǔ tóngshì de gōngzuò jiāojiē, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 460,
+    "title": "A quality audit — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to review work against a quality checklist. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会按照质量检查清单审核工作。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì ànzhào zhìliàng jiǎnchá qīngdān shěnhé gōngzuò. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 461,
+    "title": "A quality audit — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to review work against a quality checklist has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算按照质量检查清单审核工作，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn ànzhào zhìliàng jiǎnchá qīngdān shěnhé gōngzuò, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 462,
+    "title": "A quality audit — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to review work against a quality checklist, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备按照质量检查清单审核工作时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi ànzhào zhìliàng jiǎnchá qīngdān shěnhé gōngzuò shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 463,
+    "title": "A quality audit — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to review work against a quality checklist has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定按照质量检查清单审核工作，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng ànzhào zhìliàng jiǎnchá qīngdān shěnhé gōngzuò, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 464,
+    "title": "The training manual — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to write a guide for new colleagues. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为新同事编写指南。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi xīn tóngshì biānxiě zhǐnán. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 465,
+    "title": "The training manual — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to write a guide for new colleagues has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算为新同事编写指南，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi xīn tóngshì biānxiě zhǐnán, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 466,
+    "title": "The training manual — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to write a guide for new colleagues, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为新同事编写指南时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi xīn tóngshì biānxiě zhǐnán shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 467,
+    "title": "The training manual — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to write a guide for new colleagues has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为新同事编写指南，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi xīn tóngshì biānxiě zhǐnán, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 468,
+    "title": "A departmental meeting — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to organize a discussion about team priorities. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会组织讨论团队的优先事项。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì zǔzhī tǎolùn tuánduì de yōuxiān shìxiàng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 469,
+    "title": "A departmental meeting — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to organize a discussion about team priorities has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算组织讨论团队的优先事项，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn zǔzhī tǎolùn tuánduì de yōuxiān shìxiàng, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 470,
+    "title": "A departmental meeting — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to organize a discussion about team priorities, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备组织讨论团队的优先事项时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi zǔzhī tǎolùn tuánduì de yōuxiān shìxiàng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 471,
+    "title": "A departmental meeting — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to organize a discussion about team priorities has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定组织讨论团队的优先事项，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng zǔzhī tǎolùn tuánduì de yōuxiān shìxiàng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 472,
+    "title": "The annual proposal — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to prepare a proposal for next year's work. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会为明年的工作准备提案。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì wèi míngnián de gōngzuò zhǔnbèi tí'àn. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 473,
+    "title": "The annual proposal — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to prepare a proposal for next year's work has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算为明年的工作准备提案，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn wèi míngnián de gōngzuò zhǔnbèi tí'àn, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 474,
+    "title": "The annual proposal — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to prepare a proposal for next year's work, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备为明年的工作准备提案时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi wèi míngnián de gōngzuò zhǔnbèi tí'àn shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 475,
+    "title": "The annual proposal — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to prepare a proposal for next year's work has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定为明年的工作准备提案，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng wèi míngnián de gōngzuò zhǔnbèi tí'àn, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 476,
+    "title": "A customer complaint — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to resolve a customer's service concern. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会解决客户对服务的疑虑。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì jiějué kèhù duì fúwù de yílǜ. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 477,
+    "title": "A customer complaint — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to resolve a customer's service concern has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算解决客户对服务的疑虑，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn jiějué kèhù duì fúwù de yílǜ, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 478,
+    "title": "A customer complaint — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to resolve a customer's service concern, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备解决客户对服务的疑虑时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi jiějué kèhù duì fúwù de yílǜ shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 479,
+    "title": "A customer complaint — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to resolve a customer's service concern has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定解决客户对服务的疑虑，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng jiějué kèhù duì fúwù de yílǜ, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 480,
+    "title": "The deadline review — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to review a project approaching its deadline. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会检查一个即将到期的项目。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì jiǎnchá yí ge jíjiāng dàoqī de xiàngmù. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 481,
+    "title": "The deadline review — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to review a project approaching its deadline has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算检查一个即将到期的项目，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn jiǎnchá yí ge jíjiāng dàoqī de xiàngmù, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 482,
+    "title": "The deadline review — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to review a project approaching its deadline, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备检查一个即将到期的项目时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi jiǎnchá yí ge jíjiāng dàoqī de xiàngmù shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 483,
+    "title": "The deadline review — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to review a project approaching its deadline has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定检查一个即将到期的项目，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng jiǎnchá yí ge jíjiāng dàoqī de xiàngmù, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 484,
+    "title": "A process redesign — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to improve a slow workplace process. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会改善效率低的工作流程。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì gǎishàn xiàolǜ dī de gōngzuò liúchéng. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 485,
+    "title": "A process redesign — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to improve a slow workplace process has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算改善效率低的工作流程，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn gǎishàn xiàolǜ dī de gōngzuò liúchéng, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 486,
+    "title": "A process redesign — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to improve a slow workplace process, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备改善效率低的工作流程时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi gǎishàn xiàolǜ dī de gōngzuò liúchéng shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 487,
+    "title": "A process redesign — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to improve a slow workplace process has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定改善效率低的工作流程，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng gǎishàn xiàolǜ dī de gōngzuò liúchéng, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 488,
+    "title": "The workplace survey — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to collect feedback on working conditions. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会收集关于工作条件的反馈。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì shōují guānyú gōngzuò tiáojiàn de fǎnkuì. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 489,
+    "title": "The workplace survey — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to collect feedback on working conditions has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算收集关于工作条件的反馈，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn shōují guānyú gōngzuò tiáojiàn de fǎnkuì, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 490,
+    "title": "The workplace survey — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to collect feedback on working conditions, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备收集关于工作条件的反馈时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi shōují guānyú gōngzuò tiáojiàn de fǎnkuì shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 491,
+    "title": "The workplace survey — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to collect feedback on working conditions has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定收集关于工作条件的反馈，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng shōují guānyú gōngzuò tiáojiàn de fǎnkuì, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 492,
+    "title": "A recruitment panel — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to help interview a new team member. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会协助面试新的团队成员。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì xiézhù miànshì xīn de tuánduì chéngyuán. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 493,
+    "title": "A recruitment panel — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to help interview a new team member has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算协助面试新的团队成员，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn xiézhù miànshì xīn de tuánduì chéngyuán, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 494,
+    "title": "A recruitment panel — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to help interview a new team member, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备协助面试新的团队成员时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi xiézhù miànshì xīn de tuánduì chéngyuán shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 495,
+    "title": "A recruitment panel — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to help interview a new team member has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定协助面试新的团队成员，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng xiézhù miànshì xīn de tuánduì chéngyuán, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 496,
+    "title": "The project showcase — An opportunity",
+    "words": [],
+    "story": {
+      "english": "You have a chance to present a completed project to colleagues. Taking it seriously requires time and effort. How will you approach it?",
+      "hanzi": "你有机会向同事展示已经完成的项目。认真对待这件事需要时间和努力。你打算怎么做？",
+      "pinyin": "Nǐ yǒu jīhuì xiàng tóngshì zhǎnshì yǐjīng wánchéng de xiàngmù. Rènzhēn duìdài zhè jiàn shì xūyào shíjiān hé nǔlì. Nǐ dǎsuàn zěnme zuò?"
+    },
+    "choices": [
+      {
+        "english": "Commit to the full project",
+        "hanzi": "全力投入整个项目",
+        "pinyin": "Quánlì tóurù zhěng ge xiàngmù"
+      },
+      {
+        "english": "Try a manageable first step",
+        "hanzi": "先尝试力所能及的一步",
+        "pinyin": "Xiān chángshì lìsuǒnéngjí de yí bù"
+      },
+      {
+        "english": "Choose another priority",
+        "hanzi": "选择其他优先事项",
+        "pinyin": "Xuǎnzé qítā yōuxiān shìxiàng"
+      }
+    ]
+  },
+  {
+    "id": 497,
+    "title": "The project showcase — Limited resources",
+    "words": [],
+    "story": {
+      "english": "Your plan to present a completed project to colleagues has run into a shortage of team capacity. You need to adapt.",
+      "hanzi": "你原本打算向同事展示已经完成的项目，但团队人力不足。你需要调整计划。",
+      "pinyin": "Nǐ yuánběn dǎsuàn xiàng tóngshì zhǎnshì yǐjīng wánchéng de xiàngmù, dàn tuánduì rénlì bùzú. Nǐ xūyào tiáozhěng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Scale down and finish what you can",
+        "hanzi": "缩小规模，尽力完成",
+        "pinyin": "Suōxiǎo guīmó, jìnlì wánchéng"
+      },
+      {
+        "english": "Commit extra resources",
+        "hanzi": "投入更多资源",
+        "pinyin": "Tóurù gèng duō zīyuán"
+      },
+      {
+        "english": "Postpone the plan",
+        "hanzi": "推迟计划",
+        "pinyin": "Tuīchí jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 498,
+    "title": "The project showcase — An unexpected setback",
+    "words": [],
+    "story": {
+      "english": "Just as you were ready to present a completed project to colleagues, an unexpected change has disrupted your plans. You can learn from the disruption, but it may take extra effort.",
+      "hanzi": "正当你准备向同事展示已经完成的项目时，意外的变化打乱了计划。你可以从中学习，但可能需要付出更多努力。",
+      "pinyin": "Zhèngdāng nǐ zhǔnbèi xiàng tóngshì zhǎnshì yǐjīng wánchéng de xiàngmù shí, yìwài de biànhuà dǎluàn le jìhuà. Nǐ kěyǐ cóngzhōng xuéxí, dàn kěnéng xūyào fùchū gèng duō nǔlì."
+    },
+    "choices": [
+      {
+        "english": "Identify the cause and rebuild the plan",
+        "hanzi": "找出原因并重新制定计划",
+        "pinyin": "Zhǎochū yuányīn bìng chóngxīn zhìdìng jìhuà"
+      },
+      {
+        "english": "Find a simpler alternative",
+        "hanzi": "寻找更简单的替代方案",
+        "pinyin": "Xúnzhǎo gèng jiǎndān de tìdài fāng'àn"
+      },
+      {
+        "english": "Accept the setback and recover",
+        "hanzi": "接受挫折并恢复状态",
+        "pinyin": "Jiēshòu cuòzhé bìng huīfù zhuàngtài"
+      }
+    ]
+  },
+  {
+    "id": 499,
+    "title": "The project showcase — Different expectations",
+    "words": [],
+    "story": {
+      "english": "Someone affected by your decision to present a completed project to colleagues has a different idea of what should happen. Your response may affect the people around you.",
+      "hanzi": "你决定向同事展示已经完成的项目，但一位受此决定影响的人有不同的想法。你的回应可能影响身边的人。",
+      "pinyin": "Nǐ juédìng xiàng tóngshì zhǎnshì yǐjīng wánchéng de xiàngmù, dàn yí wèi shòu cǐ juédìng yǐngxiǎng de rén yǒu bùtóng de xiǎngfǎ. Nǐ de huíyìng kěnéng yǐngxiǎng shēnbiān de rén."
+    },
+    "choices": [
+      {
+        "english": "Listen and agree on a shared approach",
+        "hanzi": "倾听并商定共同的做法",
+        "pinyin": "Qīngtīng bìng shāngdìng gòngtóng de zuòfǎ"
+      },
+      {
+        "english": "Explain your reasoning and set a boundary",
+        "hanzi": "解释自己的理由并明确界限",
+        "pinyin": "Jiěshì zìjǐ de lǐyóu bìng míngquè jièxiàn"
+      },
+      {
+        "english": "Step back from the disagreement",
+        "hanzi": "暂时退出争论",
+        "pinyin": "Zànshí tuìchū zhēnglùn"
+      }
+    ]
   }
 ]);

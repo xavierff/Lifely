@@ -30,6 +30,7 @@ export function authoredLesson(event){
 export function storyForPrompt(lesson,event,prompt,personName){
  const story=lesson?.story;if(!story||story.english!==event?.prompt)return null;
  if(story.english===prompt)return story;
+ if(!story.english.includes('{')&&typeof prompt==='string'&&prompt.startsWith(story.english+'\n\n'))return {...story,partial:true};
  if(!event.saga||!story.english.includes('{person}')||typeof personName!=='string'||!personName.trim())return null;
  const base=story.english.replaceAll('{person}',()=>personName);
  const former=' Your relationship has since ended, but this chapter still concerns your former partner.';
