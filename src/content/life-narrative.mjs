@@ -151,3 +151,44 @@ const cityExperiences={
 export function localOutingNarrative(s,m,cityName,contact){const key=(s.lifeId||s.name)+':'+s.age+':'+m.city+':'+m.venue;const activity=pickDetail(cityExperiences[m.venue]||['I explored the venue.'],key);return 'I visited '+m.title+' in '+cityName+(m.first?' for the first time':' again')+'. '+activity+(contact?' I spent time with '+contact+'.':'')+(m.cost?' I spent '+dollars(m.cost)+'.':' The outing was free.');}
 export function invitationNarrative(row,status,label){const host=row.hostName;const event=label.toLowerCase();if(status==='attended')return 'I attended '+event+' with '+host+'.'+(row.attendance?.length?' '+row.attendance.join(', ')+' also joined us.':'')+(row.context?' '+row.context:'')+(row.cost>0?' I spent '+dollars(row.cost)+' on the occasion.':'');if(status==='declined')return 'I declined '+host+'’s invitation to '+event+'.';if(status==='missed')return 'I missed '+host+'’s invitation to '+event+'.';if(status==='conversation')return 'I accepted '+host+'’s invitation to talk.';return null;}
 export function workplaceNarrative(a,record,prompt){return 'At work as '+a.jobTitle+', I faced a new challenge involving '+a.lead+' and '+a.rival+'. '+clean(prompt)+'. My decision: '+clean(record.choice)+'. '+record.reaction.replaceAll('Your ','My ').replaceAll('your ','my ');}
+
+const schoolPrefixes=['Alderwood','Maplebridge','Silver Oak','Riverstone','Cedar Grove','Meadowbrook','Northfield','Willow Park'];
+const teacherNames=[['Morgan','Brooks','Rivera','Chen'],['Wijaya','Lestari','Santoso','Pratama'],['Sato','Mori','Tanaka','Ito'],['Martin','Campbell','Singh','Nguyen'],['Clarke','Patel','Wilson','Hughes'],['Taylor','Brown','Wong','Kelly']];
+export function schoolIdentity(s,stage=s.age<12?'primary':'secondary'){
+ const key=(s.lifeId||s.name)+':'+s.country+':'+stage;
+ return {name:pickDetail(schoolPrefixes,key)+ (stage==='primary'?' Primary School':' Secondary School'),teacher:'Teacher '+pickDetail(teacherNames[s.country]||teacherNames[0],key+':teacher')};
+}
+export function schoolPeerNarrative(verb,p){
+ if(!p)return null;
+ switch(verb){
+ case 'invite':return 'I spent some time with my classmate '+p.name+'. We got to know each other a little better.';
+ case 'challenge':return 'I challenged '+p.name+' to some friendly competition. It added a little rivalry between us.';
+ case 'repair':return 'I approached '+p.name+' to clear the air. We began to rebuild our friendship.';
+ case 'reunion':return 'I caught up with '+p.name+', an old classmate. We looked back on our school years.';
+ default:return null;
+ }
+}
+export function relationshipStory(p,kind,description){
+ const name=p.name;
+ const variants={
+ met:'A new chapter began when I started a relationship with '+name+'.',
+ married:'I entered a marriage with '+name+'.',
+ separated:'My relationship with '+name+' ended. The memories remain.',
+ boundary:name+' told me that our relationship might not survive unless we rebuilt trust and closeness.',
+ disclosure:'I admitted to '+name+' that I had broken a promise. They needed time to think about what it meant.',
+ 'partner-left':name+' decided to end our relationship after their earlier warning.',
+ postponed:name+' and I agreed to take more time before getting married.',
+ reunited:name+' and I agreed to try again, without rushing into marriage.'
+ };
+ return variants[kind]||'My relationship with '+name+': '+description.replace(/\bYour partner\b/g,name).replace(/\bYour\b/g,'My').replace(/\byour\b/g,'my').replace(/\bYou both\b/g,'We').replace(/\bYou\b/g,'I').replace(/\byou\b/g,'me');
+}
+export function sceneNarrative(record){
+ const choices=(record.choices||[]).map(c=>c.label||c.approach||c.choice).filter(Boolean).map(c=>'My choice: '+clean(c)+'.').join(' ');
+ const start=record.type==='school'?'I worked with '+record.personName+' on a '+record.track+' project.':record.type==='bond'?'I spent a meaningful day with '+record.personName+'.':'I took part in a fictional court hearing.';
+ const result=record.type==='court'?'The recorded verdict was '+record.verdict+'.':record.outcome==='breakthrough'?'The experience went especially well.':record.outcome==='progress'?'We made progress.':record.outcome==='complicated'?'The outcome was complicated.':'Things did not go as well as I hoped.';
+ return [start,choices,result].filter(Boolean).join(' ');
+}
+export function familyGatheringNarrative(kind,guests,cost){
+ const intro={meal:'I hosted a family meal.',outing:'I organized a family outing.',quiet:'I arranged a quiet family gathering.'}[kind];
+ return intro+(guests.length?' I spent time with '+guests.map(p=>p.name).join(', ')+'.':'')+(cost?' It cost me '+dollars(cost)+'.':'');
+}
