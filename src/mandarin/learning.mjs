@@ -17,7 +17,7 @@ const byId=new Map(vocabulary.map(v=>[v.id,v]));
 const byScenario=new Map(authoredLessons.map(v=>[v.id,v]));
 export const wordById=id=>byId.get(id)||null;
 const normalize=text=>String(text||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' -]+/g,' ').replace(/\s+/g,' ').trim();
-const matchers=vocabulary.flatMap(word=>word.aliases.map(alias=>({word,alias:normalize(alias)}))).sort((a,b)=>b.alias.length-a.alias.length);
+const matchers=vocabulary.filter(word=>word.contextMatch!==false).flatMap(word=>word.aliases.map(alias=>({word,alias:normalize(alias)}))).sort((a,b)=>b.alias.length-a.alias.length);
 export function wordsForText(text,limit=5){
  const source=' '+normalize(text)+' ',selected=[],seen=new Set();let remaining=source;
  for(const {word,alias} of matchers){if(seen.has(word.id)||!remaining.includes(' '+alias+' '))continue;selected.push(word);seen.add(word.id);remaining=remaining.replaceAll(' '+alias+' ',' ');if(selected.length>=limit)break;}

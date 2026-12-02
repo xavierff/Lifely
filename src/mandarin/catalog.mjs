@@ -5309,7 +5309,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "I",
       "me"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "pronoun-you",
@@ -5318,7 +5319,8 @@ export const vocabulary=Object.freeze([
     "meaning": "you (singular, informal)",
     "aliases": [
       "you"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "pronoun-you-polite",
@@ -5337,7 +5339,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "he",
       "him"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "pronoun-she",
@@ -5347,7 +5350,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "she",
       "her"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "pronoun-it",
@@ -5356,7 +5360,8 @@ export const vocabulary=Object.freeze([
     "meaning": "it (nonhuman)",
     "aliases": [
       "it"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "pronoun-we",
@@ -5366,7 +5371,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "we",
       "us"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "pronoun-you-plural",
@@ -5386,7 +5392,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "they",
       "them"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "self",
@@ -5437,7 +5444,8 @@ export const vocabulary=Object.freeze([
     "meaning": "this",
     "aliases": [
       "this"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "that",
@@ -5446,7 +5454,8 @@ export const vocabulary=Object.freeze([
     "meaning": "that",
     "aliases": [
       "that"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "here",
@@ -5473,7 +5482,8 @@ export const vocabulary=Object.freeze([
     "meaning": "what",
     "aliases": [
       "what"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "who",
@@ -5482,7 +5492,8 @@ export const vocabulary=Object.freeze([
     "meaning": "who",
     "aliases": [
       "who"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "where",
@@ -5491,7 +5502,8 @@ export const vocabulary=Object.freeze([
     "meaning": "where",
     "aliases": [
       "where"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "why",
@@ -5500,7 +5512,8 @@ export const vocabulary=Object.freeze([
     "meaning": "why",
     "aliases": [
       "why"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "how",
@@ -5509,7 +5522,8 @@ export const vocabulary=Object.freeze([
     "meaning": "how",
     "aliases": [
       "how"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "which",
@@ -5537,7 +5551,8 @@ export const vocabulary=Object.freeze([
     "meaning": "when",
     "aliases": [
       "when"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "all",
@@ -5547,7 +5562,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "all",
       "both"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "also",
@@ -5557,7 +5573,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "also",
       "as well"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "only",
@@ -5566,7 +5583,8 @@ export const vocabulary=Object.freeze([
     "meaning": "only",
     "aliases": [
       "only"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "again",
@@ -5575,7 +5593,8 @@ export const vocabulary=Object.freeze([
     "meaning": "again (future or repeated action)",
     "aliases": [
       "again"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "already",
@@ -5593,7 +5612,8 @@ export const vocabulary=Object.freeze([
     "meaning": "still; also",
     "aliases": [
       "still"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "just-now",
@@ -5669,7 +5689,8 @@ export const vocabulary=Object.freeze([
     "meaning": "not (general negation)",
     "aliases": [
       "not"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "not-have",
@@ -5691,7 +5712,8 @@ export const vocabulary=Object.freeze([
       "is",
       "am",
       "are"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "have",
@@ -5701,7 +5723,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "have",
       "has"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "can-ability",
@@ -5730,7 +5753,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "may",
       "be permitted"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "must",
@@ -5760,7 +5784,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "want to",
       "would like to"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "need",
@@ -5780,7 +5805,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "like",
       "enjoy"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "know-fact",
@@ -5790,7 +5816,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "know",
       "knew"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "recognize-person",
@@ -5820,7 +5847,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "look",
       "watch"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "see",
@@ -5830,7 +5858,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "see",
       "saw"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "hear",
@@ -5870,7 +5899,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "go",
       "went"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "come",
@@ -5880,7 +5910,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "come",
       "came"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "return",
@@ -5950,7 +5981,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "take",
       "pick up"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "put",
@@ -5960,7 +5992,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "put",
       "place something"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "give",
@@ -5970,7 +6003,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "give",
       "gave"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "receive",
@@ -6278,7 +6312,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "previously",
       "before"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "after",
@@ -6288,7 +6323,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "later",
       "after"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "first",
@@ -6298,7 +6334,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "first of all",
       "first"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "finally",
@@ -6317,7 +6354,8 @@ export const vocabulary=Object.freeze([
     "meaning": "very; quite",
     "aliases": [
       "very"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "too-much",
@@ -6336,7 +6374,8 @@ export const vocabulary=Object.freeze([
     "meaning": "more (comparative)",
     "aliases": [
       "more"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "most",
@@ -6345,7 +6384,8 @@ export const vocabulary=Object.freeze([
     "meaning": "most (superlative)",
     "aliases": [
       "most"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "tall",
@@ -6374,7 +6414,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "big",
       "large"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "small",
@@ -6384,7 +6425,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "small",
       "little"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "long",
@@ -6393,7 +6435,8 @@ export const vocabulary=Object.freeze([
     "meaning": "long",
     "aliases": [
       "long"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "short-length",
@@ -6422,7 +6465,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "old item",
       "outdated"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "fast",
@@ -6469,7 +6513,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "good",
       "well"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "bad",
@@ -6479,7 +6524,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "bad",
       "broken"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "beautiful",
@@ -6519,7 +6565,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "clear",
       "clearly"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "correct",
@@ -6539,7 +6586,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "wrong",
       "incorrect"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "same",
@@ -6779,7 +6827,8 @@ export const vocabulary=Object.freeze([
     "meaning": "full",
     "aliases": [
       "full"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "empty",
@@ -6788,7 +6837,8 @@ export const vocabulary=Object.freeze([
     "meaning": "empty",
     "aliases": [
       "empty"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "heavy",
@@ -6866,7 +6916,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "order",
       "orders"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "taste",
@@ -6876,7 +6927,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "taste",
       "flavor"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "sweet",
@@ -7187,7 +7239,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "dimensions",
       "size"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "shelf",
@@ -7469,7 +7522,8 @@ export const vocabulary=Object.freeze([
     "meaning": "switch",
     "aliases": [
       "switch"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "air-conditioning",
@@ -7612,7 +7666,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "station platform",
       "train platform"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "transfer",
@@ -8211,7 +8266,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "host",
       "presenter"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "joke",
@@ -8393,7 +8449,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "headline",
       "title"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "notice-board",
@@ -9104,7 +9161,8 @@ export const vocabulary=Object.freeze([
     "meaning": "credit; trustworthiness",
     "aliases": [
       "credit"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "creditor",
@@ -9151,7 +9209,8 @@ export const vocabulary=Object.freeze([
     "meaning": "capital",
     "aliases": [
       "capital"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "cash-flow",
@@ -9208,7 +9267,8 @@ export const vocabulary=Object.freeze([
       "stock",
       "stocks",
       "shares"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "bond",
@@ -9228,7 +9288,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "fund",
       "investment fund"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "dividend",
@@ -9464,7 +9525,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "agent",
       "talent agent"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "audition",
@@ -9634,7 +9696,8 @@ export const vocabulary=Object.freeze([
     "aliases": [
       "publicly",
       "public discussion"
-    ]
+    ],
+    "contextMatch": false
   },
   {
     "id": "private",

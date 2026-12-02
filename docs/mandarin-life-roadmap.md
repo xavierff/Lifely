@@ -102,3 +102,5 @@ IDs 1223–1262: all ten first-person autobiography openings and their thirty al
 ## Practical vocabulary expansion
 
 Expanded from 538 to 1000 curated word and expression records (+462), retaining every existing ID and entry. New entries have distinct Hanzi forms relative to existing entries and each other; existing synonym variants remain. Covered everyday grammar, core verbs, adjectives, shopping, home, travel, health, recreation, relationships, work, finance, civic life and family heritage. Notebook and existing review/practice engines consume the same catalog. Regression coverage checks identity, lookup and data completeness. This is not an official HSK list; independent linguistic and native QA remain pending.
+
+Ambiguous standalone English aliases are excluded from automatic contextual hints where they could give misleading or repetitive matches; the corresponding words remain available in review and practice. Added full-catalog notebook browsing, Hanzi/Pinyin/English search, and pagination. The existing 1,000-record milestone does not include the additional proposed grammar-particle/classifier batch. Corrected lookup-test import before release.
