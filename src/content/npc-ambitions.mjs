@@ -1,4 +1,5 @@
 import {npcAmbitionNarrative} from './life-narrative.mjs';
+import {careerJourneyView} from './npc-career-journey.mjs';
 // Lifely 1.18.0 — NPC ambitions: autonomous goals with changing priorities.
 // Uses actual NPC profiles and alumni records, not fabricated careers, assets or partners.
 // The deterministic year loop never consumes the player RNG.
@@ -277,12 +278,12 @@ export function npcAmbitionYear(s,ctx={}){
   launch(s,p,ctx);existing.add(p.id);
  }
 }
-export function npcAmbitionView(s){
+export function npcAmbitionView(s,careers=[]){
  const m=npcAmbitionState(s);
  return {active:m.active.map(a=>{
   const p=npc(s,a.personId),w=p?.kind==='family'?p.source.world:null;
   return {...a,currentTrust:p?.trust??null,currentRivalry:p?.rivalry??null,
-   profession:p?.kind==='alumni'?p.source.profession:(p?.source.role||a.role),
+   profession:p?.kind==='alumni'?p.source.profession:(p?careerJourneyView(p.source,careers)?.occupation:a.role),careerJourney:p?.kind==='family'?careerJourneyView(p.source,careers):null,
    financialPressure:w?Math.max(0,w.debt||0):null,
    canRespond:['open','ready'].includes(a.status)};
  }).sort((a,b)=>({ready:0,open:1,waiting:2,growing:3}[a.status]??4)-
@@ -292,7 +293,7 @@ export function npcAmbitionView(s){
    startedAge:x.startedAge,endedAge:x.endedAge,ending:x.ending,
    finalLine:x.finalLine,decisions:x.decisions.length,pivots:x.pivots.slice()
   })),
-  recent:m.news.slice(-8).reverse(),ancestors:m.ancestors.slice().reverse(),
+  careerJourneys:family(s).map(p=>({id:p.id,name:p.name,...careerJourneyView(p.source,careers)})).filter(p=>p.events.length),recent:m.news.slice(-8).reverse(),ancestors:m.ancestors.slice().reverse(),
   total:m.completed.length};
 }
 export function npcAmbitionInheritance(next,old){

@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useState} from 'react';
 import {View,Text,Pressable,StyleSheet} from 'react-native';
 
 const C={bg:'#17292B',card:'#213C3D',focus:'#2A4A42',ink:'#F5F7F0',
@@ -66,6 +66,7 @@ function Ambition({item,commands,onAction}){
  </View>;
 }
 export default function NpcAmbitionsBoard({view,commands=[],onAction,compact=false}){
+ const [openCareer,setOpenCareer]=useState(null);
  const rows=compact?view.active.filter(x=>x.canRespond).slice(0,1):view.active.slice(0,10);
  if(compact&&!rows.length)return null;
  return <View style={S.root} testID={compact?'npc-ambitions-preview':'npc-ambitions-board'}>
@@ -77,7 +78,7 @@ export default function NpcAmbitionsBoard({view,commands=[],onAction,compact=fal
   <Text style={S.description}>Every person can pursue a career, connection, creative work, security or a different way of living. Real setbacks may change their priorities. You can influence them—but not choose their destiny for them.</Text>
   {rows.map(item=><Ambition key={item.id} item={item} commands={commands} onAction={onAction}/>)}
   {!compact&&!rows.length?<Text style={S.note}>Independent personal ambitions will appear as your social circle develops. Keep living your life.</Text>:null}
-  {!compact&&view.completed.length?<View testID="npc-ambitions-history" style={S.history}>
+  {!compact&&view.careerJourneys?.length?<View style={S.history}><Text style={S.overline}>INDEPENDENT CAREER JOURNEYS</Text>{view.careerJourneys.map(p=><View key={p.id} style={S.historyItem}><Text style={S.personName}>{p.name}</Text><Text style={S.sub}>{p.occupation}{p.level?' · Level '+p.level+'/6':''} · {p.ambition}</Text><Pressable accessibilityRole="button" accessibilityState={{expanded:openCareer===p.id}} onPress={()=>setOpenCareer(openCareer===p.id?null:p.id)} style={S.option} testID={'npc-career-history-'+p.id}><Text style={S.optionTitle}>{openCareer===p.id?'Hide':'View'} career history · {p.events.length} events</Text></Pressable>{openCareer===p.id?<><Text style={S.note}>{p.promotions} levels gained · {p.jobChanges} career changes · {p.qualifications} education levels gained · {p.jobEnds} job endings</Text>{p.events.map((e,i)=><Text key={i} style={S.description}>Generation {e.generation} · age {e.personAge}: {e.text}</Text>)}</>:null}</View>)}</View>:null}{!compact&&view.completed.length?<View testID="npc-ambitions-history" style={S.history}>
    <Text style={S.overline}>THE DREAMS PEOPLE PURSUED</Text>
    {view.completed.slice(0,6).map(item=><View key={item.id} style={S.historyItem}>
     <View style={S.split}><Text style={S.personName}>{item.name}</Text><Text style={[S.overline,{color:item.ending==='achieved'?C.green:C.gold}]}>{item.ending.toUpperCase()}</Text></View>

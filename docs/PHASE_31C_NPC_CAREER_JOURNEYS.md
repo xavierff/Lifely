@@ -1,0 +1,3 @@
+# Phase 31C — NPC career journeys
+
+Capture observed annual employment, promotion, qualification, retirement and ambition transitions using opening and closing snapshots of the existing NPC profiles. No new economic transactions or random draws. Bounded 18-event history per NPC with lifetime counts and generation stamps. Actual occupations replace generic role labels in family NPC ambition cards; expandable career history in the full ambitions screen. Existing autonomous goal and job mechanics unchanged. Older saves remain valid; no backdated history invented. Annual snapshots intentionally record net changes rather than every intermediate event. NPC records carried by the existing inheritance system retain their history. Native testing pending.
