@@ -28,6 +28,8 @@ import LeagueMatchBoard from './src/components/LeagueMatchBoard';
 import ArcadeBoard from './src/components/ArcadeBoard';
 import SectionJumpBar from './src/components/SectionJumpBar';
 import {ChapterFrame,ChapterProgress,useLifeFeedback} from './src/components/ChapterVisual';
+import {useGameVibration} from './src/components/GameFeedback';
+import {arcadeFeedback} from './src/content/game-feedback.mjs';
 import {palette,chapterPresentation,lifeFeedback} from './src/content/visual-system.mjs';
 import CareerPlayfield from './src/components/CareerPlayfield';
 import EverydaySceneBoard from './src/components/EverydaySceneBoard';
@@ -114,7 +116,7 @@ function Game({onDestinies,onMandarin,onClassic,onModes,experience='classic',act
  const profileRef=useRef(emptyProfile()),current=useRef(null), queue=useRef(Promise.resolve()), mounted=useRef(true), scroll=useRef(null), active=useRef(1), switchingRef=useRef(false);
  const [mode,setMode]=useState('balanced'),[origin,setOrigin]=useState('standard');
  const {width}=useWindowDimensions();
- const playLifeFeedback=useLifeFeedback(soundEnabled);
+ const playLifeFeedback=useLifeFeedback(soundEnabled&&activeGame),vibration=useGameVibration(activeGame);
  const sectionPositions=useRef({}),detailsOffset=useRef(0),pageOffsets=useRef({}),restoreOffset=useRef(null);
  const [darkShell,setDarkShell]=useState(false),[classic,setClassic]=useState(false),[section,setSection]=useState(null),[personId,setPersonId]=useState(null),[layoutReady,setLayoutReady]=useState(false);
  useEffect(()=>{let live=true;AsyncStorage.getItem('lifely.settings.classic-dashboard.v1').then(v=>{if(live)setClassic(v==='on');}).catch(()=>{}).finally(()=>{if(live)setLayoutReady(true);});return()=>{live=false;};},[]);
@@ -154,7 +156,7 @@ function Game({onDestinies,onMandarin,onClassic,onModes,experience='classic',act
   }catch{setError('Could not switch saves. Save the current life successfully before trying again.');}finally{switchingRef.current=false;setSwitching(false);}
  }
  function SlotPicker(){return <View style={{gap:7}}>{[1,2,3].map(i=><Button key={i} label={'Slot '+i+(slot===i?' · Current':'')} detail={slots[i]?.invalid?'Unreadable save':slots[i]?slots[i].name+' · Age '+slots[i].age+' · Gen '+slots[i].generation+(slots[i].recovered?' · Backup available':''):'Empty slot'} primary={slot===i} disabled={switching||slot===i} onPress={()=>switchSlot(i)}/>)}</View>}
- function move(fn){if(switchingRef.current)return false;try{const before=current.current;let next=fn(before);setError('');persist(next);const moment=milestoneBetween(before,next),arrival=chapterTransition(before,next);if(arrival)setArrival(arrival);else if(before?.lifeId!==next.lifeId||before?.age!==next.age)setArrival(null);if(before?.pending!=null&&next.pending===null){setDecisionRevision(v=>v+1);scroll.current?.scrollTo({y:0,animated:false});}playLifeFeedback(lifeFeedback(before,next,moment));if(moment)setCelebration({...moment,serial:++celebrationSerial.current});else if(before?.lifeId!==next.lifeId)setCelebration(null);if(next.creativeProductions?.active||next.matchLeague?.active||next.arcade?.active||next.world?.network?.conversation||next.careerCampaigns?.active||next.everydayScenes?.active||next.world?.storyDirector?.active||next.fate?.active?.status==='playing'||next.hobbyCircuit?.active||next.workplace?.active?.status==='ready'||next.familyStories?.active?.status==='ready'||next.worldPulse?.active?.status==='ready')scroll.current?.scrollTo({y:0,animated:true});return true;}catch(e){setError(e.message||'Action unavailable.');return false;}}
+ function move(fn){if(switchingRef.current)return false;try{const before=current.current;let next=fn(before);setError('');persist(next);const moment=milestoneBetween(before,next),arrival=chapterTransition(before,next);if(arrival)setArrival(arrival);else if(before?.lifeId!==next.lifeId||before?.age!==next.age)setArrival(null);if(before?.pending!=null&&next.pending===null){setDecisionRevision(v=>v+1);scroll.current?.scrollTo({y:0,animated:false});}const arcadeCue=arcadeFeedback(before,next);playLifeFeedback(moment?null:arcadeCue||lifeFeedback(before,next,moment));vibration.vibrate(moment?'milestone':arcadeCue);if(moment)setCelebration({...moment,serial:++celebrationSerial.current});else if(before?.lifeId!==next.lifeId)setCelebration(null);if(next.creativeProductions?.active||next.matchLeague?.active||next.arcade?.active||next.world?.network?.conversation||next.careerCampaigns?.active||next.everydayScenes?.active||next.world?.storyDirector?.active||next.fate?.active?.status==='playing'||next.hobbyCircuit?.active||next.workplace?.active?.status==='ready'||next.familyStories?.active?.status==='ready'||next.worldPulse?.active?.status==='ready')scroll.current?.scrollTo({y:0,animated:true});return true;}catch(e){setError(e.message||'Action unavailable.');return false;}}
  function randomize(){const draft=randomLifeOptions(Date.now(),E.countries.length);setCountry(draft.country);setBackground(draft.background);setGoal(draft.goal);setOrigin('random');}
  function start(){if(switchingRef.current)return;pageOffsets.current={};setError('');setCelebration(null);setArrival(null);setDecisionRevision(0);persist(E.createLife({name,country,background,goal,mode,origin,appearance:newLook||appearanceDefaults({name:name.trim()||'Alex'})}),{replace:true});setNewLook(null);setTab('Life');setSection(null);setPersonId(null);setReset(false);}
  function nav(t){restoreOffset.current=null;setSection(null);setPersonId(null);setFinderReceipt(null);if(t!==tab)sectionPositions.current={};setTab(t);setExpanded(false);setShowLocked(false);scroll.current?.scrollTo({y:0,animated:false});}
@@ -237,7 +239,7 @@ function Game({onDestinies,onMandarin,onClassic,onModes,experience='classic',act
   <View style={S.between}><Text style={S.overline}>PLAYABLE HOBBY · ROUND {hobby.round}/{hobby.total}</Text><Text style={S.careerEyebrow}>{hobby.mode.toUpperCase()}</Text></View>
   <Text style={S.h2}>{hobby.glyph} {hobby.title}</Text>
   <HobbyCircuitBoard view={hobby} onChoose={i=>move(s=>E.hobbyDecision(s,i))} soundEnabled={soundEnabled}/>
-  <Button compact label={soundEnabled?'Sound effects: On':'Sound effects: Off'} onPress={toggleSound}/>
+  <Button compact label={soundEnabled?'Sound effects: On':'Sound effects: Off'} onPress={toggleSound}/><Button compact label={vibration.enabled?'Vibration: On':'Vibration: Off'} detail="Optional milestone and game completion vibration" onPress={vibration.toggle}/>
   <Button label="Leave this hobby session" onPress={()=>move(s=>E.hobbyDecision(s,'leave'))}/>
  </Panel>:null}
  {characterEpisode?<Panel testID="character-episode" style={S.directorPanel}>
