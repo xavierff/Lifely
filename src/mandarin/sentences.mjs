@@ -1,11 +1,13 @@
 import {sentenceExercises} from './sentence-data.mjs';
+import {weakItems} from './adaptive.mjs';
 const byId=new Map(sentenceExercises.map(q=>[q.id,q]));
-export function buildSentenceRound(history=[],offset=0,limit=8){
+export function buildSentenceRound(history=[],offset=0,limit=8,stats={}){
  const seen=new Set((Array.isArray(history)?history:[]).filter(h=>h?.kind==='decision'&&h.presentation!=='redundant').map(h=>JSON.stringify([h.text,h.narrative])));
  const actual=sentenceExercises.filter(q=>q.sourceText&&seen.has(JSON.stringify([q.sourceText,q.sourceNarrative])));
  const other=sentenceExercises.filter(q=>!actual.includes(q));
  const pool=[...actual,...other],start=((Math.max(0,Number.isInteger(offset)?offset:0))%pool.length),n=Math.min(pool.length,Math.max(0,Number.isInteger(limit)?limit:8));
- return Array.from({length:n},(_,i)=>({...pool[(start+i)%pool.length],personal:actual.includes(pool[(start+i)%pool.length])}));
+ const weak=weakItems(stats,'sentence').slice(0,Math.floor(n/2)),priority=weak.map(x=>byId.get(x.id)),rotation=Array.from({length:pool.length},(_,i)=>pool[(start+i)%pool.length]);
+ return [...priority,...rotation.filter(q=>!priority.includes(q))].slice(0,n).map(q=>({...q,personal:actual.includes(q),priority:priority.includes(q)}));
 }
 export function sentenceTiles(q){
  if(!q?.parts?.length)return [];
