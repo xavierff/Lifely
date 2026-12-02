@@ -4,7 +4,7 @@ import {readLifeSlot,writeLifeSlot,parseValidated} from '../save-recovery.mjs';
 import {syncCollection} from './collection.mjs';
 const keyFor=i=>{if(!Number.isInteger(i)||i<0||i>=SLOT_KEYS.length)throw Error('Invalid timeline slot');return SLOT_KEYS[i]};
 const archiveKey=i=>keyFor(i)+'.archive';
-export async function readArchive(storage,i){const raw=await storage.getItem(archiveKey(i));return {game:parseValidated(raw,validLife),invalid:raw!=null&&!parseValidated(raw,validLife)}}
+export async function readArchive(storage,i){const raw=await storage.getItem(archiveKey(i)),game=parseValidated(raw,validLife);return {game,invalid:raw!=null&&!game}}
 export async function readTimelineLibrary(storage){return Promise.all(SLOT_KEYS.map(async(key,i)=>({...await readLifeSlot(storage,key,validLife),archive:await readArchive(storage,i)})))}
 export async function archiveTimeline(storage,i,expectedId){const key=keyFor(i),result=await readLifeSlot(storage,key,validLife),g=result.game;if(!g||g.id!==expectedId)throw Error('Timeline changed or could not be validated.');const raw=JSON.stringify(g),old=await storage.getItem(archiveKey(i));if(old!=null&&old!==raw)throw Error('This slot already has an archive. Restore or remove that archive first.');
  await storage.setItem(archiveKey(i),raw);if(await storage.getItem(archiveKey(i))!==raw)throw Error('Archive verification failed. Active save retained.');
