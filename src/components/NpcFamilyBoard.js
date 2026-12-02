@@ -3,7 +3,7 @@ import {View,Text,Pressable,StyleSheet} from 'react-native';
 const dollars=n=>(n<0?'−$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
 export default function NpcFamilyBoard({view}){
  const [expanded,setExpanded]=useState(false);
- const [tree,setTree]=useState(false),[supportOpen,setSupportOpen]=useState(false);
+ const [tree,setTree]=useState(false),[supportOpen,setSupportOpen]=useState(false),[openHistory,setOpenHistory]=useState(null);
  const [selected,setSelected]=useState(null);
  const society=view.society;
  const member=society?.relatives.find(p=>p.id===selected);
@@ -21,7 +21,7 @@ export default function NpcFamilyBoard({view}){
    {h.status==='married'?<Text style={S.muted}>Relationship strength {h.bond}/100 · combined net worth {dollars(h.netWorth)}</Text>:null}
    <Text style={S.muted}>Last annual child costs {dollars(h.lastChildCost)}</Text>
    {h.children.length?<Text style={S.label}>Children</Text>:null}
-   {h.children.map(p=><Text key={p.id} style={S.muted}>{p.name} · {p.alive?'Age '+p.age+' · '+p.occupation:'In memory'}</Text>)}
+   {h.children.map(p=><Text key={p.id} style={S.muted}>{p.name} · {p.alive?'Age '+p.age+' · '+p.occupation:'In memory'}</Text>)}{h.chronicle&&(h.chronicle.events.length>0||h.chronicle.attempts>0)?<><Pressable testID={'household-history-'+h.id} accessibilityRole="button" accessibilityState={{expanded:openHistory===h.id}} onPress={()=>setOpenHistory(openHistory===h.id?null:h.id)} style={S.button}><Text style={S.label}>{openHistory===h.id?'Hide':'View'} household story · {h.chronicle.events.length} events</Text></Pressable>{openHistory===h.id?<View style={S.card}><Text style={S.muted}>Independent repair efforts: {h.chronicle.repairs}/{h.chronicle.attempts} successful</Text>{h.chronicle.events.map((e,i)=><Text key={e.year+':'+i} style={S.muted}>World year {e.year} · {e.text}</Text>)}</View>:null}</>:null}
   </View>)}
   {view.households.length>4?<Pressable accessibilityRole="button" accessibilityState={{expanded}} onPress={()=>setExpanded(x=>!x)} style={S.button}><Text style={S.label}>{expanded?'Show recent families':'Show all '+view.households.length+' families'}</Text></Pressable>:null}
   {view.links.length?<><Text style={S.label}>Connections between households</Text>{view.links.slice(-5).reverse().map(l=><View key={l.ids.join(':')} style={S.card}><Text style={S.muted}>{l.names.join(' / ')}</Text><Text style={S.label}>{l.relationship} · {l.affinity}/100 affinity · {l.meetings} gatherings</Text></View>)}</>:null}
