@@ -232,7 +232,7 @@ function Game({onDestinies,onMandarin,onClassic,onModes,experience='classic',act
  {!p&&workplaceScene?<WorkplaceChapterBoard view={workplaceScene} onChoose={i=>move(s=>E.workplaceDecision(s,i))}/>:null}
  {production.active?<CreativeProductionBoard light={!darkShell} view={production} commands={cmds} onChoice={id=>move(s=>E.productionDecision(s,id))}/>:null}
  {match.active?<LeagueMatchBoard light={!darkShell} view={match} commands={cmds} onChoice={id=>move(s=>E.matchDecision(s,id))}/>:null}
- {arcade.active?<ArcadeBoard light={!darkShell} view={arcade} commands={cmds} onChoice={i=>move(s=>E.arcadeDecision(s,i))}/>:null}
+ {arcade.active?<ArcadeBoard light={!darkShell} view={arcade} commands={cmds} busy={busy} onChoice={i=>move(s=>E.arcadeDecision(s,i))}/>:null}
  {hobby?<Panel testID="active-hobby" style={S.hobbyPanel}>
   <View style={S.between}><Text style={S.overline}>PLAYABLE HOBBY · ROUND {hobby.round}/{hobby.total}</Text><Text style={S.careerEyebrow}>{hobby.mode.toUpperCase()}</Text></View>
   <Text style={S.h2}>{hobby.glyph} {hobby.title}</Text>
