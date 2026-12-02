@@ -1,8 +1,9 @@
 // Original character-driven Life Director for Lifely. All drama and participants are fictional.
 // The director creates conflicts from existing people, jobs, school histories, and social pressure.
 import {entertainmentThemes,episodeContinuation} from './entertainment-stories.mjs';
+import {extraordinaryThemes,extraordinaryWeight,extraordinaryResult} from './extraordinary-stories.mjs';
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
-const templates=[...entertainmentThemes,
+const templates=[...entertainmentThemes,...extraordinaryThemes,
  {id:'promise',title:'The promise nobody forgot',min:12,context:'A commitment you once made is becoming difficult to keep.',
   beats:['A memory returns','A difficult truth','The cost of keeping your word'],
   scenes:[
@@ -119,7 +120,7 @@ function pickTheme(s,ctx,people){
  const possible=templates.filter(t=>s.age>=t.min&&(t.id!=='second-chance'||people.some(p=>p.rivalry>=35))&&(t.id!=='family'||people.some(p=>['parent','sibling','partner','child','grandparent'].includes(p.kind))));
  const d=ensure(s),recent=d.recentThemes||[];
  const weights=possible.map(t=>{
-  let v=recent.includes(t.id)?0.16:1;
+  let v=(recent.includes(t.id)?0.16:1)*extraordinaryWeight(t,d);
   if(t.id==='credit'&&(s.job||s.business||s.profession))v*=2.5;
   if(t.id==='money'&&(s.debt>1000||s.business))v*=2.8;
   if(t.id==='family'&&s.goal==='family')v*=1.6;
@@ -128,9 +129,9 @@ function pickTheme(s,ctx,people){
   if(t.id==='mentor'&&s.age<=27)v*=1.7;
   return v;
  });
- let total=weights.reduce((a,b)=>a+b,0),pos=ctx.rng(s)*total;
- for(let i=0;i<possible.length;i++){pos-=weights[i];if(pos<=0)return possible[i];}
- return possible.at(-1);
+ let total=weights.reduce((a,b)=>a+b,0);if(total<=0)return null;let pos=ctx.rng(s)*total;
+ for(let i=0;i<possible.length;i++){if(weights[i]<=0)continue;pos-=weights[i];if(pos<0)return possible[i];}
+ return possible.findLast((_,i)=>weights[i]>0);
 }
 function makeEpisode(s,ctx){
  const d=ensure(s);const people=npcPool(s);if(people.length<2)return;
@@ -155,7 +156,7 @@ function makeEpisode(s,ctx){
  d.recentThemes=[...d.recentThemes,theme.id].slice(-4);
  const message=first.name+' and '+second.name+': '+theme.title.toLowerCase()+'.';
  d.news.push({age:s.age,text:message,kind:'invitation'});d.news=d.news.slice(-50);
- ctx.add(s,'A personal story has begun: '+message,'people');
+ ctx.add(s,(theme.rarity==='extraordinary'?'An extraordinary life moment has begun: ':'A personal story has begun: ')+message,'people');
  return episode;
 }
 export function storyDirectorYear(s,ctx){
@@ -181,7 +182,7 @@ export function storyDirectorYear(s,ctx){
   npcInfluence(s,echo.firstId,positive?3:-3,positive?-2:3,'A past decision returned: '+echo.title,ctx);
   npcInfluence(s,echo.secondId,positive?2:-2,positive?-1:2,'An old conflict left a lasting mark',ctx);
   clampStat(s,positive?'happiness':'stress',positive?3:2,ctx);
-  echo.text=positive?echo.firstName+' and '+echo.secondName+' still remember the agreement you reached.':echo.firstName+' and '+echo.secondName+' are still dealing with what happened.';
+  echo.text=extraordinaryResult(echo.theme,echo.outcome)?.echo||(positive?echo.firstName+' and '+echo.secondName+' still remember the agreement you reached.':echo.firstName+' and '+echo.secondName+' are still dealing with what happened.');
   d.news.push({age:s.age,text:echo.text,kind:'aftereffect'});ctx.add(s,echo.text,'people');
  }
  d.echoes=d.echoes.slice(-20);d.completed=d.completed.slice(-30);d.news=d.news.slice(-50);
@@ -209,7 +210,7 @@ export function storyDirectorView(s){
  const d=storyDirectorState(s),e=d.active;if(!e)return null;
  const theme=templates.find(t=>t.id===e.theme);const choices=theme.choices[e.phase];
  const pressure=e.tension>=70?'High tension':e.trust>=65?'An opening for trust':'An uncertain relationship';
- return {id:e.id,title:e.title,theme:e.theme,phase:e.phase,round:e.phase+1,total:3,
+ return {id:e.id,title:e.title,theme:e.theme,rarity:theme.rarity||null,phase:e.phase,round:e.phase+1,total:3,
   lead:e.firstName,other:e.secondName,headline:theme.beats[e.phase],prompt:[episodeContinuation(theme,e),withActors(theme.scenes[e.phase],e)].filter(Boolean).join('\n\n'),
   backstory:(e.previous?'An earlier story with these characters involved '+e.previous+'. ':theme.context+' ')+
    ((s.civicMandates?.completed||[]).findLast(t=>
@@ -268,7 +269,7 @@ export function storyDirectorView(s){
 }
 function returnMemory(e,outcome,s,ctx){
  const d=ensure(s);const echo={id:'echo-'+e.id,title:e.title,firstId:e.firstId,secondId:e.secondId,
-  firstName:e.firstName,secondName:e.secondName,startedAge:s.age,dueAge:s.age+2,outcome,status:'scheduled'};
+  firstName:e.firstName,secondName:e.secondName,startedAge:s.age,dueAge:s.age+2,outcome,status:'scheduled',...(extraordinaryResult(e.theme,outcome)?{theme:e.theme}:{})};
  d.echoes.push(echo);d.echoes=d.echoes.slice(-20);
  return echo;
 }
@@ -318,7 +319,9 @@ export function storyDirectorReply(s,index,ctx){
  const outcome=good>=2&&e.trust>=53?'reconciled':e.clarity>=62?'clarified':e.tension>=63?'fractured':'complicated';
  e.status='completed';e.outcome=outcome;e.endedAge=s.age;
  const positive=outcome==='reconciled'||outcome==='clarified';
- if(e.theme==='credit'||e.theme==='mentor'||e.theme==='second-chance'){
+ const extraordinary=extraordinaryResult(e.theme,outcome);
+ if(extraordinary){clampStat(s,extraordinary.stat,extraordinary.delta,ctx);e.memory=extraordinary.ending;}
+ else if(e.theme==='credit'||e.theme==='mentor'||e.theme==='second-chance'){
   if(s.job)clampStat(s,'performance',positive?5:-2,ctx);
   if(s.profession&&Number.isFinite(s.profession.metric))s.profession.metric=clamp(s.profession.metric+(positive?3:-1));
  }else if(e.theme==='money'){
@@ -328,7 +331,7 @@ export function storyDirectorReply(s,index,ctx){
  else clampStat(s,'reputation',positive?4:-3,ctx);
  returnMemory(e,outcome,s,ctx);
  d.completed.push({...e});d.completed=d.completed.slice(-30);d.active=null;
- const report=e.firstName+' and '+e.secondName+': '+e.title+' ended '+outcome+'. The consequences may return in two years.';
+ const report=extraordinary?e.title+': '+extraordinary.ending+' The experience may return to mind in two years.':e.firstName+' and '+e.secondName+': '+e.title+' ended '+outcome+'. The consequences may return in two years.';
  d.news.push({age:s.age,text:report,kind:'ending'});d.news=d.news.slice(-50);
  ctx.add(s,report,'people');return e;
 }
