@@ -78,3 +78,7 @@ Translated all 12 independently authored everyday surprise starts and their 24 a
 ## Personal drama and relationship context
 
 IDs 1145–1168 translate all eight social drama openings and sixteen alternate follow-ups, with 56 choices. Actual bound contact, six canonical personality traits and four trust/tension statements are translated together; all rendered English text must match. Former-contact fallback is explicitly translated. 24 x 6 x 4 = 576 combinations covered by the added regression test. Total 1,169 bilingual base scenarios and 3,229 decision occurrences. No simulation effects or save changes; unknown context retains English. Independent linguistic and native review remain pending.
+
+## Consequential comedy
+
+All ten wild-life openings and twenty alternative follow-ups (IDs 1169–1198) have authored story and choice translations: 30 cards, 70 decision occurrences. Total 1,199 bilingual base scenarios and 3,299 translated decision occurrences. Original follow-up identities, conditions, effects and save format preserved. 64 specialized cards remain (24 fortune and 40 autobiography). Independent language and native-device verification remain pending.
