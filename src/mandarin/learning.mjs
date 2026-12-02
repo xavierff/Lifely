@@ -50,10 +50,35 @@ function characterStory(story,event,prompt,context){
  if(prompt!==english&&!(typeof prompt==='string'&&prompt.startsWith(english+'\n\n')))return null;
  return {english,hanzi:render('hanzi'),pinyin:render('pinyin'),partial:prompt!==english};
 }
+const personalities=new Map([
+ ['driven',['有进取心','yǒu jìnqǔxīn']],['supportive',['乐于支持别人','lèyú zhīchí biérén']],['independent',['独立自主','dúlì zìzhǔ']],['cautious',['谨慎','jǐnshèn']],['competitive',['好胜','hàoshèng']],['creative',['富有创造力','fùyǒu chuàngzàolì']]
+]);
+const relationshipContext=new Map([
+ ['There is already significant tension between you.',['你们之间已经存在明显的紧张关系。','Nǐmen zhījiān yǐjīng cúnzài míngxiǎn de jǐnzhāng guānxì.']],
+ ['They have generally trusted you in the past.',['过去对方通常信任你。','Guòqù duìfāng tōngcháng xìnrèn nǐ.']],
+ ['Trust between you is fragile.',['你们之间的信任很脆弱。','Nǐmen zhījiān de xìnrèn hěn cuìruò.']],
+ ['Your past interactions still matter.',['你们过去的互动仍然很重要。','Nǐmen guòqù de hùdòng réngrán hěn zhòngyào.']]
+]);
+function socialStory(story,prompt,ctx){
+ if(!ctx||typeof ctx!=='object'||typeof ctx.contact!=='string'||!ctx.contact.trim())return null;
+ const name=ctx.contact,base=story.english.replaceAll('{contact}',()=>name);
+ const fallback=ctx.former===true&&name==='Your former contact';
+ let hanzi=story.hanzi.replaceAll('{contact}',()=>fallback?'你以前认识的人':name);
+ let pinyin=story.pinyin.replaceAll('{contact}',()=>fallback?'nǐ yǐqián rènshi de rén':name);
+ if(fallback)return prompt===base?{english:base,hanzi,pinyin,partial:false}:null;
+ const trait=personalities.get(ctx.personality),relation=relationshipContext.get(ctx.relationship);
+ if(!trait||!relation)return null;
+ const english=base+' '+name+' tends to be '+ctx.personality+'. '+ctx.relationship;
+ if(prompt!==english)return null;
+ hanzi+=' '+name+'往往'+trait[0]+'。'+relation[0];
+ pinyin+=' '+name+' wǎngwǎng '+trait[1]+'. '+relation[1];
+ return {english,hanzi,pinyin,partial:false};
+}
 export function storyForPrompt(lesson,event,prompt,personName){
  const story=lesson?.story;if(!story||story.english!==event?.prompt)return null;
  if(story.english===prompt)return story;
  if(event.origin==='character-drama')return characterStory(story,event,prompt,personName);
+ if(event.socialStage)return socialStory(story,prompt,personName);
  if(!story.english.includes('{')&&typeof prompt==='string'&&prompt.startsWith(story.english+'\n\n'))return {...story,partial:true};
  if(!event.saga||!story.english.includes('{person}')||typeof personName!=='string'||!personName.trim())return null;
  const base=story.english.replaceAll('{person}',()=>personName);

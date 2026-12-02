@@ -35329,5 +35329,573 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Bǎ xiàngmù jiāo gěi qítā zhìyuànzhě"
       }
     ]
+  },
+  {
+    "id": 1145,
+    "title": "The borrowed school project idea",
+    "words": [],
+    "story": {
+      "english": "{contact} presents an idea remarkably similar to one you shared with them. The class praises their originality.",
+      "hanzi": "{contact}提出了一个与你曾经分享的想法非常相似的创意。全班都称赞对方的原创性。",
+      "pinyin": "{contact} tíchū le yí ge yǔ nǐ céngjīng fēnxiǎng de xiǎngfǎ fēicháng xiāngsì de chuàngyì. Quánbān dōu chēngzàn duìfāng de yuánchuàngxìng."
+    },
+    "choices": [
+      {
+        "english": "Discuss shared credit privately",
+        "hanzi": "私下讨论共同署名",
+        "pinyin": "Sīxià tǎolùn gòngtóng shǔmíng"
+      },
+      {
+        "english": "Demand recognition in front of the class",
+        "hanzi": "当着全班要求承认你的贡献",
+        "pinyin": "Dāngzhe quánbān yāoqiú chéngrèn nǐ de gòngxiàn"
+      },
+      {
+        "english": "Let the project go and focus on your own work",
+        "hanzi": "放下这个项目，专注自己的作品",
+        "pinyin": "Fàngxià zhè ge xiàngmù, zhuānzhù zìjǐ de zuòpǐn"
+      }
+    ]
+  },
+  {
+    "id": 1146,
+    "title": "An invitation to collaborate again",
+    "words": [],
+    "story": {
+      "english": "{contact} remembers your private conversation and offers to plan another project with explicit shared credit.",
+      "hanzi": "{contact}记得你们私下的谈话，提议共同规划另一个项目，并明确双方的贡献。",
+      "pinyin": "{contact} jìde nǐmen sīxià de tánhuà, tíyì gòngtóng guīhuà lìng yí ge xiàngmù, bìng míngquè shuāngfāng de gòngxiàn."
+    },
+    "choices": [
+      {
+        "english": "Try working together with clear roles",
+        "hanzi": "明确分工后尝试合作",
+        "pinyin": "Míngquè fēngōng hòu chángshì hézuò"
+      },
+      {
+        "english": "Thank them but pursue your own project",
+        "hanzi": "感谢对方，但继续自己的项目",
+        "pinyin": "Gǎnxiè duìfāng, dàn jìxù zìjǐ de xiàngmù"
+      }
+    ]
+  },
+  {
+    "id": 1147,
+    "title": "The classroom grudge",
+    "words": [],
+    "story": {
+      "english": "{contact} still remembers the public disagreement about the project. They ask whether you can put it behind you.",
+      "hanzi": "{contact}仍然记得你们围绕项目发生的公开争执，询问你是否愿意放下过去。",
+      "pinyin": "{contact} réngrán jìde nǐmen wéirào xiàngmù fāshēng de gōngkāi zhēngzhí, xúnwèn nǐ shìfǒu yuànyì fàngxià guòqù."
+    },
+    "choices": [
+      {
+        "english": "Acknowledge the disagreement and start again",
+        "hanzi": "承认分歧并重新开始",
+        "pinyin": "Chéngrèn fēnqí bìng chóngxīn kāishǐ"
+      },
+      {
+        "english": "Maintain a polite distance",
+        "hanzi": "礼貌地保持距离",
+        "pinyin": "Lǐmào de bǎochí jùlí"
+      }
+    ]
+  },
+  {
+    "id": 1148,
+    "title": "A friend's unexpected success",
+    "words": [],
+    "story": {
+      "english": "{contact} shares exciting career news. You have been struggling to reach your own goals, and the celebration feels complicated.",
+      "hanzi": "{contact}分享了令人兴奋的职业好消息。你一直在努力实现自己的目标，因此庆祝时心情很复杂。",
+      "pinyin": "{contact} fēnxiǎng le lìng rén xīngfèn de zhíyè hǎo xiāoxi. Nǐ yìzhí zài nǔlì shíxiàn zìjǐ de mùbiāo, yīncǐ qìngzhù shí xīnqíng hěn fùzá."
+    },
+    "choices": [
+      {
+        "english": "Congratulate them and talk about your feelings later",
+        "hanzi": "祝贺对方，之后再谈自己的感受",
+        "pinyin": "Zhùhè duìfāng, zhīhòu zài tán zìjǐ de gǎnshòu"
+      },
+      {
+        "english": "Make a sarcastic remark about their good fortune",
+        "hanzi": "讽刺对方的好运",
+        "pinyin": "Fěngcì duìfāng de hǎoyùn"
+      },
+      {
+        "english": "Take a little time alone before responding",
+        "hanzi": "独处一会儿再回应",
+        "pinyin": "Dúchǔ yíhuìr zài huíyìng"
+      }
+    ]
+  },
+  {
+    "id": 1149,
+    "title": "A friendship beyond competition",
+    "words": [],
+    "story": {
+      "english": "{contact} remembers your support and asks if you would like to meet without discussing work.",
+      "hanzi": "{contact}记得你的支持，问你是否愿意见面聊聊，不谈工作。",
+      "pinyin": "{contact} jìde nǐ de zhīchí, wèn nǐ shìfǒu yuànyì jiànmiàn liáoliao, bù tán gōngzuò."
+    },
+    "choices": [
+      {
+        "english": "Accept a friendly catch-up",
+        "hanzi": "接受友好的见面邀请",
+        "pinyin": "Jiēshòu yǒuhǎo de jiànmiàn yāoqǐng"
+      },
+      {
+        "english": "Keep in touch without making plans",
+        "hanzi": "保持联系但不安排见面",
+        "pinyin": "Bǎochí liánxì dàn bù ānpái jiànmiàn"
+      }
+    ]
+  },
+  {
+    "id": 1150,
+    "title": "The comment that lingered",
+    "words": [],
+    "story": {
+      "english": "{contact} remembers your sarcastic remark and explains how it affected them.",
+      "hanzi": "{contact}记得你讽刺的话，并解释那些话对自己造成的影响。",
+      "pinyin": "{contact} jìde nǐ fěngcì de huà, bìng jiěshì nàxiē huà duì zìjǐ zàochéng de yǐngxiǎng."
+    },
+    "choices": [
+      {
+        "english": "Apologize for the remark",
+        "hanzi": "为那句话道歉",
+        "pinyin": "Wèi nà jù huà dàoqiàn"
+      },
+      {
+        "english": "Say you prefer to keep some distance",
+        "hanzi": "表示希望保持一些距离",
+        "pinyin": "Biǎoshì xīwàng bǎochí yìxiē jùlí"
+      }
+    ]
+  },
+  {
+    "id": 1151,
+    "title": "The screenshot in the group chat",
+    "words": [],
+    "story": {
+      "english": "{contact} discovers that a private message they sent has become a topic of group conversation. They ask whether you know what happened.",
+      "hanzi": "{contact}发现自己发送的一条私信成了群聊的话题，问你是否知道发生了什么。",
+      "pinyin": "{contact} fāxiàn zìjǐ fāsòng de yì tiáo sīxìn chéng le qúnliáo de huàtí, wèn nǐ shìfǒu zhīdào fāshēng le shénme."
+    },
+    "choices": [
+      {
+        "english": "Listen and help them clarify what was shared",
+        "hanzi": "倾听并帮助弄清哪些内容被分享了",
+        "pinyin": "Qīngtīng bìng bāngzhù nòngqīng nǎxiē nèiróng bèi fēnxiǎng le"
+      },
+      {
+        "english": "Repeat the gossip to another person",
+        "hanzi": "把闲话再传给别人",
+        "pinyin": "Bǎ xiánhuà zài chuán gěi biérén"
+      },
+      {
+        "english": "Decline to discuss the private message",
+        "hanzi": "拒绝讨论私信内容",
+        "pinyin": "Jùjué tǎolùn sīxìn nèiróng"
+      }
+    ]
+  },
+  {
+    "id": 1152,
+    "title": "A private confidence",
+    "words": [],
+    "story": {
+      "english": "{contact} remembers that you listened when a private message became public. They want to discuss boundaries for future conversations.",
+      "hanzi": "{contact}记得私信被公开时你认真倾听了。对方希望讨论今后交流的界限。",
+      "pinyin": "{contact} jìde sīxìn bèi gōngkāi shí nǐ rènzhēn qīngtīng le. Duìfāng xīwàng tǎolùn jīnhòu jiāoliú de jièxiàn."
+    },
+    "choices": [
+      {
+        "english": "Agree on clearer boundaries",
+        "hanzi": "商定更明确的界限",
+        "pinyin": "Shāngdìng gèng míngquè de jièxiàn"
+      },
+      {
+        "english": "Keep conversations casual for now",
+        "hanzi": "暂时保持轻松的交流",
+        "pinyin": "Zànshí bǎochí qīngsōng de jiāoliú"
+      }
+    ]
+  },
+  {
+    "id": 1153,
+    "title": "A damaged confidence",
+    "words": [],
+    "story": {
+      "english": "{contact} says hearing the gossip repeated made it harder to trust the group.",
+      "hanzi": "{contact}说，听到闲话被重复传播后，自己更难信任这个群体。",
+      "pinyin": "{contact} shuō, tīngdào xiánhuà bèi chóngfù chuánbō hòu, zìjǐ gèng nán xìnrèn zhè ge qúntǐ."
+    },
+    "choices": [
+      {
+        "english": "Apologize and stop repeating the gossip",
+        "hanzi": "道歉并停止传播闲话",
+        "pinyin": "Dàoqiàn bìng tíngzhǐ chuánbō xiánhuà"
+      },
+      {
+        "english": "Keep your distance from the group",
+        "hanzi": "与这个群体保持距离",
+        "pinyin": "Yǔ zhè ge qúntǐ bǎochí jùlí"
+      }
+    ]
+  },
+  {
+    "id": 1154,
+    "title": "The anniversary misunderstanding",
+    "words": [],
+    "story": {
+      "english": "{contact} believed you had agreed to spend an important day together. Your calendars tell very different stories.",
+      "hanzi": "{contact}以为你们已经约定一起度过一个重要的日子，但你们的日程安排却完全不同。",
+      "pinyin": "{contact} yǐwéi nǐmen yǐjīng yuēdìng yìqǐ dùguò yí ge zhòngyào de rìzi, dàn nǐmen de rìchéng ānpái què wánquán bùtóng."
+    },
+    "choices": [
+      {
+        "english": "Compare plans and acknowledge their disappointment",
+        "hanzi": "核对计划并体谅对方的失望",
+        "pinyin": "Héduì jìhuà bìng tǐliàng duìfāng de shīwàng"
+      },
+      {
+        "english": "Blame them for not reminding you",
+        "hanzi": "责怪对方没有提醒你",
+        "pinyin": "Zéguài duìfāng méiyǒu tíxǐng nǐ"
+      },
+      {
+        "english": "Suggest a quiet evening apart",
+        "hanzi": "建议各自安静地度过夜晚",
+        "pinyin": "Jiànyì gèzì ānjìng de dùguò yèwǎn"
+      }
+    ]
+  },
+  {
+    "id": 1155,
+    "title": "A new way to make plans",
+    "words": [],
+    "story": {
+      "english": "{contact} recalls your discussion about the missed celebration and suggests making future commitments more explicit.",
+      "hanzi": "{contact}想起你们关于错过庆祝活动的讨论，建议今后更明确地约定计划。",
+      "pinyin": "{contact} xiǎngqǐ nǐmen guānyú cuòguò qìngzhù huódòng de tǎolùn, jiànyì jīnhòu gèng míngquè de yuēdìng jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Agree on a shared planning habit",
+        "hanzi": "商定共同规划日程的习惯",
+        "pinyin": "Shāngdìng gòngtóng guīhuà rìchéng de xíguàn"
+      },
+      {
+        "english": "Keep arrangements flexible",
+        "hanzi": "保持安排的灵活性",
+        "pinyin": "Bǎochí ānpái de línghuóxìng"
+      }
+    ]
+  },
+  {
+    "id": 1156,
+    "title": "An unresolved anniversary",
+    "words": [],
+    "story": {
+      "english": "{contact} brings up the argument about the missed celebration again. They want to explain why it mattered.",
+      "hanzi": "{contact}再次提起关于错过庆祝活动的争吵，希望解释这件事为什么重要。",
+      "pinyin": "{contact} zàicì tíqǐ guānyú cuòguò qìngzhù huódòng de zhēngchǎo, xīwàng jiěshì zhè jiàn shì wèishénme zhòngyào."
+    },
+    "choices": [
+      {
+        "english": "Listen and acknowledge your part",
+        "hanzi": "倾听并承认自己的责任",
+        "pinyin": "Qīngtīng bìng chéngrèn zìjǐ de zérèn"
+      },
+      {
+        "english": "Set a respectful boundary and move on",
+        "hanzi": "尊重地设定界限并继续生活",
+        "pinyin": "Zūnzhòng de shèdìng jièxiàn bìng jìxù shēnghuó"
+      }
+    ]
+  },
+  {
+    "id": 1157,
+    "title": "A photograph with an old friend",
+    "words": [],
+    "story": {
+      "english": "{contact} sees a photograph of you with an old acquaintance and asks what the meeting meant. No wrongdoing has been established.",
+      "hanzi": "{contact}看到你和一位老熟人的合影，询问这次见面意味着什么。目前没有证据表明有任何不当行为。",
+      "pinyin": "{contact} kàndào nǐ hé yí wèi lǎo shúrén de héyǐng, xúnwèn zhè cì jiànmiàn yìwèizhe shénme. Mùqián méiyǒu zhèngjù biǎomíng yǒu rènhé bùdàng xíngwéi."
+    },
+    "choices": [
+      {
+        "english": "Explain the meeting calmly and invite questions",
+        "hanzi": "平静地解释见面经过并欢迎提问",
+        "pinyin": "Píngjìng de jiěshì jiànmiàn jīngguò bìng huānyíng tíwèn"
+      },
+      {
+        "english": "Dismiss their feelings with a sharp remark",
+        "hanzi": "用尖刻的话忽视对方的感受",
+        "pinyin": "Yòng jiānkè de huà hūshì duìfāng de gǎnshòu"
+      },
+      {
+        "english": "Suggest discussing it when you both feel calmer",
+        "hanzi": "建议双方冷静后再谈",
+        "pinyin": "Jiànyì shuāngfāng lěngjìng hòu zài tán"
+      }
+    ]
+  },
+  {
+    "id": 1158,
+    "title": "A conversation about independence",
+    "words": [],
+    "story": {
+      "english": "{contact} remembers your explanation and wants to discuss how both of you can maintain independent friendships.",
+      "hanzi": "{contact}记得你的解释，希望讨论双方如何保持各自独立的友谊。",
+      "pinyin": "{contact} jìde nǐ de jiěshì, xīwàng tǎolùn shuāngfāng rúhé bǎochí gèzì dúlì de yǒuyì."
+    },
+    "choices": [
+      {
+        "english": "Discuss reciprocal expectations",
+        "hanzi": "讨论彼此的期望",
+        "pinyin": "Tǎolùn bǐcǐ de qīwàng"
+      },
+      {
+        "english": "Leave the subject for another time",
+        "hanzi": "改天再谈这个话题",
+        "pinyin": "Gǎitiān zài tán zhè ge huàtí"
+      }
+    ]
+  },
+  {
+    "id": 1159,
+    "title": "The unanswered question",
+    "words": [],
+    "story": {
+      "english": "{contact} remembers being dismissed during the earlier conversation and asks whether you are willing to hear them now.",
+      "hanzi": "{contact}记得上次谈话时自己的感受被忽视，问你现在是否愿意倾听。",
+      "pinyin": "{contact} jìde shàng cì tánhuà shí zìjǐ de gǎnshòu bèi hūshì, wèn nǐ xiànzài shìfǒu yuànyì qīngtīng."
+    },
+    "choices": [
+      {
+        "english": "Hear them out without accusation",
+        "hanzi": "不带指责地听对方说完",
+        "pinyin": "Bú dài zhǐzé de tīng duìfāng shuō wán"
+      },
+      {
+        "english": "Explain that you need more space",
+        "hanzi": "解释自己需要更多空间",
+        "pinyin": "Jiěshì zìjǐ xūyào gèng duō kōngjiān"
+      }
+    ]
+  },
+  {
+    "id": 1160,
+    "title": "The family comparison game",
+    "words": [],
+    "story": {
+      "english": "At a family gathering, someone compares your achievements with {contact}'s. The atmosphere becomes noticeably awkward.",
+      "hanzi": "家庭聚会上，有人把你的成就与{contact}的成就相比。气氛明显变得尴尬。",
+      "pinyin": "Jiātíng jùhuì shang, yǒurén bǎ nǐ de chéngjiù yǔ {contact} de chéngjiù xiāngbǐ. Qìfēn míngxiǎn biàn de gāngà."
+    },
+    "choices": [
+      {
+        "english": "Reject the comparison and praise their own strengths",
+        "hanzi": "拒绝比较并赞扬对方的优点",
+        "pinyin": "Jùjué bǐjiào bìng zànyáng duìfāng de yōudiǎn"
+      },
+      {
+        "english": "Compete for attention with another boast",
+        "hanzi": "再次夸耀自己以争取关注",
+        "pinyin": "Zàicì kuāyào zìjǐ yǐ zhēngqǔ guānzhù"
+      },
+      {
+        "english": "Step away from the conversation",
+        "hanzi": "离开这场谈话",
+        "pinyin": "Líkāi zhè chǎng tánhuà"
+      }
+    ]
+  },
+  {
+    "id": 1161,
+    "title": "A family gathering without comparisons",
+    "words": [],
+    "story": {
+      "english": "{contact} recalls the uncomfortable gathering and suggests avoiding comparisons next time.",
+      "hanzi": "{contact}想起那次令人不舒服的聚会，建议下次避免互相比较。",
+      "pinyin": "{contact} xiǎngqǐ nà cì lìng rén bù shūfu de jùhuì, jiànyì xià cì bìmiǎn hùxiāng bǐjiào."
+    },
+    "choices": [
+      {
+        "english": "Support a new family tradition",
+        "hanzi": "支持新的家庭传统",
+        "pinyin": "Zhīchí xīn de jiātíng chuántǒng"
+      },
+      {
+        "english": "Attend without organizing anything",
+        "hanzi": "参加但不负责组织",
+        "pinyin": "Cānjiā dàn bú fùzé zǔzhī"
+      }
+    ]
+  },
+  {
+    "id": 1162,
+    "title": "A rivalry at the dinner table",
+    "words": [],
+    "story": {
+      "english": "{contact} brings up the old competitive exchange and asks why it became so personal.",
+      "hanzi": "{contact}提起过去的竞争性谈话，询问为什么这件事变得如此针对个人。",
+      "pinyin": "{contact} tíqǐ guòqù de jìngzhēngxìng tánhuà, xúnwèn wèishénme zhè jiàn shì biàn de rúcǐ zhēnduì gèrén."
+    },
+    "choices": [
+      {
+        "english": "Acknowledge your competitiveness",
+        "hanzi": "承认自己的好胜心",
+        "pinyin": "Chéngrèn zìjǐ de hàoshèngxīn"
+      },
+      {
+        "english": "Keep the discussion brief",
+        "hanzi": "简短地结束讨论",
+        "pinyin": "Jiǎnduǎn de jiéshù tǎolùn"
+      }
+    ]
+  },
+  {
+    "id": 1163,
+    "title": "A dream your parent never followed",
+    "words": [],
+    "story": {
+      "english": "{contact} reveals that they once wanted a very different career, but chose another path. They are unsure how you will react.",
+      "hanzi": "{contact}透露，自己曾经想从事完全不同的职业，却选择了另一条路。对方不确定你会如何反应。",
+      "pinyin": "{contact} tòulù, zìjǐ céngjīng xiǎng cóngshì wánquán bùtóng de zhíyè, què xuǎnzé le lìng yì tiáo lù. Duìfāng bù quèdìng nǐ huì rúhé fǎnyìng."
+    },
+    "choices": [
+      {
+        "english": "Ask about their dream without judging them",
+        "hanzi": "不加评判地询问对方的梦想",
+        "pinyin": "Bù jiā píngpàn de xúnwèn duìfāng de mèngxiǎng"
+      },
+      {
+        "english": "Make a dismissive joke about the old ambition",
+        "hanzi": "对过去的抱负开个轻蔑的玩笑",
+        "pinyin": "Duì guòqù de bàofù kāi ge qīngmiè de wánxiào"
+      },
+      {
+        "english": "Respect their wish not to discuss it further",
+        "hanzi": "尊重对方不愿继续讨论的意愿",
+        "pinyin": "Zūnzhòng duìfāng bú yuàn jìxù tǎolùn de yìyuàn"
+      }
+    ]
+  },
+  {
+    "id": 1164,
+    "title": "An old ambition revisited",
+    "words": [],
+    "story": {
+      "english": "{contact} remembers that you took their dream seriously. They ask if you would like to hear more about it.",
+      "hanzi": "{contact}记得你认真对待自己的梦想，问你是否愿意听更多关于它的故事。",
+      "pinyin": "{contact} jìde nǐ rènzhēn duìdài zìjǐ de mèngxiǎng, wèn nǐ shìfǒu yuànyì tīng gèng duō guānyú tā de gùshi."
+    },
+    "choices": [
+      {
+        "english": "Listen to their story",
+        "hanzi": "倾听对方的故事",
+        "pinyin": "Qīngtīng duìfāng de gùshi"
+      },
+      {
+        "english": "Offer encouragement without taking over",
+        "hanzi": "给予鼓励但不替对方作决定",
+        "pinyin": "Jǐyǔ gǔlì dàn bú tì duìfāng zuò juédìng"
+      }
+    ]
+  },
+  {
+    "id": 1165,
+    "title": "The joke that hurt",
+    "words": [],
+    "story": {
+      "english": "{contact} explains that the earlier joke made a private memory feel embarrassing.",
+      "hanzi": "{contact}解释说，之前的玩笑让一段私人的回忆变得令人尴尬。",
+      "pinyin": "{contact} jiěshì shuō, zhīqián de wánxiào ràng yí duàn sīrén de huíyì biàn de lìng rén gāngà."
+    },
+    "choices": [
+      {
+        "english": "Apologize and listen if invited",
+        "hanzi": "道歉并在对方愿意时倾听",
+        "pinyin": "Dàoqiàn bìng zài duìfāng yuànyì shí qīngtīng"
+      },
+      {
+        "english": "Respect their privacy and change the subject",
+        "hanzi": "尊重隐私并转移话题",
+        "pinyin": "Zūnzhòng yǐnsī bìng zhuǎnyí huàtí"
+      }
+    ]
+  },
+  {
+    "id": 1166,
+    "title": "An old disagreement resurfaces",
+    "words": [],
+    "story": {
+      "english": "{contact} recalls a past disagreement and admits they have been thinking about how it changed your friendship.",
+      "hanzi": "{contact}想起过去的一场分歧，承认自己一直在思考它如何改变了你们的友谊。",
+      "pinyin": "{contact} xiǎngqǐ guòqù de yì chǎng fēnqí, chéngrèn zìjǐ yìzhí zài sīkǎo tā rúhé gǎibiàn le nǐmen de yǒuyì."
+    },
+    "choices": [
+      {
+        "english": "Ask what they remember and share your own account",
+        "hanzi": "询问对方记得什么，并分享自己的看法",
+        "pinyin": "Xúnwèn duìfāng jìde shénme, bìng fēnxiǎng zìjǐ de kànfǎ"
+      },
+      {
+        "english": "Insist that you were entirely right",
+        "hanzi": "坚持自己完全正确",
+        "pinyin": "Jiānchí zìjǐ wánquán zhèngquè"
+      },
+      {
+        "english": "Decline to reopen the disagreement",
+        "hanzi": "拒绝重新讨论分歧",
+        "pinyin": "Jùjué chóngxīn tǎolùn fēnqí"
+      }
+    ]
+  },
+  {
+    "id": 1167,
+    "title": "A chance to rebuild",
+    "words": [],
+    "story": {
+      "english": "{contact} wants to meet after your discussion of the old disagreement, without pretending the past never happened.",
+      "hanzi": "讨论过去的分歧后，{contact}希望与你见面，但不假装过去从未发生。",
+      "pinyin": "Tǎolùn guòqù de fēnqí hòu, {contact} xīwàng yǔ nǐ jiànmiàn, dàn bù jiǎzhuāng guòqù cóngwèi fāshēng."
+    },
+    "choices": [
+      {
+        "english": "Rebuild the friendship gradually",
+        "hanzi": "逐渐重建友谊",
+        "pinyin": "Zhújiàn chóngjiàn yǒuyì"
+      },
+      {
+        "english": "Accept the apology without restarting the friendship",
+        "hanzi": "接受道歉但不恢复友谊",
+        "pinyin": "Jiēshòu dàoqiàn dàn bù huīfù yǒuyì"
+      }
+    ]
+  },
+  {
+    "id": 1168,
+    "title": "A friendship at a crossroads",
+    "words": [],
+    "story": {
+      "english": "{contact} recalls your refusal to consider another account of the disagreement. They ask whether continuing the friendship makes sense.",
+      "hanzi": "{contact}记得你拒绝考虑关于分歧的另一种说法，询问继续这段友谊是否有意义。",
+      "pinyin": "{contact} jìde nǐ jùjué kǎolǜ guānyú fēnqí de lìng yì zhǒng shuōfǎ, xúnwèn jìxù zhè duàn yǒuyì shìfǒu yǒu yìyì."
+    },
+    "choices": [
+      {
+        "english": "Admit that your memories may differ",
+        "hanzi": "承认双方的记忆可能不同",
+        "pinyin": "Chéngrèn shuāngfāng de jìyì kěnéng bùtóng"
+      },
+      {
+        "english": "Keep a civil distance",
+        "hanzi": "礼貌地保持距离",
+        "pinyin": "Lǐmào de bǎochí jùlí"
+      }
+    ]
   }
 ]);

@@ -74,3 +74,7 @@ IDs 1036–1083: all 48 independently authored world events and 144 decision opt
 ## Everyday surprises
 
 Translated all 12 independently authored everyday surprise starts and their 24 alternative follow-up cards (IDs 1109–1144), with 84 choice phrases. Total 1,145 bilingual base cards and 3,173 translated decision occurrences. No changes to original branching, timing, probabilities, effects, or save format. Independent linguistic review and physical-device verification remain pending.
+
+## Personal drama and relationship context
+
+IDs 1145–1168 translate all eight social drama openings and sixteen alternate follow-ups, with 56 choices. Actual bound contact, six canonical personality traits and four trust/tension statements are translated together; all rendered English text must match. Former-contact fallback is explicitly translated. 24 x 6 x 4 = 576 combinations covered by the added regression test. Total 1,169 bilingual base scenarios and 3,229 decision occurrences. No simulation effects or save changes; unknown context retains English. Independent linguistic and native review remain pending.
