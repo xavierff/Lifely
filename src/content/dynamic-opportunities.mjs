@@ -1,3 +1,4 @@
+import {currentLifeMemories} from './long-reunions.mjs';
 import {attachNpcSource,validNpcOfferSource} from './npc-opportunity-sources.mjs';
 // Optional history-driven offers. Separate from mandatory events; no RNG stream changes.
 const int=n=>Number.isSafeInteger(n)&&n>=0,hash=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967296;};
@@ -15,7 +16,7 @@ const fresh=()=>({version:1,serial:0,lastOffer:null,lastYear:null,active:null,re
 const adult=s=>s.alive&&s.age>=18&&s.age<110&&!s.justice?.years&&!s.justice?.case;
 const person=(s,id)=>s.people.find(p=>p.id===id&&p.alive);
 const jobOK=(s,j)=>!!j&&s.age>=18&&!s.retired&&!s.business&&!s.profession&&s.job?.id!==j.id&&s.education>=j.education&&s.stats.knowledge>=j.knowledge;
-const recentVisit=(s,p)=>p.memories?.some(m=>m.age>=s.age-8&&/spent time|gift|visit/i.test(m.text));
+const recentVisit=(s,p)=>currentLifeMemories(s,p).some(m=>m.age>=s.age-8&&/spent time|gift|visit/i.test(m.text));
 const pay=(n,c)=>Math.round(n*c.salary),cost=(n,c)=>Math.round(n*c.cost);
 function candidates(s,ctx,c){
  const out=[],add=(type,extra={})=>out.push({type,context:'',personId:null,personName:null,jobId:null,cost:0,gross:0,...extra});

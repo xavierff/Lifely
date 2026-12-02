@@ -287,7 +287,7 @@ export function relationshipYear(s,ctx){
   e.years++;
   if((previous==="allies"||previous==="friends")&&e.trust>=48&&ctx.rng(s)<.035){
    e.trust=bound(e.trust-40);e.loyalty=bound(e.loyalty-45);e.betrayals++;
-   e.memories.push({age:s.age,event:"A serious breach of trust"});
+   e.memories.push({age:s.age,event:"A serious breach of trust"});e.memories=e.memories.slice(-8);
   }
   e.status=status(e.trust,e.loyalty,e.betrayals>0&&e.trust<42);
   if(e.status!==previous&&["allies","friends","estranged","betrayed"].includes(e.status)){

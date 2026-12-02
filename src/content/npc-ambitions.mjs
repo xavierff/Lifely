@@ -77,14 +77,14 @@ function launch(s,p,ctx){
  m.active.push(record);
  addNews(s,p.name+' began pursuing a long-term goal: '+type.title+'.',ctx,npcAmbitionNarrative(record,'start'));
 }
-const contactUpdate=(p,trust,rivalry,why,age)=>{
+const contactUpdate=(p,trust,rivalry,why,age,generation)=>{
  const raw=p.source;
  if(p.kind==='family'){
   raw.world.trust=cap((raw.world.trust??p.trust)+trust);
   raw.world.rivalry=cap((raw.world.rivalry??p.rivalry)+rivalry);
   raw.bond=cap((raw.bond??50)+Math.round(trust*.4));
   raw.memories??=[];
-  raw.memories.push({age,text:clip(why,180)});raw.memories=raw.memories.slice(-15);
+  raw.memories.push({age,text:clip(why,180),...(generation?{generation}:{})});raw.memories=raw.memories.slice(-15);
  }else{
   raw.trust=cap((raw.trust??50)+trust);
   raw.rivalry=cap((raw.rivalry??10)+rivalry);
@@ -158,7 +158,7 @@ function milestone(s,p,a,ctx,achieved){
   return 'Pursued new experiences without relocating the entire household.';
  }
  if(track==='repair'){
-  contactUpdate(p,5,-12,'Made meaningful progress repairing trust.',s.age);
+  contactUpdate(p,5,-12,'Made meaningful progress repairing trust.',s.age,s.generation);
   return 'Reduced a real rivalry and cautiously rebuilt trust.';
  }
  return null;
@@ -218,7 +218,7 @@ export function npcAmbitionAct(s,id,ctx){
  const raw=p.source,trustBefore=p.trust,rivalBefore=p.rivalry;
  const statBefore=option.stat?s.stats[option.stat]:null;
  const beforeProgress=a.progress;
- contactUpdate(p,option.trust,option.rivalry,'Discussed '+a.goal.toLowerCase()+': '+option.title,s.age);
+ contactUpdate(p,option.trust,option.rivalry,'Discussed '+a.goal.toLowerCase()+': '+option.title,s.age,s.generation);
  if(option.stat)ctx.change(s,option.stat,option.delta);
  a.progress=cap(a.progress+option.progress);
  a.stance=option.tag;
