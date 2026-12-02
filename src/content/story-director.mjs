@@ -3,6 +3,7 @@
 import {entertainmentThemes,episodeContinuation} from './entertainment-stories.mjs';
 import {extraordinaryThemes,extraordinaryWeight,extraordinaryResult} from './extraordinary-stories.mjs';
 import {mysteryThemes,mysteryScene,mysteryMemory} from './plot-twists.mjs';
+import {archiveEpisode,archiveEcho} from './memory-archive.mjs';
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 const templates=[...entertainmentThemes,...extraordinaryThemes,...mysteryThemes,
  {id:'promise',title:'The promise nobody forgot',min:12,context:'A commitment you once made is becoming difficult to keep.',
@@ -184,7 +185,7 @@ export function storyDirectorYear(s,ctx){
   npcInfluence(s,echo.secondId,positive?2:-2,positive?-1:2,'An old conflict left a lasting mark',ctx);
   clampStat(s,positive?'happiness':'stress',positive?3:2,ctx);
   echo.text=echo.memoryText||extraordinaryResult(echo.theme,echo.outcome)?.echo||(positive?echo.firstName+' and '+echo.secondName+' still remember the agreement you reached.':echo.firstName+' and '+echo.secondName+' are still dealing with what happened.');
-  d.news.push({age:s.age,text:echo.text,kind:'aftereffect'});ctx.add(s,echo.text,'people');
+  archiveEcho(s,echo);d.news.push({age:s.age,text:echo.text,kind:'aftereffect'});ctx.add(s,echo.text,'people');
  }
  d.echoes=d.echoes.slice(-20);d.completed=d.completed.slice(-30);d.news=d.news.slice(-50);
  const never=d.lastStartAge===null||d.lastStartAge===undefined;
@@ -332,6 +333,7 @@ export function storyDirectorReply(s,index,ctx){
  }else if(e.theme==='family'||e.theme==='loyalty')clampStat(s,'happiness',positive?5:-3,ctx);
  else clampStat(s,'reputation',positive?4:-3,ctx);
  returnMemory(e,outcome,s,ctx);
+ archiveEpisode(s,e);
  d.completed.push({...e});d.completed=d.completed.slice(-30);d.active=null;
  const report=mystery?e.title+': '+mystery.memory+' The experience may return to mind in two years.':extraordinary?e.title+': '+extraordinary.ending+' The experience may return to mind in two years.':e.firstName+' and '+e.secondName+': '+e.title+' ended '+outcome+'. The consequences may return in two years.';
  d.news.push({age:s.age,text:report,kind:'ending'});d.news=d.news.slice(-50);
