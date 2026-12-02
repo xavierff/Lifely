@@ -26,3 +26,11 @@ export function journalQuality(history){
  const byKind={};for(const h of visible){const kind=h.kind||'legacy';const q=byKind[kind]??={entries:0,narratives:0};q.entries++;if(h.narrative?.trim())q.narratives++;}
  return {raw:raw.length,visible:visible.length,narratives:narratives.length,coverage:visible.length?Math.round(1000*narratives.length/visible.length)/10:0,hiddenSummaries:raw.filter(h=>h.presentation==='redundant').length,invalidPlaceholders:raw.filter(h=>h.text?.trim()==='undefined.').length,adjacentRepeats,distinct:counts.size,topRepeated:top,byKind};
 }
+
+// Classify recorded entry kinds, not inferred events or sentiment. Unknown kinds remain readable.
+const highlightKinds={achievement:['Achievement','✦','gold'],milestone:['Milestone','✦','gold'],decision:['Decision','◇','accent'],relationship:['Relationship','♡','plum'],family:['Family','♡','plum'],legacy:['Legacy','◈','accent']};
+export function journalAccent(entry){const row=highlightKinds[entry?.kind];return row?{label:row[0],symbol:row[1],tone:row[2]}:null;}
+export function journalAgeGroups(entries){
+ const counts=new Map();for(const h of entries||[])counts.set(h.age,(counts.get(h.age)||0)+1);return counts;
+}
+export function journalFocus(entries,highlights=false){return highlights?entries.filter(h=>!!journalAccent(h)):entries;}
