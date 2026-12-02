@@ -36607,5 +36607,573 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Wèi dàjiā gǔzhǎng"
       }
     ]
+  },
+  {
+    "id": 1199,
+    "title": "The letter from a distant estate",
+    "words": [],
+    "story": {
+      "english": "A verified fictional estate administrator informs you of a small distribution from a distant relative outside your known household. You may accept the distribution, donate part of it, or decline.",
+      "hanzi": "一位身份经过核实的虚构遗产管理人通知你，你将收到一笔来自家庭之外的远亲的小额遗产分配款。你可以接受、捐出一部分或拒绝。",
+      "pinyin": "Yí wèi shēnfèn jīngguò héshí de xūgòu yíchǎn guǎnlǐrén tōngzhī nǐ, nǐ jiāng shōudào yì bǐ láizì jiātíng zhīwài de yuǎnqīn de xiǎo'é yíchǎn fēnpèikuǎn. Nǐ kěyǐ jiēshòu, juānchū yí bùfen huò jùjué."
+    },
+    "choices": [
+      {
+        "english": "Accept the $12,000 distribution",
+        "hanzi": "接受12,000美元的遗产分配款",
+        "pinyin": "Jiēshòu yí wàn èr qiān měiyuán de yíchǎn fēnpèikuǎn"
+      },
+      {
+        "english": "Accept $12,000 and donate $4,000",
+        "hanzi": "接受12,000美元并捐出4,000美元",
+        "pinyin": "Jiēshòu yí wàn èr qiān měiyuán bìng juānchū sì qiān měiyuán"
+      },
+      {
+        "english": "Decline the distribution",
+        "hanzi": "拒绝遗产分配款",
+        "pinyin": "Jùjué yíchǎn fēnpèikuǎn"
+      }
+    ]
+  },
+  {
+    "id": 1200,
+    "title": "An estate paperwork follow-up",
+    "words": [],
+    "story": {
+      "english": "The administrator sends a final summary of the completed distribution. A financial counselor offers an optional review.",
+      "hanzi": "遗产管理人发来了已完成分配的最终摘要。一位财务顾问提供可自愿参加的审查服务。",
+      "pinyin": "Yíchǎn guǎnlǐrén fā lái le yǐ wánchéng fēnpèi de zuìzhōng zhāiyào. Yí wèi cáiwù gùwèn tígōng kě zìyuàn cānjiā de shěnchá fúwù."
+    },
+    "choices": [
+      {
+        "english": "Pay for a financial planning session",
+        "hanzi": "付费参加财务规划咨询",
+        "pinyin": "Fùfèi cānjiā cáiwù guīhuà zīxún"
+      },
+      {
+        "english": "File the completed documents",
+        "hanzi": "将办妥的文件归档",
+        "pinyin": "Jiāng bàntuǒ de wénjiàn guīdàng"
+      }
+    ]
+  },
+  {
+    "id": 1201,
+    "title": "A thank-you from the community project",
+    "words": [],
+    "story": {
+      "english": "The community project that received part of the distribution shares its annual report.",
+      "hanzi": "收到部分遗产分配款的社区项目分享了年度报告。",
+      "pinyin": "Shōudào bùfen yíchǎn fēnpèikuǎn de shèqū xiàngmù fēnxiǎng le niándù bàogào."
+    },
+    "choices": [
+      {
+        "english": "Attend the project gathering",
+        "hanzi": "参加项目聚会",
+        "pinyin": "Cānjiā xiàngmù jùhuì"
+      },
+      {
+        "english": "Send a note of support",
+        "hanzi": "发送表示支持的留言",
+        "pinyin": "Fāsòng biǎoshì zhīchí de liúyán"
+      }
+    ]
+  },
+  {
+    "id": 1202,
+    "title": "The expensive surprise behind the wall",
+    "words": [],
+    "story": {
+      "english": "A routine inspection identifies an urgent repair in one of your properties. The fictional contractor presents two repair plans.",
+      "hanzi": "一次例行检查发现你的一处房产需要紧急维修。虚构的承包商提出两种维修方案。",
+      "pinyin": "Yí cì lìxíng jiǎnchá fāxiàn nǐ de yí chù fángchǎn xūyào jǐnjí wéixiū. Xūgòu de chéngbāoshāng tíchū liǎng zhǒng wéixiū fāng'àn."
+    },
+    "choices": [
+      {
+        "english": "Commission the comprehensive $3,600 repair",
+        "hanzi": "委托进行3,600美元的全面维修",
+        "pinyin": "Wěituō jìnxíng sān qiān liù bǎi měiyuán de quánmiàn wéixiū"
+      },
+      {
+        "english": "Choose the essential $1,400 repair only",
+        "hanzi": "只选择1,400美元的必要维修",
+        "pinyin": "Zhǐ xuǎnzé yì qiān sì bǎi měiyuán de bìyào wéixiū"
+      },
+      {
+        "english": "Pay $900 for temporary stabilization",
+        "hanzi": "支付900美元进行临时加固",
+        "pinyin": "Zhīfù jiǔ bǎi měiyuán jìnxíng línshí jiāgù"
+      }
+    ]
+  },
+  {
+    "id": 1203,
+    "title": "The completed repair review",
+    "words": [],
+    "story": {
+      "english": "The contractor sends a maintenance schedule after the comprehensive repair.",
+      "hanzi": "全面维修完成后，承包商发来一份维护计划。",
+      "pinyin": "Quánmiàn wéixiū wánchéng hòu, chéngbāoshāng fā lái yí fèn wéihù jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Pay $180 for a preventative inspection",
+        "hanzi": "支付180美元进行预防性检查",
+        "pinyin": "Zhīfù yì bǎi bā shí měiyuán jìnxíng yùfángxìng jiǎnchá"
+      },
+      {
+        "english": "Keep the schedule for future reference",
+        "hanzi": "保留计划供日后参考",
+        "pinyin": "Bǎoliú jìhuà gōng rìhòu cānkǎo"
+      }
+    ]
+  },
+  {
+    "id": 1204,
+    "title": "A second inspection",
+    "words": [],
+    "story": {
+      "english": "The essential repair requires a follow-up assessment. You can purchase the recommended additional work or monitor it.",
+      "hanzi": "必要维修之后需要进一步评估。你可以购买建议的额外维修服务，也可以继续观察。",
+      "pinyin": "Bìyào wéixiū zhīhòu xūyào jìnyíbù pínggū. Nǐ kěyǐ gòumǎi jiànyì de éwài wéixiū fúwù, yě kěyǐ jìxù guānchá."
+    },
+    "choices": [
+      {
+        "english": "Pay $1,200 for additional work",
+        "hanzi": "支付1,200美元进行额外维修",
+        "pinyin": "Zhīfù yì qiān èr bǎi měiyuán jìnxíng éwài wéixiū"
+      },
+      {
+        "english": "Arrange a $150 inspection and review the findings",
+        "hanzi": "安排150美元的检查并查看结果",
+        "pinyin": "Ānpái yì bǎi wǔ shí měiyuán de jiǎnchá bìng chákàn jiéguǒ"
+      }
+    ]
+  },
+  {
+    "id": 1205,
+    "title": "A former colleague remembers your work",
+    "words": [],
+    "story": {
+      "english": "A former colleague offers a one-off independent project, separate from your existing employment. Compensation is guaranteed only for the completed assignment.",
+      "hanzi": "一位前同事提供一个与你现有工作无关的一次性独立项目。只有完成任务才能保证获得报酬。",
+      "pinyin": "Yí wèi qián tóngshì tígōng yí ge yǔ nǐ xiànyǒu gōngzuò wúguān de yí cì xìng dúlì xiàngmù. Zhǐyǒu wánchéng rènwu cái néng bǎozhèng huòdé bàochou."
+    },
+    "choices": [
+      {
+        "english": "Complete a manageable $2,400 assignment",
+        "hanzi": "完成报酬为2,400美元、难度适中的任务",
+        "pinyin": "Wánchéng bàochou wéi liǎng qiān sì bǎi měiyuán, nándù shìzhōng de rènwu"
+      },
+      {
+        "english": "Complete a demanding $5,000 assignment",
+        "hanzi": "完成报酬为5,000美元、要求较高的任务",
+        "pinyin": "Wánchéng bàochou wéi wǔ qiān měiyuán, yāoqiú jiào gāo de rènwu"
+      },
+      {
+        "english": "Decline the additional workload",
+        "hanzi": "拒绝额外工作",
+        "pinyin": "Jùjué éwài gōngzuò"
+      }
+    ]
+  },
+  {
+    "id": 1206,
+    "title": "A reference from the client",
+    "words": [],
+    "story": {
+      "english": "The former colleague offers to recommend your completed work to others.",
+      "hanzi": "前同事愿意向其他人推荐你已经完成的工作。",
+      "pinyin": "Qián tóngshì yuànyì xiàng qítā rén tuījiàn nǐ yǐjīng wánchéng de gōngzuò."
+    },
+    "choices": [
+      {
+        "english": "Ask for a professional reference",
+        "hanzi": "请求一份职业推荐信",
+        "pinyin": "Qǐngqiú yí fèn zhíyè tuījiànxìn"
+      },
+      {
+        "english": "Thank them without taking new work",
+        "hanzi": "感谢对方，但不接受新工作",
+        "pinyin": "Gǎnxiè duìfāng, dàn bù jiēshòu xīn gōngzuò"
+      }
+    ]
+  },
+  {
+    "id": 1207,
+    "title": "A demanding client returns",
+    "words": [],
+    "story": {
+      "english": "The earlier demanding assignment led to a new request with a tight deadline.",
+      "hanzi": "之前那项要求较高的任务带来了一个截止日期紧迫的新请求。",
+      "pinyin": "Zhīqián nà xiàng yāoqiú jiào gāo de rènwu dàilái le yí ge jiézhǐ rìqī jǐnpò de xīn qǐngqiú."
+    },
+    "choices": [
+      {
+        "english": "Accept and complete another $2,000 assignment",
+        "hanzi": "接受并完成另一项报酬为2,000美元的任务",
+        "pinyin": "Jiēshòu bìng wánchéng lìng yí xiàng bàochou wéi liǎng qiān měiyuán de rènwu"
+      },
+      {
+        "english": "Decline and protect your time",
+        "hanzi": "拒绝并保护自己的时间",
+        "pinyin": "Jùjué bìng bǎohù zìjǐ de shíjiān"
+      }
+    ]
+  },
+  {
+    "id": 1208,
+    "title": "The customer who cancels at the last moment",
+    "words": [],
+    "story": {
+      "english": "A significant order from an external customer is cancelled after your business incurs some preparation costs.",
+      "hanzi": "你的企业已经投入一些准备费用，一位外部客户却取消了重要订单。",
+      "pinyin": "Nǐ de qǐyè yǐjīng tóurù yìxiē zhǔnbèi fèiyòng, yí wèi wàibù kèhù què qǔxiāo le zhòngyào dìngdān."
+    },
+    "choices": [
+      {
+        "english": "Absorb $2,000 of unrecoverable expenses and review the agreement",
+        "hanzi": "承担2,000美元无法收回的费用并审查协议",
+        "pinyin": "Chéngdān liǎng qiān měiyuán wúfǎ shōuhuí de fèiyòng bìng shěnchá xiéyì"
+      },
+      {
+        "english": "Spend $600 reworking the materials for other customers",
+        "hanzi": "花600美元改造材料以供其他客户使用",
+        "pinyin": "Huā liù bǎi měiyuán gǎizào cáiliào yǐ gōng qítā kèhù shǐyòng"
+      },
+      {
+        "english": "Pay $1,200 to close the commitment promptly",
+        "hanzi": "支付1,200美元尽快结束这项承诺",
+        "pinyin": "Zhīfù yì qiān èr bǎi měiyuán jǐnkuài jiéshù zhè xiàng chéngnuò"
+      }
+    ]
+  },
+  {
+    "id": 1209,
+    "title": "A more cautious business practice",
+    "words": [],
+    "story": {
+      "english": "A business group invites you to discuss lessons from cancelled orders.",
+      "hanzi": "一个商业团体邀请你讨论从订单取消中学到的经验。",
+      "pinyin": "Yí ge shāngyè tuántǐ yāoqǐng nǐ tǎolùn cóng dìngdān qǔxiāo zhōng xué dào de jīngyàn."
+    },
+    "choices": [
+      {
+        "english": "Share the lesson and improve your financial knowledge",
+        "hanzi": "分享经验并提高财务知识",
+        "pinyin": "Fēnxiǎng jīngyàn bìng tígāo cáiwù zhīshi"
+      },
+      {
+        "english": "Keep the experience private",
+        "hanzi": "不公开这段经历",
+        "pinyin": "Bù gōngkāi zhè duàn jīnglì"
+      }
+    ]
+  },
+  {
+    "id": 1210,
+    "title": "A second market for the materials",
+    "words": [],
+    "story": {
+      "english": "A small customer group offers to purchase the reworked materials from the earlier order.",
+      "hanzi": "一小群客户提出购买之前订单中经过改造的材料。",
+      "pinyin": "Yì xiǎo qún kèhù tíchū gòumǎi zhīqián dìngdān zhōng jīngguò gǎizào de cáiliào."
+    },
+    "choices": [
+      {
+        "english": "Complete the $1,800 sale",
+        "hanzi": "完成1,800美元的销售",
+        "pinyin": "Wánchéng yì qiān bā bǎi měiyuán de xiāoshòu"
+      },
+      {
+        "english": "Donate the remaining materials",
+        "hanzi": "捐出剩余材料",
+        "pinyin": "Juānchū shèngyú cáiliào"
+      }
+    ]
+  },
+  {
+    "id": 1211,
+    "title": "A difficult budget month",
+    "words": [],
+    "story": {
+      "english": "With outstanding debt, you receive an offer of a one-off paid task and an invitation to a free budgeting workshop.",
+      "hanzi": "在债务尚未还清的情况下，你收到一项一次性有偿任务的邀请，以及一场免费预算管理工作坊的邀请。",
+      "pinyin": "Zài zhàiwù shàngwèi huánqīng de qíngkuàng xià, nǐ shōudào yí xiàng yí cì xìng yǒucháng rènwu de yāoqǐng, yǐjí yì chǎng miǎnfèi yùsuàn guǎnlǐ gōngzuòfāng de yāoqǐng."
+    },
+    "choices": [
+      {
+        "english": "Complete the $900 task and keep the cash available for repayment",
+        "hanzi": "完成900美元的任务并保留现金用于偿债",
+        "pinyin": "Wánchéng jiǔ bǎi měiyuán de rènwu bìng bǎoliú xiànjīn yòngyú chángzhài"
+      },
+      {
+        "english": "Attend the free budgeting workshop",
+        "hanzi": "参加免费预算管理工作坊",
+        "pinyin": "Cānjiā miǎnfèi yùsuàn guǎnlǐ gōngzuòfāng"
+      },
+      {
+        "english": "Decline both and focus on wellbeing",
+        "hanzi": "拒绝两项邀请，专注身心健康",
+        "pinyin": "Jùjué liǎng xiàng yāoqǐng, zhuānzhù shēnxīn jiànkāng"
+      }
+    ]
+  },
+  {
+    "id": 1212,
+    "title": "An invitation to review your budget",
+    "words": [],
+    "story": {
+      "english": "The organizer remembers your interest in improving your finances and offers a review.",
+      "hanzi": "组织者记得你希望改善财务状况，并提出帮你进行审查。",
+      "pinyin": "Zǔzhīzhě jìde nǐ xīwàng gǎishàn cáiwù zhuàngkuàng, bìng tíchū bāng nǐ jìnxíng shěnchá."
+    },
+    "choices": [
+      {
+        "english": "Review expenses and learn repayment planning",
+        "hanzi": "审查支出并学习制定还款计划",
+        "pinyin": "Shěnchá zhīchū bìng xuéxí zhìdìng huánkuǎn jìhuà"
+      },
+      {
+        "english": "Continue using your own plan",
+        "hanzi": "继续使用自己的计划",
+        "pinyin": "Jìxù shǐyòng zìjǐ de jìhuà"
+      }
+    ]
+  },
+  {
+    "id": 1213,
+    "title": "The workshop alumni meeting",
+    "words": [],
+    "story": {
+      "english": "A workshop participant invites you to a follow-up discussion about financial habits.",
+      "hanzi": "一位工作坊参与者邀请你参加关于财务习惯的后续讨论。",
+      "pinyin": "Yí wèi gōngzuòfāng cānyùzhě yāoqǐng nǐ cānjiā guānyú cáiwù xíguàn de hòuxù tǎolùn."
+    },
+    "choices": [
+      {
+        "english": "Share your experience without disclosing private details",
+        "hanzi": "分享经验但不透露私人细节",
+        "pinyin": "Fēnxiǎng jīngyàn dàn bú tòulù sīrén xìjié"
+      },
+      {
+        "english": "Listen to other participants",
+        "hanzi": "倾听其他参与者的意见",
+        "pinyin": "Qīngtīng qítā cānyùzhě de yìjiàn"
+      }
+    ]
+  },
+  {
+    "id": 1214,
+    "title": "An unexpected restructuring",
+    "words": [],
+    "story": {
+      "english": "Your employer announces that your current position is being eliminated. The decision is final, but you can decide how to handle your departure.",
+      "hanzi": "雇主宣布将取消你目前的职位。这一决定已无法改变，但你可以选择如何离职。",
+      "pinyin": "Gùzhǔ xuānbù jiāng qǔxiāo nǐ mùqián de zhíwèi. Zhè yí juédìng yǐ wúfǎ gǎibiàn, dàn nǐ kěyǐ xuǎnzé rúhé lízhí."
+    },
+    "choices": [
+      {
+        "english": "Accept the $3,000 fictional severance and leave professionally",
+        "hanzi": "接受3,000美元的虚构离职补偿并得体离职",
+        "pinyin": "Jiēshòu sān qiān měiyuán de xūgòu lízhí bǔcháng bìng détǐ lízhí"
+      },
+      {
+        "english": "Take the $1,500 immediate settlement and pursue training",
+        "hanzi": "接受1,500美元的即时补偿并寻求培训",
+        "pinyin": "Jiēshòu yì qiān wǔ bǎi měiyuán de jíshí bǔcháng bìng xúnqiú péixùn"
+      },
+      {
+        "english": "Leave without the optional settlement",
+        "hanzi": "离职但不领取可选的补偿",
+        "pinyin": "Lízhí dàn bù lǐngqǔ kěxuǎn de bǔcháng"
+      }
+    ]
+  },
+  {
+    "id": 1215,
+    "title": "The professional reference",
+    "words": [],
+    "story": {
+      "english": "Your former workplace offers a reference following your professional departure. It does not guarantee employment.",
+      "hanzi": "由于你得体地离职，原单位愿意提供一份推荐信，但这不能保证你找到工作。",
+      "pinyin": "Yóuyú nǐ détǐ de lízhí, yuán dānwèi yuànyì tígōng yí fèn tuījiànxìn, dàn zhè bù néng bǎozhèng nǐ zhǎodào gōngzuò."
+    },
+    "choices": [
+      {
+        "english": "Request the reference",
+        "hanzi": "请求推荐信",
+        "pinyin": "Qǐngqiú tuījiànxìn"
+      },
+      {
+        "english": "Decline the reference",
+        "hanzi": "拒绝推荐信",
+        "pinyin": "Jùjué tuījiànxìn"
+      }
+    ]
+  },
+  {
+    "id": 1216,
+    "title": "A training contact remembers you",
+    "words": [],
+    "story": {
+      "english": "An organizer contacts you about a public skills workshop. Enrollment does not guarantee a new job.",
+      "hanzi": "一位组织者联系你，介绍一场公开的技能工作坊。报名并不能保证获得新工作。",
+      "pinyin": "Yí wèi zǔzhīzhě liánxì nǐ, jièshào yì chǎng gōngkāi de jìnéng gōngzuòfāng. Bàomíng bìng bù néng bǎozhèng huòdé xīn gōngzuò."
+    },
+    "choices": [
+      {
+        "english": "Attend the workshop",
+        "hanzi": "参加工作坊",
+        "pinyin": "Cānjiā gōngzuòfāng"
+      },
+      {
+        "english": "Explore opportunities independently",
+        "hanzi": "独自探索机会",
+        "pinyin": "Dúzì tànsuǒ jīhuì"
+      }
+    ]
+  },
+  {
+    "id": 1217,
+    "title": "The museum of ordinary objects",
+    "words": [],
+    "story": {
+      "english": "A small community venue invites you to display an eccentric collection of ordinary objects. The exhibition is about storytelling, not valuable antiques.",
+      "hanzi": "一个小型社区场馆邀请你展出一组古怪的日常物品。展览重在讲故事，而不是珍贵的古董。",
+      "pinyin": "Yí ge xiǎoxíng shèqū chǎngguǎn yāoqǐng nǐ zhǎnchū yì zǔ gǔguài de rìcháng wùpǐn. Zhǎnlǎn zhòng zài jiǎng gùshi, ér bú shì zhēnguì de gǔdǒng."
+    },
+    "choices": [
+      {
+        "english": "Prepare a $150 collection display",
+        "hanzi": "花150美元准备收藏品展示",
+        "pinyin": "Huā yì bǎi wǔ shí měiyuán zhǔnbèi shōucángpǐn zhǎnshì"
+      },
+      {
+        "english": "Create a humorous free display from existing belongings",
+        "hanzi": "用现有物品免费制作幽默的展示",
+        "pinyin": "Yòng xiànyǒu wùpǐn miǎnfèi zhìzuò yōumò de zhǎnshì"
+      },
+      {
+        "english": "Enjoy the exhibition as a visitor",
+        "hanzi": "作为访客欣赏展览",
+        "pinyin": "Zuòwéi fǎngkè xīnshǎng zhǎnlǎn"
+      }
+    ]
+  },
+  {
+    "id": 1218,
+    "title": "The community exhibit archive",
+    "words": [],
+    "story": {
+      "english": "The venue asks permission to include your display in its community archive.",
+      "hanzi": "场馆请求你的许可，希望将你的展示收入社区档案。",
+      "pinyin": "Chǎngguǎn qǐngqiú nǐ de xǔkě, xīwàng jiāng nǐ de zhǎnshì shōurù shèqū dàng'àn."
+    },
+    "choices": [
+      {
+        "english": "Write a short story about the collection",
+        "hanzi": "写一个关于收藏品的短故事",
+        "pinyin": "Xiě yí ge guānyú shōucángpǐn de duǎn gùshi"
+      },
+      {
+        "english": "Decline the invitation",
+        "hanzi": "拒绝邀请",
+        "pinyin": "Jùjué yāoqǐng"
+      }
+    ]
+  },
+  {
+    "id": 1219,
+    "title": "The ordinary-object festival",
+    "words": [],
+    "story": {
+      "english": "The unusual display inspires a playful community festival.",
+      "hanzi": "这次不寻常的展示启发了一个有趣的社区节日活动。",
+      "pinyin": "Zhè cì bù xúncháng de zhǎnshì qǐfā le yí ge yǒuqù de shèqū jiérì huódòng."
+    },
+    "choices": [
+      {
+        "english": "Help organize a small free activity",
+        "hanzi": "帮助组织一场小型免费活动",
+        "pinyin": "Bāngzhù zǔzhī yì chǎng xiǎoxíng miǎnfèi huódòng"
+      },
+      {
+        "english": "Attend without organizing",
+        "hanzi": "参加但不负责组织",
+        "pinyin": "Cānjiā dàn bú fùzé zǔzhī"
+      }
+    ]
+  },
+  {
+    "id": 1220,
+    "title": "A surprising invitation after retirement",
+    "words": [],
+    "story": {
+      "english": "A community organization offers a paid short-term mentoring session. It does not change your pension or retirement status.",
+      "hanzi": "一个社区组织提供一次有偿的短期指导活动。这不会改变你的养老金或退休状态。",
+      "pinyin": "Yí ge shèqū zǔzhī tígōng yí cì yǒucháng de duǎnqī zhǐdǎo huódòng. Zhè bú huì gǎibiàn nǐ de yǎnglǎojīn huò tuìxiū zhuàngtài."
+    },
+    "choices": [
+      {
+        "english": "Complete a $1,200 mentoring engagement",
+        "hanzi": "完成报酬为1,200美元的指导任务",
+        "pinyin": "Wánchéng bàochou wéi yì qiān èr bǎi měiyuán de zhǐdǎo rènwu"
+      },
+      {
+        "english": "Offer a free shorter session",
+        "hanzi": "提供一次较短的免费指导",
+        "pinyin": "Tígōng yí cì jiào duǎn de miǎnfèi zhǐdǎo"
+      },
+      {
+        "english": "Decline and enjoy retirement",
+        "hanzi": "拒绝并享受退休生活",
+        "pinyin": "Jùjué bìng xiǎngshòu tuìxiū shēnghuó"
+      }
+    ]
+  },
+  {
+    "id": 1221,
+    "title": "The mentee returns with news",
+    "words": [],
+    "story": {
+      "english": "The organization shares a positive update from someone who attended your session.",
+      "hanzi": "该组织分享了一位参加过你指导活动的人的好消息。",
+      "pinyin": "Gāi zǔzhī fēnxiǎng le yí wèi cānjiā guo nǐ zhǐdǎo huódòng de rén de hǎo xiāoxi."
+    },
+    "choices": [
+      {
+        "english": "Attend their community celebration",
+        "hanzi": "参加对方的社区庆祝活动",
+        "pinyin": "Cānjiā duìfāng de shèqū qìngzhù huódòng"
+      },
+      {
+        "english": "Send congratulations",
+        "hanzi": "发送祝贺消息",
+        "pinyin": "Fāsòng zhùhè xiāoxi"
+      }
+    ]
+  },
+  {
+    "id": 1222,
+    "title": "A new volunteer invitation",
+    "words": [],
+    "story": {
+      "english": "The organization invites you to another free community session.",
+      "hanzi": "该组织邀请你参加另一次免费的社区活动。",
+      "pinyin": "Gāi zǔzhī yāoqǐng nǐ cānjiā lìng yí cì miǎnfèi de shèqū huódòng."
+    },
+    "choices": [
+      {
+        "english": "Help with the session",
+        "hanzi": "协助开展活动",
+        "pinyin": "Xiézhù kāizhǎn huódòng"
+      },
+      {
+        "english": "Take time for your own interests",
+        "hanzi": "留出时间发展自己的兴趣",
+        "pinyin": "Liúchū shíjiān fāzhǎn zìjǐ de xìngqù"
+      }
+    ]
   }
 ]);

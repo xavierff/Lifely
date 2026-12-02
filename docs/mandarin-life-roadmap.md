@@ -82,3 +82,7 @@ IDs 1145–1168 translate all eight social drama openings and sixteen alternate 
 ## Consequential comedy
 
 All ten wild-life openings and twenty alternative follow-ups (IDs 1169–1198) have authored story and choice translations: 30 cards, 70 decision occurrences. Total 1,199 bilingual base scenarios and 3,299 translated decision occurrences. Original follow-up identities, conditions, effects and save format preserved. 64 specialized cards remain (24 fortune and 40 autobiography). Independent language and native-device verification remain pending.
+
+## Fortune stories and second chances
+
+Translated all eight original fortune openings and sixteen follow-up cards (IDs 1199–1222), including 56 decisions. Total 1,223 bilingual base scenarios and 3,355 translated decision occurrences. Arabic-numeral financial amounts in Mandarin text match the original English exactly, and spoken Pinyin forms are authored. Preserved fictional framing, gating, retirement and job state, cash effects, and original branching. No simulation code or save changes. Forty autobiography cards remain. Independent language review and device verification remain pending.
