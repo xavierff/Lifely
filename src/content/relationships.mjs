@@ -1,5 +1,6 @@
 import {conversationNarrative} from './life-narrative.mjs';
 import {independentRelationshipYear} from './independent-relationships.mjs';
+import {inheritHeirContacts} from './inherited-social-contacts.mjs';
 // Offline, version-2-save-compatible dialogue and autonomous social graph.
 import {emotionalReadyFor,emotionalRecordConversation,emotionalState} from './emotional-memory.mjs';
 // Branches are authored rather than generated remotely. The engine owns validation and saving.
@@ -310,13 +311,14 @@ export function relationshipYear(s,ctx){
  independentRelationshipYear(s,n,ctx,touched);
  return s;
 }
-export function inheritNetwork(next,old){
+export function inheritNetwork(next,old,heir){
  const former=old.world?.network;if(!former)return next;
  const n=ensureNetwork(next);
+ if(heir)n.inheritedContacts=inheritHeirContacts(next,old,heir);
  n.archives=[...(former.archives||[]),...(former.news||[]).filter(e=>["allies","estranged","betrayed"].includes(e.kind))].slice(-50);
  // Only surviving family relationships map to this generation; everyone else is historical.
  const valid=new Set(conversationPeople(next).filter(p=>p.kind==="person").map(p=>p.id));
- n.edges=(former.edges||[]).filter(e=>valid.has(e.a)&&valid.has(e.b)).slice(-28).map(e=>({...e,memories:(e.memories||[]).slice(-5)}));
+ n.edges=(former.edges||[]).filter(e=>valid.has(e.a)&&valid.has(e.b)).slice(-28).map(e=>({...JSON.parse(JSON.stringify(e)),memories:(e.memories||[]).map(m=>({...m})).slice(-5)}));
  n.talked={};n.conversation=null;n.histories={};
  n.lastEvent=null;return next;
 }
