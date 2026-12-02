@@ -1,5 +1,6 @@
 import {packs,packById,eventById,validateCatalog,legacies} from './catalog.mjs';
 import {originProfile,validOrigin,originStats} from './origin-profiles.mjs';
+import {originEvent,originEntry} from './origin-stories.mjs';
 import {makeSociety,validSociety,tickSociety,arcOffers,resolveArc,projectView,startProject,projectAnswer,awardLabels,worldCounts} from './living-world.mjs';
 import {makeFamily,validFamily,tickFamily,familyOptions,familyAction,familySummary,heirs} from './family.mjs';
 import {finaleFor,finaleCount} from './endings.mjs';
@@ -13,9 +14,9 @@ const integer=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
 const string=x=>typeof x==='string'&&x.length>0&&x.length<=400;
 const deltaValid=d=>d&&typeof d==='object'&&!Array.isArray(d)&&Object.entries(d).every(([k,v])=>keys.includes(k)&&integer(v,-100,100));
 function validPerson(v,day,p){return v&&string(v.name)&&integer(v.generation,2,8)&&integer(v.startAge,18,87)&&integer(v.startDay,0,day)&&string(v.job)&&Array.isArray(v.ancestors)&&v.ancestors.length===v.generation-1&&v.ancestors.every(a=>string(a.name)&&integer(a.age,18,100)&&string(a.legacy)&&integer(a.resources,0,100));}
-function coreValid(s,p){
+function coreValid(s,p,origin){
  return s&&integer(s.day,0,300000)&&typeof s.alive==='boolean'&&typeof s.retired==='boolean'&&
- (s.workbench==null||s.alive&&!s.person&&!s.event&&!s.society?.project&&!!s.society&&validBoard(s.workbench,p.id))&&(s.boardReceipt==null||validBoardReceipt(s.boardReceipt,s.day))&&(s.descendantProgress===undefined||validDescendantProgress(s.descendantProgress,s.person,s.day))&&(s.family===undefined||validFamily(s.family,p.id,s.day)&&((s.family.generation??1)===(s.person?.generation??1)||!!s.person&&s.family.generation===undefined))&&(s.person===undefined||validPerson(s.person,s.day,p))&&(s.society===undefined||validSociety(s.society,p.id,s.day))&&(s.event===null||!!eventById(p,s.event))&&s.stats&&keys.every(k=>integer(s.stats[k],0,100))&&
+ (s.workbench==null||s.alive&&!s.person&&!s.event&&!s.society?.project&&!!s.society&&validBoard(s.workbench,p.id))&&(s.boardReceipt==null||validBoardReceipt(s.boardReceipt,s.day))&&(s.descendantProgress===undefined||validDescendantProgress(s.descendantProgress,s.person,s.day))&&(s.family===undefined||validFamily(s.family,p.id,s.day)&&((s.family.generation??1)===(s.person?.generation??1)||!!s.person&&s.family.generation===undefined))&&(s.person===undefined||validPerson(s.person,s.day,p))&&(s.society===undefined||validSociety(s.society,p.id,s.day))&&(s.event===null||!!eventById(p,s.event)||!s.person&&!!originEvent(p.id,origin,s.event))&&s.stats&&keys.every(k=>integer(s.stats[k],0,100))&&
  Array.isArray(s.flags)&&s.flags.length<=80&&s.flags.every(string)&&
  Array.isArray(s.npcs)&&s.npcs.length===p.npc.length&&p.npc.every(n=>s.npcs.filter(x=>x.id===n.id&&integer(x.trust,0,100)&&integer(x.age,0,130)&&typeof x.alive==='boolean'&&['working','retired','deceased'].includes(x.status)).length===1)&&
  Array.isArray(s.history)&&s.history.length<=120&&s.history.every(h=>integer(h.day,0,s.day)&&string(h.text)&&string(h.kind))&&
@@ -23,7 +24,7 @@ function coreValid(s,p){
  (s.ending===null||['community','scholar','prosperity','family','quiet'].includes(s.ending))&&
  (s.alive?s.ending===null:s.ending!==null&&s.event===null);
 }
-export function validLife(g){try{const p=packById(g?.pack);return !!p&&g.version===1&&g.mode==='alternate-destinies'&&validOrigin(g.pack,g.origin)&&string(g.id)&&string(g.name)&&(g.parent===null||string(g.parent))&&coreValid(g.state,p)&&Array.isArray(g.checkpoints)&&g.checkpoints.length<=12&&g.checkpoints.every(c=>string(c.label)&&coreValid(c.state,p)&&c.state.day<=g.state.day);}catch{return false}}
+export function validLife(g){try{const p=packById(g?.pack);return !!p&&g.version===1&&g.mode==='alternate-destinies'&&validOrigin(g.pack,g.origin)&&string(g.id)&&string(g.name)&&(g.parent===null||string(g.parent))&&coreValid(g.state,p,g.origin)&&Array.isArray(g.checkpoints)&&g.checkpoints.length<=12&&g.checkpoints.every(c=>string(c.label)&&coreValid(c.state,p,g.origin)&&c.state.day<=g.state.day);}catch{return false}}
 function log(s,kind,text){s.history=[...s.history,{day:s.day,kind,text}].slice(-120)}
 function change(s,delta){for(const [k,v] of Object.entries(delta||{}))s.stats[k]=clamp(s.stats[k]+v)}
 function stateAge(s,p){return s.person?s.person.startAge+Math.floor((s.day-s.person.startDay)/365):p.age+Math.floor(s.day/365)}
@@ -51,14 +52,14 @@ export const alternateStarts={
 };
 export function createLife(pack,id,name,start='origin'){const p=packById(pack);if(!p||!string(id)||!validateCatalog())throw Error('Invalid character pack');const g={version:1,mode:'alternate-destinies',pack,origin:start,id,name:String(name||p.name+' timeline').trim().slice(0,48)||p.name,parent:null,state:{day:0,alive:true,retired:false,event:p.start,stats:clone(p.initial),flags:[],npcs:p.npc.map(n=>({...n,alive:true,status:n.age>=65?'retired':'working'})),history:[],pending:[],ending:null,society:makeSociety(p.id),family:makeFamily(p.id)},checkpoints:[]};log(g.state,'origin',p.biography);if(start==='later'){const a=alternateStarts[pack];g.state.day=365;g.state.event=a.event;g.state.society=makeSociety(pack,365);g.state.family=makeFamily(pack,365);for(const n of g.state.npcs)n.age++;change(g.state,a.delta);log(g.state,'origin',a.history)}else if(start!=='origin'){const profile=originProfile(pack,start);if(!profile)throw Error('Unknown starting chapter');g.state.stats=originStats(pack,p.initial,start);for(const n of g.state.npcs)n.trust=clamp(n.trust+(profile.trust[n.id]||0));log(g.state,'origin',profile.history);}if(!validLife(g))throw Error('Invalid initial state');return g}
 function working(g){if(!validLife(g)||!g.state.alive)throw Error('Life is not playable');const n=clone(g);if(!n.state.society)n.state.society=makeSociety(n.pack,n.state.day);if(!n.state.family||n.state.person&&(n.state.family.generation??1)!==n.state.person.generation)n.state.family=makeFamily(n.pack,n.state.day,n.state.person?.generation??1,ageOf(n));return n}
-export function currentEvent(g){return eventById(packById(g.pack),g.state.event)}
+export function currentEvent(g){return eventById(packById(g.pack),g.state.event)||(!g.state.person?originEvent(g.pack,g.origin,g.state.event):undefined)}
 export function choiceAvailable(g,c){return !!c&&(!c.requires?.flag||g.state.flags.includes(c.requires.flag))}
 export function choose(g,id){
  const n=working(g),s=n.state,p=packById(n.pack),e=currentEvent(n),c=e?.choices.find(x=>x.id===id);if(!choiceAvailable(n,c))throw Error('Choice unavailable');
  n.checkpoints=[...n.checkpoints,{label:e.title,state:clone(s)}].slice(-12);
  change(s,c.delta);if(c.flag&&!s.flags.includes(c.flag))s.flags.push(c.flag);
  const npc=s.npcs.find(x=>x.id===c.npc&&x.alive);if(npc)npc.trust=clamp(npc.trust+(c.trust||0));
- log(s,'decision',e.title+' — '+c.label);s.event=c.next;
+ log(s,'decision',e.title+' — '+c.label);s.event=s.person?c.next:originEntry(p.id,n.origin,e.id,c.next);
  if(c.due)s.pending.push({...clone(c.due),day:s.day+c.due.days});
  advance(s,p,e.days);if(!validLife(n))throw Error('Invalid consequence');return n;
 }
