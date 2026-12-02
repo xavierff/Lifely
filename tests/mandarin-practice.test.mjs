@@ -12,3 +12,5 @@ test('Mandarin voice selection never substitutes English or Cantonese',()=>{
 });
 
 test('Intermediate recognition hides Pinyin without changing Beginner support',()=>{assert.ok(buildPractice([],0,10,{},'intermediate').filter(q=>q.mode==='recognition').every(q=>q.hidePinyin));assert.ok(buildPractice([],0,10,{},'beginner').filter(q=>q.mode==='recognition').every(q=>!q.hidePinyin));});
+
+test('Advanced recognition hides Pinyin by default',()=>{assert.ok(buildPractice([],0,10,{},'advanced').filter(q=>q.mode==='recognition').every(q=>q.hidePinyin));});

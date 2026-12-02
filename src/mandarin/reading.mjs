@@ -169,5 +169,199 @@ export const readingExercises=Object.freeze([
     "explanation": "还没做决定 means the decision has not yet been made."
   }
 ]);
-export function buildReadingRound(offset=0,limit=6){const n=readingExercises.length,start=Number.isSafeInteger(offset)?((offset%n)+n)%n:0,size=Number.isSafeInteger(limit)?Math.min(n,Math.max(0,limit)):6;return Array.from({length:size},(_,i)=>readingExercises[(start+i)%n]);}
+export const advancedReadingExercises=Object.freeze([
+  {
+    "id": "adv-work",
+    "hanzi": "会上，经理听完我的建议后说：“这个想法倒是不错，不过眼下恐怕还不是时候。”散会后，他让我先把手头的项目做好。",
+    "pinyin": "Huì shang, jīnglǐ tīng wán wǒ de jiànyì hòu shuō: “Zhège xiǎngfǎ dàoshi búcuò, búguò yǎnxià kǒngpà hái bú shì shíhou.” Sànhuì hòu, tā ràng wǒ xiān bǎ shǒutóu de xiàngmù zuò hǎo.",
+    "english": "At the meeting the manager heard my suggestion and said, 'It's a decent idea, but I'm afraid now isn't the time.' Afterward he asked me to finish my current project first.",
+    "question": "经理的言外之意是什么？",
+    "options": [
+      "建议需要立即执行",
+      "暂时不打算采纳建议",
+      "他已经彻底否定了建议"
+    ],
+    "answer": 1,
+    "explanation": "The qualified praise and request to finish current work imply postponement rather than outright rejection.",
+    "expression": "言外之意 · yánwàizhīyì · implied meaning",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-family",
+    "hanzi": "父亲退休以后总说自己闲不住。每次我回家，他都把饭菜准备得妥妥当当，还问我下次什么时候回来。我渐渐明白，他忙的不是家务本身。",
+    "pinyin": "Fùqīn tuìxiū yǐhòu zǒng shuō zìjǐ xián bu zhù. Měi cì wǒ huí jiā, tā dōu bǎ fàncài zhǔnbèi de tuǒtuǒdàngdàng, hái wèn wǒ xià cì shénme shíhou huílai. Wǒ jiànjiàn míngbai, tā máng de bú shì jiāwù běnshēn.",
+    "english": "After retirement Father always says he cannot sit idle. Whenever I visit, he prepares everything for the meal and asks when I will return. I gradually understand that the chores themselves are not what matters to him.",
+    "question": "从这段话可以推断，父亲最在意什么？",
+    "options": [
+      "学习新的厨艺",
+      "让孩子承担家务",
+      "与家人相聚"
+    ],
+    "answer": 2,
+    "explanation": "His preparations and questions about the next visit suggest that time together matters most.",
+    "expression": "闲不住 · xián bu zhù · unable to sit idle",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-investment",
+    "hanzi": "朋友听说某项投资最近涨得很快，便劝我把积蓄全部投进去。我没有急着答应，而是先了解风险，并保留了一笔应急资金。毕竟，未雨绸缪总比事后后悔好。",
+    "pinyin": "Péngyou tīngshuō mǒu xiàng tóuzī zuìjìn zhǎng de hěn kuài, biàn quàn wǒ bǎ jīxù quánbù tóu jìnqu. Wǒ méiyǒu jízhe dāying, érshì xiān liǎojiě fēngxiǎn, bìng bǎoliú le yì bǐ yìngjí zījīn. Bìjìng, wèiyǔchóumó zǒng bǐ shìhòu hòuhuǐ hǎo.",
+    "english": "A friend heard that an investment had recently risen quickly and urged me to put all my savings into it. I did not rush to agree, but investigated risk and kept emergency funds. Preparing ahead is better than regretting things later.",
+    "question": "文中“未雨绸缪”指什么？",
+    "options": [
+      "提前做好防范准备",
+      "等到损失发生再处理",
+      "只关注眼前的收益"
+    ],
+    "answer": 0,
+    "explanation": "未雨绸缪 literally evokes preparing before rain; here it describes precautions before trouble occurs.",
+    "expression": "未雨绸缪 · wèiyǔchóumó · prepare for trouble in advance",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-friend",
+    "hanzi": "朋友约我周末见面。我说最近事情比较多，可能得过一阵子再约。他没有继续追问，只说：“那你先忙，等你方便的时候再说。”",
+    "pinyin": "Péngyou yuē wǒ zhōumò jiànmiàn. Wǒ shuō zuìjìn shìqing bǐjiào duō, kěnéng děi guò yí zhènzi zài yuē. Tā méiyǒu jìxù zhuīwèn, zhǐ shuō: “Nà nǐ xiān máng, děng nǐ fāngbiàn de shíhou zài shuō.”",
+    "english": "A friend asked to meet this weekend. I said I had quite a lot going on and might need to arrange it later. He did not press me, saying, 'Take care of your work first; we'll talk when you're free.'",
+    "question": "朋友的回应主要体现了什么？",
+    "options": [
+      "尊重对方的时间安排",
+      "要求立即确定见面时间",
+      "拒绝以后再见面"
+    ],
+    "answer": 0,
+    "explanation": "The friend accepts the delay without pressure and leaves future arrangements open.",
+    "expression": "再说 · zài shuō · discuss it later",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-study",
+    "hanzi": "第一次考试失利后，我照搬了以前的学习方法，结果仍不理想。老师提醒我，与其盲目增加学习时间，不如找出薄弱环节。此后，我开始有针对性地复习。",
+    "pinyin": "Dì yī cì kǎoshì shīlì hòu, wǒ zhàobān le yǐqián de xuéxí fāngfǎ, jiéguǒ réng bù lǐxiǎng. Lǎoshī tíxǐng wǒ, yǔqí mángmù zēngjiā xuéxí shíjiān, bùrú zhǎochū bóruò huánjié. Cǐhòu, wǒ kāishǐ yǒu zhēnduìxìng de fùxí.",
+    "english": "After failing my first exam I copied my old study method and still got poor results. The teacher reminded me that identifying weaknesses was better than blindly increasing study time. Afterward I began targeted revision.",
+    "question": "老师认为最关键的改变是什么？",
+    "options": [
+      "延长每天的学习时间",
+      "调整学习方法并弥补不足",
+      "不再参加考试"
+    ],
+    "answer": 1,
+    "explanation": "The contrast 与其…不如… recommends changing the method, not merely working longer.",
+    "expression": "有针对性 · yǒu zhēnduìxìng · targeted",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-customer",
+    "hanzi": "顾客提出退款要求，店员解释了规定，却没有直接拒绝，而是请主管了解情况。主管最终提出换货方案，顾客虽然仍有些不满，却接受了这个折中的办法。",
+    "pinyin": "Gùkè tíchū tuìkuǎn yāoqiú, diànyuán jiěshì le guīdìng, què méiyǒu zhíjiē jùjué, érshì qǐng zhǔguǎn liǎojiě qíngkuàng. Zhǔguǎn zuìzhōng tíchū huànhuò fāng'àn, gùkè suīrán réng yǒuxiē bùmǎn, què jiēshòu le zhège zhézhōng de bànfǎ.",
+    "english": "A customer requested a refund. The clerk explained the rules but asked a supervisor to examine the situation rather than refusing directly. The supervisor offered an exchange, which the customer accepted despite remaining somewhat dissatisfied.",
+    "question": "哪项最符合事情的结局？",
+    "options": [
+      "顾客获得了全额退款",
+      "店员没有寻求任何帮助",
+      "双方接受了换货这一折中方案"
+    ],
+    "answer": 2,
+    "explanation": "The accepted exchange is a compromise, not a refund or complete satisfaction.",
+    "expression": "折中 · zhézhōng · compromise",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-neighbor",
+    "hanzi": "邻居家的装修已经持续了好几个星期。昨天我去敲门，并没有责怪他们，只是说明晚上噪音影响了孩子休息。邻居连忙道歉，还主动调整了施工时间。",
+    "pinyin": "Línjū jiā de zhuāngxiū yǐjīng chíxù le hǎo jǐ ge xīngqī. Zuótiān wǒ qù qiāo mén, bìng méiyǒu zéguài tāmen, zhǐshì shuōmíng wǎnshang zàoyīn yǐngxiǎng le háizi xiūxi. Línjū liánmáng dàoqiàn, hái zhǔdòng tiáozhěng le shīgōng shíjiān.",
+    "english": "The neighbor's renovation had continued for weeks. Yesterday I knocked and explained that evening noise disturbed my child's rest, without blaming them. The neighbor quickly apologized and voluntarily changed the work schedule.",
+    "question": "作者处理矛盾的方式是什么？",
+    "options": [
+      "通过沟通寻求解决办法",
+      "要求邻居永久停止装修",
+      "避免任何直接接触"
+    ],
+    "answer": 0,
+    "explanation": "The author explains the impact without accusations; the neighbor responds cooperatively.",
+    "expression": "主动 · zhǔdòng · take the initiative",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-career",
+    "hanzi": "新职位虽然薪水可观，却意味着长期出差。经过一番权衡，我决定留在原来的岗位。并非我不愿意接受挑战，只是现阶段陪伴家人对我而言更重要。",
+    "pinyin": "Xīn zhíwèi suīrán xīnshuǐ kěguān, què yìwèizhe chángqī chūchāi. Jīngguò yì fān quánhéng, wǒ juédìng liú zài yuánlái de gǎngwèi. Bìngfēi wǒ bú yuànyì jiēshòu tiǎozhàn, zhǐshì xiàn jiēduàn péibàn jiārén duì wǒ ér yán gèng zhòngyào.",
+    "english": "The new role paid well but meant frequent long-term business travel. After weighing the decision I stayed in my current post. It wasn't that I feared challenges; at this stage family time mattered more.",
+    "question": "作者拒绝新职位的主要原因是什么？",
+    "options": [
+      "认为新职位收入太低",
+      "不愿意接受任何挑战",
+      "目前更重视陪伴家人"
+    ],
+    "answer": 2,
+    "explanation": "并非…只是… explicitly rejects one explanation and supplies the real priority.",
+    "expression": "权衡 · quánhéng · weigh alternatives",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-dialogue",
+    "hanzi": "同事说：“这份报告我已经改了三遍，还是不太放心。”我回答：“不如我们一起再看一遍，看看还有没有遗漏。”",
+    "pinyin": "Tóngshì shuō: “Zhè fèn bàogào wǒ yǐjīng gǎi le sān biàn, háishi bú tài fàngxīn.” Wǒ huídá: “Bùrú wǒmen yìqǐ zài kàn yí biàn, kànkan hái yǒu méiyǒu yílòu.”",
+    "english": "A colleague says, 'I've revised this report three times and I'm still not confident.' I reply, 'Why don't we review it together and check whether anything is missing?'",
+    "question": "我的回答体现了什么态度？",
+    "options": [
+      "认为同事能力不足",
+      "愿意协助同事解决问题",
+      "不愿再看这份报告"
+    ],
+    "answer": 1,
+    "explanation": "The reply offers a joint review rather than criticizing the colleague.",
+    "expression": "遗漏 · yílòu · omission",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-idiom",
+    "hanzi": "为了让简历看起来更加出色，我在已经很完整的介绍后面又添了许多无关的内容。朋友看完说，这样反而让重点不够突出，简直是画蛇添足。",
+    "pinyin": "Wèile ràng jiǎnlì kàn qǐlai gèngjiā chūsè, wǒ zài yǐjīng hěn wánzhěng de jièshào hòumian yòu tiān le xǔduō wúguān de nèiróng. Péngyou kàn wán shuō, zhèyàng fǎn'ér ràng zhòngdiǎn bú gòu tūchū, jiǎnzhí shì huàshétiānzú.",
+    "english": "To make my résumé look better, I added lots of unrelated details to an already complete introduction. A friend said it made the main points less prominent and was a case of adding feet to a snake.",
+    "question": "朋友用“画蛇添足”表达什么？",
+    "options": [
+      "额外的内容反而破坏了效果",
+      "简历需要添加更多细节",
+      "介绍缺少必要的信息"
+    ],
+    "answer": 0,
+    "explanation": "画蛇添足 means adding unnecessary details that spoil an otherwise adequate result.",
+    "expression": "画蛇添足 · huàshétiānzú · spoil something by adding unnecessary details",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-health",
+    "hanzi": "医生建议我循序渐进地恢复运动。我起初有些着急，想一下子恢复到以前的训练强度，后来意识到操之过急可能适得其反。",
+    "pinyin": "Yīshēng jiànyì wǒ xúnxùjiànjìn de huīfù yùndòng. Wǒ qǐchū yǒuxiē zháojí, xiǎng yíxiàzi huīfù dào yǐqián de xùnliàn qiángdù, hòulái yìshí dào cāozhīguòjí kěnéng shìdéqífǎn.",
+    "english": "The doctor suggested gradually resuming exercise. At first I was impatient and wanted to return to my previous intensity all at once, but realized rushing could produce the opposite result.",
+    "question": "作者后来认识到什么？",
+    "options": [
+      "运动强度越大越好",
+      "不必遵循任何恢复计划",
+      "恢复需要耐心，不能急于求成"
+    ],
+    "answer": 2,
+    "explanation": "循序渐进 contrasts with 操之过急; the narrator recognizes the value of gradual progress.",
+    "expression": "适得其反 · shìdéqífǎn · produce the opposite result",
+    "level": "advanced"
+  },
+  {
+    "id": "adv-mistake",
+    "hanzi": "上次合作失败以后，我没有把责任全部推给别人，而是认真分析了自己的不足。再次遇到类似的机会时，我提前明确分工，免得重蹈覆辙。",
+    "pinyin": "Shàng cì hézuò shībài yǐhòu, wǒ méiyǒu bǎ zérèn quánbù tuī gěi biérén, érshì rènzhēn fēnxī le zìjǐ de bùzú. Zàicì yùdào lèisì de jīhuì shí, wǒ tíqián míngquè fēngōng, miǎnde chóngdǎofùzhé.",
+    "english": "After the previous collaboration failed, I analyzed my own shortcomings instead of shifting all blame to others. When a similar opportunity came up, I clarified responsibilities in advance to avoid repeating the mistake.",
+    "question": "作者为什么提前明确分工？",
+    "options": [
+      "希望把所有责任交给别人",
+      "吸取过去的教训，避免再次失败",
+      "认为合作不再有必要"
+    ],
+    "answer": 1,
+    "explanation": "免得 introduces what the author wants to avoid; 重蹈覆辙 means repeating an earlier mistake.",
+    "expression": "重蹈覆辙 · chóngdǎofùzhé · repeat a past mistake",
+    "level": "advanced"
+  }
+]);
+export function buildReadingRound(offset=0,limit=6,level='intermediate'){const pool=level==='advanced'?[...advancedReadingExercises,...readingExercises]:readingExercises,n=pool.length,start=Number.isSafeInteger(offset)?((offset%n)+n)%n:0,size=Number.isSafeInteger(limit)?Math.min(n,Math.max(0,limit)):6;return Array.from({length:size},(_,i)=>pool[(start+i)%n]);}
 export function gradeReading(q,index,assisted=false){if(!q||!Number.isInteger(index)||index<0||index>=q.options.length)return null;return index!==q.answer?'missed':assisted?'assisted':'correct';}

@@ -15,7 +15,7 @@ export function buildPractice(ids=[],offset=0,limit=10,stats={},level='beginner'
    if(!seen.has(meaning)){seen.add(meaning);distractors.push(candidate);}
   }
   const options=[...distractors];options.splice((start+i)% (options.length+1),0,word);
-  return {word,mode,options,priority:!!weak,hidePinyin:mode==='recognition'&&(['elementary','intermediate'].includes(level)||!needsSupport(clean['recognition:'+word.id]))};
+  return {word,mode,options,priority:!!weak,hidePinyin:mode==='recognition'&&(['elementary','intermediate','advanced'].includes(level)||!needsSupport(clean['recognition:'+word.id]))};
  });
 }
 export function chooseMandarinVoice(voices=[]){
