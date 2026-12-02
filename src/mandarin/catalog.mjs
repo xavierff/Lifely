@@ -32506,5 +32506,1301 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Tuīchí tǎolùn"
       }
     ]
+  },
+  {
+    "id": 1036,
+    "title": "The forgotten co-writer",
+    "words": [],
+    "story": {
+      "english": "A songwriter whose early ideas shaped your breakthrough asks for credit after your latest release gains attention.",
+      "hanzi": "一位作曲者早期的创意促成了你的突破。你的最新作品受到关注后，对方要求获得应有的署名。",
+      "pinyin": "Yí wèi zuòqǔzhě zǎoqī de chuàngyì cùchéng le nǐ de tūpò. Nǐ de zuìxīn zuòpǐn shòudào guānzhù hòu, duìfāng yāoqiú huòdé yīngyǒu de shǔmíng."
+    },
+    "choices": [
+      {
+        "english": "Update the credits",
+        "hanzi": "更新署名",
+        "pinyin": "Gēngxīn shǔmíng"
+      },
+      {
+        "english": "Arrange a mediated conversation",
+        "hanzi": "安排调解谈话",
+        "pinyin": "Ānpái tiáojiě tánhuà"
+      },
+      {
+        "english": "Refuse to acknowledge them",
+        "hanzi": "拒绝承认对方的贡献",
+        "pinyin": "Jùjué chéngrèn duìfāng de gòngxiàn"
+      }
+    ]
+  },
+  {
+    "id": 1037,
+    "title": "A quiet film premiere",
+    "words": [],
+    "story": {
+      "english": "Your first screening sells few tickets, but the audience stays afterwards to discuss a scene that moved them.",
+      "hanzi": "你的首次放映票房不佳，但观众留下来讨论一个打动他们的场景。",
+      "pinyin": "Nǐ de shǒucì fàngyìng piàofáng bù jiā, dàn guānzhòng liú xiàlai tǎolùn yí ge dǎdòng tāmen de chǎngjǐng."
+    },
+    "choices": [
+      {
+        "english": "Listen to the audience",
+        "hanzi": "倾听观众的意见",
+        "pinyin": "Qīngtīng guānzhòng de yìjiàn"
+      },
+      {
+        "english": "Focus on the poor turnout",
+        "hanzi": "关注观众人数太少的问题",
+        "pinyin": "Guānzhù guānzhòng rénshù tài shǎo de wèntí"
+      },
+      {
+        "english": "Organize a smaller second screening",
+        "hanzi": "组织一次规模较小的再次放映",
+        "pinyin": "Zǔzhī yí cì guīmó jiào xiǎo de zàicì fàngyìng"
+      }
+    ]
+  },
+  {
+    "id": 1038,
+    "title": "A contract with an impossible clause",
+    "words": [],
+    "story": {
+      "english": "A studio offers a lucrative agreement with restrictions that could prevent you from doing independent work.",
+      "hanzi": "一家制片公司提供丰厚的合同，但其中的限制可能妨碍你独立创作。",
+      "pinyin": "Yì jiā zhìpiàn gōngsī tígōng fēnghòu de hétong, dàn qízhōng de xiànzhì kěnéng fáng'ài nǐ dúlì chuàngzuò."
+    },
+    "choices": [
+      {
+        "english": "Negotiate creative control",
+        "hanzi": "争取创作自主权",
+        "pinyin": "Zhēngqǔ chuàngzuò zìzhǔquán"
+      },
+      {
+        "english": "Take the guaranteed money",
+        "hanzi": "接受有保障的收入",
+        "pinyin": "Jiēshòu yǒu bǎozhàng de shōurù"
+      },
+      {
+        "english": "Decline and stay independent",
+        "hanzi": "拒绝并保持独立",
+        "pinyin": "Jùjué bìng bǎochí dúlì"
+      }
+    ]
+  },
+  {
+    "id": 1039,
+    "title": "The overnight viral clip",
+    "words": [],
+    "story": {
+      "english": "An unrehearsed moment from a performance goes viral. Fans want you to repeat it rather than make new work.",
+      "hanzi": "表演中一个未经排练的片段在网上走红。粉丝希望你重复这个片段，而不是创作新作品。",
+      "pinyin": "Biǎoyǎn zhōng yí ge wèi jīng páiliàn de piànduàn zài wǎngshang zǒuhóng. Fěnsī xīwàng nǐ chóngfù zhè ge piànduàn, ér bú shì chuàngzuò xīn zuòpǐn."
+    },
+    "choices": [
+      {
+        "english": "Enjoy the attention and move on",
+        "hanzi": "享受关注，然后继续前进",
+        "pinyin": "Xiǎngshòu guānzhù, ránhòu jìxù qiánjìn"
+      },
+      {
+        "english": "Build a whole act around it",
+        "hanzi": "围绕这个片段创作整场表演",
+        "pinyin": "Wéirào zhè ge piànduàn chuàngzuò zhěng chǎng biǎoyǎn"
+      },
+      {
+        "english": "Tell followers about your creative process",
+        "hanzi": "向粉丝介绍创作过程",
+        "pinyin": "Xiàng fěnsī jièshào chuàngzuò guòchéng"
+      }
+    ]
+  },
+  {
+    "id": 1040,
+    "title": "A mentor leaves the stage",
+    "words": [],
+    "story": {
+      "english": "The performer who encouraged your first audition announces retirement and asks you to share their final concert.",
+      "hanzi": "曾鼓励你参加首次试镜的表演者宣布退休，邀请你参加最后一场音乐会。",
+      "pinyin": "Céng gǔlì nǐ cānjiā shǒucì shìjìng de biǎoyǎnzhě xuānbù tuìxiū, yāoqǐng nǐ cānjiā zuìhòu yì chǎng yīnyuèhuì."
+    },
+    "choices": [
+      {
+        "english": "Appear together",
+        "hanzi": "一起登台",
+        "pinyin": "Yìqǐ dēngtái"
+      },
+      {
+        "english": "Help prepare the tribute",
+        "hanzi": "协助准备致敬表演",
+        "pinyin": "Xiézhù zhǔnbèi zhìjìng biǎoyǎn"
+      },
+      {
+        "english": "Send a thoughtful letter",
+        "hanzi": "寄一封诚挚的信",
+        "pinyin": "Jì yì fēng chéngzhì de xìn"
+      }
+    ]
+  },
+  {
+    "id": 1041,
+    "title": "A fictional awards backlash",
+    "words": [],
+    "story": {
+      "english": "Your nomination divides a fan community, with accusations that the selection favored popularity over craft.",
+      "hanzi": "你在虚构奖项中的提名引起粉丝争论。有人指责评选重视人气而非专业水平。",
+      "pinyin": "Nǐ zài xūgòu jiǎngxiàng zhōng de tímíng yǐnqǐ fěnsī zhēnglùn. Yǒurén zhǐzé píngxuǎn zhòngshì rénqì ér fēi zhuānyè shuǐpíng."
+    },
+    "choices": [
+      {
+        "english": "Thank the jury and acknowledge peers",
+        "hanzi": "感谢评委并肯定同行",
+        "pinyin": "Gǎnxiè píngwěi bìng kěndìng tóngháng"
+      },
+      {
+        "english": "Turn the controversy into publicity",
+        "hanzi": "把争议变成宣传机会",
+        "pinyin": "Bǎ zhēngyì biàn chéng xuānchuán jīhuì"
+      },
+      {
+        "english": "Withdraw from the debate",
+        "hanzi": "退出争论",
+        "pinyin": "Tuìchū zhēnglùn"
+      }
+    ]
+  },
+  {
+    "id": 1042,
+    "title": "The missing master recording",
+    "words": [],
+    "story": {
+      "english": "A backup failure destroys part of a nearly completed recording session before the release deadline.",
+      "hanzi": "发行截止日前，备份故障毁掉了即将完成的部分录音。",
+      "pinyin": "Fāxíng jiézhǐrì qián, bèifèn gùzhàng huǐdiào le jíjiāng wánchéng de bùfen lùyīn."
+    },
+    "choices": [
+      {
+        "english": "Record again",
+        "hanzi": "重新录制",
+        "pinyin": "Chóngxīn lùzhì"
+      },
+      {
+        "english": "Release a simpler version",
+        "hanzi": "发行简化版本",
+        "pinyin": "Fāxíng jiǎnhuà bǎnběn"
+      },
+      {
+        "english": "Postpone the release",
+        "hanzi": "推迟发行",
+        "pinyin": "Tuīchí fāxíng"
+      }
+    ]
+  },
+  {
+    "id": 1043,
+    "title": "A tiny theater in another city",
+    "words": [],
+    "story": {
+      "english": "A small venue offers to host your next show. The fee is modest, but the audience may become devoted followers.",
+      "hanzi": "一家小剧场愿意举办你的下一场演出。报酬不高，但观众可能成为忠实粉丝。",
+      "pinyin": "Yì jiā xiǎo jùchǎng yuànyì jǔbàn nǐ de xià yì chǎng yǎnchū. Bàochou bù gāo, dàn guānzhòng kěnéng chéngwéi zhōngshí fěnsī."
+    },
+    "choices": [
+      {
+        "english": "Accept the intimate venue",
+        "hanzi": "接受这个小型演出场地",
+        "pinyin": "Jiēshòu zhè ge xiǎoxíng yǎnchū chǎngdì"
+      },
+      {
+        "english": "Negotiate better travel support",
+        "hanzi": "争取更多差旅支持",
+        "pinyin": "Zhēngqǔ gèng duō chāilǚ zhīchí"
+      },
+      {
+        "english": "Decline and seek a larger stage",
+        "hanzi": "拒绝并寻找更大的舞台",
+        "pinyin": "Jùjué bìng xúnzhǎo gèng dà de wǔtái"
+      }
+    ]
+  },
+  {
+    "id": 1044,
+    "title": "The last-minute substitute",
+    "words": [],
+    "story": {
+      "english": "Your coach asks you to fill in at a position you have never practiced because a teammate was injured.",
+      "hanzi": "由于队友受伤，教练请你临时担任一个从未练习过的位置。",
+      "pinyin": "Yóuyú duìyǒu shòushāng, jiàoliàn qǐng nǐ línshí dānrèn yí ge cóngwèi liànxí guo de wèizhi."
+    },
+    "choices": [
+      {
+        "english": "Play for the team",
+        "hanzi": "为球队上场",
+        "pinyin": "Wèi qiúduì shàngchǎng"
+      },
+      {
+        "english": "Suggest a safer substitute",
+        "hanzi": "建议更稳妥的替补人选",
+        "pinyin": "Jiànyì gèng wěntuǒ de tìbǔ rénxuǎn"
+      },
+      {
+        "english": "Refuse without discussing it",
+        "hanzi": "不经讨论就拒绝",
+        "pinyin": "Bù jīng tǎolùn jiù jùjué"
+      }
+    ]
+  },
+  {
+    "id": 1045,
+    "title": "An unsafe training shortcut",
+    "words": [],
+    "story": {
+      "english": "Someone at the club recommends extreme training to recover lost form quickly. Your health adviser disagrees.",
+      "hanzi": "俱乐部有人建议通过极端训练迅速恢复状态。你的健康顾问不同意。",
+      "pinyin": "Jùlèbù yǒurén jiànyì tōngguò jíduān xùnliàn xùnsù huīfù zhuàngtài. Nǐ de jiànkāng gùwèn bù tóngyì."
+    },
+    "choices": [
+      {
+        "english": "Follow the safer plan",
+        "hanzi": "遵循更安全的计划",
+        "pinyin": "Zūnxún gèng ānquán de jìhuà"
+      },
+      {
+        "english": "Get a second qualified opinion",
+        "hanzi": "征求另一位合格专家的意见",
+        "pinyin": "Zhēngqiú lìng yí wèi hégé zhuānjiā de yìjiàn"
+      },
+      {
+        "english": "Ignore the advice and overtrain",
+        "hanzi": "忽视建议并过度训练",
+        "pinyin": "Hūshì jiànyì bìng guòdù xùnliàn"
+      }
+    ]
+  },
+  {
+    "id": 1046,
+    "title": "A rival needs help",
+    "words": [],
+    "story": {
+      "english": "Your strongest rival twists an ankle at a community competition. The organizers have already called for assistance.",
+      "hanzi": "你最强的对手在社区比赛中扭伤了脚踝。组织者已经呼叫援助。",
+      "pinyin": "Nǐ zuì qiáng de duìshǒu zài shèqū bǐsài zhōng niǔshāng le jiǎohuái. Zǔzhīzhě yǐjīng hūjiào yuánzhù."
+    },
+    "choices": [
+      {
+        "english": "Help coordinate a safe response",
+        "hanzi": "协助协调安全应对措施",
+        "pinyin": "Xiézhù xiétiáo ānquán yìngduì cuòshī"
+      },
+      {
+        "english": "Give the organizers space",
+        "hanzi": "给组织者留出处理空间",
+        "pinyin": "Gěi zǔzhīzhě liúchū chǔlǐ kōngjiān"
+      },
+      {
+        "english": "Use the delay to unsettle opponents",
+        "hanzi": "利用延误扰乱对手的情绪",
+        "pinyin": "Lìyòng yánwù dǎoluàn duìshǒu de qíngxù"
+      }
+    ]
+  },
+  {
+    "id": 1047,
+    "title": "The disputed finish",
+    "words": [],
+    "story": {
+      "english": "A close championship ends with a technical disagreement. Video footage may clarify the result.",
+      "hanzi": "一场势均力敌的锦标赛因技术判定产生争议。录像可能有助于确认结果。",
+      "pinyin": "Yì chǎng shìjūnlìdí de jǐnbiāosài yīn jìshù pàndìng chǎnshēng zhēngyì. Lùxiàng kěnéng yǒuzhù yú quèrèn jiéguǒ."
+    },
+    "choices": [
+      {
+        "english": "Request a fair review",
+        "hanzi": "要求公平复核",
+        "pinyin": "Yāoqiú gōngpíng fùhé"
+      },
+      {
+        "english": "Accept the officials' provisional result",
+        "hanzi": "接受裁判的暂定结果",
+        "pinyin": "Jiēshòu cáipàn de zàndìng jiéguǒ"
+      },
+      {
+        "english": "Make public accusations",
+        "hanzi": "公开提出指责",
+        "pinyin": "Gōngkāi tíchū zhǐzé"
+      }
+    ]
+  },
+  {
+    "id": 1048,
+    "title": "A sponsor wants your silence",
+    "words": [],
+    "story": {
+      "english": "A potential sponsor asks you to avoid discussing athlete welfare in public.",
+      "hanzi": "一位潜在赞助商要求你避免公开讨论运动员的福利问题。",
+      "pinyin": "Yí wèi qiánzài zànzhùshāng yāoqiú nǐ bìmiǎn gōngkāi tǎolùn yùndòngyuán de fúlì wèntí."
+    },
+    "choices": [
+      {
+        "english": "Insist on speaking freely",
+        "hanzi": "坚持自由表达",
+        "pinyin": "Jiānchí zìyóu biǎodá"
+      },
+      {
+        "english": "Negotiate a neutral agreement",
+        "hanzi": "协商中立的协议",
+        "pinyin": "Xiéshāng zhōnglì de xiéyì"
+      },
+      {
+        "english": "Accept the restrictions",
+        "hanzi": "接受限制",
+        "pinyin": "Jiēshòu xiànzhì"
+      }
+    ]
+  },
+  {
+    "id": 1049,
+    "title": "The children's sports clinic",
+    "words": [],
+    "story": {
+      "english": "A local club invites you to lead a beginner sports session for children who cannot afford membership.",
+      "hanzi": "当地俱乐部邀请你为无力支付会员费的孩子指导初级体育课程。",
+      "pinyin": "Dāngdì jùlèbù yāoqǐng nǐ wèi wúlì zhīfù huìyuánfèi de háizi zhǐdǎo chūjí tǐyù kèchéng."
+    },
+    "choices": [
+      {
+        "english": "Volunteer for a free clinic",
+        "hanzi": "志愿指导免费课程",
+        "pinyin": "Zhìyuàn zhǐdǎo miǎnfèi kèchéng"
+      },
+      {
+        "english": "Help fund equipment",
+        "hanzi": "资助体育器材",
+        "pinyin": "Zīzhù tǐyù qìcái"
+      },
+      {
+        "english": "Recommend another qualified coach",
+        "hanzi": "推荐另一位合格教练",
+        "pinyin": "Tuījiàn lìng yí wèi hégé jiàoliàn"
+      }
+    ]
+  },
+  {
+    "id": 1050,
+    "title": "A second season after injury",
+    "words": [],
+    "story": {
+      "english": "After a long recovery you can return to competition, but you may never reach your previous level of fitness.",
+      "hanzi": "经过长期康复，你可以重返赛场，但可能再也无法达到以前的体能水平。",
+      "pinyin": "Jīngguò chángqī kāngfù, nǐ kěyǐ chóngfǎn sàichǎng, dàn kěnéng zài yě wúfǎ dádào yǐqián de tǐnéng shuǐpíng."
+    },
+    "choices": [
+      {
+        "english": "Start with shorter competitions",
+        "hanzi": "从较短的比赛开始",
+        "pinyin": "Cóng jiào duǎn de bǐsài kāishǐ"
+      },
+      {
+        "english": "Invest time in coaching others",
+        "hanzi": "投入时间指导其他人",
+        "pinyin": "Tóurù shíjiān zhǐdǎo qítā rén"
+      },
+      {
+        "english": "Rush into the largest event",
+        "hanzi": "急于参加最大规模的赛事",
+        "pinyin": "Jíyú cānjiā zuì dà guīmó de sàishì"
+      }
+    ]
+  },
+  {
+    "id": 1051,
+    "title": "A teammate's record-breaking day",
+    "words": [],
+    "story": {
+      "english": "Your teammate breaks a long-standing record and asks you to stand beside them in the photograph.",
+      "hanzi": "队友打破了一项长期保持的纪录，请你与对方一起合影。",
+      "pinyin": "Duìyǒu dǎpò le yí xiàng chángqī bǎochí de jìlù, qǐng nǐ yǔ duìfāng yìqǐ héyǐng."
+    },
+    "choices": [
+      {
+        "english": "Celebrate wholeheartedly",
+        "hanzi": "由衷地庆祝",
+        "pinyin": "Yóuzhōng de qìngzhù"
+      },
+      {
+        "english": "Ask for a shared interview",
+        "hanzi": "要求共同接受采访",
+        "pinyin": "Yāoqiú gòngtóng jiēshòu cǎifǎng"
+      },
+      {
+        "english": "Avoid the attention",
+        "hanzi": "避开关注",
+        "pinyin": "Bìkāi guānzhù"
+      }
+    ]
+  },
+  {
+    "id": 1052,
+    "title": "The inaccessible town hall",
+    "words": [],
+    "story": {
+      "english": "Residents with mobility challenges cannot enter the building chosen for your fictional public meeting.",
+      "hanzi": "行动不便的居民无法进入你为虚构公众会议选择的建筑。",
+      "pinyin": "Xíngdòng bú biàn de jūmín wúfǎ jìnrù nǐ wèi xūgòu gōngzhòng huìyì xuǎnzé de jiànzhù."
+    },
+    "choices": [
+      {
+        "english": "Move to an accessible venue",
+        "hanzi": "改到无障碍场地",
+        "pinyin": "Gǎi dào wúzhàng'ài chǎngdì"
+      },
+      {
+        "english": "Arrange a second accessible session",
+        "hanzi": "另行安排无障碍会议",
+        "pinyin": "Lìngxíng ānpái wúzhàng'ài huìyì"
+      },
+      {
+        "english": "Continue without changes",
+        "hanzi": "不作调整继续进行",
+        "pinyin": "Bú zuò tiáozhěng jìxù jìnxíng"
+      }
+    ]
+  },
+  {
+    "id": 1053,
+    "title": "A debate opponent misquoted you",
+    "words": [],
+    "story": {
+      "english": "A short clip from a civic debate circulates without context. It makes you look dismissive of local concerns.",
+      "hanzi": "一段公民辩论的短视频脱离上下文流传，使你看起来不重视当地居民的担忧。",
+      "pinyin": "Yí duàn gōngmín biànlùn de duǎn shìpín tuōlí shàngxiàwén liúchuán, shǐ nǐ kàn qǐlai bú zhòngshì dāngdì jūmín de dānyōu."
+    },
+    "choices": [
+      {
+        "english": "Share the full discussion",
+        "hanzi": "分享完整讨论",
+        "pinyin": "Fēnxiǎng wánzhěng tǎolùn"
+      },
+      {
+        "english": "Invite a moderated conversation",
+        "hanzi": "邀请对方参加有主持人的谈话",
+        "pinyin": "Yāoqǐng duìfāng cānjiā yǒu zhǔchírén de tánhuà"
+      },
+      {
+        "english": "Attack the opponent personally",
+        "hanzi": "对对手进行人身攻击",
+        "pinyin": "Duì duìshǒu jìnxíng rénshēn gōngjī"
+      }
+    ]
+  },
+  {
+    "id": 1054,
+    "title": "A budget shortfall",
+    "words": [],
+    "story": {
+      "english": "A city budget projection comes in lower than expected. Residents want services protected and debt controlled.",
+      "hanzi": "城市预算预测低于预期。居民希望保障公共服务并控制债务。",
+      "pinyin": "Chéngshì yùsuàn yùcè dīyú yùqī. Jūmín xīwàng bǎozhàng gōnggòng fúwù bìng kòngzhì zhàiwù."
+    },
+    "choices": [
+      {
+        "english": "Present transparent trade-offs",
+        "hanzi": "透明地说明取舍",
+        "pinyin": "Tòumíng de shuōmíng qǔshě"
+      },
+      {
+        "english": "Consult service workers and residents",
+        "hanzi": "征求服务人员和居民的意见",
+        "pinyin": "Zhēngqiú fúwù rényuán hé jūmín de yìjiàn"
+      },
+      {
+        "english": "Promise everything without a plan",
+        "hanzi": "没有计划就作出所有承诺",
+        "pinyin": "Méiyǒu jìhuà jiù zuòchū suǒyǒu chéngnuò"
+      }
+    ]
+  },
+  {
+    "id": 1055,
+    "title": "A campaign donor's request",
+    "words": [],
+    "story": {
+      "english": "A prominent supporter offers campaign funds while privately requesting special treatment for their business.",
+      "hanzi": "一位重要支持者提供竞选资金，私下要求其企业获得特殊待遇。",
+      "pinyin": "Yí wèi zhòngyào zhīchízhě tígōng jìngxuǎn zījīn, sīxià yāoqiú qí qǐyè huòdé tèshū dàiyù."
+    },
+    "choices": [
+      {
+        "english": "Refuse the condition",
+        "hanzi": "拒绝这个条件",
+        "pinyin": "Jùjué zhè ge tiáojiàn"
+      },
+      {
+        "english": "Return the donation and disclose concerns",
+        "hanzi": "退还捐款并公开疑虑",
+        "pinyin": "Tuìhuán juānkuǎn bìng gōngkāi yílǜ"
+      },
+      {
+        "english": "Accept the private arrangement",
+        "hanzi": "接受私下安排",
+        "pinyin": "Jiēshòu sīxià ānpái"
+      }
+    ]
+  },
+  {
+    "id": 1056,
+    "title": "The youth council invitation",
+    "words": [],
+    "story": {
+      "english": "Teenagers ask for a seat at the fictional district's planning meetings.",
+      "hanzi": "青少年希望在虚构地区的规划会议中拥有席位。",
+      "pinyin": "Qīngshàonián xīwàng zài xūgòu dìqū de guīhuà huìyì zhōng yōngyǒu xíwèi."
+    },
+    "choices": [
+      {
+        "english": "Create a youth consultation forum",
+        "hanzi": "建立青年咨询论坛",
+        "pinyin": "Jiànlì qīngnián zīxún lùntán"
+      },
+      {
+        "english": "Invite a student delegation",
+        "hanzi": "邀请学生代表团",
+        "pinyin": "Yāoqǐng xuésheng dàibiǎotuán"
+      },
+      {
+        "english": "Tell them to wait until adulthood",
+        "hanzi": "让他们等到成年",
+        "pinyin": "Ràng tāmen děng dào chéngnián"
+      }
+    ]
+  },
+  {
+    "id": 1057,
+    "title": "A policy that hurt a neighbor",
+    "words": [],
+    "story": {
+      "english": "A resident explains that an otherwise successful policy caused a hardship you had not anticipated.",
+      "hanzi": "一位居民解释说，一项总体成功的政策给自己带来了你未预料到的困难。",
+      "pinyin": "Yí wèi jūmín jiěshì shuō, yí xiàng zǒngtǐ chénggōng de zhèngcè gěi zìjǐ dàilái le nǐ wèi yùliào dào de kùnnan."
+    },
+    "choices": [
+      {
+        "english": "Review and revise the policy",
+        "hanzi": "审查并修订政策",
+        "pinyin": "Shěnchá bìng xiūdìng zhèngcè"
+      },
+      {
+        "english": "Offer individual assistance and collect evidence",
+        "hanzi": "提供个人援助并收集证据",
+        "pinyin": "Tígōng gèrén yuánzhù bìng shōují zhèngjù"
+      },
+      {
+        "english": "Defend the original decision without review",
+        "hanzi": "不经审查就维护原决定",
+        "pinyin": "Bù jīng shěnchá jiù wéihù yuán juédìng"
+      }
+    ]
+  },
+  {
+    "id": 1058,
+    "title": "Your last day in office",
+    "words": [],
+    "story": {
+      "english": "A term is ending and staff ask what public records and transition notes you want to leave for your successor.",
+      "hanzi": "任期即将结束，工作人员询问你想给继任者留下哪些公共记录和交接说明。",
+      "pinyin": "Rènqī jíjiāng jiéshù, gōngzuò rényuán xúnwèn nǐ xiǎng gěi jìrènzhě liúxià nǎxiē gōnggòng jìlù hé jiāojiē shuōmíng."
+    },
+    "choices": [
+      {
+        "english": "Prepare a transparent handover",
+        "hanzi": "准备透明的交接",
+        "pinyin": "Zhǔnbèi tòumíng de jiāojiē"
+      },
+      {
+        "english": "Create a practical briefing",
+        "hanzi": "制作实用的情况简报",
+        "pinyin": "Zhìzuò shíyòng de qíngkuàng jiǎnbào"
+      },
+      {
+        "english": "Take a private break from politics",
+        "hanzi": "暂时远离政治生活",
+        "pinyin": "Zànshí yuǎnlí zhèngzhì shēnghuó"
+      }
+    ]
+  },
+  {
+    "id": 1059,
+    "title": "The election-night call",
+    "words": [],
+    "story": {
+      "english": "A former rival telephones after a close election, asking whether the two campaigns can cooperate on emergency relief.",
+      "hanzi": "一场势均力敌的选举结束后，昔日对手打来电话，询问双方能否合作开展紧急救援。",
+      "pinyin": "Yì chǎng shìjūnlìdí de xuǎnjǔ jiéshù hòu, xīrì duìshǒu dǎ lái diànhuà, xúnwèn shuāngfāng néngfǒu hézuò kāizhǎn jǐnjí jiùyuán."
+    },
+    "choices": [
+      {
+        "english": "Agree on a shared relief effort",
+        "hanzi": "同意共同开展救援",
+        "pinyin": "Tóngyì gòngtóng kāizhǎn jiùyuán"
+      },
+      {
+        "english": "Offer limited bipartisan cooperation",
+        "hanzi": "提供有限的跨党派合作",
+        "pinyin": "Tígōng yǒuxiàn de kuà dǎngpài hézuò"
+      },
+      {
+        "english": "Refuse any contact",
+        "hanzi": "拒绝任何联系",
+        "pinyin": "Jùjué rènhé liánxì"
+      }
+    ]
+  },
+  {
+    "id": 1060,
+    "title": "The family portrait",
+    "words": [],
+    "story": {
+      "english": "A court portrait excludes the people who support your household behind the scenes.",
+      "hanzi": "一幅宫廷画像没有包括在幕后支持你家庭的工作人员。",
+      "pinyin": "Yì fú gōngtíng huàxiàng méiyǒu bāokuò zài mùhòu zhīchí nǐ jiātíng de gōngzuò rényuán."
+    },
+    "choices": [
+      {
+        "english": "Invite the staff into a second portrait",
+        "hanzi": "邀请工作人员参加第二次画像创作",
+        "pinyin": "Yāoqǐng gōngzuò rényuán cānjiā dì èr cì huàxiàng chuàngzuò"
+      },
+      {
+        "english": "Arrange a personal thank-you",
+        "hanzi": "安排亲自致谢",
+        "pinyin": "Ānpái qīnzì zhìxiè"
+      },
+      {
+        "english": "Keep the traditional format",
+        "hanzi": "保留传统形式",
+        "pinyin": "Bǎoliú chuántǒng xíngshì"
+      }
+    ]
+  },
+  {
+    "id": 1061,
+    "title": "A crown worn too early",
+    "words": [],
+    "story": {
+      "english": "Courtiers encourage you to give a grand public speech despite your uncertainty about the subject.",
+      "hanzi": "尽管你对主题没有把握，宫廷侍臣仍鼓励你发表隆重的公开演讲。",
+      "pinyin": "Jǐnguǎn nǐ duì zhǔtí méiyǒu bǎwò, gōngtíng shìchén réng gǔlì nǐ fābiǎo lóngzhòng de gōngkāi yǎnjiǎng."
+    },
+    "choices": [
+      {
+        "english": "Consult community representatives",
+        "hanzi": "征求社区代表的意见",
+        "pinyin": "Zhēngqiú shèqū dàibiǎo de yìjiàn"
+      },
+      {
+        "english": "Deliver a modest message",
+        "hanzi": "发表简短得体的讲话",
+        "pinyin": "Fābiǎo jiǎnduǎn détǐ de jiǎnghuà"
+      },
+      {
+        "english": "Speak without preparation",
+        "hanzi": "毫无准备地演讲",
+        "pinyin": "Háowú zhǔnbèi de yǎnjiǎng"
+      }
+    ]
+  },
+  {
+    "id": 1062,
+    "title": "A charitable invitation",
+    "words": [],
+    "story": {
+      "english": "A community shelter asks for a royal visit but does not want the residents photographed without consent.",
+      "hanzi": "一家社区收容所邀请王室成员到访，但不希望住户在未经同意的情况下被拍照。",
+      "pinyin": "Yì jiā shèqū shōuróngsuǒ yāoqǐng wángshì chéngyuán dàofǎng, dàn bù xīwàng zhùhù zài wèi jīng tóngyì de qíngkuàng xià bèi pāizhào."
+    },
+    "choices": [
+      {
+        "english": "Visit quietly",
+        "hanzi": "低调探访",
+        "pinyin": "Dīdiào tànfǎng"
+      },
+      {
+        "english": "Help supply needed items",
+        "hanzi": "帮助提供所需物品",
+        "pinyin": "Bāngzhù tígōng suǒ xū wùpǐn"
+      },
+      {
+        "english": "Turn the visit into publicity",
+        "hanzi": "把探访变成宣传活动",
+        "pinyin": "Bǎ tànfǎng biàn chéng xuānchuán huódòng"
+      }
+    ]
+  },
+  {
+    "id": 1063,
+    "title": "The younger heir",
+    "words": [],
+    "story": {
+      "english": "A younger relative worries that royal succession leaves them with no freedom to choose their own path.",
+      "hanzi": "一位年轻亲戚担心王室继承制度让自己无法自由选择人生道路。",
+      "pinyin": "Yí wèi niánqīng qīnqi dānxīn wángshì jìchéng zhìdù ràng zìjǐ wúfǎ zìyóu xuǎnzé rénshēng dàolù."
+    },
+    "choices": [
+      {
+        "english": "Offer them independence",
+        "hanzi": "给予对方独立自主的权利",
+        "pinyin": "Jǐyǔ duìfāng dúlì zìzhǔ de quánlì"
+      },
+      {
+        "english": "Discuss roles honestly",
+        "hanzi": "坦诚讨论各自的角色",
+        "pinyin": "Tǎnchéng tǎolùn gèzì de juésè"
+      },
+      {
+        "english": "Insist they preserve appearances",
+        "hanzi": "坚持要求对方维持体面",
+        "pinyin": "Jiānchí yāoqiú duìfāng wéichí tǐmiàn"
+      }
+    ]
+  },
+  {
+    "id": 1064,
+    "title": "A neglected royal estate",
+    "words": [],
+    "story": {
+      "english": "A historical estate associated with your fictional house is deteriorating and residents want it made useful.",
+      "hanzi": "与你的虚构王室有关的一处历史庄园正在衰败，居民希望它能得到利用。",
+      "pinyin": "Yǔ nǐ de xūgòu wángshì yǒuguān de yí chù lìshǐ zhuāngyuán zhèngzài shuāibài, jūmín xīwàng tā néng dédào lìyòng."
+    },
+    "choices": [
+      {
+        "english": "Open a publicly accessible cultural space",
+        "hanzi": "开放供公众使用的文化空间",
+        "pinyin": "Kāifàng gōng gōngzhòng shǐyòng de wénhuà kōngjiān"
+      },
+      {
+        "english": "Seek an independent preservation plan",
+        "hanzi": "寻求独立的保护方案",
+        "pinyin": "Xúnqiú dúlì de bǎohù fāng'àn"
+      },
+      {
+        "english": "Close the estate indefinitely",
+        "hanzi": "无限期关闭庄园",
+        "pinyin": "Wúxiànqī guānbì zhuāngyuán"
+      }
+    ]
+  },
+  {
+    "id": 1065,
+    "title": "The shared family title",
+    "words": [],
+    "story": {
+      "english": "Two family members disagree over who should represent your house at a public ceremony.",
+      "hanzi": "两位家族成员对谁应代表家族参加公开仪式意见不一。",
+      "pinyin": "Liǎng wèi jiāzú chéngyuán duì shéi yīng dàibiǎo jiāzú cānjiā gōngkāi yíshì yìjiàn bù yī."
+    },
+    "choices": [
+      {
+        "english": "Let them share the role",
+        "hanzi": "让两人共同担任代表",
+        "pinyin": "Ràng liǎng rén gòngtóng dānrèn dàibiǎo"
+      },
+      {
+        "english": "Ask a neutral adviser",
+        "hanzi": "征求中立顾问的意见",
+        "pinyin": "Zhēngqiú zhōnglì gùwèn de yìjiàn"
+      },
+      {
+        "english": "Choose one without discussion",
+        "hanzi": "不经讨论就选择一人",
+        "pinyin": "Bù jīng tǎolùn jiù xuǎnzé yì rén"
+      }
+    ]
+  },
+  {
+    "id": 1066,
+    "title": "A long queue at the palace",
+    "words": [],
+    "story": {
+      "english": "Visitors have waited hours in the rain for a brief audience. Your organizers propose shortening the event.",
+      "hanzi": "访客冒雨等待数小时，只为短暂觐见。组织者建议缩短活动时间。",
+      "pinyin": "Fǎngkè màoyǔ děngdài shù xiǎoshí, zhǐ wèi duǎnzàn jìnjiàn. Zǔzhīzhě jiànyì suōduǎn huódòng shíjiān."
+    },
+    "choices": [
+      {
+        "english": "Provide shelter and a fairer schedule",
+        "hanzi": "提供避雨场所和更公平的时间安排",
+        "pinyin": "Tígōng bìyǔ chǎngsuǒ hé gèng gōngpíng de shíjiān ānpái"
+      },
+      {
+        "english": "Meet fewer people carefully",
+        "hanzi": "认真接待较少的访客",
+        "pinyin": "Rènzhēn jiēdài jiào shǎo de fǎngkè"
+      },
+      {
+        "english": "Cancel without explanation",
+        "hanzi": "不作解释就取消",
+        "pinyin": "Bú zuò jiěshì jiù qǔxiāo"
+      }
+    ]
+  },
+  {
+    "id": 1067,
+    "title": "A public promise",
+    "words": [],
+    "story": {
+      "english": "An old pledge made by your family has not yet been fulfilled. A journalist asks what has changed.",
+      "hanzi": "你家族过去作出的一项承诺至今尚未兑现。记者询问有何进展。",
+      "pinyin": "Nǐ jiāzú guòqù zuòchū de yí xiàng chéngnuò zhìjīn shàngwèi duìxiàn. Jìzhě xúnwèn yǒu hé jìnzhǎn."
+    },
+    "choices": [
+      {
+        "english": "Release a transparent progress statement",
+        "hanzi": "发布透明的进展说明",
+        "pinyin": "Fābù tòumíng de jìnzhǎn shuōmíng"
+      },
+      {
+        "english": "Consult affected residents",
+        "hanzi": "征求受影响居民的意见",
+        "pinyin": "Zhēngqiú shòu yǐngxiǎng jūmín de yìjiàn"
+      },
+      {
+        "english": "Dismiss the historical promise",
+        "hanzi": "不理会过去的承诺",
+        "pinyin": "Bù lǐhuì guòqù de chéngnuò"
+      }
+    ]
+  },
+  {
+    "id": 1068,
+    "title": "A lost travel journal",
+    "words": [],
+    "story": {
+      "english": "You discover your notebook is missing after a long train ride. It contains memories but no essential documents.",
+      "hanzi": "经过漫长的火车旅程，你发现笔记本不见了。里面有旅行回忆，但没有重要证件。",
+      "pinyin": "Jīngguò màncháng de huǒchē lǚchéng, nǐ fāxiàn bǐjìběn bú jiàn le. Lǐmiàn yǒu lǚxíng huíyì, dàn méiyǒu zhòngyào zhèngjiàn."
+    },
+    "choices": [
+      {
+        "english": "Reconstruct the journey with photos",
+        "hanzi": "用照片重现旅程",
+        "pinyin": "Yòng zhàopiàn chóngxiàn lǚchéng"
+      },
+      {
+        "english": "Ask the railway for lost property assistance",
+        "hanzi": "向铁路失物招领处求助",
+        "pinyin": "Xiàng tiělù shīwù zhāolǐngchù qiúzhù"
+      },
+      {
+        "english": "Accept the loss and enjoy the next day",
+        "hanzi": "接受损失并享受第二天",
+        "pinyin": "Jiēshòu sǔnshī bìng xiǎngshòu dì èr tiān"
+      }
+    ]
+  },
+  {
+    "id": 1069,
+    "title": "A language misunderstanding",
+    "words": [],
+    "story": {
+      "english": "A phrase you translated literally sounds rude in a local conversation. The other person looks surprised.",
+      "hanzi": "你直译的一句话在当地交谈中听起来不礼貌。对方显得很惊讶。",
+      "pinyin": "Nǐ zhíyì de yí jù huà zài dāngdì jiāotán zhōng tīng qǐlai bù lǐmào. Duìfāng xiǎnde hěn jīngyà."
+    },
+    "choices": [
+      {
+        "english": "Apologize and ask how to say it politely",
+        "hanzi": "道歉并询问怎样礼貌地表达",
+        "pinyin": "Dàoqiàn bìng xúnwèn zěnyàng lǐmào de biǎodá"
+      },
+      {
+        "english": "Ask a guide for context",
+        "hanzi": "请导游解释背景",
+        "pinyin": "Qǐng dǎoyóu jiěshì bèijǐng"
+      },
+      {
+        "english": "Walk away embarrassed",
+        "hanzi": "尴尬地离开",
+        "pinyin": "Gāngà de líkāi"
+      }
+    ]
+  },
+  {
+    "id": 1070,
+    "title": "The closed museum",
+    "words": [],
+    "story": {
+      "english": "The museum you traveled to see is unexpectedly closed. A nearby community workshop welcomes visitors.",
+      "hanzi": "你特地前往的博物馆意外关闭了。附近一个社区工作坊欢迎访客。",
+      "pinyin": "Nǐ tèdì qiánwǎng de bówùguǎn yìwài guānbì le. Fùjìn yí ge shèqū gōngzuòfāng huānyíng fǎngkè."
+    },
+    "choices": [
+      {
+        "english": "Join the workshop",
+        "hanzi": "参加工作坊",
+        "pinyin": "Cānjiā gōngzuòfāng"
+      },
+      {
+        "english": "Explore local streets responsibly",
+        "hanzi": "负责任地探索当地街道",
+        "pinyin": "Fù zérèn de tànsuǒ dāngdì jiēdào"
+      },
+      {
+        "english": "Return early to your hotel",
+        "hanzi": "提前回酒店",
+        "pinyin": "Tíqián huí jiǔdiàn"
+      }
+    ]
+  },
+  {
+    "id": 1071,
+    "title": "A storm changes the itinerary",
+    "words": [],
+    "story": {
+      "english": "Severe weather disrupts local transport. Your host recommends avoiding unnecessary journeys.",
+      "hanzi": "恶劣天气影响了当地交通。接待你的人建议避免不必要的出行。",
+      "pinyin": "Èliè tiānqì yǐngxiǎng le dāngdì jiāotōng. Jiēdài nǐ de rén jiànyì bìmiǎn bú bìyào de chūxíng."
+    },
+    "choices": [
+      {
+        "english": "Follow local safety guidance",
+        "hanzi": "遵循当地安全指引",
+        "pinyin": "Zūnxún dāngdì ānquán zhǐyǐn"
+      },
+      {
+        "english": "Rearrange the itinerary",
+        "hanzi": "重新安排行程",
+        "pinyin": "Chóngxīn ānpái xíngchéng"
+      },
+      {
+        "english": "Ignore the disruption",
+        "hanzi": "忽视交通中断",
+        "pinyin": "Hūshì jiāotōng zhōngduàn"
+      }
+    ]
+  },
+  {
+    "id": 1072,
+    "title": "A childhood recipe abroad",
+    "words": [],
+    "story": {
+      "english": "An elderly cook demonstrates a dish that reminds you of home. They explain the ingredients have different names here.",
+      "hanzi": "一位年长的厨师展示了一道让你想起家乡的菜，并解释这里的食材名称有所不同。",
+      "pinyin": "Yí wèi niánzhǎng de chúshī zhǎnshì le yí dào ràng nǐ xiǎngqǐ jiāxiāng de cài, bìng jiěshì zhèlǐ de shícái míngchēng yǒusuǒ bùtóng."
+    },
+    "choices": [
+      {
+        "english": "Learn the family recipe",
+        "hanzi": "学习家传菜谱",
+        "pinyin": "Xuéxí jiāchuán càipǔ"
+      },
+      {
+        "english": "Record the story with permission",
+        "hanzi": "征得同意后记录故事",
+        "pinyin": "Zhēngdé tóngyì hòu jìlù gùshi"
+      },
+      {
+        "english": "Enjoy the meal and thank them",
+        "hanzi": "享用美食并致谢",
+        "pinyin": "Xiǎngyòng měishí bìng zhìxiè"
+      }
+    ]
+  },
+  {
+    "id": 1073,
+    "title": "The crowded festival",
+    "words": [],
+    "story": {
+      "english": "A neighborhood festival welcomes visitors but asks them to respect community areas reserved for residents.",
+      "hanzi": "社区节日欢迎访客，但要求他们尊重专为居民保留的区域。",
+      "pinyin": "Shèqū jiérì huānyíng fǎngkè, dàn yāoqiú tāmen zūnzhòng zhuān wèi jūmín bǎoliú de qūyù."
+    },
+    "choices": [
+      {
+        "english": "Follow the request",
+        "hanzi": "遵守要求",
+        "pinyin": "Zūnshǒu yāoqiú"
+      },
+      {
+        "english": "Ask about the event's history",
+        "hanzi": "询问活动的历史",
+        "pinyin": "Xúnwèn huódòng de lìshǐ"
+      },
+      {
+        "english": "Ignore the signs",
+        "hanzi": "无视标志",
+        "pinyin": "Wúshì biāozhì"
+      }
+    ]
+  },
+  {
+    "id": 1074,
+    "title": "An unexpected professional contact",
+    "words": [],
+    "story": {
+      "english": "A fellow traveler works in an industry you have long admired and offers to explain their career path.",
+      "hanzi": "一位同行的旅客在你向往已久的行业工作，愿意向你介绍自己的职业道路。",
+      "pinyin": "Yí wèi tóngxíng de lǚkè zài nǐ xiàngwǎng yǐ jiǔ de hángyè gōngzuò, yuànyì xiàng nǐ jièshào zìjǐ de zhíyè dàolù."
+    },
+    "choices": [
+      {
+        "english": "Arrange an informational conversation",
+        "hanzi": "安排一次了解行业的谈话",
+        "pinyin": "Ānpái yí cì liǎojiě hángyè de tánhuà"
+      },
+      {
+        "english": "Exchange contacts without commitments",
+        "hanzi": "交换联系方式但不作承诺",
+        "pinyin": "Jiāohuàn liánxì fāngshì dàn bú zuò chéngnuò"
+      },
+      {
+        "english": "Keep your trip entirely recreational",
+        "hanzi": "让旅行完全保持休闲性质",
+        "pinyin": "Ràng lǚxíng wánquán bǎochí xiūxián xìngzhì"
+      }
+    ]
+  },
+  {
+    "id": 1075,
+    "title": "The journey home",
+    "words": [],
+    "story": {
+      "english": "Back home, someone asks whether your latest journey changed your view of the world.",
+      "hanzi": "回家后，有人问你最近的旅程是否改变了你的世界观。",
+      "pinyin": "Huí jiā hòu, yǒurén wèn nǐ zuìjìn de lǚchéng shìfǒu gǎibiàn le nǐ de shìjièguān."
+    },
+    "choices": [
+      {
+        "english": "Share a nuanced story",
+        "hanzi": "分享一个有深度的故事",
+        "pinyin": "Fēnxiǎng yí ge yǒu shēndù de gùshi"
+      },
+      {
+        "english": "Organize your photos and notes",
+        "hanzi": "整理照片和笔记",
+        "pinyin": "Zhěnglǐ zhàopiàn hé bǐjì"
+      },
+      {
+        "english": "Keep the memories private",
+        "hanzi": "把回忆留给自己",
+        "pinyin": "Bǎ huíyì liú gěi zìjǐ"
+      }
+    ]
+  },
+  {
+    "id": 1076,
+    "title": "The heir's independent dream",
+    "words": [],
+    "story": {
+      "english": "Your chosen heir says they would prefer a different profession from the family tradition.",
+      "hanzi": "你选定的继承人表示，比起家族传统职业，更想从事另一种工作。",
+      "pinyin": "Nǐ xuǎndìng de jìchéngrén biǎoshì, bǐ qǐ jiāzú chuántǒng zhíyè, gèng xiǎng cóngshì lìng yì zhǒng gōngzuò."
+    },
+    "choices": [
+      {
+        "english": "Help them explore the new field",
+        "hanzi": "帮助对方探索新领域",
+        "pinyin": "Bāngzhù duìfāng tànsuǒ xīn lǐngyù"
+      },
+      {
+        "english": "Discuss a compromise",
+        "hanzi": "讨论折中方案",
+        "pinyin": "Tǎolùn zhézhōng fāng'àn"
+      },
+      {
+        "english": "Threaten to remove family support",
+        "hanzi": "威胁取消家族支持",
+        "pinyin": "Wēixié qǔxiāo jiāzú zhīchí"
+      }
+    ]
+  },
+  {
+    "id": 1077,
+    "title": "An old family dispute resurfaces",
+    "words": [],
+    "story": {
+      "english": "Two relatives ask you to take sides in a quarrel over an event that happened decades ago.",
+      "hanzi": "两位亲戚要求你在一场涉及几十年前事件的争吵中选边站。",
+      "pinyin": "Liǎng wèi qīnqi yāoqiú nǐ zài yì chǎng shèjí jǐ shí nián qián shìjiàn de zhēngchǎo zhōng xuǎnbiān zhàn."
+    },
+    "choices": [
+      {
+        "english": "Arrange a calm family meeting",
+        "hanzi": "安排冷静的家庭会议",
+        "pinyin": "Ānpái lěngjìng de jiātíng huìyì"
+      },
+      {
+        "english": "Record both perspectives fairly",
+        "hanzi": "公平记录双方观点",
+        "pinyin": "Gōngpíng jìlù shuāngfāng guāndiǎn"
+      },
+      {
+        "english": "Choose a side immediately",
+        "hanzi": "立即选择一方",
+        "pinyin": "Lìjí xuǎnzé yì fāng"
+      }
+    ]
+  },
+  {
+    "id": 1078,
+    "title": "The first family scholarship",
+    "words": [],
+    "story": {
+      "english": "A young relative wants to study a subject the family has never worked in. Your household has saved a small education fund.",
+      "hanzi": "一位年轻亲戚想学习家族从未涉足的专业。你家已经存下一小笔教育基金。",
+      "pinyin": "Yí wèi niánqīng qīnqi xiǎng xuéxí jiāzú cóngwèi shèzú de zhuānyè. Nǐ jiā yǐjīng cún xià yì xiǎo bǐ jiàoyù jījīn."
+    },
+    "choices": [
+      {
+        "english": "Offer financial help without conditions",
+        "hanzi": "提供无附加条件的经济帮助",
+        "pinyin": "Tígōng wú fùjiā tiáojiàn de jīngjì bāngzhù"
+      },
+      {
+        "english": "Help them find independent funding",
+        "hanzi": "帮助寻找独立资助",
+        "pinyin": "Bāngzhù xúnzhǎo dúlì zīzhù"
+      },
+      {
+        "english": "Insist they choose a family profession",
+        "hanzi": "坚持要求对方选择家族职业",
+        "pinyin": "Jiānchí yāoqiú duìfāng xuǎnzé jiāzú zhíyè"
+      }
+    ]
+  },
+  {
+    "id": 1079,
+    "title": "The hidden box of letters",
+    "words": [],
+    "story": {
+      "english": "A forgotten box contains letters from relatives who immigrated before you were born.",
+      "hanzi": "一个被遗忘的盒子里装着你出生前移民的亲戚们写的信。",
+      "pinyin": "Yí ge bèi yíwàng de hézi li zhuāngzhe nǐ chūshēng qián yímín de qīnqimen xiě de xìn."
+    },
+    "choices": [
+      {
+        "english": "Preserve and catalog them",
+        "hanzi": "保存并编目",
+        "pinyin": "Bǎocún bìng biānmù"
+      },
+      {
+        "english": "Share selected stories with children",
+        "hanzi": "与孩子分享选出的故事",
+        "pinyin": "Yǔ háizi fēnxiǎng xuǎnchū de gùshi"
+      },
+      {
+        "english": "Leave them unopened for now",
+        "hanzi": "暂时不打开这些信",
+        "pinyin": "Zànshí bù dǎkāi zhèxiē xìn"
+      }
+    ]
+  },
+  {
+    "id": 1080,
+    "title": "A grandchild's question",
+    "words": [],
+    "story": {
+      "english": "A younger relative asks why the family speaks proudly about one ancestor but never mentions another.",
+      "hanzi": "一位年轻亲戚问，为什么家人总是自豪地谈起一位祖先，却从不提起另一位。",
+      "pinyin": "Yí wèi niánqīng qīnqi wèn, wèishénme jiārén zǒngshì zìháo de tánqǐ yí wèi zǔxiān, què cóng bù tíqǐ lìng yí wèi."
+    },
+    "choices": [
+      {
+        "english": "Offer a balanced account",
+        "hanzi": "提供客观全面的讲述",
+        "pinyin": "Tígōng kèguān quánmiàn de jiǎngshù"
+      },
+      {
+        "english": "Look for reliable records together",
+        "hanzi": "一起寻找可靠记录",
+        "pinyin": "Yìqǐ xúnzhǎo kěkào jìlù"
+      },
+      {
+        "english": "Avoid the difficult subject",
+        "hanzi": "回避这个难以谈论的话题",
+        "pinyin": "Huíbì zhè ge nányǐ tánlùn de huàtí"
+      }
+    ]
+  },
+  {
+    "id": 1081,
+    "title": "The generous but risky inheritance",
+    "words": [],
+    "story": {
+      "english": "A relative proposes investing the entire family trust in one unfamiliar venture.",
+      "hanzi": "一位亲戚建议将整个家族信托的资金投入一个陌生的项目。",
+      "pinyin": "Yí wèi qīnqi jiànyì jiāng zhěng ge jiāzú xìntuō de zījīn tóurù yí ge mòshēng de xiàngmù."
+    },
+    "choices": [
+      {
+        "english": "Diversify and protect the trust",
+        "hanzi": "分散投资并保护信托资产",
+        "pinyin": "Fēnsàn tóuzī bìng bǎohù xìntuō zīchǎn"
+      },
+      {
+        "english": "Seek an independent evaluation",
+        "hanzi": "寻求独立评估",
+        "pinyin": "Xúnqiú dúlì pínggū"
+      },
+      {
+        "english": "Agree immediately",
+        "hanzi": "立即同意",
+        "pinyin": "Lìjí tóngyì"
+      }
+    ]
+  },
+  {
+    "id": 1082,
+    "title": "The family reunion disagreement",
+    "words": [],
+    "story": {
+      "english": "At a reunion, younger family members ask to change a tradition that older relatives cherish.",
+      "hanzi": "家庭聚会上，年轻成员希望改变一项年长亲戚珍视的传统。",
+      "pinyin": "Jiātíng jùhuì shang, niánqīng chéngyuán xīwàng gǎibiàn yí xiàng niánzhǎng qīnqi zhēnshì de chuántǒng."
+    },
+    "choices": [
+      {
+        "english": "Invite everyone to shape a new tradition",
+        "hanzi": "邀请大家共同创造新传统",
+        "pinyin": "Yāoqǐng dàjiā gòngtóng chuàngzào xīn chuántǒng"
+      },
+      {
+        "english": "Preserve old and new celebrations",
+        "hanzi": "同时保留新旧庆祝方式",
+        "pinyin": "Tóngshí bǎoliú xīnjiù qìngzhù fāngshì"
+      },
+      {
+        "english": "Insist nothing may change",
+        "hanzi": "坚持一切都不能改变",
+        "pinyin": "Jiānchí yíqiè dōu bù néng gǎibiàn"
+      }
+    ]
+  },
+  {
+    "id": 1083,
+    "title": "The final family promise",
+    "words": [],
+    "story": {
+      "english": "You find an old promise to support relatives during difficult times and wonder what legacy you want to leave.",
+      "hanzi": "你发现一项过去的承诺，要在困难时期支持亲戚。你思考自己想留下怎样的传承。",
+      "pinyin": "Nǐ fāxiàn yí xiàng guòqù de chéngnuò, yào zài kùnnan shíqī zhīchí qīnqi. Nǐ sīkǎo zìjǐ xiǎng liúxià zěnyàng de chuánchéng."
+    },
+    "choices": [
+      {
+        "english": "Create a clear support plan",
+        "hanzi": "制定明确的支持计划",
+        "pinyin": "Zhìdìng míngquè de zhīchí jìhuà"
+      },
+      {
+        "english": "Discuss your values openly",
+        "hanzi": "公开讨论自己的价值观",
+        "pinyin": "Gōngkāi tǎolùn zìjǐ de jiàzhíguān"
+      },
+      {
+        "english": "Keep your plans private",
+        "hanzi": "将计划保密",
+        "pinyin": "Jiāng jìhuà bǎomì"
+      }
+    ]
   }
 ]);

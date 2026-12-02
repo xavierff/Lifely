@@ -62,3 +62,7 @@ All remaining 125 activity premises across business, finance, relationships, fam
 ## Specialized drama batch
 
 IDs 1000–1035: 36 independently authored dramatic events and 108 decision options translated in full. Total 1,036 bilingual base prompts and 2,870 decision occurrences. Preserved fictional framing, all three original choices, exact prompt identities and unchanged gameplay effects. Remaining specialized groups require their own authored translations; dynamic context and journals are separate. Independent linguistic and device review pending.
+
+## Specialized world-event translations
+
+IDs 1036–1083: all 48 independently authored world events and 144 decision options in entertainment, sports, politics, royalty, travel and dynasty. Total 1,084 bilingual base prompts and 3,014 decision occurrences. Exact source identity, original domain gating, all choices and effects preserved. No simulation or save changes. Independent linguistic and device review pending.
