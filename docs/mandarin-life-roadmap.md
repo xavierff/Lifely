@@ -70,3 +70,7 @@ IDs 1036–1083: all 48 independently authored world events and 144 decision opt
 ## Recurring-character stories
 
 25 original character-drama prompts and 75 choices (IDs 1084–1108) cover athlete rivals, political rivals, agents, family conflicts and inherited promises. Total 1,109 bilingual base cards and 3,089 decision occurrences. Engine exposes read-only character context for Mandarin mode. Four canonical family promises and the default have authored translations; unknown promise values fail closed. Actual NPC names are preserved, and source text must match before rendering. Appended life context remains English and labeled partial. No changes to decision outcomes or save format. Independent language and native verification remain pending.
+
+## Everyday surprises
+
+Translated all 12 independently authored everyday surprise starts and their 24 alternative follow-up cards (IDs 1109–1144), with 84 choice phrases. Total 1,145 bilingual base cards and 3,173 translated decision occurrences. No changes to original branching, timing, probabilities, effects, or save format. Independent linguistic review and physical-device verification remain pending.

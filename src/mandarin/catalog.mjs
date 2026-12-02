@@ -34477,5 +34477,857 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Duì zhè xiàng zérèn bǎomì"
       }
     ]
+  },
+  {
+    "id": 1109,
+    "title": "The class mascot escapes",
+    "words": [],
+    "story": {
+      "english": "A toy mascot disappears from the classroom display. Your classmates form competing search teams.",
+      "hanzi": "教室展示区的玩具吉祥物不见了。同学们组成了互相竞争的搜寻小队。",
+      "pinyin": "Jiàoshì zhǎnshìqū de wánjù jíxiángwù bú jiàn le. Tóngxuémen zǔchéng le hùxiāng jìngzhēng de sōuxún xiǎoduì."
+    },
+    "choices": [
+      {
+        "english": "Lead a dramatic but harmless search",
+        "hanzi": "带领一场夸张但无害的搜寻行动",
+        "pinyin": "Dàilǐng yì chǎng kuāzhāng dàn wúhài de sōuxún xíngdòng"
+      },
+      {
+        "english": "Make a lost-and-found poster",
+        "hanzi": "制作失物招领海报",
+        "pinyin": "Zhìzuò shīwù zhāolǐng hǎibào"
+      },
+      {
+        "english": "Leave the search to the teacher",
+        "hanzi": "让老师负责寻找",
+        "pinyin": "Ràng lǎoshī fùzé xúnzhǎo"
+      }
+    ]
+  },
+  {
+    "id": 1110,
+    "title": "The mascot's secret fan club",
+    "words": [],
+    "story": {
+      "english": "The search has become a school tradition. Students invite you to invent a new mascot adventure.",
+      "hanzi": "这场搜寻已经成为学校的传统。学生们邀请你为吉祥物编一个新的冒险故事。",
+      "pinyin": "Zhè chǎng sōuxún yǐjīng chéngwéi xuéxiào de chuántǒng. Xuéshengmen yāoqǐng nǐ wèi jíxiángwù biān yí ge xīn de màoxiǎn gùshi."
+    },
+    "choices": [
+      {
+        "english": "Create a silly adventure story",
+        "hanzi": "创作一个搞笑的冒险故事",
+        "pinyin": "Chuàngzuò yí ge gǎoxiào de màoxiǎn gùshi"
+      },
+      {
+        "english": "Let younger students take the lead",
+        "hanzi": "让低年级学生带头",
+        "pinyin": "Ràng dī niánjí xuésheng dàitóu"
+      }
+    ]
+  },
+  {
+    "id": 1111,
+    "title": "The unexpected poster prize",
+    "words": [],
+    "story": {
+      "english": "Your old lost-and-found poster appears in a school art display. The organizer asks you to contribute another design.",
+      "hanzi": "你以前制作的失物招领海报出现在学校美术展上。组织者请你再设计一张。",
+      "pinyin": "Nǐ yǐqián zhìzuò de shīwù zhāolǐng hǎibào chūxiàn zài xuéxiào měishù zhǎn shang. Zǔzhīzhě qǐng nǐ zài shèjì yì zhāng."
+    },
+    "choices": [
+      {
+        "english": "Make a new design",
+        "hanzi": "创作新的设计",
+        "pinyin": "Chuàngzuò xīn de shèjì"
+      },
+      {
+        "english": "Thank the organizer and decline",
+        "hanzi": "感谢组织者并婉拒",
+        "pinyin": "Gǎnxiè zǔzhīzhě bìng wǎnjù"
+      }
+    ]
+  },
+  {
+    "id": 1112,
+    "title": "A lunchroom talent show",
+    "words": [],
+    "story": {
+      "english": "A classmate starts a spontaneous talent show using only spoken jokes and harmless impressions.",
+      "hanzi": "一位同学临时发起才艺表演，节目只有口头笑话和无害的模仿。",
+      "pinyin": "Yí wèi tóngxué línshí fāqǐ cáiyì biǎoyǎn, jiémù zhǐyǒu kǒutóu xiàohua hé wúhài de mófǎng."
+    },
+    "choices": [
+      {
+        "english": "Tell a ridiculous original joke",
+        "hanzi": "讲一个自己编的荒唐笑话",
+        "pinyin": "Jiǎng yí ge zìjǐ biān de huāngtáng xiàohua"
+      },
+      {
+        "english": "Offer to organize the performers",
+        "hanzi": "主动组织表演者",
+        "pinyin": "Zhǔdòng zǔzhī biǎoyǎnzhě"
+      },
+      {
+        "english": "Watch from your seat",
+        "hanzi": "坐在座位上观看",
+        "pinyin": "Zuò zài zuòwèi shang guānkàn"
+      }
+    ]
+  },
+  {
+    "id": 1113,
+    "title": "Your first tiny comedy audience",
+    "words": [],
+    "story": {
+      "english": "Students remember your joke and invite you to a school performance.",
+      "hanzi": "同学们记得你的笑话，邀请你参加学校的演出。",
+      "pinyin": "Tóngxuémen jìde nǐ de xiàohua, yāoqǐng nǐ cānjiā xuéxiào de yǎnchū."
+    },
+    "choices": [
+      {
+        "english": "Write a new joke",
+        "hanzi": "写一个新笑话",
+        "pinyin": "Xiě yí ge xīn xiàohua"
+      },
+      {
+        "english": "Cheer the other performers",
+        "hanzi": "为其他表演者加油",
+        "pinyin": "Wèi qítā biǎoyǎnzhě jiāyóu"
+      }
+    ]
+  },
+  {
+    "id": 1114,
+    "title": "A surprise invitation to host",
+    "words": [],
+    "story": {
+      "english": "Your organized lunchroom show inspires a teacher to invite you to host a class activity.",
+      "hanzi": "你组织的食堂表演给老师带来灵感，老师邀请你主持一次班级活动。",
+      "pinyin": "Nǐ zǔzhī de shítáng biǎoyǎn gěi lǎoshī dàilái línggǎn, lǎoshī yāoqǐng nǐ zhǔchí yí cì bānjí huódòng."
+    },
+    "choices": [
+      {
+        "english": "Accept the hosting role",
+        "hanzi": "接受主持任务",
+        "pinyin": "Jiēshòu zhǔchí rènwu"
+      },
+      {
+        "english": "Offer help behind the scenes",
+        "hanzi": "主动提供幕后帮助",
+        "pinyin": "Zhǔdòng tígōng mùhòu bāngzhù"
+      }
+    ]
+  },
+  {
+    "id": 1115,
+    "title": "The birthday with the wrong theme",
+    "words": [],
+    "story": {
+      "english": "A family celebration arrives with decorations for a completely different theme. Everyone notices at once.",
+      "hanzi": "家庭庆祝活动的装饰竟然是另一个完全不同的主题。大家立刻注意到了。",
+      "pinyin": "Jiātíng qìngzhù huódòng de zhuāngshì jìngrán shì lìng yí ge wánquán bùtóng de zhǔtí. Dàjiā lìkè zhùyì dào le."
+    },
+    "choices": [
+      {
+        "english": "Invent a new theme from the decorations",
+        "hanzi": "根据现有装饰想出新主题",
+        "pinyin": "Gēnjù xiànyǒu zhuāngshì xiǎngchū xīn zhǔtí"
+      },
+      {
+        "english": "Help quietly rearrange the room",
+        "hanzi": "默默帮忙重新布置房间",
+        "pinyin": "Mòmò bāngmáng chóngxīn bùzhì fángjiān"
+      },
+      {
+        "english": "Enjoy the party as it is",
+        "hanzi": "照常享受派对",
+        "pinyin": "Zhàocháng xiǎngshòu pàiduì"
+      }
+    ]
+  },
+  {
+    "id": 1116,
+    "title": "The birthday tradition nobody planned",
+    "words": [],
+    "story": {
+      "english": "The family remembers the improvised theme and suggests repeating it at the next celebration.",
+      "hanzi": "家人记得那个临时想出的主题，建议下次庆祝时再来一次。",
+      "pinyin": "Jiārén jìde nà ge línshí xiǎngchū de zhǔtí, jiànyì xià cì qìngzhù shí zài lái yí cì."
+    },
+    "choices": [
+      {
+        "english": "Bring a new funny theme",
+        "hanzi": "带来一个新的搞笑主题",
+        "pinyin": "Dàilái yí ge xīn de gǎoxiào zhǔtí"
+      },
+      {
+        "english": "Let someone else invent this year's theme",
+        "hanzi": "让别人想出今年的主题",
+        "pinyin": "Ràng biérén xiǎngchū jīnnián de zhǔtí"
+      }
+    ]
+  },
+  {
+    "id": 1117,
+    "title": "The secret party planner",
+    "words": [],
+    "story": {
+      "english": "Your practical help at the earlier celebration is remembered when a new event needs volunteers.",
+      "hanzi": "当新活动需要志愿者时，大家想起了你上次庆祝活动中提供的实际帮助。",
+      "pinyin": "Dāng xīn huódòng xūyào zhìyuànzhě shí, dàjiā xiǎngqǐ le nǐ shàng cì qìngzhù huódòng zhōng tígōng de shíjì bāngzhù."
+    },
+    "choices": [
+      {
+        "english": "Help organize a small celebration",
+        "hanzi": "帮助组织一次小型庆祝活动",
+        "pinyin": "Bāngzhù zǔzhī yí cì xiǎoxíng qìngzhù huódòng"
+      },
+      {
+        "english": "Enjoy being a guest",
+        "hanzi": "享受当客人的感觉",
+        "pinyin": "Xiǎngshòu dāng kèrén de gǎnjué"
+      }
+    ]
+  },
+  {
+    "id": 1118,
+    "title": "The mysterious club rumor",
+    "words": [],
+    "story": {
+      "english": "Someone claims you have been nominated to lead a school club you have never joined.",
+      "hanzi": "有人声称你被提名为一个从未加入过的学校社团的负责人。",
+      "pinyin": "Yǒurén shēngchēng nǐ bèi tímíng wéi yí ge cóngwèi jiārù guo de xuéxiào shètuán de fùzérén."
+    },
+    "choices": [
+      {
+        "english": "Attend an open meeting and ask about it",
+        "hanzi": "参加公开会议并询问此事",
+        "pinyin": "Cānjiā gōngkāi huìyì bìng xúnwèn cǐ shì"
+      },
+      {
+        "english": "Correct the rumor with a friendly joke",
+        "hanzi": "用友善的笑话纠正谣言",
+        "pinyin": "Yòng yǒushàn de xiàohua jiūzhèng yáoyán"
+      },
+      {
+        "english": "Ignore the rumor",
+        "hanzi": "不理会谣言",
+        "pinyin": "Bù lǐhuì yáoyán"
+      }
+    ]
+  },
+  {
+    "id": 1119,
+    "title": "An invitation you actually earned",
+    "words": [],
+    "story": {
+      "english": "The club remembers your visit and invites you to help with a new student project.",
+      "hanzi": "社团记得你的来访，邀请你帮助开展一个新的学生项目。",
+      "pinyin": "Shètuán jìde nǐ de láifǎng, yāoqǐng nǐ bāngzhù kāizhǎn yí ge xīn de xuésheng xiàngmù."
+    },
+    "choices": [
+      {
+        "english": "Try the project",
+        "hanzi": "尝试这个项目",
+        "pinyin": "Chángshì zhè ge xiàngmù"
+      },
+      {
+        "english": "Decline and pursue another interest",
+        "hanzi": "婉拒并发展其他兴趣",
+        "pinyin": "Wǎnjù bìng fāzhǎn qítā xìngqù"
+      }
+    ]
+  },
+  {
+    "id": 1120,
+    "title": "The joke becomes a club poster",
+    "words": [],
+    "story": {
+      "english": "The club wants to reuse your humorous correction on a recruitment poster, with your permission.",
+      "hanzi": "社团希望在征得你同意后，将你幽默的澄清用在招新海报上。",
+      "pinyin": "Shètuán xīwàng zài zhēngdé nǐ tóngyì hòu, jiāng nǐ yōumò de chéngqīng yòng zài zhāoxīn hǎibào shang."
+    },
+    "choices": [
+      {
+        "english": "Approve the harmless poster",
+        "hanzi": "同意使用这张无害的海报",
+        "pinyin": "Tóngyì shǐyòng zhè zhāng wúhài de hǎibào"
+      },
+      {
+        "english": "Keep the joke out of publicity",
+        "hanzi": "不把笑话用于宣传",
+        "pinyin": "Bù bǎ xiàohua yòngyú xuānchuán"
+      }
+    ]
+  },
+  {
+    "id": 1121,
+    "title": "The wrong award announcement",
+    "words": [],
+    "story": {
+      "english": "Your name is called for a school award intended for another student.",
+      "hanzi": "学校颁奖时念到了你的名字，但这个奖原本是给另一位学生的。",
+      "pinyin": "Xuéxiào bānjiǎng shí niàn dào le nǐ de míngzi, dàn zhè ge jiǎng yuánběn shì gěi lìng yí wèi xuésheng de."
+    },
+    "choices": [
+      {
+        "english": "Correct the mistake in front of everyone",
+        "hanzi": "当着大家的面纠正错误",
+        "pinyin": "Dāngzhe dàjiā de miàn jiūzhèng cuòwù"
+      },
+      {
+        "english": "Speak to the organizer privately",
+        "hanzi": "私下和组织者交谈",
+        "pinyin": "Sīxià hé zǔzhīzhě jiāotán"
+      },
+      {
+        "english": "Wait for the organizer to notice",
+        "hanzi": "等组织者自己发现",
+        "pinyin": "Děng zǔzhīzhě zìjǐ fāxiàn"
+      }
+    ]
+  },
+  {
+    "id": 1122,
+    "title": "The honest announcement",
+    "words": [],
+    "story": {
+      "english": "A student committee remembers your public correction and asks you to help plan a fair awards ceremony.",
+      "hanzi": "学生委员会记得你公开纠正错误的行为，请你帮助策划一场公平的颁奖典礼。",
+      "pinyin": "Xuésheng wěiyuánhuì jìde nǐ gōngkāi jiūzhèng cuòwù de xíngwéi, qǐng nǐ bāngzhù cèhuà yì chǎng gōngpíng de bānjiǎng diǎnlǐ."
+    },
+    "choices": [
+      {
+        "english": "Join the committee",
+        "hanzi": "加入委员会",
+        "pinyin": "Jiārù wěiyuánhuì"
+      },
+      {
+        "english": "Wish them well",
+        "hanzi": "祝他们顺利",
+        "pinyin": "Zhù tāmen shùnlì"
+      }
+    ]
+  },
+  {
+    "id": 1123,
+    "title": "A quiet thank-you",
+    "words": [],
+    "story": {
+      "english": "The awards organizer recalls your discreet correction and asks whether you will review the next program.",
+      "hanzi": "颁奖组织者记得你当时低调地纠正了错误，询问你是否愿意审核下次活动的流程。",
+      "pinyin": "Bānjiǎng zǔzhīzhě jìde nǐ dāngshí dīdiào de jiūzhèng le cuòwù, xúnwèn nǐ shìfǒu yuànyì shěnhé xià cì huódòng de liúchéng."
+    },
+    "choices": [
+      {
+        "english": "Review the names carefully",
+        "hanzi": "仔细核对姓名",
+        "pinyin": "Zǐxì héduì xìngmíng"
+      },
+      {
+        "english": "Decline the volunteer work",
+        "hanzi": "婉拒志愿工作",
+        "pinyin": "Wǎnjù zhìyuàn gōngzuò"
+      }
+    ]
+  },
+  {
+    "id": 1124,
+    "title": "A friend’s accidental confession",
+    "words": [],
+    "story": {
+      "english": "A friend tells you about an unexpected hobby, then worries that the group will tease them.",
+      "hanzi": "一位朋友告诉你一个意想不到的爱好，随后担心其他朋友会取笑自己。",
+      "pinyin": "Yí wèi péngyou gàosu nǐ yí ge yìxiǎngbùdào de àihào, suíhòu dānxīn qítā péngyou huì qǔxiào zìjǐ."
+    },
+    "choices": [
+      {
+        "english": "Encourage their interest privately",
+        "hanzi": "私下鼓励对方发展兴趣",
+        "pinyin": "Sīxià gǔlì duìfāng fāzhǎn xìngqù"
+      },
+      {
+        "english": "Ask if they want you to join the hobby",
+        "hanzi": "询问对方是否希望你一起参加",
+        "pinyin": "Xúnwèn duìfāng shìfǒu xīwàng nǐ yìqǐ cānjiā"
+      },
+      {
+        "english": "Respect their privacy and change the subject",
+        "hanzi": "尊重隐私并转移话题",
+        "pinyin": "Zūnzhòng yǐnsī bìng zhuǎnyí huàtí"
+      }
+    ]
+  },
+  {
+    "id": 1125,
+    "title": "The hobby becomes a real achievement",
+    "words": [],
+    "story": {
+      "english": "Your earlier encouragement helped create room for a friend to pursue an unusual interest. An exhibition invites you to visit.",
+      "hanzi": "你之前的鼓励让朋友有机会发展一个不寻常的兴趣。现在有一场展览邀请你参观。",
+      "pinyin": "Nǐ zhīqián de gǔlì ràng péngyou yǒu jīhuì fāzhǎn yí ge bù xúncháng de xìngqù. Xiànzài yǒu yì chǎng zhǎnlǎn yāoqǐng nǐ cānguān."
+    },
+    "choices": [
+      {
+        "english": "Attend and celebrate their work",
+        "hanzi": "到场并庆祝朋友的成果",
+        "pinyin": "Dàochǎng bìng qìngzhù péngyou de chéngguǒ"
+      },
+      {
+        "english": "Send a private note of congratulations",
+        "hanzi": "私下发送祝贺消息",
+        "pinyin": "Sīxià fāsòng zhùhè xiāoxi"
+      }
+    ]
+  },
+  {
+    "id": 1126,
+    "title": "The shared hobby invitation",
+    "words": [],
+    "story": {
+      "english": "A former hobby group sends an invitation to an open practice session after you once expressed interest.",
+      "hanzi": "因为你曾经表示感兴趣，以前接触过的兴趣小组发来公开练习活动的邀请。",
+      "pinyin": "Yīnwèi nǐ céngjīng biǎoshì gǎn xìngqù, yǐqián jiēchù guo de xìngqù xiǎozǔ fā lái gōngkāi liànxí huódòng de yāoqǐng."
+    },
+    "choices": [
+      {
+        "english": "Try the session",
+        "hanzi": "尝试参加练习",
+        "pinyin": "Chángshì cānjiā liànxí"
+      },
+      {
+        "english": "Keep the memory without returning",
+        "hanzi": "保留回忆但不再参加",
+        "pinyin": "Bǎoliú huíyì dàn bú zài cānjiā"
+      }
+    ]
+  },
+  {
+    "id": 1127,
+    "title": "The disastrous menu translation",
+    "words": [],
+    "story": {
+      "english": "On a date, an oddly translated menu leads to a harmless mix-up that makes both of you laugh.",
+      "hanzi": "约会时，一份翻译古怪的菜单引起了一个无害的误会，让你们俩都笑了起来。",
+      "pinyin": "Yuēhuì shí, yí fèn fānyì gǔguài de càidān yǐnqǐ le yí ge wúhài de wùhuì, ràng nǐmen liǎ dōu xiào le qǐlai."
+    },
+    "choices": [
+      {
+        "english": "Turn the mix-up into a shared joke",
+        "hanzi": "把误会变成两人的笑话",
+        "pinyin": "Bǎ wùhuì biàn chéng liǎng rén de xiàohua"
+      },
+      {
+        "english": "Ask the staff politely for clarification",
+        "hanzi": "礼貌地请店员解释",
+        "pinyin": "Lǐmào de qǐng diànyuán jiěshì"
+      },
+      {
+        "english": "Choose something familiar",
+        "hanzi": "选择熟悉的食物",
+        "pinyin": "Xuǎnzé shúxī de shíwù"
+      }
+    ]
+  },
+  {
+    "id": 1128,
+    "title": "A menu joke remembered",
+    "words": [],
+    "story": {
+      "english": "A restaurant visit reminds you of the old date mix-up. It could become a playful personal tradition.",
+      "hanzi": "一次餐厅用餐让你想起以前约会时的误会。这也许会成为一个有趣的个人传统。",
+      "pinyin": "Yí cì cāntīng yòngcān ràng nǐ xiǎngqǐ yǐqián yuēhuì shí de wùhuì. Zhè yěxǔ huì chéngwéi yí ge yǒuqù de gèrén chuántǒng."
+    },
+    "choices": [
+      {
+        "english": "Try another unfamiliar menu item",
+        "hanzi": "再尝试一道不熟悉的菜",
+        "pinyin": "Zài chángshì yí dào bù shúxī de cài"
+      },
+      {
+        "english": "Choose a familiar favorite",
+        "hanzi": "选择熟悉的最爱",
+        "pinyin": "Xuǎnzé shúxī de zuì'ài"
+      }
+    ]
+  },
+  {
+    "id": 1129,
+    "title": "A recommendation from the old venue",
+    "words": [],
+    "story": {
+      "english": "A restaurant you once visited announces a small food event inspired by customer feedback.",
+      "hanzi": "你曾去过的一家餐厅宣布举办小型美食活动，灵感来自顾客反馈。",
+      "pinyin": "Nǐ céng qù guo de yì jiā cāntīng xuānbù jǔbàn xiǎoxíng měishí huódòng, línggǎn láizì gùkè fǎnkuì."
+    },
+    "choices": [
+      {
+        "english": "Visit the event",
+        "hanzi": "到场参加活动",
+        "pinyin": "Dàochǎng cānjiā huódòng"
+      },
+      {
+        "english": "Read about it from home",
+        "hanzi": "在家阅读相关消息",
+        "pinyin": "Zài jiā yuèdú xiāngguān xiāoxi"
+      }
+    ]
+  },
+  {
+    "id": 1130,
+    "title": "The presentation with the wrong slides",
+    "words": [],
+    "story": {
+      "english": "A workplace presentation opens on a harmless set of personal holiday photos instead of the intended report.",
+      "hanzi": "工作汇报开始时，屏幕上显示的竟是一组无害的个人度假照片，而不是预定的报告。",
+      "pinyin": "Gōngzuò huìbào kāishǐ shí, píngmù shang xiǎnshì de jìng shì yì zǔ wúhài de gèrén dùjià zhàopiàn, ér bú shì yùdìng de bàogào."
+    },
+    "choices": [
+      {
+        "english": "Acknowledge the mix-up and recover",
+        "hanzi": "承认放错了内容并恢复汇报",
+        "pinyin": "Chéngrèn fàng cuò le nèiróng bìng huīfù huìbào"
+      },
+      {
+        "english": "Pause and ask a colleague for assistance",
+        "hanzi": "暂停并请同事帮忙",
+        "pinyin": "Zàntíng bìng qǐng tóngshì bāngmáng"
+      },
+      {
+        "english": "Reschedule the presentation if possible",
+        "hanzi": "如果可能就重新安排汇报时间",
+        "pinyin": "Rúguǒ kěnéng jiù chóngxīn ānpái huìbào shíjiān"
+      }
+    ]
+  },
+  {
+    "id": 1131,
+    "title": "The confident comeback",
+    "words": [],
+    "story": {
+      "english": "A professional workshop invites speakers to discuss recovering gracefully from ordinary presentation mistakes.",
+      "hanzi": "一个专业工作坊邀请演讲者讨论如何从普通的汇报失误中从容恢复。",
+      "pinyin": "Yí ge zhuānyè gōngzuòfāng yāoqǐng yǎnjiǎngzhě tǎolùn rúhé cóng pǔtōng de huìbào shīwù zhōng cóngróng huīfù."
+    },
+    "choices": [
+      {
+        "english": "Share your experience",
+        "hanzi": "分享自己的经验",
+        "pinyin": "Fēnxiǎng zìjǐ de jīngyàn"
+      },
+      {
+        "english": "Attend as a listener",
+        "hanzi": "以听众身份参加",
+        "pinyin": "Yǐ tīngzhòng shēnfèn cānjiā"
+      }
+    ]
+  },
+  {
+    "id": 1132,
+    "title": "The better presentation checklist",
+    "words": [],
+    "story": {
+      "english": "A former workplace initiative asks for input on a checklist to prevent presentation mix-ups.",
+      "hanzi": "以前工作单位的一个项目征求意见，希望制作一份防止汇报失误的检查清单。",
+      "pinyin": "Yǐqián gōngzuò dānwèi de yí ge xiàngmù zhēngqiú yìjiàn, xīwàng zhìzuò yí fèn fángzhǐ huìbào shīwù de jiǎnchá qīngdān."
+    },
+    "choices": [
+      {
+        "english": "Contribute a practical checklist",
+        "hanzi": "提供实用的检查清单",
+        "pinyin": "Tígōng shíyòng de jiǎnchá qīngdān"
+      },
+      {
+        "english": "Leave the initiative to its current team",
+        "hanzi": "让现有团队负责项目",
+        "pinyin": "Ràng xiànyǒu tuánduì fùzé xiàngmù"
+      }
+    ]
+  },
+  {
+    "id": 1133,
+    "title": "The mysterious neighborhood singer",
+    "words": [],
+    "story": {
+      "english": "An amateur singer rehearses loudly nearby, then posts an invitation to a community concert.",
+      "hanzi": "一位业余歌手在附近大声排练，随后发布了社区音乐会的邀请。",
+      "pinyin": "Yí wèi yèyú gēshǒu zài fùjìn dàshēng páiliàn, suíhòu fābù le shèqū yīnyuèhuì de yāoqǐng."
+    },
+    "choices": [
+      {
+        "english": "Attend the concert with curiosity",
+        "hanzi": "带着好奇心参加音乐会",
+        "pinyin": "Dàizhe hàoqíxīn cānjiā yīnyuèhuì"
+      },
+      {
+        "english": "Offer friendly feedback only if invited",
+        "hanzi": "只在受邀时提供友善的反馈",
+        "pinyin": "Zhǐ zài shòuyāo shí tígōng yǒushàn de fǎnkuì"
+      },
+      {
+        "english": "Enjoy your evening elsewhere",
+        "hanzi": "去别处享受夜晚",
+        "pinyin": "Qù biéchù xiǎngshòu yèwǎn"
+      }
+    ]
+  },
+  {
+    "id": 1134,
+    "title": "An unexpected community concert",
+    "words": [],
+    "story": {
+      "english": "The earlier concert has inspired a new neighborhood performance night.",
+      "hanzi": "之前的音乐会启发了一个新的社区表演之夜。",
+      "pinyin": "Zhīqián de yīnyuèhuì qǐfā le yí ge xīn de shèqū biǎoyǎn zhī yè."
+    },
+    "choices": [
+      {
+        "english": "Perform something simple",
+        "hanzi": "表演一个简单的节目",
+        "pinyin": "Biǎoyǎn yí ge jiǎndān de jiémù"
+      },
+      {
+        "english": "Support the audience",
+        "hanzi": "支持现场观众",
+        "pinyin": "Zhīchí xiànchǎng guānzhòng"
+      }
+    ]
+  },
+  {
+    "id": 1135,
+    "title": "An invitation to give feedback",
+    "words": [],
+    "story": {
+      "english": "The organizers of a local performance workshop ask for constructive audience comments.",
+      "hanzi": "当地表演工作坊的组织者希望听到观众有建设性的意见。",
+      "pinyin": "Dāngdì biǎoyǎn gōngzuòfāng de zǔzhīzhě xīwàng tīngdào guānzhòng yǒu jiànshèxìng de yìjiàn."
+    },
+    "choices": [
+      {
+        "english": "Offer a thoughtful suggestion",
+        "hanzi": "提出经过认真考虑的建议",
+        "pinyin": "Tíchū jīngguò rènzhēn kǎolǜ de jiànyì"
+      },
+      {
+        "english": "Keep your free time",
+        "hanzi": "保留自己的空闲时间",
+        "pinyin": "Bǎoliú zìjǐ de kòngxián shíjiān"
+      }
+    ]
+  },
+  {
+    "id": 1136,
+    "title": "A box of forgotten photographs",
+    "words": [],
+    "story": {
+      "english": "At a flea market you spot a box of unclaimed photographs and a seller who wants to find the original owners.",
+      "hanzi": "在跳蚤市场，你看到一盒无人认领的照片，摊主希望找到照片原来的主人。",
+      "pinyin": "Zài tiàozǎo shìchǎng, nǐ kàndào yì hé wú rén rènlǐng de zhàopiàn, tānzhǔ xīwàng zhǎodào zhàopiàn yuánlái de zhǔrén."
+    },
+    "choices": [
+      {
+        "english": "Help with a privacy-conscious search",
+        "hanzi": "在尊重隐私的前提下帮助寻找",
+        "pinyin": "Zài zūnzhòng yǐnsī de qiántí xià bāngzhù xúnzhǎo"
+      },
+      {
+        "english": "Suggest a local lost-property notice",
+        "hanzi": "建议发布当地失物招领通知",
+        "pinyin": "Jiànyì fābù dāngdì shīwù zhāolǐng tōngzhī"
+      },
+      {
+        "english": "Continue browsing",
+        "hanzi": "继续逛市场",
+        "pinyin": "Jìxù guàng shìchǎng"
+      }
+    ]
+  },
+  {
+    "id": 1137,
+    "title": "A lost memory finds a home",
+    "words": [],
+    "story": {
+      "english": "The search you helped start has inspired a local history volunteer project.",
+      "hanzi": "你曾帮助发起的寻找行动启发了一个当地历史志愿者项目。",
+      "pinyin": "Nǐ céng bāngzhù fāqǐ de xúnzhǎo xíngdòng qǐfā le yí ge dāngdì lìshǐ zhìyuànzhě xiàngmù."
+    },
+    "choices": [
+      {
+        "english": "Join a voluntary session",
+        "hanzi": "参加一次志愿活动",
+        "pinyin": "Cānjiā yí cì zhìyuàn huódòng"
+      },
+      {
+        "english": "Celebrate the project from afar",
+        "hanzi": "在远处为项目庆祝",
+        "pinyin": "Zài yuǎnchù wèi xiàngmù qìngzhù"
+      }
+    ]
+  },
+  {
+    "id": 1138,
+    "title": "The notice board reunion",
+    "words": [],
+    "story": {
+      "english": "A local lost-property notice board now hosts a small event about returning lost belongings.",
+      "hanzi": "当地失物招领公告栏现在举办一场关于归还遗失物品的小型活动。",
+      "pinyin": "Dāngdì shīwù zhāolǐng gōnggàolán xiànzài jǔbàn yì chǎng guānyú guīhuán yíshī wùpǐn de xiǎoxíng huódòng."
+    },
+    "choices": [
+      {
+        "english": "Volunteer for the event",
+        "hanzi": "报名当活动志愿者",
+        "pinyin": "Bàomíng dāng huódòng zhìyuànzhě"
+      },
+      {
+        "english": "Leave the work to the organizers",
+        "hanzi": "把工作留给组织者",
+        "pinyin": "Bǎ gōngzuò liú gěi zǔzhīzhě"
+      }
+    ]
+  },
+  {
+    "id": 1139,
+    "title": "The suspiciously enormous pumpkin",
+    "words": [],
+    "story": {
+      "english": "At a community garden show an enormous pumpkin wins the attention of every visitor. The growers trade cheerful jokes about their tiny harvests.",
+      "hanzi": "社区花园展览上，一个巨大的南瓜吸引了所有访客的注意。种植者们开心地拿自己的小收成开玩笑。",
+      "pinyin": "Shèqū huāyuán zhǎnlǎn shang, yí ge jùdà de nánguā xīyǐn le suǒyǒu fǎngkè de zhùyì. Zhòngzhízhěmen kāixīn de ná zìjǐ de xiǎo shōucheng kāi wánxiào."
+    },
+    "choices": [
+      {
+        "english": "Join a friendly growing challenge",
+        "hanzi": "参加友好的种植挑战",
+        "pinyin": "Cānjiā yǒuhǎo de zhòngzhí tiǎozhàn"
+      },
+      {
+        "english": "Make a funny garden display",
+        "hanzi": "制作有趣的花园展示品",
+        "pinyin": "Zhìzuò yǒuqù de huāyuán zhǎnshìpǐn"
+      },
+      {
+        "english": "Enjoy the exhibition",
+        "hanzi": "欣赏展览",
+        "pinyin": "Xīnshǎng zhǎnlǎn"
+      }
+    ]
+  },
+  {
+    "id": 1140,
+    "title": "A friendly garden rematch",
+    "words": [],
+    "story": {
+      "english": "The garden show invites returning growers to try another season of friendly competition.",
+      "hanzi": "花园展览邀请以前参加过的种植者在新一季再次进行友好的竞争。",
+      "pinyin": "Huāyuán zhǎnlǎn yāoqǐng yǐqián cānjiā guo de zhòngzhízhě zài xīn yí jì zàicì jìnxíng yǒuhǎo de jìngzhēng."
+    },
+    "choices": [
+      {
+        "english": "Grow a new entry",
+        "hanzi": "种植新的参赛作品",
+        "pinyin": "Zhòngzhí xīn de cānsài zuòpǐn"
+      },
+      {
+        "english": "Visit as a spectator",
+        "hanzi": "作为观众参观",
+        "pinyin": "Zuòwéi guānzhòng cānguān"
+      }
+    ]
+  },
+  {
+    "id": 1141,
+    "title": "The garden's comedy display",
+    "words": [],
+    "story": {
+      "english": "The organizers remember the unusual display and invite residents to contribute harmless garden-themed art.",
+      "hanzi": "组织者记得那件特别的展示品，邀请居民贡献无害的花园主题艺术作品。",
+      "pinyin": "Zǔzhīzhě jìde nà jiàn tèbié de zhǎnshìpǐn, yāoqǐng jūmín gòngxiàn wúhài de huāyuán zhǔtí yìshù zuòpǐn."
+    },
+    "choices": [
+      {
+        "english": "Create another display",
+        "hanzi": "再制作一个展示品",
+        "pinyin": "Zài zhìzuò yí ge zhǎnshìpǐn"
+      },
+      {
+        "english": "Enjoy the other entries",
+        "hanzi": "欣赏其他参赛作品",
+        "pinyin": "Xīnshǎng qítā cānsài zuòpǐn"
+      }
+    ]
+  },
+  {
+    "id": 1142,
+    "title": "The wrong sightseeing bus",
+    "words": [],
+    "story": {
+      "english": "On a local day trip you realize the bus is going to a different museum than expected. The driver explains the next safe stop.",
+      "hanzi": "当地一日游途中，你发现公交车正开往另一个博物馆，而不是预期的目的地。司机说明了下一个安全的停车点。",
+      "pinyin": "Dāngdì yí rì yóu túzhōng, nǐ fāxiàn gōngjiāochē zhèng kāiwǎng lìng yí ge bówùguǎn, ér bú shì yùqī de mùdìdì. Sījī shuōmíng le xià yí ge ānquán de tíngchēdiǎn."
+    },
+    "choices": [
+      {
+        "english": "Enjoy the unplanned museum visit",
+        "hanzi": "享受意外的博物馆之旅",
+        "pinyin": "Xiǎngshòu yìwài de bówùguǎn zhī lǚ"
+      },
+      {
+        "english": "Arrange a safe return to your original destination",
+        "hanzi": "安排安全返回原定目的地",
+        "pinyin": "Ānpái ānquán fǎnhuí yuándìng mùdìdì"
+      },
+      {
+        "english": "End the outing and go home",
+        "hanzi": "结束出游并回家",
+        "pinyin": "Jiéshù chūyóu bìng huí jiā"
+      }
+    ]
+  },
+  {
+    "id": 1143,
+    "title": "An unexpected museum membership",
+    "words": [],
+    "story": {
+      "english": "The museum you discovered announces a program for local residents interested in new subjects.",
+      "hanzi": "你偶然发现的博物馆宣布推出一项活动，面向对新知识感兴趣的当地居民。",
+      "pinyin": "Nǐ ǒurán fāxiàn de bówùguǎn xuānbù tuīchū yí xiàng huódòng, miànxiàng duì xīn zhīshi gǎn xìngqù de dāngdì jūmín."
+    },
+    "choices": [
+      {
+        "english": "Try a workshop",
+        "hanzi": "尝试参加工作坊",
+        "pinyin": "Chángshì cānjiā gōngzuòfāng"
+      },
+      {
+        "english": "Keep the pleasant memory",
+        "hanzi": "保留这段愉快的回忆",
+        "pinyin": "Bǎoliú zhè duàn yúkuài de huíyì"
+      }
+    ]
+  },
+  {
+    "id": 1144,
+    "title": "A guide for confused travelers",
+    "words": [],
+    "story": {
+      "english": "A visitor group is creating clearer information for local day trips and invites feedback from past travelers.",
+      "hanzi": "一个游客团体正在为当地一日游制作更清晰的指引，并邀请以前的旅客提供反馈。",
+      "pinyin": "Yí ge yóukè tuántǐ zhèngzài wèi dāngdì yí rì yóu zhìzuò gèng qīngxī de zhǐyǐn, bìng yāoqǐng yǐqián de lǚkè tígōng fǎnkuì."
+    },
+    "choices": [
+      {
+        "english": "Offer practical suggestions",
+        "hanzi": "提供实用的建议",
+        "pinyin": "Tígōng shíyòng de jiànyì"
+      },
+      {
+        "english": "Leave the project to other volunteers",
+        "hanzi": "把项目交给其他志愿者",
+        "pinyin": "Bǎ xiàngmù jiāo gěi qítā zhìyuànzhě"
+      }
+    ]
   }
 ]);
