@@ -1,4 +1,5 @@
 import {conversationNarrative} from './life-narrative.mjs';
+import {independentRelationshipYear} from './independent-relationships.mjs';
 // Offline, version-2-save-compatible dialogue and autonomous social graph.
 import {emotionalReadyFor,emotionalRecordConversation,emotionalState} from './emotional-memory.mjs';
 // Branches are authored rather than generated remotely. The engine owns validation and saving.
@@ -304,6 +305,7 @@ export function relationshipYear(s,ctx){
    if(n.news.filter(x=>x.age===s.age).length<2)pushNews(s,record,ctx);
   }
  }
+ independentRelationshipYear(s,n,ctx);
  return s;
 }
 export function inheritNetwork(next,old){

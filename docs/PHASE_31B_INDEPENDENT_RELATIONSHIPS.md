@@ -1,0 +1,3 @@
+# Phase 31B — Independent NPC relationships
+
+Canonical graph between existing living adult people. At most one new pair every three ages and two recurring encounters per year. Two-year cooldown per pair. Personality influences disagreement and repair. Shared projects, reconnection and reconciliation affect existing trust, loyalty and NPC joy. No player resources, new characters or extra player RNG draws. Known married pairs remain governed by the household simulation. Per-edge ten recent encounters and lifetime counts; generation and age stamps, optional save validation and expandable People network history. Ordinary network evolution remains unchanged. Project labels do not establish new contracts or marriages. Native testing pending.
