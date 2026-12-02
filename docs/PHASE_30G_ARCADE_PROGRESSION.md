@@ -1,0 +1,3 @@
+# Phase 30G — Arcade navigation and progression
+
+All 29 activities grouped into six categories, with ten lifetime milestones derived from per-game profiles. Round-by-round results expandable; current difficulty and remaining mastery shown. Same game completed twice in one year retains score/mastery and match results but second session awards half the base life stat, happiness and stress relief, and no repeat career/company/fame/reputation bonus. Different games retain normal benefits. Existing two-session annual limit unchanged. Older records lacking reward fields still valid. Achievements are informational only; no cash/XP claim or new saved fields for achievements. Native verification pending.
