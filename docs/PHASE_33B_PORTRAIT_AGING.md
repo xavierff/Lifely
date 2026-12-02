@@ -1,0 +1,3 @@
+# Phase 33B — Expressive aging and appearance previews
+
+Six distinct portrait geometries, gradual hair greying from age 45 to 83, visible age-dependent facial details, memorial treatment, and recorded NPC health used for tired expressions. Existing cosmetic schema and saved appearance options unchanged. Compact journal portrait dimensions remain 68 × 80. The optional character studio preview illustrates the current appearance at six representative ages, with neutral wellbeing rather than invented life events. No simulation changes or new assets. Direct source tests passed; full CI and actual device visual QA remain necessary.
