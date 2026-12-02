@@ -9,12 +9,12 @@ export const learningLevels=Object.freeze([
  {id:'elementary',label:'Elementary',description:'Mandarin-first stories · English on request · longer sentence practice',available:true,policy:{story:'bilingual',hanzi:true,pinyin:true,meaning:true}},
  {id:'intermediate',label:'Intermediate',description:'Independent Mandarin reading · optional Pinyin and English · comprehension practice',available:true,policy:{story:'mandarin',hanzi:true,pinyin:false,meaning:false}},
  {id:'advanced',label:'Advanced',description:'Mandarin-first decisions and dialogue · inference, idioms and optional help',available:true,policy:{story:'mandarin',hanzi:true,pinyin:false,meaning:false}},
- {id:'immersion',label:'Immersion',description:'Natural Mandarin with optional help',available:false,policy:{story:'natural',hanzi:true,pinyin:false,meaning:false}}
+ {id:'immersion',label:'Immersion',description:'中文优先 · Mandarin definitions, contextual reading and optional help',available:true,policy:{story:'natural',hanzi:true,pinyin:false,meaning:false}}
 ]);
 export const learningLevel=id=>learningLevels.find(x=>x.id===id)||learningLevels[0];
 export function selectedLearningLevel(id){return learningLevels.find(x=>x.id===id&&x.available)||learningLevels[0];}
 // Keep untranslated context visible, including any unmatched or unexpected suffix.
-export function storyReading(level,prompt,story){const first=['elementary','intermediate','advanced'].includes(selectedLearningLevel(level).id)&&!!story&&typeof prompt==='string'&&typeof story.english==='string'&&(prompt===story.english||prompt.startsWith(story.english+'\n\n'));return first?{mandarinFirst:true,english:story.english,context:prompt.slice(story.english.length).trim()}:{mandarinFirst:false,english:prompt,context:''};}
+export function storyReading(level,prompt,story){const first=['elementary','intermediate','advanced','immersion'].includes(selectedLearningLevel(level).id)&&!!story&&typeof prompt==='string'&&typeof story.english==='string'&&(prompt===story.english||prompt.startsWith(story.english+'\n\n'));return first?{mandarinFirst:true,english:story.english,context:prompt.slice(story.english.length).trim()}:{mandarinFirst:false,english:prompt,context:''};}
 export const modeStorage=(experience='classic')=>experience==='mandarin'?{save:'lifely.mandarin.save.v1',slot:'lifely.mandarin.active.slot.v1',profile:'lifely.mandarin.player.profile.v1'}:{save:'lifely.save.v2',slot:'lifely.active.slot',profile:'lifely.player.profile.v1'};
 export const lifeSlotKey=(experience,slot)=>modeStorage(experience).save+(slot===1?'':'.'+slot);
 export const learnerKey='lifely.mandarin.learning.v1';

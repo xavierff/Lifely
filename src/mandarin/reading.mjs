@@ -363,5 +363,143 @@ export const advancedReadingExercises=Object.freeze([
     "level": "advanced"
   }
 ]);
-export function buildReadingRound(offset=0,limit=6,level='intermediate'){const pool=level==='advanced'?[...advancedReadingExercises,...readingExercises]:readingExercises,n=pool.length,start=Number.isSafeInteger(offset)?((offset%n)+n)%n:0,size=Number.isSafeInteger(limit)?Math.min(n,Math.max(0,limit)):6;return Array.from({length:size},(_,i)=>pool[(start+i)%n]);}
+export const immersionReadingExercises=Object.freeze([
+  {
+    "id": "imm-meeting",
+    "hanzi": "合作方突然提出修改合同。有人主张立即拒绝，也有人担心关系破裂。负责人要求先弄清对方的真实顾虑，再评估修改条款的影响。",
+    "pinyin": "Hézuòfāng tūrán tíchū xiūgǎi hétong. Yǒu rén zhǔzhāng lìjí jùjué, yě yǒu rén dānxīn guānxì pòliè. Fùzérén yāoqiú xiān nòng qīng duìfāng de zhēnshí gùlǜ, zài pínggū xiūgǎi tiáokuǎn de yǐngxiǎng.",
+    "english": "The partner suddenly proposed revising the contract. Some wanted to reject it immediately, while others feared a damaged relationship. The leader asked to clarify concerns and assess the effects of changes first.",
+    "question": "负责人的处理方式最符合哪一项？",
+    "options": [
+      "先了解情况，再作判断",
+      "无条件接受",
+      "不考虑原因直接拒绝"
+    ],
+    "answer": 0,
+    "explanation": "The leader seeks information before deciding.",
+    "explanationZh": "负责人并未仓促作决定，而是先了解顾虑、评估后果。",
+    "expressionZh": "顾虑：担心某种后果而产生的考虑。",
+    "level": "immersion"
+  },
+  {
+    "id": "imm-apology",
+    "hanzi": "朋友因为我临时取消约定而生气。我说：“家里出了急事，但这确实给你添麻烦了，我应该早点告诉你。”",
+    "pinyin": "Péngyou yīnwèi wǒ línshí qǔxiāo yuēdìng ér shēngqì. Wǒ shuō: “Jiāli chū le jíshì, dàn zhè quèshí gěi nǐ tiān máfan le, wǒ yīnggāi zǎodiǎn gàosu nǐ.”",
+    "english": "A friend was upset that I canceled at short notice. I said there was a family emergency, but I had inconvenienced them and should have told them sooner.",
+    "question": "这句话表达了怎样的态度？",
+    "options": [
+      "有急事就不需要道歉",
+      "承认自己的责任",
+      "要求朋友道歉"
+    ],
+    "answer": 1,
+    "explanation": "The speaker acknowledges responsibility despite the emergency.",
+    "explanationZh": "说话人解释原因，同时承认自己没有及时通知对方。",
+    "expressionZh": "添麻烦：给别人造成不便。",
+    "level": "immersion"
+  },
+  {
+    "id": "imm-promotion",
+    "hanzi": "主管说：“你最近的表现大家有目共睹，不过带团队和独立完成任务是两回事。下个月先让你负责一个小项目。”",
+    "pinyin": "Zhǔguǎn shuō: “Nǐ zuìjìn de biǎoxiàn dàjiā yǒumùgòngdǔ, búguò dài tuánduì hé dúlì wánchéng rènwu shì liǎng huí shì. Xià ge yuè xiān ràng nǐ fùzé yí ge xiǎo xiàngmù.”",
+    "english": "The supervisor said everyone had seen my performance, but leading a team differed from independent work. Next month I would manage a small project.",
+    "question": "主管最可能希望考察什么？",
+    "options": [
+      "员工能否独自加班",
+      "员工是否愿意放弃升职",
+      "员工的团队领导能力"
+    ],
+    "answer": 2,
+    "explanation": "The small project tests team leadership.",
+    "explanationZh": "主管强调带团队与独立工作不同。",
+    "expressionZh": "有目共睹：大家都能看到，形容事实十分明显。",
+    "level": "immersion"
+  },
+  {
+    "id": "imm-home",
+    "hanzi": "看房时，房东一再强调附近交通便利，却很少提到楼下商铺的营业时间。我决定晚上再来一趟。果然，夜间的噪音远比白天明显。",
+    "pinyin": "Kàn fáng shí, fángdōng yízài qiángdiào fùjìn jiāotōng biànlì, què hěn shǎo tídào lóuxià shāngpù de yíngyè shíjiān. Wǒ juédìng wǎnshang zài lái yí tàng. Guǒrán, yèjiān de zàoyīn yuǎn bǐ báitiān míngxiǎn.",
+    "english": "The landlord stressed convenient transport but rarely mentioned shop hours. I returned in the evening and found nighttime noise much more noticeable.",
+    "question": "作者晚上再去看房的主要目的是什么？",
+    "options": [
+      "验证白天没有充分了解的情况",
+      "降低交通费用",
+      "购买商铺的商品"
+    ],
+    "answer": 0,
+    "explanation": "The return visit checks conditions not apparent during the day.",
+    "explanationZh": "作者想亲自了解夜间环境，避免仅凭白天的印象作决定。",
+    "expressionZh": "一再：多次、反复。",
+    "level": "immersion"
+  },
+  {
+    "id": "imm-team",
+    "hanzi": "同事的方案很新颖，但实际操作起来困难重重。我说：“这个方向值得探索，只是我们目前的人手不够。要不先做一个小范围的试点？”",
+    "pinyin": "Tóngshì de fāng'àn hěn xīnyǐng, dàn shíjì cāozuò qǐlai kùnnan chóngchóng. Wǒ shuō: “Zhège fāngxiàng zhíde tànsuǒ, zhǐshì wǒmen mùqián de rénshǒu bú gòu. Yàobu xiān zuò yí ge xiǎo fànwéi de shìdiǎn?”",
+    "english": "A colleague's proposal was innovative but difficult to implement. I acknowledged its value, noted insufficient staffing, and suggested a small pilot.",
+    "question": "说话人采用了什么沟通方式？",
+    "options": [
+      "否定同事的全部想法",
+      "认可优点，同时提出调整",
+      "要求同事承担所有工作"
+    ],
+    "answer": 1,
+    "explanation": "The speaker offers a workable adjustment.",
+    "explanationZh": "说话人先认可方向，再说明限制并提出试点建议。",
+    "expressionZh": "试点：先在较小范围内尝试某种做法。",
+    "level": "immersion"
+  },
+  {
+    "id": "imm-parent",
+    "hanzi": "母亲说不反对我去外地发展，只是反复问我住处是否安排好。我原以为她想阻止我，后来才意识到，她担心我能不能照顾好自己。",
+    "pinyin": "Mǔqīn shuō bù fǎnduì wǒ qù wàidì fāzhǎn, zhǐshì fǎnfù wèn wǒ zhùchù shìfǒu ānpái hǎo. Wǒ yuányǐwéi tā xiǎng zǔzhǐ wǒ, hòulái cái yìshí dào, tā dānxīn wǒ néng bu néng zhàogù hǎo zìjǐ.",
+    "english": "Mother did not oppose my moving away but asked repeatedly about accommodation. I initially thought she wanted to stop me, then realized she worried about my ability to look after myself.",
+    "question": "作者后来如何理解母亲？",
+    "options": [
+      "母亲希望自己放弃计划",
+      "母亲毫不关心",
+      "母亲的询问出于关心"
+    ],
+    "answer": 2,
+    "explanation": "The narrator recognizes concern rather than opposition.",
+    "explanationZh": "母亲关心的是孩子能否独立生活，而非阻止孩子发展。",
+    "expressionZh": "原以为：最初认为，后来发现实际情况有所不同。",
+    "level": "immersion"
+  },
+  {
+    "id": "imm-refusal",
+    "hanzi": "邻居邀请我参加周末活动，但我已经答应陪家人。我回复说：“这次时间实在不凑巧，下次如果提前定好日期，我很乐意参加。”",
+    "pinyin": "Línjū yāoqǐng wǒ cānjiā zhōumò huódòng, dàn wǒ yǐjīng dāying péi jiārén. Wǒ huífù shuō: “Zhè cì shíjiān shízài bú còuqiǎo, xià cì rúguǒ tíqián dìng hǎo rìqī, wǒ hěn lèyì cānjiā.”",
+    "english": "A neighbor invited me to a weekend event, but I had promised to spend time with family. I said the timing was unfortunate but I would gladly join next time if the date were arranged in advance.",
+    "question": "哪项最能概括这句话的作用？",
+    "options": [
+      "婉拒当前邀请，同时保留未来机会",
+      "表示以后都不参加",
+      "要求邻居取消活动"
+    ],
+    "answer": 0,
+    "explanation": "The reply declines now but leaves future opportunities open.",
+    "explanationZh": "说话人礼貌拒绝这次邀请，也表达了下次参加的意愿。",
+    "expressionZh": "婉拒：用委婉、礼貌的方式拒绝。",
+    "level": "immersion"
+  },
+  {
+    "id": "imm-dispute",
+    "hanzi": "两位朋友因分工发生争执。我建议先把各自承担的任务列出来，再讨论哪些地方需要调整，而不是继续争论谁更辛苦。",
+    "pinyin": "Liǎng wèi péngyou yīn fēngōng fāshēng zhēngzhí. Wǒ jiànyì xiān bǎ gèzì chéngdān de rènwu liè chūlai, zài tǎolùn nǎxiē dìfang xūyào tiáozhěng, ér bú shì jìxù zhēnglùn shéi gèng xīnkǔ.",
+    "english": "Two friends argued about dividing work. I suggested listing each person's tasks and discussing adjustments instead of arguing over who worked harder.",
+    "question": "作者的建议着重解决什么？",
+    "options": [
+      "判断谁更值得同情",
+      "明确分工并寻找调整方案",
+      "让双方停止合作"
+    ],
+    "answer": 1,
+    "explanation": "The suggestion moves from blame to concrete responsibilities.",
+    "explanationZh": "列出任务可以明确实际分工，再据此讨论调整。",
+    "expressionZh": "各自：各人或各方分别承担或拥有的。",
+    "level": "immersion"
+  }
+]);
+export function buildReadingRound(offset=0,limit=6,level='intermediate'){const pool=level==='immersion'?[...immersionReadingExercises,...advancedReadingExercises,...readingExercises]:level==='advanced'?[...advancedReadingExercises,...readingExercises]:readingExercises,n=pool.length,start=Number.isSafeInteger(offset)?((offset%n)+n)%n:0,size=Number.isSafeInteger(limit)?Math.min(n,Math.max(0,limit)):6;return Array.from({length:size},(_,i)=>pool[(start+i)%n]);}
 export function gradeReading(q,index,assisted=false){if(!q||!Number.isInteger(index)||index<0||index>=q.options.length)return null;return index!==q.answer?'missed':assisted?'assisted':'correct';}
