@@ -1,0 +1,3 @@
+# Phase 30F — Relationship occasions
+
+Five additional three-scene social outings (rainy date, friends’ day trip, milestone birthday, married-partner anniversary evening and family memory gathering), 45 original choices. The current choice and actual success are referenced in the next prompt. Existing adult companion selection, guest preferences, bond rewards, one-outing-per-year cap, collectibles and two-year callback mechanism are retained. Birthday requires a living adult at a five-year milestone; anniversary requires a married partner and prior recorded marriage age, not an automatic wedding or exact calendar date. No artificial relationship creation or wedding attendance. Existing invitations remain unchanged. English, native testing pending.

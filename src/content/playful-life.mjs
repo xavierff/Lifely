@@ -1,6 +1,7 @@
 import {outingNarrative} from './life-narrative.mjs';
 import {socialOutings} from './social-outing-content.mjs';
 import {comicOutings} from './comic-outings.mjs';
+import {relationshipOccasions,occasionEligible,occasionContinuation} from './relationship-occasions.mjs';
 // Age-specific playable outings. Authored choices, persistent memories,
 // distinct results, bounded bonuses and no external services.
 const cap=n=>Math.max(0,Math.min(100,Math.round(n)));
@@ -35,7 +36,7 @@ export const outings=[
  {id:'later-adventure',title:'A new adventure in later life',glyph:'✧',min:60,max:105,kind:'Later life',partner:'any',stat:'happiness',rare:'Still discovering the world',
  rounds:[r('You have a chance to try something completely unfamiliar.',[c('Learn the basics first','Build confidence through understanding','knowledge',18,5,0),c('Invite someone to share the experience','Discover something together','social',10,18,0),c('Try a creative new approach','Enjoy uncertainty without needless danger','creativity',23,0,9)]),r('The activity turns out to be more challenging than expected.',[c('Adjust to a comfortable pace','Protect enjoyment and wellbeing','health',18,5,0),c('Ask for support if needed','Build connection without losing independence','kindness',10,19,0),c('Try a different technique','Explore an unexpected solution','creativity',24,0,9)]),r('You finish the experience with a story to tell.',[c('Record what you learned','Preserve your own memories','knowledge',18,8,0),c('Share the experience with others','Celebrate connection','social',10,20,0),c('Create an original keepsake','Make the experience your own','creativity',24,0,9)])]}
 ];
-outings.push(...socialOutings,...comicOutings);
+outings.push(...socialOutings,...comicOutings,...relationshipOccasions);
 const spec=id=>outings.find(x=>x.id===id);
 const livingGuest=(s,id)=>s.people.find(p=>p.id===id&&p.alive&&p.age>=18);
 function guestPreference(p){const personality=p.world?.personality;return ['Creative','Competitive'].includes(personality)?2:['Driven','Cautious'].includes(personality)?1:0;}
@@ -47,7 +48,7 @@ function participants(s,d,e){
   if(classmates.length)return classmates.map(x=>({id:x.id,name:x.name,kind:'classmate',trust:x.trust}));
   return people.filter(p=>['friend','sibling'].includes(p.role)&&Math.abs(p.age-s.age)<=3).map(p=>({id:p.id,name:p.name,kind:'person',trust:p.bond}));
  }
- return people.filter(p=>p.age>=18&&(d.partner==='partner'?p.role==='partner':d.partner==='friend'?p.role==='friend':d.partner==='family'?['parent','sibling','partner','child','grandparent'].includes(p.role):true)).map(p=>({id:p.id,name:p.name,kind:'person',trust:p.bond}));
+ return people.filter(p=>p.age>=18&&occasionEligible(d,p,s)&&(d.partner==='partner'?p.role==='partner':d.partner==='friend'?p.role==='friend':d.partner==='family'?['parent','sibling','partner','child','grandparent'].includes(p.role):true)).map(p=>({id:p.id,name:p.name,kind:'person',trust:p.bond}));
 }
 export function outingCommands(s,e){
  return outings.filter(d=>s.age>=d.min&&s.age<=d.max&&(d.social?participants(s,d,e).length>0:d.partner!=='partner'&&d.partner!=='friend'&&d.partner!=='family'&&d.partner!=='peer-required'||participants(s,d,e).length)).flatMap(d=>{const base={id:'scene:start:outing:'+d.id,label:d.title,detail:d.kind+' · three choices · memorable outcomes',enabled:s.actions>0&&e.used['outing-'+d.id]!==s.age&&e.used.outing!==s.age&&!s.justice?.case};if(!d.social)return [base];return participants(s,d,e).slice(0,8).map(p=>({...base,id:base.id+':'+p.id,label:d.title+' with '+p.name,detail:d.kind+' · '+(d.group?'invite up to three guests':'one companion')+' · three choices'}));});
@@ -65,7 +66,7 @@ export function beginOuting(s,e,id,ctx,guestId){
 export function outingView(a,s){
  const d=spec(a.activityId),step=d?.rounds[a.stage];if(!step)return null;
  return {id:a.id,type:'outing',title:d.title,glyph:d.glyph,track:d.kind,stage:a.stage,round:a.stage+1,total:3,phase:['Opening','Complication','Finale'][a.stage],
-  personName:a.personName,personRole:a.personRole,prompt:(d.comic&&a.stage>0?d.echo[a.choices[0]?.index]+' ':'')+step.cue+(a.guests?' '+a.guests.map(g=>g.name+' '+['values a personal connection','likes a practical plan','enjoys spontaneity'][g.preference]).join('; ')+'.':''),meters:{momentum:a.momentum,trust:a.trust,composure:a.composure,tension:a.tension,connection:a.connection},
+  personName:a.personName,personRole:a.personRole,prompt:(d.comic&&a.stage>0?d.echo[a.choices[0]?.index]+' ':d.reactive?occasionContinuation(a):'')+step.cue+(a.guests?' '+a.guests.map(g=>g.name+' '+['values a personal connection','likes a practical plan','enjoys spontaneity'][g.preference]).join('; ')+'.':''),meters:{momentum:a.momentum,trust:a.trust,composure:a.composure,tension:a.tension,connection:a.connection},
   options:step.choices.map((o,index)=>({index,label:o.label,note:o.detail+' · '+o.stat+' · '+(o.risk>=8?'high risk':o.connection>=14?'connection':'preparation'),risk:o.risk})),last:a.last,history:a.choices.slice()};
 }
 const eras=['childhood','teen','adult','later'];

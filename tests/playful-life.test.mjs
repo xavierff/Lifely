@@ -7,8 +7,8 @@ const life=(age,seed=131001)=>{const s=E.createLife({seed,name:'Alex'});s.age=ag
 const key=id=>'scene:start:outing:'+id;
 const complete=(s,choices=[0,1,0])=>choices.reduce((n,i)=>E.sceneChoice(n,i),s);
 test('1.31: thirty-one distinct authored experiences have age gates and different scenes',()=>{
- assert.equal(outings.length,31);assert.equal(new Set(outings.map(d=>d.id)).size,31);
- assert.equal(new Set(outings.flatMap(d=>d.rounds.map(r=>r.cue))).size,93);
+ assert.equal(outings.length,36);assert.equal(new Set(outings.map(d=>d.id)).size,36);
+ assert.equal(new Set(outings.flatMap(d=>d.rounds.map(r=>r.cue))).size,108);
  const child=life(8),teen=life(15),adult=life(28),senior=life(70);
  assert.ok(E.commands(child).some(c=>c.id===key('treasure')&&c.enabled));
  assert.ok(!E.commands(child).some(c=>c.id===key('dance-night')));
