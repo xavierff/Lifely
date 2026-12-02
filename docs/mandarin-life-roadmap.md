@@ -86,3 +86,7 @@ All ten wild-life openings and twenty alternative follow-ups (IDs 1169–1198) h
 ## Fortune stories and second chances
 
 Translated all eight original fortune openings and sixteen follow-up cards (IDs 1199–1222), including 56 decisions. Total 1,223 bilingual base scenarios and 3,355 translated decision occurrences. Arabic-numeral financial amounts in Mandarin text match the original English exactly, and spoken Pinyin forms are authored. Preserved fictional framing, gating, retirement and job state, cash effects, and original branching. No simulation code or save changes. Forty autobiography cards remain. Independent language review and device verification remain pending.
+
+## Complete base-scenario catalog
+
+IDs 1223–1262: all ten first-person autobiography openings and their thirty alternative future chapters, 40 cards and 90 choices. The catalog now contains 1,263 base prompts and 3,445 decision occurrences in Simplified Chinese and Pinyin. Added a full-catalog regression test against every actual engine event and choice. The first-person wording is retained; the separately authored autobiography outcome sentences and general dynamic journal narration are not yet translated. Exact-source checks retain English for unmatched dynamic text. This milestone covers base scenario data, not the entire interface, all journal text, or independent linguistic certification. No engine or save changes; native testing remains pending.

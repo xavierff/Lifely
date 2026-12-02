@@ -37175,5 +37175,935 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Liúchū shíjiān fāzhǎn zìjǐ de xìngqù"
       }
     ]
+  },
+  {
+    "id": 1223,
+    "title": "The lunchbox mix-up",
+    "words": [],
+    "story": {
+      "english": "At school, I opened my lunchbox and found a meal I did not recognize. Another student had picked up a nearly identical box.",
+      "hanzi": "在学校，我打开饭盒，发现里面装着一份陌生的饭菜。另一位同学拿走了一个几乎一模一样的饭盒。",
+      "pinyin": "Zài xuéxiào, wǒ dǎkāi fànhé, fāxiàn lǐmiàn zhuāngzhe yí fèn mòshēng de fàncài. Lìng yí wèi tóngxué ná zǒu le yí ge jīhū yìmúyíyàng de fànhé."
+    },
+    "choices": [
+      {
+        "english": "Find the other student",
+        "hanzi": "找到另一位同学",
+        "pinyin": "Zhǎodào lìng yí wèi tóngxué"
+      },
+      {
+        "english": "Ask the teacher for help",
+        "hanzi": "向老师求助",
+        "pinyin": "Xiàng lǎoshī qiúzhù"
+      },
+      {
+        "english": "Wait quietly until lunch is over",
+        "hanzi": "安静地等到午餐结束",
+        "pinyin": "Ānjìng de děng dào wǔcān jiéshù"
+      }
+    ]
+  },
+  {
+    "id": 1224,
+    "title": "The lunchbox detective",
+    "words": [],
+    "story": {
+      "english": "Two years later, a younger student is struggling to locate a missing schoolbag. Someone remembers how I helped with the lunchboxes.",
+      "hanzi": "两年后，一位低年级学生找不到自己的书包。有人想起了我当年帮忙找饭盒的事。",
+      "pinyin": "Liǎng nián hòu, yí wèi dī niánjí xuésheng zhǎo bu dào zìjǐ de shūbāo. Yǒurén xiǎngqǐ le wǒ dāngnián bāngmáng zhǎo fànhé de shì."
+    },
+    "choices": [
+      {
+        "english": "Help search together",
+        "hanzi": "帮忙一起寻找",
+        "pinyin": "Bāngmáng yìqǐ xúnzhǎo"
+      },
+      {
+        "english": "Suggest asking a teacher",
+        "hanzi": "建议向老师求助",
+        "pinyin": "Jiànyì xiàng lǎoshī qiúzhù"
+      }
+    ]
+  },
+  {
+    "id": 1225,
+    "title": "A better labeling system",
+    "words": [],
+    "story": {
+      "english": "My school is collecting ideas to prevent belongings from getting mixed up.",
+      "hanzi": "我的学校正在征集防止个人物品被拿错的建议。",
+      "pinyin": "Wǒ de xuéxiào zhèngzài zhēngjí fángzhǐ gèrén wùpǐn bèi ná cuò de jiànyì."
+    },
+    "choices": [
+      {
+        "english": "Suggest colorful name labels",
+        "hanzi": "建议使用彩色姓名标签",
+        "pinyin": "Jiànyì shǐyòng cǎisè xìngmíng biāoqiān"
+      },
+      {
+        "english": "Let someone else organize it",
+        "hanzi": "让别人负责组织",
+        "pinyin": "Ràng biérén fùzé zǔzhī"
+      }
+    ]
+  },
+  {
+    "id": 1226,
+    "title": "Speak up next time",
+    "words": [],
+    "story": {
+      "english": "I recognize a similar confusion at school and remember the lunchbox incident.",
+      "hanzi": "我在学校遇到类似的混乱，想起了那次饭盒事件。",
+      "pinyin": "Wǒ zài xuéxiào yùdào lèisì de hùnluàn, xiǎngqǐ le nà cì fànhé shìjiàn."
+    },
+    "choices": [
+      {
+        "english": "Explain what I noticed",
+        "hanzi": "解释我注意到的情况",
+        "pinyin": "Jiěshì wǒ zhùyì dào de qíngkuàng"
+      },
+      {
+        "english": "Ask someone to help explain",
+        "hanzi": "请别人帮忙解释",
+        "pinyin": "Qǐng biérén bāngmáng jiěshì"
+      }
+    ]
+  },
+  {
+    "id": 1227,
+    "title": "The wrong stage cue",
+    "words": [],
+    "story": {
+      "english": "During a school performance, I heard the wrong cue and nearly walked onto the stage during someone else’s scene.",
+      "hanzi": "学校演出时，我听错了上场提示，差点在别人的场景中走上舞台。",
+      "pinyin": "Xuéxiào yǎnchū shí, wǒ tīng cuò le shàngchǎng tíshì, chàdiǎn zài biérén de chǎngjǐng zhōng zǒu shàng wǔtái."
+    },
+    "choices": [
+      {
+        "english": "Pause and improvise",
+        "hanzi": "停一下，随机应变",
+        "pinyin": "Tíng yíxià, suíjī yìngbiàn"
+      },
+      {
+        "english": "Ask the stage crew for guidance",
+        "hanzi": "向舞台工作人员寻求指导",
+        "pinyin": "Xiàng wǔtái gōngzuò rényuán xúnqiú zhǐdǎo"
+      },
+      {
+        "english": "Leave the stage briefly",
+        "hanzi": "暂时离开舞台",
+        "pinyin": "Zànshí líkāi wǔtái"
+      }
+    ]
+  },
+  {
+    "id": 1228,
+    "title": "The improv invitation",
+    "words": [],
+    "story": {
+      "english": "A youth performance organizer remembers my quick thinking and invites me to try an improvisation workshop.",
+      "hanzi": "一位青少年演出组织者记得我的机智反应，邀请我尝试即兴表演工作坊。",
+      "pinyin": "Yí wèi qīngshàonián yǎnchū zǔzhīzhě jìde wǒ de jīzhì fǎnyìng, yāoqǐng wǒ chángshì jíxìng biǎoyǎn gōngzuòfāng."
+    },
+    "choices": [
+      {
+        "english": "Join the workshop",
+        "hanzi": "参加工作坊",
+        "pinyin": "Cānjiā gōngzuòfāng"
+      },
+      {
+        "english": "Enjoy the memory",
+        "hanzi": "享受这段回忆",
+        "pinyin": "Xiǎngshòu zhè duàn huíyì"
+      }
+    ]
+  },
+  {
+    "id": 1229,
+    "title": "Behind the curtain",
+    "words": [],
+    "story": {
+      "english": "A local youth show is recruiting helpers to coordinate cues and props.",
+      "hanzi": "当地一场青少年演出正在招募助手，负责协调上场提示和道具。",
+      "pinyin": "Dāngdì yì chǎng qīngshàonián yǎnchū zhèngzài zhāomù zhùshǒu, fùzé xiétiáo shàngchǎng tíshì hé dàojù."
+    },
+    "choices": [
+      {
+        "english": "Volunteer backstage",
+        "hanzi": "自愿在后台帮忙",
+        "pinyin": "Zìyuàn zài hòutái bāngmáng"
+      },
+      {
+        "english": "Watch the performance",
+        "hanzi": "观看演出",
+        "pinyin": "Guānkàn yǎnchū"
+      }
+    ]
+  },
+  {
+    "id": 1230,
+    "title": "A smaller audience",
+    "words": [],
+    "story": {
+      "english": "A small performance group offers a less intimidating way to try being on stage.",
+      "hanzi": "一个小型表演团体提供了一个压力较小的登台机会。",
+      "pinyin": "Yí ge xiǎoxíng biǎoyǎn tuántǐ tígōng le yí ge yālì jiào xiǎo de dēngtái jīhuì."
+    },
+    "choices": [
+      {
+        "english": "Give it a try",
+        "hanzi": "试试看",
+        "pinyin": "Shìshikan"
+      },
+      {
+        "english": "Choose a different hobby",
+        "hanzi": "选择另一个爱好",
+        "pinyin": "Xuǎnzé lìng yí ge àihào"
+      }
+    ]
+  },
+  {
+    "id": 1231,
+    "title": "The message meant for nobody",
+    "words": [],
+    "story": {
+      "english": "I accidentally sent a silly draft message to a group chat. Several people saw it before I could remove it.",
+      "hanzi": "我不小心把一条傻乎乎的草稿消息发到了群聊里。还没来得及撤回，几个人就看到了。",
+      "pinyin": "Wǒ bù xiǎoxīn bǎ yì tiáo shǎhūhū de cǎogǎo xiāoxi fā dào le qúnliáo li. Hái méi láidejí chèhuí, jǐ ge rén jiù kàndào le."
+    },
+    "choices": [
+      {
+        "english": "Laugh at my mistake",
+        "hanzi": "笑笑自己的失误",
+        "pinyin": "Xiàoxiao zìjǐ de shīwù"
+      },
+      {
+        "english": "Explain the mix-up",
+        "hanzi": "解释这个误会",
+        "pinyin": "Jiěshì zhè ge wùhuì"
+      },
+      {
+        "english": "Mute the chat for a while",
+        "hanzi": "暂时关闭群聊通知",
+        "pinyin": "Zànshí guānbì qúnliáo tōngzhī"
+      }
+    ]
+  },
+  {
+    "id": 1232,
+    "title": "The running joke",
+    "words": [],
+    "story": {
+      "english": "Someone from the old chat brings up the incident at a casual get-together.",
+      "hanzi": "在一次轻松的聚会上，原来群聊里的一位成员提起了这件事。",
+      "pinyin": "Zài yí cì qīngsōng de jùhuì shang, yuánlái qúnliáo li de yí wèi chéngyuán tíqǐ le zhè jiàn shì."
+    },
+    "choices": [
+      {
+        "english": "Laugh along again",
+        "hanzi": "再次跟着大家笑",
+        "pinyin": "Zàicì gēnzhe dàjiā xiào"
+      },
+      {
+        "english": "Ask to retire the joke",
+        "hanzi": "请求大家别再开这个玩笑",
+        "pinyin": "Qǐngqiú dàjiā bié zài kāi zhè ge wánxiào"
+      }
+    ]
+  },
+  {
+    "id": 1233,
+    "title": "The misunderstood message",
+    "words": [],
+    "story": {
+      "english": "A different misunderstanding reminds me of how quickly written messages can be misread.",
+      "hanzi": "另一次误会让我想起，文字消息很容易被误解。",
+      "pinyin": "Lìng yí cì wùhuì ràng wǒ xiǎngqǐ, wénzì xiāoxi hěn róngyì bèi wùjiě."
+    },
+    "choices": [
+      {
+        "english": "Clarify calmly",
+        "hanzi": "冷静地澄清",
+        "pinyin": "Lěngjìng de chéngqīng"
+      },
+      {
+        "english": "Take time before replying",
+        "hanzi": "想一想再回复",
+        "pinyin": "Xiǎng yi xiǎng zài huífù"
+      }
+    ]
+  },
+  {
+    "id": 1234,
+    "title": "An invitation back",
+    "words": [],
+    "story": {
+      "english": "I receive an invitation to a group conversation and remember why I stepped away.",
+      "hanzi": "我收到参加群聊的邀请，想起了自己当初为什么退出。",
+      "pinyin": "Wǒ shōudào cānjiā qúnliáo de yāoqǐng, xiǎngqǐ le zìjǐ dāngchū wèishénme tuìchū."
+    },
+    "choices": [
+      {
+        "english": "Join with boundaries",
+        "hanzi": "设定界限后加入",
+        "pinyin": "Shèdìng jièxiàn hòu jiārù"
+      },
+      {
+        "english": "Decline politely",
+        "hanzi": "礼貌地拒绝",
+        "pinyin": "Lǐmào de jùjué"
+      }
+    ]
+  },
+  {
+    "id": 1235,
+    "title": "The presentation from last year",
+    "words": [],
+    "story": {
+      "english": "At work, I discovered that the slides I had opened for a discussion were an outdated version. Everyone was waiting.",
+      "hanzi": "工作时，我发现为讨论打开的幻灯片竟然是旧版本。大家都在等着。",
+      "pinyin": "Gōngzuò shí, wǒ fāxiàn wèi tǎolùn dǎkāi de huàndēngpiàn jìngrán shì jiù bǎnběn. Dàjiā dōu zài děngzhe."
+    },
+    "choices": [
+      {
+        "english": "Explain and continue from notes",
+        "hanzi": "解释情况，按照笔记继续",
+        "pinyin": "Jiěshì qíngkuàng, ànzhào bǐjì jìxù"
+      },
+      {
+        "english": "Ask for a brief pause",
+        "hanzi": "请求短暂暂停",
+        "pinyin": "Qǐngqiú duǎnzàn zàntíng"
+      },
+      {
+        "english": "Offer to reschedule",
+        "hanzi": "提出重新安排时间",
+        "pinyin": "Tíchū chóngxīn ānpái shíjiān"
+      }
+    ]
+  },
+  {
+    "id": 1236,
+    "title": "An invitation to share lessons",
+    "words": [],
+    "story": {
+      "english": "A professional group is looking for practical lessons about presenting under pressure.",
+      "hanzi": "一个专业团体正在征集有关如何在压力下进行汇报的实用经验。",
+      "pinyin": "Yí ge zhuānyè tuántǐ zhèngzài zhēngjí yǒuguān rúhé zài yālì xià jìnxíng huìbào de shíyòng jīngyàn."
+    },
+    "choices": [
+      {
+        "english": "Share what happened",
+        "hanzi": "分享发生过的事",
+        "pinyin": "Fēnxiǎng fāshēng guo de shì"
+      },
+      {
+        "english": "Keep the experience private",
+        "hanzi": "不公开这段经历",
+        "pinyin": "Bù gōngkāi zhè duàn jīnglì"
+      }
+    ]
+  },
+  {
+    "id": 1237,
+    "title": "The file naming debate",
+    "words": [],
+    "story": {
+      "english": "I see a discussion about preventing document mix-ups and remember my old presentation.",
+      "hanzi": "我看到一场关于如何防止文件混淆的讨论，想起了以前的汇报。",
+      "pinyin": "Wǒ kàndào yì chǎng guānyú rúhé fángzhǐ wénjiàn hùnxiáo de tǎolùn, xiǎngqǐ le yǐqián de huìbào."
+    },
+    "choices": [
+      {
+        "english": "Suggest a version system",
+        "hanzi": "建议采用版本管理制度",
+        "pinyin": "Jiànyì cǎiyòng bǎnběn guǎnlǐ zhìdù"
+      },
+      {
+        "english": "Leave it to others",
+        "hanzi": "让别人处理",
+        "pinyin": "Ràng biérén chǔlǐ"
+      }
+    ]
+  },
+  {
+    "id": 1238,
+    "title": "A second chance to prepare",
+    "words": [],
+    "story": {
+      "english": "Another professional discussion brings back the memory of the outdated slides.",
+      "hanzi": "另一次专业讨论让我想起了那些过时的幻灯片。",
+      "pinyin": "Lìng yí cì zhuānyè tǎolùn ràng wǒ xiǎngqǐ le nàxiē guòshí de huàndēngpiàn."
+    },
+    "choices": [
+      {
+        "english": "Prepare a backup",
+        "hanzi": "准备备用方案",
+        "pinyin": "Zhǔnbèi bèiyòng fāng'àn"
+      },
+      {
+        "english": "Keep the agenda simple",
+        "hanzi": "保持议程简单",
+        "pinyin": "Bǎochí yìchéng jiǎndān"
+      }
+    ]
+  },
+  {
+    "id": 1239,
+    "title": "The mysterious café order",
+    "words": [],
+    "story": {
+      "english": "At a café, a drink arrived that looked nothing like the one I had ordered. The server looked just as confused as I did.",
+      "hanzi": "在咖啡馆，送来的一杯饮料看起来和我点的完全不一样。服务员和我一样困惑。",
+      "pinyin": "Zài kāfēiguǎn, sòng lái de yì bēi yǐnliào kàn qǐlai hé wǒ diǎn de wánquán bù yíyàng. Fúwùyuán hé wǒ yíyàng kùnhuò."
+    },
+    "choices": [
+      {
+        "english": "Check the order politely",
+        "hanzi": "礼貌地核对订单",
+        "pinyin": "Lǐmào de héduì dìngdān"
+      },
+      {
+        "english": "Ask what the drink is",
+        "hanzi": "询问这是什么饮料",
+        "pinyin": "Xúnwèn zhè shì shénme yǐnliào"
+      },
+      {
+        "english": "Cancel the mistaken order",
+        "hanzi": "取消拿错的订单",
+        "pinyin": "Qǔxiāo ná cuò de dìngdān"
+      }
+    ]
+  },
+  {
+    "id": 1240,
+    "title": "The familiar mix-up",
+    "words": [],
+    "story": {
+      "english": "At another café, I notice someone else trying to explain an incorrect order.",
+      "hanzi": "在另一家咖啡馆，我注意到有人正在解释自己收到的订单有误。",
+      "pinyin": "Zài lìng yì jiā kāfēiguǎn, wǒ zhùyì dào yǒurén zhèngzài jiěshì zìjǐ shōudào de dìngdān yǒu wù."
+    },
+    "choices": [
+      {
+        "english": "Offer to help clarify",
+        "hanzi": "主动帮忙澄清",
+        "pinyin": "Zhǔdòng bāngmáng chéngqīng"
+      },
+      {
+        "english": "Give them space",
+        "hanzi": "给对方留出空间",
+        "pinyin": "Gěi duìfāng liúchū kōngjiān"
+      }
+    ]
+  },
+  {
+    "id": 1241,
+    "title": "A new café discovery",
+    "words": [],
+    "story": {
+      "english": "I spot a café menu featuring the drink I once received by mistake.",
+      "hanzi": "我看到一家咖啡馆的菜单上有那杯我曾经误收到的饮料。",
+      "pinyin": "Wǒ kàndào yì jiā kāfēiguǎn de càidān shang yǒu nà bēi wǒ céngjīng wù shōudào de yǐnliào."
+    },
+    "choices": [
+      {
+        "english": "Learn more about it",
+        "hanzi": "进一步了解这杯饮料",
+        "pinyin": "Jìnyíbù liǎojiě zhè bēi yǐnliào"
+      },
+      {
+        "english": "Choose a familiar option",
+        "hanzi": "选择熟悉的饮料",
+        "pinyin": "Xuǎnzé shúxī de yǐnliào"
+      }
+    ]
+  },
+  {
+    "id": 1242,
+    "title": "A clearer menu",
+    "words": [],
+    "story": {
+      "english": "A local business invites feedback on how it describes its menu items.",
+      "hanzi": "一家当地商家邀请顾客对菜单上的商品描述提出意见。",
+      "pinyin": "Yì jiā dāngdì shāngjiā yāoqǐng gùkè duì càidān shang de shāngpǐn miáoshù tíchū yìjiàn."
+    },
+    "choices": [
+      {
+        "english": "Suggest clearer descriptions",
+        "hanzi": "建议使用更清楚的描述",
+        "pinyin": "Jiànyì shǐyòng gèng qīngchu de miáoshù"
+      },
+      {
+        "english": "Skip the survey",
+        "hanzi": "不参加调查",
+        "pinyin": "Bù cānjiā diàochá"
+      }
+    ]
+  },
+  {
+    "id": 1243,
+    "title": "The surprising secondhand price",
+    "words": [],
+    "story": {
+      "english": "At a secondhand shop, I found an item with two different price labels. The clerk was unsure which one was correct.",
+      "hanzi": "在一家二手商店，我发现一件商品贴着两个不同的价格标签。店员也不确定哪个价格正确。",
+      "pinyin": "Zài yì jiā èrshǒu shāngdiàn, wǒ fāxiàn yí jiàn shāngpǐn tiēzhe liǎng ge bùtóng de jiàgé biāoqiān. Diànyuán yě bù quèdìng nǎ ge jiàgé zhèngquè."
+    },
+    "choices": [
+      {
+        "english": "Ask for a price check",
+        "hanzi": "请求核对价格",
+        "pinyin": "Qǐngqiú héduì jiàgé"
+      },
+      {
+        "english": "Point out the old label",
+        "hanzi": "指出旧的价格标签",
+        "pinyin": "Zhǐchū jiù de jiàgé biāoqiān"
+      },
+      {
+        "english": "Walk away",
+        "hanzi": "转身离开",
+        "pinyin": "Zhuǎnshēn líkāi"
+      }
+    ]
+  },
+  {
+    "id": 1244,
+    "title": "The careful shopper",
+    "words": [],
+    "story": {
+      "english": "I encounter a similar pricing discrepancy while browsing another shop.",
+      "hanzi": "逛另一家商店时，我遇到了类似的价格差异。",
+      "pinyin": "Guàng lìng yì jiā shāngdiàn shí, wǒ yùdào le lèisì de jiàgé chāyì."
+    },
+    "choices": [
+      {
+        "english": "Check the details first",
+        "hanzi": "先核对细节",
+        "pinyin": "Xiān héduì xìjié"
+      },
+      {
+        "english": "Decide not to buy",
+        "hanzi": "决定不买",
+        "pinyin": "Juédìng bù mǎi"
+      }
+    ]
+  },
+  {
+    "id": 1245,
+    "title": "A useful consumer tip",
+    "words": [],
+    "story": {
+      "english": "A community newsletter asks readers for practical shopping tips.",
+      "hanzi": "一份社区通讯邀请读者分享实用的购物建议。",
+      "pinyin": "Yí fèn shèqū tōngxùn yāoqǐng dúzhě fēnxiǎng shíyòng de gòuwù jiànyì."
+    },
+    "choices": [
+      {
+        "english": "Share the price-label lesson",
+        "hanzi": "分享价格标签的经验",
+        "pinyin": "Fēnxiǎng jiàgé biāoqiān de jīngyàn"
+      },
+      {
+        "english": "Keep the advice to myself",
+        "hanzi": "把建议留给自己",
+        "pinyin": "Bǎ jiànyì liú gěi zìjǐ"
+      }
+    ]
+  },
+  {
+    "id": 1246,
+    "title": "The tempting bargain",
+    "words": [],
+    "story": {
+      "english": "A sale advertisement reminds me of the item with uncertain pricing.",
+      "hanzi": "一则促销广告让我想起那件价格不确定的商品。",
+      "pinyin": "Yì zé cùxiāo guǎnggào ràng wǒ xiǎngqǐ nà jiàn jiàgé bù quèdìng de shāngpǐn."
+    },
+    "choices": [
+      {
+        "english": "Compare alternatives",
+        "hanzi": "比较其他选择",
+        "pinyin": "Bǐjiào qítā xuǎnzé"
+      },
+      {
+        "english": "Ignore the sale",
+        "hanzi": "不理会促销",
+        "pinyin": "Bù lǐhuì cùxiāo"
+      }
+    ]
+  },
+  {
+    "id": 1247,
+    "title": "The mislabeled photograph",
+    "words": [],
+    "story": {
+      "english": "While looking through old photographs, I noticed two nearly identical captions attached to completely different pictures.",
+      "hanzi": "翻看旧照片时，我发现两张完全不同的照片配有几乎相同的说明文字。",
+      "pinyin": "Fānkàn jiù zhàopiàn shí, wǒ fāxiàn liǎng zhāng wánquán bùtóng de zhàopiàn pèi yǒu jīhū xiāngtóng de shuōmíng wénzì."
+    },
+    "choices": [
+      {
+        "english": "Ask the family about them",
+        "hanzi": "向家人询问照片的情况",
+        "pinyin": "Xiàng jiārén xúnwèn zhàopiàn de qíngkuàng"
+      },
+      {
+        "english": "Organize the album carefully",
+        "hanzi": "仔细整理相册",
+        "pinyin": "Zǐxì zhěnglǐ xiàngcè"
+      },
+      {
+        "english": "Leave the mystery alone",
+        "hanzi": "不再追究这个谜",
+        "pinyin": "Bú zài zhuījiū zhè ge mí"
+      }
+    ]
+  },
+  {
+    "id": 1248,
+    "title": "Stories behind the pictures",
+    "words": [],
+    "story": {
+      "english": "The old photo mix-up comes to mind while I am organizing family memories.",
+      "hanzi": "整理家庭回忆时，我想起了以前照片说明弄错的事。",
+      "pinyin": "Zhěnglǐ jiātíng huíyì shí, wǒ xiǎngqǐ le yǐqián zhàopiàn shuōmíng nòng cuò de shì."
+    },
+    "choices": [
+      {
+        "english": "Write down the stories I remember",
+        "hanzi": "写下我记得的故事",
+        "pinyin": "Xiě xià wǒ jìde de gùshi"
+      },
+      {
+        "english": "Preserve the pictures as they are",
+        "hanzi": "按原样保存照片",
+        "pinyin": "Àn yuányàng bǎocún zhàopiàn"
+      }
+    ]
+  },
+  {
+    "id": 1249,
+    "title": "A request for a family archive",
+    "words": [],
+    "story": {
+      "english": "I come across another collection of old photos and think about making their history easier to preserve.",
+      "hanzi": "我发现另一批旧照片，开始考虑怎样让它们的历史更容易保存。",
+      "pinyin": "Wǒ fāxiàn lìng yì pī jiù zhàopiàn, kāishǐ kǎolǜ zěnyàng ràng tāmen de lìshǐ gèng róngyì bǎocún."
+    },
+    "choices": [
+      {
+        "english": "Create an index",
+        "hanzi": "建立索引",
+        "pinyin": "Jiànlì suǒyǐn"
+      },
+      {
+        "english": "Keep a small collection",
+        "hanzi": "保留少量收藏",
+        "pinyin": "Bǎoliú shǎoliàng shōucáng"
+      }
+    ]
+  },
+  {
+    "id": 1250,
+    "title": "The mystery photograph",
+    "words": [],
+    "story": {
+      "english": "An unfamiliar photograph reminds me that not every memory has a complete explanation.",
+      "hanzi": "一张陌生的照片让我意识到，并不是每段回忆都有完整的解释。",
+      "pinyin": "Yì zhāng mòshēng de zhàopiàn ràng wǒ yìshí dào, bìng bú shì měi duàn huíyì dōu yǒu wánzhěng de jiěshì."
+    },
+    "choices": [
+      {
+        "english": "Record what I actually know",
+        "hanzi": "记录我确实知道的事情",
+        "pinyin": "Jìlù wǒ quèshí zhīdào de shìqing"
+      },
+      {
+        "english": "Enjoy the photograph",
+        "hanzi": "欣赏这张照片",
+        "pinyin": "Xīnshǎng zhè zhāng zhàopiàn"
+      }
+    ]
+  },
+  {
+    "id": 1251,
+    "title": "The neighborhood notice",
+    "words": [],
+    "story": {
+      "english": "I saw a neighborhood notice blaming the wrong resident for a recurring problem. The information on the notice was incomplete.",
+      "hanzi": "我看到一张社区公告，把一个反复出现的问题归咎于错误的居民。公告上的信息并不完整。",
+      "pinyin": "Wǒ kàndào yì zhāng shèqū gōnggào, bǎ yí ge fǎnfù chūxiàn de wèntí guījiù yú cuòwù de jūmín. Gōnggào shang de xìnxī bìng bù wánzhěng."
+    },
+    "choices": [
+      {
+        "english": "Ask for a factual correction",
+        "hanzi": "要求根据事实作出更正",
+        "pinyin": "Yāoqiú gēnjù shìshí zuòchū gēngzhèng"
+      },
+      {
+        "english": "Speak privately to the organizer",
+        "hanzi": "私下与组织者交谈",
+        "pinyin": "Sīxià yǔ zǔzhīzhě jiāotán"
+      },
+      {
+        "english": "Avoid spreading the notice",
+        "hanzi": "避免传播这张公告",
+        "pinyin": "Bìmiǎn chuánbō zhè zhāng gōnggào"
+      }
+    ]
+  },
+  {
+    "id": 1252,
+    "title": "A better neighborhood notice",
+    "words": [],
+    "story": {
+      "english": "A local discussion revisits the need for accurate community notices.",
+      "hanzi": "当地一次讨论再次提到了社区公告需要准确无误。",
+      "pinyin": "Dāngdì yí cì tǎolùn zàicì tí dào le shèqū gōnggào xūyào zhǔnquè wúwù."
+    },
+    "choices": [
+      {
+        "english": "Suggest a fact-checking step",
+        "hanzi": "建议增加事实核查环节",
+        "pinyin": "Jiànyì zēngjiā shìshí héchá huánjié"
+      },
+      {
+        "english": "Listen without joining the project",
+        "hanzi": "倾听但不加入项目",
+        "pinyin": "Qīngtīng dàn bù jiārù xiàngmù"
+      }
+    ]
+  },
+  {
+    "id": 1253,
+    "title": "A request for feedback",
+    "words": [],
+    "story": {
+      "english": "A community organizer asks for feedback on how concerns should be handled.",
+      "hanzi": "一位社区组织者征求关于如何处理居民疑虑的反馈。",
+      "pinyin": "Yí wèi shèqū zǔzhīzhě zhēngqiú guānyú rúhé chǔlǐ jūmín yílǜ de fǎnkuì."
+    },
+    "choices": [
+      {
+        "english": "Offer constructive feedback",
+        "hanzi": "提供建设性的反馈",
+        "pinyin": "Tígōng jiànshèxìng de fǎnkuì"
+      },
+      {
+        "english": "Decline the request",
+        "hanzi": "拒绝请求",
+        "pinyin": "Jùjué qǐngqiú"
+      }
+    ]
+  },
+  {
+    "id": 1254,
+    "title": "A new rumor",
+    "words": [],
+    "story": {
+      "english": "Another neighborhood rumor reminds me of the earlier notice.",
+      "hanzi": "社区里的另一个谣言让我想起了之前的公告。",
+      "pinyin": "Shèqū li de lìng yí ge yáoyán ràng wǒ xiǎngqǐ le zhīqián de gōnggào."
+    },
+    "choices": [
+      {
+        "english": "Ask for reliable information",
+        "hanzi": "询问可靠的信息",
+        "pinyin": "Xúnwèn kěkào de xìnxī"
+      },
+      {
+        "english": "Refuse to repeat it",
+        "hanzi": "拒绝转述谣言",
+        "pinyin": "Jùjué zhuǎnshù yáoyán"
+      }
+    ]
+  },
+  {
+    "id": 1255,
+    "title": "The wrong appointment date",
+    "words": [],
+    "story": {
+      "english": "I was preparing to attend a routine appointment when I noticed that the date I had written down was different from the confirmation message.",
+      "hanzi": "我正准备去赴一次常规预约，却发现自己记下的日期与确认消息中的日期不同。",
+      "pinyin": "Wǒ zhèng zhǔnbèi qù fù yí cì chángguī yùyuē, què fāxiàn zìjǐ jì xià de rìqī yǔ quèrèn xiāoxi zhōng de rìqī bùtóng."
+    },
+    "choices": [
+      {
+        "english": "Contact the office to confirm",
+        "hanzi": "联系办事处确认",
+        "pinyin": "Liánxì bànshìchù quèrèn"
+      },
+      {
+        "english": "Ask to verify the booking",
+        "hanzi": "请求核实预约信息",
+        "pinyin": "Qǐngqiú héshí yùyuē xìnxī"
+      },
+      {
+        "english": "Arrange a different time if needed",
+        "hanzi": "如有需要就另约时间",
+        "pinyin": "Rú yǒu xūyào jiù lìng yuē shíjiān"
+      }
+    ]
+  },
+  {
+    "id": 1256,
+    "title": "A calendar reminder",
+    "words": [],
+    "story": {
+      "english": "I am arranging another appointment and remember the confusion over the date.",
+      "hanzi": "我正在安排另一次预约，想起了日期弄错的事。",
+      "pinyin": "Wǒ zhèngzài ānpái lìng yí cì yùyuē, xiǎngqǐ le rìqī nòng cuò de shì."
+    },
+    "choices": [
+      {
+        "english": "Set a reliable reminder",
+        "hanzi": "设置可靠的提醒",
+        "pinyin": "Shèzhì kěkào de tíxǐng"
+      },
+      {
+        "english": "Check the confirmation manually",
+        "hanzi": "手动核对确认信息",
+        "pinyin": "Shǒudòng héduì quèrèn xìnxī"
+      }
+    ]
+  },
+  {
+    "id": 1257,
+    "title": "Organizing important messages",
+    "words": [],
+    "story": {
+      "english": "I notice that my important confirmations are becoming hard to find.",
+      "hanzi": "我发现自己的重要确认消息越来越难找了。",
+      "pinyin": "Wǒ fāxiàn zìjǐ de zhòngyào quèrèn xiāoxi yuèláiyuè nán zhǎo le."
+    },
+    "choices": [
+      {
+        "english": "Organize my confirmations",
+        "hanzi": "整理我的确认消息",
+        "pinyin": "Zhěnglǐ wǒ de quèrèn xiāoxi"
+      },
+      {
+        "english": "Keep a short written list",
+        "hanzi": "保留一份简短的书面清单",
+        "pinyin": "Bǎoliú yí fèn jiǎnduǎn de shūmiàn qīngdān"
+      }
+    ]
+  },
+  {
+    "id": 1258,
+    "title": "A less crowded schedule",
+    "words": [],
+    "story": {
+      "english": "I remember the appointment confusion while reviewing my schedule.",
+      "hanzi": "查看日程时，我想起了那次预约日期的混乱。",
+      "pinyin": "Chákàn rìchéng shí, wǒ xiǎngqǐ le nà cì yùyuē rìqī de hùnluàn."
+    },
+    "choices": [
+      {
+        "english": "Leave more time between plans",
+        "hanzi": "在各项安排之间留出更多时间",
+        "pinyin": "Zài gè xiàng ānpái zhījiān liúchū gèng duō shíjiān"
+      },
+      {
+        "english": "Keep my current routine",
+        "hanzi": "保持目前的日常安排",
+        "pinyin": "Bǎochí mùqián de rìcháng ānpái"
+      }
+    ]
+  },
+  {
+    "id": 1259,
+    "title": "The note in the library book",
+    "words": [],
+    "story": {
+      "english": "I found a handwritten reading recommendation tucked into a library book. It was not addressed to anyone in particular.",
+      "hanzi": "我在图书馆的一本书里发现一张手写的阅读推荐纸条。它并没有写给某个特定的人。",
+      "pinyin": "Wǒ zài túshūguǎn de yì běn shū li fāxiàn yì zhāng shǒuxiě de yuèdú tuījiàn zhǐtiáo. Tā bìng méiyǒu xiě gěi mǒu ge tèdìng de rén."
+    },
+    "choices": [
+      {
+        "english": "Try the recommendation",
+        "hanzi": "试试推荐的书",
+        "pinyin": "Shìshi tuījiàn de shū"
+      },
+      {
+        "english": "Hand the note to the librarian",
+        "hanzi": "把纸条交给图书管理员",
+        "pinyin": "Bǎ zhǐtiáo jiāo gěi túshū guǎnlǐyuán"
+      },
+      {
+        "english": "Leave it for the next reader",
+        "hanzi": "把它留给下一位读者",
+        "pinyin": "Bǎ tā liú gěi xià yí wèi dúzhě"
+      }
+    ]
+  },
+  {
+    "id": 1260,
+    "title": "A different reading list",
+    "words": [],
+    "story": {
+      "english": "A reading group is sharing books that unexpectedly shaped its members’ interests.",
+      "hanzi": "一个读书小组正在分享那些意外影响了成员兴趣的书籍。",
+      "pinyin": "Yí ge dúshū xiǎozǔ zhèngzài fēnxiǎng nàxiē yìwài yǐngxiǎng le chéngyuán xìngqù de shūjí."
+    },
+    "choices": [
+      {
+        "english": "Share my own recommendation",
+        "hanzi": "分享我自己的推荐",
+        "pinyin": "Fēnxiǎng wǒ zìjǐ de tuījiàn"
+      },
+      {
+        "english": "Read on my own",
+        "hanzi": "自己阅读",
+        "pinyin": "Zìjǐ yuèdú"
+      }
+    ]
+  },
+  {
+    "id": 1261,
+    "title": "The community bookshelf",
+    "words": [],
+    "story": {
+      "english": "A library asks for ideas for a community recommendation board.",
+      "hanzi": "图书馆正在征集关于社区图书推荐栏的创意。",
+      "pinyin": "Túshūguǎn zhèngzài zhēngjí guānyú shèqū túshū tuījiànlán de chuàngyì."
+    },
+    "choices": [
+      {
+        "english": "Suggest a shared board",
+        "hanzi": "建议设立共享推荐栏",
+        "pinyin": "Jiànyì shèlì gòngxiǎng tuījiànlán"
+      },
+      {
+        "english": "Browse the shelves",
+        "hanzi": "浏览书架",
+        "pinyin": "Liúlǎn shūjià"
+      }
+    ]
+  },
+  {
+    "id": 1262,
+    "title": "A small literary surprise",
+    "words": [],
+    "story": {
+      "english": "I remember the old note while browsing another book.",
+      "hanzi": "翻阅另一本书时，我想起了那张旧纸条。",
+      "pinyin": "Fānyuè lìng yì běn shū shí, wǒ xiǎngqǐ le nà zhāng jiù zhǐtiáo."
+    },
+    "choices": [
+      {
+        "english": "Write a recommendation for the library board",
+        "hanzi": "为图书馆推荐栏写一条推荐",
+        "pinyin": "Wèi túshūguǎn tuījiànlán xiě yì tiáo tuījiàn"
+      },
+      {
+        "english": "Enjoy the quiet afternoon",
+        "hanzi": "享受安静的下午",
+        "pinyin": "Xiǎngshòu ānjìng de xiàwǔ"
+      }
+    ]
   }
 ]);
