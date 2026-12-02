@@ -58,3 +58,7 @@ All six five-stage saga templates (IDs 278–307) are authored: 30 prompts, 60 c
 ## 1,000-card milestone
 
 All remaining 125 activity premises across business, finance, relationships, family, friendship, health, creative work, community, pets and later life now have authored Mandarin/Pinyin task phrases. Four shared structures and translated decision phrases expand those into 500 cards and 1,500 decision occurrences, completing the entire 692-card activity-variant group. Totals: 1,000 authored/composed bilingual base prompts and 2,762 decision occurrences. These are not 500 separately authored narratives. 263 specialized cards remain, as do dynamic context, journal, independent linguistic review and device verification. No engine or save changes.
+
+## Specialized drama batch
+
+IDs 1000–1035: 36 independently authored dramatic events and 108 decision options translated in full. Total 1,036 bilingual base prompts and 2,870 decision occurrences. Preserved fictional framing, all three original choices, exact prompt identities and unchanged gameplay effects. Remaining specialized groups require their own authored translations; dynamic context and journals are separate. Independent linguistic and device review pending.
