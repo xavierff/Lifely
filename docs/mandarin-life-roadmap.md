@@ -66,3 +66,7 @@ IDs 1000–1035: 36 independently authored dramatic events and 108 decision opti
 ## Specialized world-event translations
 
 IDs 1036–1083: all 48 independently authored world events and 144 decision options in entertainment, sports, politics, royalty, travel and dynasty. Total 1,084 bilingual base prompts and 3,014 decision occurrences. Exact source identity, original domain gating, all choices and effects preserved. No simulation or save changes. Independent linguistic and device review pending.
+
+## Recurring-character stories
+
+25 original character-drama prompts and 75 choices (IDs 1084–1108) cover athlete rivals, political rivals, agents, family conflicts and inherited promises. Total 1,109 bilingual base cards and 3,089 decision occurrences. Engine exposes read-only character context for Mandarin mode. Four canonical family promises and the default have authored translations; unknown promise values fail closed. Actual NPC names are preserved, and source text must match before rendering. Appended life context remains English and labeled partial. No changes to decision outcomes or save format. Independent language and native verification remain pending.

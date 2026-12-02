@@ -33802,5 +33802,680 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Jiāng jìhuà bǎomì"
       }
     ]
+  },
+  {
+    "id": 1084,
+    "title": "The Rival Who Won't Shake Hands",
+    "words": [],
+    "story": {
+      "english": "After a close match, {npc} refuses the customary handshake. Cameras are watching, and your teammates are angry.",
+      "hanzi": "一场势均力敌的比赛结束后，{npc}拒绝按惯例握手。摄像机正在拍摄，队友们很生气。",
+      "pinyin": "Yì chǎng shìjūnlìdí de bǐsài jiéshù hòu, {npc} jùjué àn guànlì wòshǒu. Shèxiàngjī zhèngzài pāishè, duìyǒumen hěn shēngqì."
+    },
+    "choices": [
+      {
+        "english": "Offer a respectful handshake anyway",
+        "hanzi": "仍然礼貌地伸手致意",
+        "pinyin": "Réngrán lǐmào de shēnshǒu zhìyì"
+      },
+      {
+        "english": "Discuss the incident privately",
+        "hanzi": "私下讨论此事",
+        "pinyin": "Sīxià tǎolùn cǐ shì"
+      },
+      {
+        "english": "Criticize the rival publicly",
+        "hanzi": "公开批评对手",
+        "pinyin": "Gōngkāi pīpíng duìshǒu"
+      }
+    ]
+  },
+  {
+    "id": 1085,
+    "title": "A Teammate on the Sidelines",
+    "words": [],
+    "story": {
+      "english": "Your rival {npc} has missed several competitions with an injury and quietly asks for help finding a safe training plan.",
+      "hanzi": "对手{npc}因伤错过了几场比赛，悄悄请你帮忙寻找安全的训练计划。",
+      "pinyin": "Duìshǒu {npc} yīn shāng cuòguò le jǐ chǎng bǐsài, qiāoqiāo qǐng nǐ bāngmáng xúnzhǎo ānquán de xùnliàn jìhuà."
+    },
+    "choices": [
+      {
+        "english": "Share your recovery resources",
+        "hanzi": "分享自己的康复资源",
+        "pinyin": "Fēnxiǎng zìjǐ de kāngfù zīyuán"
+      },
+      {
+        "english": "Suggest a qualified professional",
+        "hanzi": "推荐合格的专业人士",
+        "pinyin": "Tuījiàn hégé de zhuānyè rénshì"
+      },
+      {
+        "english": "Avoid getting involved",
+        "hanzi": "避免参与此事",
+        "pinyin": "Bìmiǎn cānyù cǐ shì"
+      }
+    ]
+  },
+  {
+    "id": 1086,
+    "title": "The Invitation to Train Together",
+    "words": [],
+    "story": {
+      "english": "{npc} proposes a two-week practice camp before the championship. Your coach worries that you might reveal your strategy.",
+      "hanzi": "{npc}提议在锦标赛前开展为期两周的训练营。教练担心你可能泄露战术。",
+      "pinyin": "{npc} tíyì zài jǐnbiāosài qián kāizhǎn wéiqī liǎng zhōu de xùnliànyíng. Jiàoliàn dānxīn nǐ kěnéng xièlòu zhànshù."
+    },
+    "choices": [
+      {
+        "english": "Train together with clear boundaries",
+        "hanzi": "明确界限后共同训练",
+        "pinyin": "Míngquè jièxiàn hòu gòngtóng xùnliàn"
+      },
+      {
+        "english": "Suggest a neutral skills workshop",
+        "hanzi": "建议举办中立的技能工作坊",
+        "pinyin": "Jiànyì jǔbàn zhōnglì de jìnéng gōngzuòfāng"
+      },
+      {
+        "english": "Turn the offer down",
+        "hanzi": "拒绝邀请",
+        "pinyin": "Jùjué yāoqǐng"
+      }
+    ]
+  },
+  {
+    "id": 1087,
+    "title": "An Uneven Playing Field",
+    "words": [],
+    "story": {
+      "english": "You discover that a community tournament provides worse equipment to participants competing against {npc}.",
+      "hanzi": "你发现一场社区锦标赛给与{npc}竞争的参赛者提供了较差的器材。",
+      "pinyin": "Nǐ fāxiàn yì chǎng shèqū jǐnbiāosài gěi yǔ {npc} jìngzhēng de cānsàizhě tígōng le jiào chà de qìcái."
+    },
+    "choices": [
+      {
+        "english": "Ask organizers to make equipment fair",
+        "hanzi": "要求组织者公平分配器材",
+        "pinyin": "Yāoqiú zǔzhīzhě gōngpíng fēnpèi qìcái"
+      },
+      {
+        "english": "Raise the concern confidentially",
+        "hanzi": "私下提出疑虑",
+        "pinyin": "Sīxià tíchū yílǜ"
+      },
+      {
+        "english": "Ignore the unequal conditions",
+        "hanzi": "忽视不平等的条件",
+        "pinyin": "Hūshì bù píngděng de tiáojiàn"
+      }
+    ]
+  },
+  {
+    "id": 1088,
+    "title": "The Interview Before the Final",
+    "words": [],
+    "story": {
+      "english": "A journalist tries to provoke a bitter quote about your rivalry with {npc}.",
+      "hanzi": "一位记者试图诱使你对与{npc}的竞争关系发表尖刻言论。",
+      "pinyin": "Yí wèi jìzhě shìtú yòushǐ nǐ duì yǔ {npc} de jìngzhēng guānxì fābiǎo jiānkè yánlùn."
+    },
+    "choices": [
+      {
+        "english": "Praise their achievements",
+        "hanzi": "赞扬对方的成就",
+        "pinyin": "Zànyáng duìfāng de chéngjiù"
+      },
+      {
+        "english": "Focus on your own preparation",
+        "hanzi": "专注自己的备赛",
+        "pinyin": "Zhuānzhù zìjǐ de bèisài"
+      },
+      {
+        "english": "Take the bait and trade insults",
+        "hanzi": "上当并互相辱骂",
+        "pinyin": "Shàngdàng bìng hùxiāng rǔmà"
+      }
+    ]
+  },
+  {
+    "id": 1089,
+    "title": "A Shared Flood-Relief Plan",
+    "words": [],
+    "story": {
+      "english": "Your fictional political rival {npc} offers to co-sponsor emergency relief but asks to share the announcement.",
+      "hanzi": "你的虚构政治对手{npc}愿意共同发起紧急救援，但要求共同发布公告。",
+      "pinyin": "Nǐ de xūgòu zhèngzhì duìshǒu {npc} yuànyì gòngtóng fāqǐ jǐnjí jiùyuán, dàn yāoqiú gòngtóng fābù gōnggào."
+    },
+    "choices": [
+      {
+        "english": "Share credit and help residents",
+        "hanzi": "共享功劳并帮助居民",
+        "pinyin": "Gòngxiǎng gōngláo bìng bāngzhù jūmín"
+      },
+      {
+        "english": "Agree after reviewing the budget",
+        "hanzi": "审查预算后同意",
+        "pinyin": "Shěnchá yùsuàn hòu tóngyì"
+      },
+      {
+        "english": "Reject cooperation for political advantage",
+        "hanzi": "为了政治利益拒绝合作",
+        "pinyin": "Wèile zhèngzhì lìyì jùjué hézuò"
+      }
+    ]
+  },
+  {
+    "id": 1090,
+    "title": "An Anonymous Debate Briefing",
+    "words": [],
+    "story": {
+      "english": "An aide hands you an unverified document containing accusations about {npc} just before a debate.",
+      "hanzi": "辩论开始前，一位助手递给你一份未经核实的文件，其中包含对{npc}的指控。",
+      "pinyin": "Biànlùn kāishǐ qián, yí wèi zhùshǒu dì gěi nǐ yí fèn wèi jīng héshí de wénjiàn, qízhōng bāohán duì {npc} de zhǐkòng."
+    },
+    "choices": [
+      {
+        "english": "Verify the claims independently",
+        "hanzi": "独立核实这些说法",
+        "pinyin": "Dúlì héshí zhèxiē shuōfǎ"
+      },
+      {
+        "english": "Set the document aside",
+        "hanzi": "把文件放在一边",
+        "pinyin": "Bǎ wénjiàn fàng zài yìbiān"
+      },
+      {
+        "english": "Repeat the accusations without checking",
+        "hanzi": "未经核实就重复指控",
+        "pinyin": "Wèi jīng héshí jiù chóngfù zhǐkòng"
+      }
+    ]
+  },
+  {
+    "id": 1091,
+    "title": "The Closed-Door Invitation",
+    "words": [],
+    "story": {
+      "english": "{npc} invites you to discuss a proposed fictional transportation policy without your advisors present.",
+      "hanzi": "{npc}邀请你在顾问不在场的情况下讨论一项虚构的交通政策提案。",
+      "pinyin": "{npc} yāoqǐng nǐ zài gùwèn bú zàichǎng de qíngkuàng xià tǎolùn yí xiàng xūgòu de jiāotōng zhèngcè tí'àn."
+    },
+    "choices": [
+      {
+        "english": "Bring a neutral recorder and meet",
+        "hanzi": "带一位中立记录员赴会",
+        "pinyin": "Dài yí wèi zhōnglì jìlùyuán fùhuì"
+      },
+      {
+        "english": "Request a transparent public discussion",
+        "hanzi": "要求透明的公开讨论",
+        "pinyin": "Yāoqiú tòumíng de gōngkāi tǎolùn"
+      },
+      {
+        "english": "Use the meeting to spread rumors",
+        "hanzi": "利用会面散布谣言",
+        "pinyin": "Lìyòng huìmiàn sànbù yáoyán"
+      }
+    ]
+  },
+  {
+    "id": 1092,
+    "title": "The Opposition's Good Idea",
+    "words": [],
+    "story": {
+      "english": "A policy developed by {npc}'s civic party could improve local services, even though it conflicts with your campaign message.",
+      "hanzi": "{npc}所属政党制定的一项政策可能改善当地服务，尽管它与你的竞选主张相冲突。",
+      "pinyin": "{npc} suǒshǔ zhèngdǎng zhìdìng de yí xiàng zhèngcè kěnéng gǎishàn dāngdì fúwù, jǐnguǎn tā yǔ nǐ de jìngxuǎn zhǔzhāng xiāng chōngtū."
+    },
+    "choices": [
+      {
+        "english": "Support the policy on its merits",
+        "hanzi": "根据政策本身的价值给予支持",
+        "pinyin": "Gēnjù zhèngcè běnshēn de jiàzhí jǐyǔ zhīchí"
+      },
+      {
+        "english": "Propose evidence-based amendments",
+        "hanzi": "提出有证据支持的修正建议",
+        "pinyin": "Tíchū yǒu zhèngjù zhīchí de xiūzhèng jiànyì"
+      },
+      {
+        "english": "Oppose it purely for advantage",
+        "hanzi": "纯粹为了自身利益反对",
+        "pinyin": "Chúncuì wèile zìshēn lìyì fǎnduì"
+      }
+    ]
+  },
+  {
+    "id": 1093,
+    "title": "An Election-Night Phone Call",
+    "words": [],
+    "story": {
+      "english": "After a heated fictional election, {npc} asks whether you can help discourage hostile behavior among supporters.",
+      "hanzi": "一场激烈的虚构选举结束后，{npc}询问你能否帮助制止支持者的敌对行为。",
+      "pinyin": "Yì chǎng jīliè de xūgòu xuǎnjǔ jiéshù hòu, {npc} xúnwèn nǐ néngfǒu bāngzhù zhìzhǐ zhīchízhě de díduì xíngwéi."
+    },
+    "choices": [
+      {
+        "english": "Issue a joint call for civility",
+        "hanzi": "共同呼吁文明相处",
+        "pinyin": "Gòngtóng hūyù wénmíng xiāngchǔ"
+      },
+      {
+        "english": "Make a separate measured statement",
+        "hanzi": "单独发表克制的声明",
+        "pinyin": "Dāndú fābiǎo kèzhì de shēngmíng"
+      },
+      {
+        "english": "Keep escalating the dispute",
+        "hanzi": "继续激化争端",
+        "pinyin": "Jìxù jīhuà zhēngduān"
+      }
+    ]
+  },
+  {
+    "id": 1094,
+    "title": "A Contract in Fine Print",
+    "words": [],
+    "story": {
+      "english": "Your representative {npc} presents an opportunity, but a clause would limit your right to work with other artists.",
+      "hanzi": "经纪人{npc}为你介绍一个机会，但其中一项条款会限制你与其他艺术家合作的权利。",
+      "pinyin": "Jīngjìrén {npc} wèi nǐ jièshào yí ge jīhuì, dàn qízhōng yí xiàng tiáokuǎn huì xiànzhì nǐ yǔ qítā yìshùjiā hézuò de quánlì."
+    },
+    "choices": [
+      {
+        "english": "Ask for an independent contract review",
+        "hanzi": "要求独立审查合同",
+        "pinyin": "Yāoqiú dúlì shěnchá hétong"
+      },
+      {
+        "english": "Negotiate a narrower clause",
+        "hanzi": "协商缩小条款的限制范围",
+        "pinyin": "Xiéshāng suōxiǎo tiáokuǎn de xiànzhì fànwéi"
+      },
+      {
+        "english": "Sign without reading further",
+        "hanzi": "不再仔细阅读就签字",
+        "pinyin": "Bú zài zǐxì yuèdú jiù qiānzì"
+      }
+    ]
+  },
+  {
+    "id": 1095,
+    "title": "A Promise to the Audience",
+    "words": [],
+    "story": {
+      "english": "{npc} says a sponsor wants you to endorse a product you have never personally tried.",
+      "hanzi": "{npc}说一位赞助商希望你为一种自己从未试用过的产品代言。",
+      "pinyin": "{npc} shuō yí wèi zànzhùshāng xīwàng nǐ wèi yì zhǒng zìjǐ cóngwèi shìyòng guo de chǎnpǐn dàiyán."
+    },
+    "choices": [
+      {
+        "english": "Decline the endorsement honestly",
+        "hanzi": "诚实地拒绝代言",
+        "pinyin": "Chéngshí de jùjué dàiyán"
+      },
+      {
+        "english": "Request a genuine trial before deciding",
+        "hanzi": "要求实际试用后再决定",
+        "pinyin": "Yāoqiú shíjì shìyòng hòu zài juédìng"
+      },
+      {
+        "english": "Accept an unverified endorsement",
+        "hanzi": "接受未经验证的代言",
+        "pinyin": "Jiēshòu wèi jīng yànzhèng de dàiyán"
+      }
+    ]
+  },
+  {
+    "id": 1096,
+    "title": "A Missed Audition Call",
+    "words": [],
+    "story": {
+      "english": "Your agent {npc} failed to forward a time-sensitive casting invitation. You learn about it the following morning.",
+      "hanzi": "经纪人{npc}没有及时转发一份紧急的试镜邀请。你第二天早上才得知此事。",
+      "pinyin": "Jīngjìrén {npc} méiyǒu jíshí zhuǎnfā yí fèn jǐnjí de shìjìng yāoqǐng. Nǐ dì èr tiān zǎoshang cái dézhī cǐ shì."
+    },
+    "choices": [
+      {
+        "english": "Discuss a process for preventing mistakes",
+        "hanzi": "讨论如何防止类似错误",
+        "pinyin": "Tǎolùn rúhé fángzhǐ lèisì cuòwù"
+      },
+      {
+        "english": "Ask for a documented explanation",
+        "hanzi": "要求书面解释",
+        "pinyin": "Yāoqiú shūmiàn jiěshì"
+      },
+      {
+        "english": "Publicly blame the entire team",
+        "hanzi": "公开责怪整个团队",
+        "pinyin": "Gōngkāi zéguài zhěng ge tuánduì"
+      }
+    ]
+  },
+  {
+    "id": 1097,
+    "title": "The Unpaid Collaborator",
+    "words": [],
+    "story": {
+      "english": "{npc} negotiates a creative partnership, but a junior collaborator says their contribution has not been compensated.",
+      "hanzi": "{npc}正在协商创作合作，但一位资历较浅的合作者说自己的贡献没有得到报酬。",
+      "pinyin": "{npc} zhèngzài xiéshāng chuàngzuò hézuò, dàn yí wèi zīlì jiào qiǎn de hézuòzhě shuō zìjǐ de gòngxiàn méiyǒu dédào bàochou."
+    },
+    "choices": [
+      {
+        "english": "Insist on fair compensation",
+        "hanzi": "坚持给予公平报酬",
+        "pinyin": "Jiānchí jǐyǔ gōngpíng bàochou"
+      },
+      {
+        "english": "Review the agreement with everyone",
+        "hanzi": "与所有人一起审查协议",
+        "pinyin": "Yǔ suǒyǒu rén yìqǐ shěnchá xiéyì"
+      },
+      {
+        "english": "Tell them to accept exposure instead",
+        "hanzi": "让对方接受曝光机会代替报酬",
+        "pinyin": "Ràng duìfāng jiēshòu bàoguāng jīhuì dàitì bàochou"
+      }
+    ]
+  },
+  {
+    "id": 1098,
+    "title": "An Award-Season Decision",
+    "words": [],
+    "story": {
+      "english": "Your agent {npc} recommends spending heavily on awards publicity rather than new creative work.",
+      "hanzi": "经纪人{npc}建议把大量资金用于奖项宣传，而不是新作品。",
+      "pinyin": "Jīngjìrén {npc} jiànyì bǎ dàliàng zījīn yòngyú jiǎngxiàng xuānchuán, ér bú shì xīn zuòpǐn."
+    },
+    "choices": [
+      {
+        "english": "Invest in improving the next project",
+        "hanzi": "投资改善下一个项目",
+        "pinyin": "Tóuzī gǎishàn xià yí ge xiàngmù"
+      },
+      {
+        "english": "Set a modest publicity budget",
+        "hanzi": "设定适度的宣传预算",
+        "pinyin": "Shèdìng shìdù de xuānchuán yùsuàn"
+      },
+      {
+        "english": "Spend lavishly on self-promotion",
+        "hanzi": "在自我宣传上大肆花钱",
+        "pinyin": "Zài zìwǒ xuānchuán shang dàsì huāqián"
+      }
+    ]
+  },
+  {
+    "id": 1099,
+    "title": "An Unspoken Financial Boundary",
+    "words": [],
+    "story": {
+      "english": "{npc} says a longstanding family arrangement has felt unfair. Neither of you has explained expectations clearly.",
+      "hanzi": "{npc}说长期以来的家庭安排令人感到不公平。你们都没有明确说明各自的期望。",
+      "pinyin": "{npc} shuō chángqī yǐlái de jiātíng ānpái lìng rén gǎndào bù gōngpíng. Nǐmen dōu méiyǒu míngquè shuōmíng gèzì de qīwàng."
+    },
+    "choices": [
+      {
+        "english": "Write down a fair shared agreement",
+        "hanzi": "写下公平的共同协议",
+        "pinyin": "Xiě xià gōngpíng de gòngtóng xiéyì"
+      },
+      {
+        "english": "Listen without deciding immediately",
+        "hanzi": "倾听但不立即决定",
+        "pinyin": "Qīngtīng dàn bù lìjí juédìng"
+      },
+      {
+        "english": "Insist nothing will ever change",
+        "hanzi": "坚持永远不作改变",
+        "pinyin": "Jiānchí yǒngyuǎn bú zuò gǎibiàn"
+      }
+    ]
+  },
+  {
+    "id": 1100,
+    "title": "The Holiday Invitation",
+    "words": [],
+    "story": {
+      "english": "During a family disagreement, {npc} invites you to a small celebration. Other relatives want you to refuse.",
+      "hanzi": "在家庭纠纷期间，{npc}邀请你参加一个小型庆祝活动。其他亲戚希望你拒绝。",
+      "pinyin": "Zài jiātíng jiūfēn qījiān, {npc} yāoqǐng nǐ cānjiā yí ge xiǎoxíng qìngzhù huódòng. Qítā qīnqi xīwàng nǐ jùjué."
+    },
+    "choices": [
+      {
+        "english": "Attend and keep the conversation respectful",
+        "hanzi": "参加并保持交谈中的尊重",
+        "pinyin": "Cānjiā bìng bǎochí jiāotán zhōng de zūnzhòng"
+      },
+      {
+        "english": "Offer to meet separately",
+        "hanzi": "提出单独见面",
+        "pinyin": "Tíchū dāndú jiànmiàn"
+      },
+      {
+        "english": "Reject the invitation harshly",
+        "hanzi": "严厉地拒绝邀请",
+        "pinyin": "Yánlì de jùjué yāoqǐng"
+      }
+    ]
+  },
+  {
+    "id": 1101,
+    "title": "What Was Really Said",
+    "words": [],
+    "story": {
+      "english": "A message from {npc} has been forwarded without context, making the family conflict worse.",
+      "hanzi": "{npc}的一条消息在脱离上下文的情况下被转发，使家庭矛盾更加严重。",
+      "pinyin": "{npc} de yì tiáo xiāoxi zài tuōlí shàngxiàwén de qíngkuàng xià bèi zhuǎnfā, shǐ jiātíng máodùn gèngjiā yánzhòng."
+    },
+    "choices": [
+      {
+        "english": "Ask for the original conversation",
+        "hanzi": "要求查看原始对话",
+        "pinyin": "Yāoqiú chákàn yuánshǐ duìhuà"
+      },
+      {
+        "english": "Use a neutral family mediator",
+        "hanzi": "请中立的家庭调解员帮忙",
+        "pinyin": "Qǐng zhōnglì de jiātíng tiáojiěyuán bāngmáng"
+      },
+      {
+        "english": "Reply angrily to everyone",
+        "hanzi": "愤怒地回复所有人",
+        "pinyin": "Fènnù de huífù suǒyǒu rén"
+      }
+    ]
+  },
+  {
+    "id": 1102,
+    "title": "The Family Loan Disagreement",
+    "words": [],
+    "story": {
+      "english": "{npc} insists that an old informal loan was a gift. Your written records are incomplete.",
+      "hanzi": "{npc}坚持认为以前的一笔非正式借款是赠款。你的书面记录并不完整。",
+      "pinyin": "{npc} jiānchí rènwéi yǐqián de yì bǐ fēi zhèngshì jièkuǎn shì zèngkuǎn. Nǐ de shūmiàn jìlù bìng bù wánzhěng."
+    },
+    "choices": [
+      {
+        "english": "Discuss a reasonable compromise",
+        "hanzi": "讨论合理的折中方案",
+        "pinyin": "Tǎolùn hélǐ de zhézhōng fāng'àn"
+      },
+      {
+        "english": "Suggest independent mediation",
+        "hanzi": "建议独立调解",
+        "pinyin": "Jiànyì dúlì tiáojiě"
+      },
+      {
+        "english": "Demand full repayment immediately",
+        "hanzi": "要求立即全额偿还",
+        "pinyin": "Yāoqiú lìjí quán'é chánghuán"
+      }
+    ]
+  },
+  {
+    "id": 1103,
+    "title": "A Younger Relative Is Listening",
+    "words": [],
+    "story": {
+      "english": "As you argue with {npc}, a younger family member hears the disagreement and becomes upset.",
+      "hanzi": "你和{npc}争吵时，一位年轻的家人听到争执，感到不安。",
+      "pinyin": "Nǐ hé {npc} zhēngchǎo shí, yí wèi niánqīng de jiārén tīngdào zhēngzhí, gǎndào bù'ān."
+    },
+    "choices": [
+      {
+        "english": "Stop and make the situation safe",
+        "hanzi": "停止争吵并确保环境安全",
+        "pinyin": "Tíngzhǐ zhēngchǎo bìng quèbǎo huánjìng ānquán"
+      },
+      {
+        "english": "Continue later in private",
+        "hanzi": "稍后私下继续讨论",
+        "pinyin": "Shāohòu sīxià jìxù tǎolùn"
+      },
+      {
+        "english": "Continue the argument anyway",
+        "hanzi": "不顾对方感受继续争吵",
+        "pinyin": "Bú gù duìfāng gǎnshòu jìxù zhēngchǎo"
+      }
+    ]
+  },
+  {
+    "id": 1104,
+    "title": "The Ancestor's Promise",
+    "words": [],
+    "story": {
+      "english": "During your family's work on {promise}, a letter from {npc} reveals that the original promise was more complicated than anyone knew.",
+      "hanzi": "家族正在履行关于“{promise}”的承诺时，{npc}的一封信显示原来的承诺比大家想象的更复杂。",
+      "pinyin": "Jiāzú zhèngzài lǚxíng guānyú “{promise}” de chéngnuò shí, {npc} de yì fēng xìn xiǎnshì yuánlái de chéngnuò bǐ dàjiā xiǎngxiàng de gèng fùzá."
+    },
+    "choices": [
+      {
+        "english": "Preserve the letter and discuss it",
+        "hanzi": "保存信件并进行讨论",
+        "pinyin": "Bǎocún xìnjiàn bìng jìnxíng tǎolùn"
+      },
+      {
+        "english": "Share it with everyone before deciding",
+        "hanzi": "决定前与大家分享信件",
+        "pinyin": "Juédìng qián yǔ dàjiā fēnxiǎng xìnjiàn"
+      },
+      {
+        "english": "Hide the letter to avoid conflict",
+        "hanzi": "藏起信件以避免冲突",
+        "pinyin": "Cáng qǐ xìnjiàn yǐ bìmiǎn chōngtū"
+      }
+    ]
+  },
+  {
+    "id": 1105,
+    "title": "A Different Generation, A Different Choice",
+    "words": [],
+    "story": {
+      "english": "A younger relative asks why {npc}'s promise about {promise} should determine their future.",
+      "hanzi": "一位年轻亲戚问，为什么{npc}关于“{promise}”的承诺应该决定自己的未来。",
+      "pinyin": "Yí wèi niánqīng qīnqi wèn, wèishénme {npc} guānyú “{promise}” de chéngnuò yīnggāi juédìng zìjǐ de wèilái."
+    },
+    "choices": [
+      {
+        "english": "Invite them to reinterpret the promise",
+        "hanzi": "邀请对方重新理解这个承诺",
+        "pinyin": "Yāoqǐng duìfāng chóngxīn lǐjiě zhè ge chéngnuò"
+      },
+      {
+        "english": "Document both perspectives",
+        "hanzi": "记录双方的观点",
+        "pinyin": "Jìlù shuāngfāng de guāndiǎn"
+      },
+      {
+        "english": "Demand exact obedience",
+        "hanzi": "要求完全服从",
+        "pinyin": "Yāoqiú wánquán fúcóng"
+      }
+    ]
+  },
+  {
+    "id": 1106,
+    "title": "The Missing Family Record",
+    "words": [],
+    "story": {
+      "english": "An important document connected with {promise} is missing. Older relatives disagree about what {npc} originally intended.",
+      "hanzi": "一份与“{promise}”有关的重要文件不见了。年长亲戚对{npc}原本的意图有不同看法。",
+      "pinyin": "Yí fèn yǔ “{promise}” yǒuguān de zhòngyào wénjiàn bú jiàn le. Niánzhǎng qīnqi duì {npc} yuánběn de yìtú yǒu bùtóng kànfǎ."
+    },
+    "choices": [
+      {
+        "english": "Organize a careful search",
+        "hanzi": "组织仔细搜寻",
+        "pinyin": "Zǔzhī zǐxì sōuxún"
+      },
+      {
+        "english": "Record oral histories with consent",
+        "hanzi": "征得同意后记录口述历史",
+        "pinyin": "Zhēngdé tóngyì hòu jìlù kǒushù lìshǐ"
+      },
+      {
+        "english": "Accept an unsupported explanation",
+        "hanzi": "接受没有依据的解释",
+        "pinyin": "Jiēshòu méiyǒu yījù de jiěshì"
+      }
+    ]
+  },
+  {
+    "id": 1107,
+    "title": "Money Can't Solve Every Promise",
+    "words": [],
+    "story": {
+      "english": "Someone proposes paying for {promise} without involving the people who will live with the result.",
+      "hanzi": "有人提议出钱完成“{promise}”，却不让将来要面对结果的人参与。",
+      "pinyin": "Yǒurén tíyì chūqián wánchéng “{promise}”, què bú ràng jiānglái yào miànduì jiéguǒ de rén cānyù."
+    },
+    "choices": [
+      {
+        "english": "Ask affected relatives to shape the plan",
+        "hanzi": "请受影响的亲戚共同制定计划",
+        "pinyin": "Qǐng shòu yǐngxiǎng de qīnqi gòngtóng zhìdìng jìhuà"
+      },
+      {
+        "english": "Fund a small consultative pilot",
+        "hanzi": "资助一个征求意见的小型试点",
+        "pinyin": "Zīzhù yí ge zhēngqiú yìjiàn de xiǎoxíng shìdiǎn"
+      },
+      {
+        "english": "Pay immediately and demand gratitude",
+        "hanzi": "立即付款并要求别人感恩",
+        "pinyin": "Lìjí fùkuǎn bìng yāoqiú biérén gǎn'ēn"
+      }
+    ]
+  },
+  {
+    "id": 1108,
+    "title": "The Generational Hand-Off",
+    "words": [],
+    "story": {
+      "english": "A relative brings a box of unfinished work connected with {npc}'s promise. Your children may someday be responsible for it.",
+      "hanzi": "一位亲戚带来一箱与{npc}的承诺有关的未完成工作。将来你的孩子可能要为此负责。",
+      "pinyin": "Yí wèi qīnqi dài lái yì xiāng yǔ {npc} de chéngnuò yǒuguān de wèi wánchéng gōngzuò. Jiānglái nǐ de háizi kěnéng yào wèi cǐ fùzé."
+    },
+    "choices": [
+      {
+        "english": "Create an open family archive",
+        "hanzi": "建立开放的家庭档案",
+        "pinyin": "Jiànlì kāifàng de jiātíng dàng'àn"
+      },
+      {
+        "english": "Offer future generations a choice",
+        "hanzi": "给未来的几代人选择权",
+        "pinyin": "Gěi wèilái de jǐ dài rén xuǎnzéquán"
+      },
+      {
+        "english": "Keep the responsibility secret",
+        "hanzi": "对这项责任保密",
+        "pinyin": "Duì zhè xiàng zérèn bǎomì"
+      }
+    ]
   }
 ]);

@@ -27,9 +27,33 @@ export function authoredLesson(event){
  const a=byScenario.get(event?.id);return a&&a.title===event.title&&a.choices.length===event.choices?.length&&a.choices.every((c,i)=>c.english===event.choices[i].text)?a:null;
 }
 // Translate only a verified source paragraph; never infer an NPC's identity from free text.
+const promiseTranslations=new Map([
+ ['Preserve a relative’s collection of letters',['保存亲戚的书信收藏','bǎocún qīnqi de shūxìn shōucáng']],
+ ['Keep a family craft accessible to the next generation',['让下一代有机会学习家族手艺','ràng xià yí dài yǒu jīhuì xuéxí jiāzú shǒuyì']],
+ ['Restore a community garden tied to your family history',['修复与家族历史有关的社区花园','xiūfù yǔ jiāzú lìshǐ yǒuguān de shèqū huāyuán']],
+ ['Honor a promise to fund learning for future relatives',['履行为后代亲属提供教育资助的承诺','lǚxíng wèi hòudài qīnshǔ tígōng jiàoyù zīzhù de chéngnuò']],
+ ['the family promise',['家族承诺','jiāzú chéngnuò']]
+]);
+function characterStory(story,event,prompt,context){
+ if(event.origin!=='character-drama'||!context||typeof context!=='object')return null;
+ const tokens=[...new Set([...story.english.matchAll(/\{(npc|promise)\}/g)].map(m=>m[1]))];
+ if(!tokens.length)return null;
+ const values={};
+ for(const k of tokens){
+  const value=context[k];if(typeof value!=='string'||!value.trim())return null;
+  const translated=k==='promise'?promiseTranslations.get(value):value==='someone you know'?['你认识的人','nǐ rènshi de rén']:[value,value];
+  if(!translated)return null;
+  values[k]={english:value,hanzi:translated[0],pinyin:translated[1]};
+ }
+ const render=field=>story[field].replace(/\{(npc|promise)\}/g,(_,key)=>values[key][field]);
+ const english=render('english');
+ if(prompt!==english&&!(typeof prompt==='string'&&prompt.startsWith(english+'\n\n')))return null;
+ return {english,hanzi:render('hanzi'),pinyin:render('pinyin'),partial:prompt!==english};
+}
 export function storyForPrompt(lesson,event,prompt,personName){
  const story=lesson?.story;if(!story||story.english!==event?.prompt)return null;
  if(story.english===prompt)return story;
+ if(event.origin==='character-drama')return characterStory(story,event,prompt,personName);
  if(!story.english.includes('{')&&typeof prompt==='string'&&prompt.startsWith(story.english+'\n\n'))return {...story,partial:true};
  if(!event.saga||!story.english.includes('{person}')||typeof personName!=='string'||!personName.trim())return null;
  const base=story.english.replaceAll('{person}',()=>personName);
