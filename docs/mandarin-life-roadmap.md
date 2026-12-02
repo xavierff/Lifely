@@ -98,3 +98,7 @@ IDs 1223–1262: all ten first-person autobiography openings and their thirty al
 ## Interactive sentence construction
 
 52 manually segmented beginner sentence exercises (12 everyday examples, 40 exact autobiography outcomes). Eight-question rounds prioritize verified recorded decisions. Hanzi tiles, optional Pinyin, next-word hint, clearing and retrying, target-order feedback, grammar notes, normal/slow speech, unassisted target-order score, and missed-sentence review. Correct solutions count once per round/retry sequence toward daily activity. Other plausible word orders are not claimed to be grammatically wrong. Practice has no simulation effects. Corrected journal playback panel heading. Added source/segmentation, invalid answer, history isolation and browser interaction tests. Native and independent language review pending.
+
+## Practical vocabulary expansion
+
+Expanded from 538 to 1000 curated word and expression records (+462), retaining every existing ID and entry. New entries have distinct Hanzi forms relative to existing entries and each other; existing synonym variants remain. Covered everyday grammar, core verbs, adjectives, shopping, home, travel, health, recreation, relationships, work, finance, civic life and family heritage. Notebook and existing review/practice engines consume the same catalog. Regression coverage checks identity, lookup and data completeness. This is not an official HSK list; independent linguistic and native QA remain pending.
