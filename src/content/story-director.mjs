@@ -2,8 +2,9 @@
 // The director creates conflicts from existing people, jobs, school histories, and social pressure.
 import {entertainmentThemes,episodeContinuation} from './entertainment-stories.mjs';
 import {extraordinaryThemes,extraordinaryWeight,extraordinaryResult} from './extraordinary-stories.mjs';
+import {mysteryThemes,mysteryScene,mysteryMemory} from './plot-twists.mjs';
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
-const templates=[...entertainmentThemes,...extraordinaryThemes,
+const templates=[...entertainmentThemes,...extraordinaryThemes,...mysteryThemes,
  {id:'promise',title:'The promise nobody forgot',min:12,context:'A commitment you once made is becoming difficult to keep.',
   beats:['A memory returns','A difficult truth','The cost of keeping your word'],
   scenes:[
@@ -182,7 +183,7 @@ export function storyDirectorYear(s,ctx){
   npcInfluence(s,echo.firstId,positive?3:-3,positive?-2:3,'A past decision returned: '+echo.title,ctx);
   npcInfluence(s,echo.secondId,positive?2:-2,positive?-1:2,'An old conflict left a lasting mark',ctx);
   clampStat(s,positive?'happiness':'stress',positive?3:2,ctx);
-  echo.text=extraordinaryResult(echo.theme,echo.outcome)?.echo||(positive?echo.firstName+' and '+echo.secondName+' still remember the agreement you reached.':echo.firstName+' and '+echo.secondName+' are still dealing with what happened.');
+  echo.text=echo.memoryText||extraordinaryResult(echo.theme,echo.outcome)?.echo||(positive?echo.firstName+' and '+echo.secondName+' still remember the agreement you reached.':echo.firstName+' and '+echo.secondName+' are still dealing with what happened.');
   d.news.push({age:s.age,text:echo.text,kind:'aftereffect'});ctx.add(s,echo.text,'people');
  }
  d.echoes=d.echoes.slice(-20);d.completed=d.completed.slice(-30);d.news=d.news.slice(-50);
@@ -205,13 +206,13 @@ export function startStoryDirector(s,id){
  e.status='playing';d.active=e;d.queue=d.queue.filter(x=>x.id!==id);
  return e;
 }
-function withActors(text,e){return text.replaceAll('{first}',e.firstName).replaceAll('{second}',e.secondName);}
+function withActors(text,e){return text.replaceAll('{first}',()=>e.firstName).replaceAll('{second}',()=>e.secondName);}
 export function storyDirectorView(s){
  const d=storyDirectorState(s),e=d.active;if(!e)return null;
- const theme=templates.find(t=>t.id===e.theme);const choices=theme.choices[e.phase];
+ const theme=templates.find(t=>t.id===e.theme);const scene=mysteryScene(theme,e),choices=scene.choices;
  const pressure=e.tension>=70?'High tension':e.trust>=65?'An opening for trust':'An uncertain relationship';
  return {id:e.id,title:e.title,theme:e.theme,rarity:theme.rarity||null,phase:e.phase,round:e.phase+1,total:3,
-  lead:e.firstName,other:e.secondName,headline:theme.beats[e.phase],prompt:[episodeContinuation(theme,e),withActors(theme.scenes[e.phase],e)].filter(Boolean).join('\n\n'),
+  lead:e.firstName,other:e.secondName,headline:scene.headline,prompt:[episodeContinuation(theme,e),withActors(scene.prompt,e)].filter(Boolean).join('\n\n'),
   backstory:(e.previous?'An earlier story with these characters involved '+e.previous+'. ':theme.context+' ')+
    ((s.civicMandates?.completed||[]).findLast(t=>
     t.leaderA===e.firstId||t.leaderA===e.secondId||
@@ -264,12 +265,12 @@ export function storyDirectorView(s){
     return m.personName+' remembers your conversation at age '+m.sourceAge+', when they felt '+m.originalOutcome+'.';})():''),
 
   pressure,meters:{trust:e.trust,tension:e.tension,clarity:e.clarity,score:e.score},
-  options:choices.map(([label,note,tactic],index)=>({index,label,note,tactic})),
+  options:choices.map(([label,note,tactic],index)=>({index,label:withActors(label,e),note:withActors(note,e),tactic})),
   last:e.last,transcript:e.choices.slice()};
 }
 function returnMemory(e,outcome,s,ctx){
  const d=ensure(s);const echo={id:'echo-'+e.id,title:e.title,firstId:e.firstId,secondId:e.secondId,
-  firstName:e.firstName,secondName:e.secondName,startedAge:s.age,dueAge:s.age+2,outcome,status:'scheduled',...(extraordinaryResult(e.theme,outcome)?{theme:e.theme}:{})};
+  firstName:e.firstName,secondName:e.secondName,startedAge:s.age,dueAge:s.age+2,outcome,status:'scheduled',...(extraordinaryResult(e.theme,outcome)?{theme:e.theme}:{}),...(mysteryMemory(e)?{memoryText:mysteryMemory(e).echo}:{})};
  d.echoes.push(echo);d.echoes=d.echoes.slice(-20);
  return echo;
 }
@@ -283,7 +284,7 @@ export function storyDirectorReply(s,index,ctx){
  }
  if(!Number.isInteger(index)||index<0||index>2)throw Error('Choose one of the three social responses.');
  const theme=templates.find(t=>t.id===e.theme);
- const choice=theme?.choices[e.phase]?.[index];if(!choice)throw Error('Unknown story choice.');
+ const choice=theme?mysteryScene(theme,e).choices?.[index]:null;if(!choice)throw Error('Unknown story choice.');
  const tactic=choice[2],skill=tactic==='care'?s.stats.kindness:tactic==='truth'?s.stats.knowledge:s.stats.confidence;
  // Hidden relationship needs change after each turn: repeated tactics cannot guarantee victory.
  const preferred=(['rumor','credit','wrong-envelope','forgotten-time-capsule'].includes(e.theme))?'truth':['loyalty','family','accidental-star'].includes(e.theme)?'care':'bold';
@@ -303,11 +304,11 @@ export function storyDirectorReply(s,index,ctx){
    tactic==='care'?e.firstName+' thinks you missed an important practical issue.':
    e.secondName+' questions the evidence you presented.';
  const message=reaction;
- e.last={phase:e.phase,index,tactic,choice:choice[0],success,chance,preference,feedback:message};
+ e.last={phase:e.phase,index,tactic,choice:withActors(choice[0],e),success,chance,preference,feedback:message};
  e.choices.push({...e.last});
  const firstDelta=tactic==='bold'?(success?7:-4):tactic==='care'?(success?3:-2):(success?4:-3);
  const secondDelta=tactic==='bold'?(success?-3:-6):tactic==='care'?(success?7:-1):(success?3:-3);
- npcInfluence(s,e.firstId,firstDelta,firstDelta>=0?-2:4,choice[0]+' in '+e.title,ctx);
+ npcInfluence(s,e.firstId,firstDelta,firstDelta>=0?-2:4,withActors(choice[0],e)+' in '+e.title,ctx);
  npcInfluence(s,e.secondId,secondDelta,secondDelta>=0?-2:4,'The group navigated '+e.title,ctx);
  clampStat(s,success?'social':'stress',success?2:3,ctx);
  if(tactic==='truth')clampStat(s,'knowledge',success?2:1,ctx);
@@ -319,7 +320,8 @@ export function storyDirectorReply(s,index,ctx){
  const outcome=good>=2&&e.trust>=53?'reconciled':e.clarity>=62?'clarified':e.tension>=63?'fractured':'complicated';
  e.status='completed';e.outcome=outcome;e.endedAge=s.age;
  const positive=outcome==='reconciled'||outcome==='clarified';
- const extraordinary=extraordinaryResult(e.theme,outcome);
+ const extraordinary=extraordinaryResult(e.theme,outcome),mystery=mysteryMemory(e);
+ if(mystery)e.memory=mystery.memory;
  if(extraordinary){clampStat(s,extraordinary.stat,extraordinary.delta,ctx);e.memory=extraordinary.ending;}
  else if(e.theme==='credit'||e.theme==='mentor'||e.theme==='second-chance'){
   if(s.job)clampStat(s,'performance',positive?5:-2,ctx);
@@ -331,7 +333,7 @@ export function storyDirectorReply(s,index,ctx){
  else clampStat(s,'reputation',positive?4:-3,ctx);
  returnMemory(e,outcome,s,ctx);
  d.completed.push({...e});d.completed=d.completed.slice(-30);d.active=null;
- const report=extraordinary?e.title+': '+extraordinary.ending+' The experience may return to mind in two years.':e.firstName+' and '+e.secondName+': '+e.title+' ended '+outcome+'. The consequences may return in two years.';
+ const report=mystery?e.title+': '+mystery.memory+' The experience may return to mind in two years.':extraordinary?e.title+': '+extraordinary.ending+' The experience may return to mind in two years.':e.firstName+' and '+e.secondName+': '+e.title+' ended '+outcome+'. The consequences may return in two years.';
  d.news.push({age:s.age,text:report,kind:'ending'});d.news=d.news.slice(-50);
  ctx.add(s,report,'people');return e;
 }

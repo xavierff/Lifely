@@ -33,7 +33,7 @@ export default function SocialEpisodeBoard({view,onChoice,soundEnabled=true}){
  if(!view)return null;
  function choose(index){if(soundEnabled)tap.seekTo(0).then(()=>tap.play()).catch(()=>{});onChoice(index);}
  return <View testID="character-story-board" style={S.root}>
-  <View style={S.split}><Text style={S.overline}>{view.rarity==='extraordinary'?'EXTRAORDINARY LIFE MOMENT':'AN ORIGINAL LIFE EPISODE'}</Text><Text style={S.overline}>SCENE {view.round}/{view.total}</Text></View>
+  <View style={S.split}><Text style={S.overline}>{view.rarity==='extraordinary'?'EXTRAORDINARY LIFE MOMENT':view.rarity==='mystery'?'LIFE MYSTERY':'AN ORIGINAL LIFE EPISODE'}</Text><Text style={S.overline}>SCENE {view.round}/{view.total}</Text></View>
   <View style={S.stage}>
    <Participant name={view.lead} label="The first perspective"/>
    <View style={S.centre}><Text style={S.connection}>⌁</Text><Text style={S.connectionLabel}>{view.pressure}</Text></View>
