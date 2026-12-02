@@ -33,7 +33,7 @@ export const turningPoints={
  ]
 };
 const find=(pack,id)=>turningPoints[pack]?.find(t=>t.id===id);
-export const turningChoiceAvailable=(s,c)=>!!c&&Object.entries(c.requires||{}).every(([k,v])=>s.stats[k]>=v);
+export const turningChoiceAvailable=(s,c)=>!!c&&Object.entries(c.requires||{}).every(([k,v])=>s.stats[k]>=v)&&['wealth','energy'].every(k=>s.stats[k]>=Math.max(0,-(c.delta?.[k]||0)));
 export function turningOffers(s,pack){
  if(!s.alive||s.person||s.event||s.workbench||s.society?.project)return [];
  return (turningPoints[pack]||[]).filter(t=>s.day>=t.day&&t.flags.some(f=>s.flags.includes(f))&&!(s.turningRecords||[]).some(r=>r.id===t.id)).map(t=>({...t,choices:t.choices.map(c=>({...c,available:turningChoiceAvailable(s,c)}))}));

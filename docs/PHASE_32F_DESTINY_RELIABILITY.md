@@ -1,0 +1,3 @@
+# Phase 32F — Alternate Destinies reliability
+
+Turning-point choices now require sufficient energy and resources to pay their negative deltas. Every turning point retains at least one free response. Timeline comparison exposes actual selected backgrounds and recorded turning responses. Biographies show the persistent starting premise. Collection merging validates each input once rather than twice. Added integration tests for all twelve starting configurations, full lifetimes, collection accumulation and forked comparisons. Full source module integration executed without mocked society/family dependencies; full CI and device QA remain release gates.
