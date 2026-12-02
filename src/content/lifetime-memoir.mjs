@@ -13,6 +13,7 @@ export function lifetimeMemoir(s){
  const key=h=>JSON.stringify([h.age,h.kind,h.text]);const currentKeys=new Set(history.map(key));
  const archived=Object.values(archive.records).filter(h=>validAge(h.age,age)&&!currentKeys.has(key(h)));
  const decisions=(s?.chronicle?.entries||[]).filter(e=>e&&e.turning&&validAge(e.age,age)&&clean(e.title)&&clean(e.choice));
+ const decisionKeys=new Set(decisions.map(e=>JSON.stringify([e.age,e.title+': '+e.choice+'.'])));
  const director=s?.world?.storyDirector||{};
  const allEpisodes=new Map([...Object.values(archive.episodes),...(director.completed||[])].filter(e=>e&&!e.sourceLife).map(e=>[e.id,e]));
  const episodes=[...allEpisodes.values()].filter(e=>e&&!e.sourceLife&&episodeOutcomes.has(e.outcome)&&validAge(e.endedAge,age)&&clean(e.id)&&clean(e.title)&&Array.isArray(e.choices)&&e.choices.length===3);
@@ -23,7 +24,7 @@ export function lifetimeMemoir(s){
  for(const [i,h] of [...archived,...history].entries()){
   const text=clean(journalText(h));if(!text)continue;
   // A matching structured turning point supplies a recorded choice and impact instead of a duplicate.
-  if(h.kind==='decision'&&decisions.some(e=>e.age===h.age&&h.text===e.title+': '+e.choice+'.'))continue;
+  if(h.kind==='decision'&&decisionKeys.has(JSON.stringify([h.age,h.text])))continue;
   records.push({id:'journal-'+i,age:h.age,text,kind:h.kind||'story',priority:rank(h),order:i});
  }
  for(const [i,e] of decisions.entries())records.push({id:'decision-'+e.id,age:e.age,text:e.title+'. My choice: '+e.choice+'.'+(clean(e.impact)?' '+e.impact:''),kind:'turning point',priority:6,order:archived.length+history.length+i});
