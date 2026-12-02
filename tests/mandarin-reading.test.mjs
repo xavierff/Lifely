@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readingExercises,buildReadingRound,gradeReading} from '../src/mandarin/reading.mjs';
+test('twelve authored life passages contain unique questions and exactly one designated answer',()=>{assert.equal(readingExercises.length,12);assert.equal(new Set(readingExercises.map(q=>q.id)).size,12);for(const q of readingExercises){assert.match(q.hanzi,/\p{Script=Han}/u);assert.match(q.question,/\p{Script=Han}/u);assert.ok(q.pinyin&&q.english&&q.explanation);assert.equal(new Set(q.options).size,3);assert.equal(gradeReading(q,q.answer),'correct');assert.equal(gradeReading(q,q.answer,true),'assisted');assert.equal(gradeReading(q,(q.answer+1)%3),'missed');assert.equal(gradeReading(q,-1),null);}});
+test('rounds rotate through all passages without mutation or game RNG',()=>{const before=JSON.stringify(readingExercises);const a=buildReadingRound(),b=buildReadingRound(6);assert.equal(a.length,6);assert.equal(new Set([...a,...b].map(q=>q.id)).size,12);assert.deepEqual(buildReadingRound(12),a);assert.equal(buildReadingRound(0,0).length,0);assert.equal(JSON.stringify(readingExercises),before);});

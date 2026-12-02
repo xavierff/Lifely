@@ -10,3 +10,5 @@ test('Mandarin voice selection never substitutes English or Cantonese',()=>{
  const voices=[{identifier:'en',language:'en-US',quality:'Enhanced'},{identifier:'hk',language:'zh-HK'},{identifier:'tw',language:'zh-TW'},{identifier:'cn',language:'zh-CN'},{identifier:'enh',language:'zh-CN',quality:'Enhanced'}];
  assert.equal(chooseMandarinVoice(voices).identifier,'enh');assert.equal(chooseMandarinVoice(voices.slice(0,2)),null);assert.equal(chooseMandarinVoice([voices[2]]).identifier,'tw');
 });
+
+test('Intermediate recognition hides Pinyin without changing Beginner support',()=>{assert.ok(buildPractice([],0,10,{},'intermediate').filter(q=>q.mode==='recognition').every(q=>q.hidePinyin));assert.ok(buildPractice([],0,10,{},'beginner').filter(q=>q.mode==='recognition').every(q=>!q.hidePinyin));});
