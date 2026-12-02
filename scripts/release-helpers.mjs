@@ -24,3 +24,12 @@ export function checkIosSettings(rows,expected){
  if(problems.length)throw Error(problems.join('; '));
  return {target,bundleIdentifier:s.PRODUCT_BUNDLE_IDENTIFIER,version:String(s.MARKETING_VERSION),build:String(s.CURRENT_PROJECT_VERSION),configuration:s.CONFIGURATION,platform:s.PLATFORM_NAME,signingStyle:s.CODE_SIGN_STYLE||'unspecified',teamSelected:true};
 }
+
+// Lifely only plays bundled effects and on-device speech; no capture or background audio.
+export function checkAudioPrivacy(config){
+ const audio=config.plugins?.find(p=>Array.isArray(p)&&p[0]==='expo-audio')?.[1];
+ if(!audio||['microphonePermission','recordAudioAndroid','enableBackgroundRecording','enableBackgroundPlayback'].some(k=>audio[k]!==false))throw Error('Playback-only audio permissions must explicitly disable recording and background audio');
+ const plist=config.ios?.infoPlist||{};
+ if('NSMicrophoneUsageDescription' in plist||'NSSpeechRecognitionUsageDescription' in plist||(plist.UIBackgroundModes||[]).includes('audio'))throw Error('Unexpected iOS capture or background audio configuration');
+ return {microphone:false,androidRecording:false,backgroundRecording:false,backgroundPlayback:false};
+}

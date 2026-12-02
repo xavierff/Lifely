@@ -14,6 +14,10 @@ p=plistlib.load(open(apps[0]/'Info.plist','rb'))
 assert p['CFBundleIdentifier']==cfg['ios']['bundleIdentifier']
 assert p['CFBundleShortVersionString']==cfg['version']
 assert p['CFBundleVersion']==cfg['ios']['buildNumber']
+assert 'NSMicrophoneUsageDescription' not in p, 'Unexpected microphone permission in archived app'
+assert 'NSSpeechRecognitionUsageDescription' not in p, 'Unexpected speech recognition permission in archived app'
+assert 'audio' not in p.get('UIBackgroundModes', []), 'Unexpected background audio in archived app'
+print('Archived application identity and playback-only privacy settings verified.')
 opts={'method':'app-store-connect','signingStyle':'manual','teamID':os.environ['APPLE_TEAM_ID'],'signingCertificate':os.environ['LIFELY_SIGNING_IDENTITY'],'provisioningProfiles':{cfg['ios']['bundleIdentifier']:os.environ['LIFELY_PROFILE_UUID']},'destination':'export','manageAppVersionAndBuildNumber':False}
 with open(tmp/'lifely-export-options.plist','wb') as f: plistlib.dump(opts,f)
 PY
