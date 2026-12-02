@@ -1,7 +1,8 @@
 // Original character-driven Life Director for Lifely. All drama and participants are fictional.
 // The director creates conflicts from existing people, jobs, school histories, and social pressure.
+import {entertainmentThemes,episodeContinuation} from './entertainment-stories.mjs';
 const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
-const templates=[
+const templates=[...entertainmentThemes,
  {id:'promise',title:'The promise nobody forgot',min:12,context:'A commitment you once made is becoming difficult to keep.',
   beats:['A memory returns','A difficult truth','The cost of keeping your word'],
   scenes:[
@@ -143,7 +144,7 @@ function makeEpisode(s,ctx){
   first=people.find(p=>['parent','sibling','partner','child','grandparent'].includes(p.kind))||first;
   if(first.id===second.id)second=people.find(p=>p.id!==first.id);
  }
- const older=d.completed?.filter(x=>x.firstId===first.id||x.secondId===second.id).at(-1);
+ const older=d.completed?.filter(x=>!x.sourceLife&&((x.firstId===first.id&&x.secondId===second.id)||(x.firstId===second.id&&x.secondId===first.id))).at(-1);
  const num=(d.seen||0)+1;
  const episode={id:'director-'+s.generation+'-'+s.age+'-'+num,theme:theme.id,title:theme.title,age:s.age,
   firstId:first.id,firstName:first.name,secondId:second.id,secondName:second.name,
@@ -192,7 +193,7 @@ export function storyDirectorYear(s,ctx){
 export function storyDirectorCommands(s){
  if(!s.alive||s.pending!==null||s.mini||s.world?.network?.conversation||s.careerCampaigns?.active||s.everydayScenes?.active||s.world?.storyDirector?.active||(s.justice?.years||0)>0)return [];
  const d=storyDirectorState(s);const available=s.actions>0;
- return d.queue.filter(x=>x.status==='ready'&&x.age===s.age).map(x=>({id:'episode:start:'+x.id,label:'Enter the story: '+x.title,
+ return d.queue.filter(x=>x.status==='ready'&&x.age===s.age&&!!getNpc(s,x.firstId)&&!!getNpc(s,x.secondId)).map(x=>({id:'episode:start:'+x.id,label:'Enter the story: '+x.title,
   detail:x.firstName+' and '+x.secondName+' · 3 interactive choices',enabled:available}));
 }
 export function startStoryDirector(s,id){
@@ -209,7 +210,7 @@ export function storyDirectorView(s){
  const theme=templates.find(t=>t.id===e.theme);const choices=theme.choices[e.phase];
  const pressure=e.tension>=70?'High tension':e.trust>=65?'An opening for trust':'An uncertain relationship';
  return {id:e.id,title:e.title,theme:e.theme,phase:e.phase,round:e.phase+1,total:3,
-  lead:e.firstName,other:e.secondName,headline:theme.beats[e.phase],prompt:withActors(theme.scenes[e.phase],e),
+  lead:e.firstName,other:e.secondName,headline:theme.beats[e.phase],prompt:[episodeContinuation(theme,e),withActors(theme.scenes[e.phase],e)].filter(Boolean).join('\n\n'),
   backstory:(e.previous?'An earlier story with these characters involved '+e.previous+'. ':theme.context+' ')+
    ((s.civicMandates?.completed||[]).findLast(t=>
     t.leaderA===e.firstId||t.leaderA===e.secondId||
@@ -284,7 +285,7 @@ export function storyDirectorReply(s,index,ctx){
  const choice=theme?.choices[e.phase]?.[index];if(!choice)throw Error('Unknown story choice.');
  const tactic=choice[2],skill=tactic==='care'?s.stats.kindness:tactic==='truth'?s.stats.knowledge:s.stats.confidence;
  // Hidden relationship needs change after each turn: repeated tactics cannot guarantee victory.
- const preferred=(e.theme==='rumor'||e.theme==='credit')?'truth':e.theme==='loyalty'||e.theme==='family'?'care':'bold';
+ const preferred=(['rumor','credit','wrong-envelope','forgotten-time-capsule'].includes(e.theme))?'truth':['loyalty','family','accidental-star'].includes(e.theme)?'care':'bold';
  const context=(e.choices.filter(c=>c.success).length+e.tension+e.age+e.phase)%3;
  const preference=e.phase===0?preferred:e.phase===1?['care','truth','bold'][context]:e.choices.some(c=>c.tactic==='bold')?'care':e.clarity<50?'truth':'bold';
  const bonus=tactic===preference?19:-5;
