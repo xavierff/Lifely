@@ -6,12 +6,15 @@ import {sanitizeNpcPractice} from './npc-conversations.mjs';
 import {sanitizePracticeStats} from './adaptive.mjs';
 export const learningLevels=Object.freeze([
  {id:'beginner',label:'Beginner',description:'English story · Hanzi, Pinyin and English vocabulary always visible',available:true,policy:{story:'english',hanzi:true,pinyin:true,meaning:true}},
- {id:'elementary',label:'Elementary',description:'Simple bilingual sentences',available:false,policy:{story:'bilingual',hanzi:true,pinyin:true,meaning:true}},
+ {id:'elementary',label:'Elementary',description:'Mandarin-first stories · English on request · longer sentence practice',available:true,policy:{story:'bilingual',hanzi:true,pinyin:true,meaning:true}},
  {id:'intermediate',label:'Intermediate',description:'Mandarin reading with Pinyin and optional meaning',available:false,policy:{story:'mandarin',hanzi:true,pinyin:true,meaning:false}},
  {id:'advanced',label:'Advanced',description:'Complex Mandarin; reveal help on request',available:false,policy:{story:'mandarin',hanzi:true,pinyin:false,meaning:false}},
  {id:'immersion',label:'Immersion',description:'Natural Mandarin with optional help',available:false,policy:{story:'natural',hanzi:true,pinyin:false,meaning:false}}
 ]);
 export const learningLevel=id=>learningLevels.find(x=>x.id===id)||learningLevels[0];
+export function selectedLearningLevel(id){return learningLevels.find(x=>x.id===id&&x.available)||learningLevels[0];}
+// Keep untranslated context visible, including any unmatched or unexpected suffix.
+export function storyReading(level,prompt,story){const first=selectedLearningLevel(level).id==='elementary'&&!!story&&typeof prompt==='string'&&typeof story.english==='string'&&(prompt===story.english||prompt.startsWith(story.english+'\n\n'));return first?{mandarinFirst:true,english:story.english,context:prompt.slice(story.english.length).trim()}:{mandarinFirst:false,english:prompt,context:''};}
 export const modeStorage=(experience='classic')=>experience==='mandarin'?{save:'lifely.mandarin.save.v1',slot:'lifely.mandarin.active.slot.v1',profile:'lifely.mandarin.player.profile.v1'}:{save:'lifely.save.v2',slot:'lifely.active.slot',profile:'lifely.player.profile.v1'};
 export const lifeSlotKey=(experience,slot)=>modeStorage(experience).save+(slot===1?'':'.'+slot);
 export const learnerKey='lifely.mandarin.learning.v1';
@@ -102,5 +105,5 @@ export function encounteredVocabulary(history){
  const ids=new Set();for(const h of history||[]){if(h?.presentation==='redundant')continue;for(const w of wordsForText(h.narrative||h.text,5))ids.add(w.id);}
  return [...ids].map(wordById).filter(Boolean);
 }
-export function learnerSettings(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return {level:learningLevels.some(l=>l.id===o?.level&&l.available)?o.level:'beginner',saved:[...new Set(Array.isArray(o?.saved)?o.saved.filter(id=>byId.has(id)):[])],review:sanitizeReview(o?.review,byId.keys()),completedConversations:sanitizeCompleted(o?.completedConversations),activity:sanitizeActivity(o?.activity),npcPractice:sanitizeNpcPractice(o?.npcPractice),practiceStats:sanitizePracticeStats(o?.practiceStats)};}catch{return {level:'beginner',saved:[],review:{},completedConversations:[],activity:{},npcPractice:{},practiceStats:{}};}}
+export function learnerSettings(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return {level:selectedLearningLevel(o?.level).id,saved:[...new Set(Array.isArray(o?.saved)?o.saved.filter(id=>byId.has(id)):[])],review:sanitizeReview(o?.review,byId.keys()),completedConversations:sanitizeCompleted(o?.completedConversations),activity:sanitizeActivity(o?.activity),npcPractice:sanitizeNpcPractice(o?.npcPractice),practiceStats:sanitizePracticeStats(o?.practiceStats)};}catch{return {level:'beginner',saved:[],review:{},completedConversations:[],activity:{},npcPractice:{},practiceStats:{}};}}
 export function coverageAudit(events){return {scenarios:events.length,authored:events.filter(e=>!!authoredLesson(e)).length,bilingualStories:events.filter(e=>authoredLesson(e)?.story?.english===e.prompt).length,starterVocabulary:vocabulary.length,withContext:events.filter(e=>wordsForText([e.title,e.prompt,...e.choices.map(c=>c.text)].join(' '),1).length).length};}

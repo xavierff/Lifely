@@ -1431,5 +1431,573 @@ export const sentenceExercises=Object.freeze([
         "pinyin": "yuèdú xiàwǔ"
       }
     ]
+  },
+  {
+    "id": "elementary-0",
+    "level": "elementary",
+    "english": "I want to visit my friend after work.",
+    "hanzi": "我下班后想去看望朋友。",
+    "pinyin": "Wǒ xiàbān hòu xiǎng qù kànwàng péngyou.",
+    "tip": "下班后 places the time after work before the main action.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "下班后",
+        "pinyin": "xiàbān hòu"
+      },
+      {
+        "hanzi": "想",
+        "pinyin": "xiǎng"
+      },
+      {
+        "hanzi": "去",
+        "pinyin": "qù"
+      },
+      {
+        "hanzi": "看望",
+        "pinyin": "kànwàng"
+      },
+      {
+        "hanzi": "朋友",
+        "pinyin": "péngyou"
+      }
+    ]
+  },
+  {
+    "id": "elementary-1",
+    "level": "elementary",
+    "english": "Because it was raining, I stayed at home.",
+    "hanzi": "因为下雨了所以我待在家里。",
+    "pinyin": "Yīnwèi xiàyǔ le suǒyǐ wǒ dāi zài jiālǐ.",
+    "tip": "因为…所以… connects a reason and its consequence.",
+    "parts": [
+      {
+        "hanzi": "因为",
+        "pinyin": "Yīnwèi"
+      },
+      {
+        "hanzi": "下雨了",
+        "pinyin": "xiàyǔ le"
+      },
+      {
+        "hanzi": "所以",
+        "pinyin": "suǒyǐ"
+      },
+      {
+        "hanzi": "我",
+        "pinyin": "wǒ"
+      },
+      {
+        "hanzi": "待在",
+        "pinyin": "dāi zài"
+      },
+      {
+        "hanzi": "家里",
+        "pinyin": "jiālǐ"
+      }
+    ]
+  },
+  {
+    "id": "elementary-2",
+    "level": "elementary",
+    "english": "Although I was tired, I finished my homework.",
+    "hanzi": "虽然我很累但是我完成了作业。",
+    "pinyin": "Suīrán wǒ hěn lèi dànshì wǒ wánchéng le zuòyè.",
+    "tip": "虽然…但是… expresses contrast.",
+    "parts": [
+      {
+        "hanzi": "虽然",
+        "pinyin": "Suīrán"
+      },
+      {
+        "hanzi": "我",
+        "pinyin": "wǒ"
+      },
+      {
+        "hanzi": "很累",
+        "pinyin": "hěn lèi"
+      },
+      {
+        "hanzi": "但是",
+        "pinyin": "dànshì"
+      },
+      {
+        "hanzi": "我",
+        "pinyin": "wǒ"
+      },
+      {
+        "hanzi": "完成了",
+        "pinyin": "wánchéng le"
+      },
+      {
+        "hanzi": "作业",
+        "pinyin": "zuòyè"
+      }
+    ]
+  },
+  {
+    "id": "elementary-3",
+    "level": "elementary",
+    "english": "If you have time tomorrow, let's study together.",
+    "hanzi": "如果你明天有空我们就一起学习吧。",
+    "pinyin": "Rúguǒ nǐ míngtiān yǒu kòng wǒmen jiù yìqǐ xuéxí ba.",
+    "tip": "如果…就… introduces a conditional situation.",
+    "parts": [
+      {
+        "hanzi": "如果",
+        "pinyin": "Rúguǒ"
+      },
+      {
+        "hanzi": "你",
+        "pinyin": "nǐ"
+      },
+      {
+        "hanzi": "明天",
+        "pinyin": "míngtiān"
+      },
+      {
+        "hanzi": "有空",
+        "pinyin": "yǒu kòng"
+      },
+      {
+        "hanzi": "我们",
+        "pinyin": "wǒmen"
+      },
+      {
+        "hanzi": "就",
+        "pinyin": "jiù"
+      },
+      {
+        "hanzi": "一起学习吧",
+        "pinyin": "yìqǐ xuéxí ba"
+      }
+    ]
+  },
+  {
+    "id": "elementary-4",
+    "level": "elementary",
+    "english": "I have already sent the message to my colleague.",
+    "hanzi": "我已经把消息发给了同事。",
+    "pinyin": "Wǒ yǐjīng bǎ xiāoxi fā gěi le tóngshì.",
+    "tip": "把 places the affected message before the verb; 已经 marks something already done.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "已经",
+        "pinyin": "yǐjīng"
+      },
+      {
+        "hanzi": "把",
+        "pinyin": "bǎ"
+      },
+      {
+        "hanzi": "消息",
+        "pinyin": "xiāoxi"
+      },
+      {
+        "hanzi": "发给了",
+        "pinyin": "fā gěi le"
+      },
+      {
+        "hanzi": "同事",
+        "pinyin": "tóngshì"
+      }
+    ]
+  },
+  {
+    "id": "elementary-5",
+    "level": "elementary",
+    "english": "I would like to buy a book for my younger sister.",
+    "hanzi": "我想给妹妹买一本书。",
+    "pinyin": "Wǒ xiǎng gěi mèimei mǎi yì běn shū.",
+    "tip": "给 + recipient can appear before the action.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "想",
+        "pinyin": "xiǎng"
+      },
+      {
+        "hanzi": "给",
+        "pinyin": "gěi"
+      },
+      {
+        "hanzi": "妹妹",
+        "pinyin": "mèimei"
+      },
+      {
+        "hanzi": "买",
+        "pinyin": "mǎi"
+      },
+      {
+        "hanzi": "一本",
+        "pinyin": "yì běn"
+      },
+      {
+        "hanzi": "书",
+        "pinyin": "shū"
+      }
+    ]
+  },
+  {
+    "id": "elementary-6",
+    "level": "elementary",
+    "english": "This restaurant is cheaper than that one.",
+    "hanzi": "这家餐厅比那家餐厅便宜。",
+    "pinyin": "Zhè jiā cāntīng bǐ nà jiā cāntīng piányi.",
+    "tip": "A 比 B + adjective compares two things.",
+    "parts": [
+      {
+        "hanzi": "这家",
+        "pinyin": "Zhè jiā"
+      },
+      {
+        "hanzi": "餐厅",
+        "pinyin": "cāntīng"
+      },
+      {
+        "hanzi": "比",
+        "pinyin": "bǐ"
+      },
+      {
+        "hanzi": "那家",
+        "pinyin": "nà jiā"
+      },
+      {
+        "hanzi": "餐厅",
+        "pinyin": "cāntīng"
+      },
+      {
+        "hanzi": "便宜",
+        "pinyin": "piányi"
+      }
+    ]
+  },
+  {
+    "id": "elementary-7",
+    "level": "elementary",
+    "english": "I first checked the price and then paid the bill.",
+    "hanzi": "我先核对了价格然后付了账。",
+    "pinyin": "Wǒ xiān héduì le jiàgé ránhòu fù le zhàng.",
+    "tip": "先…然后… puts actions in chronological order.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "先",
+        "pinyin": "xiān"
+      },
+      {
+        "hanzi": "核对了",
+        "pinyin": "héduì le"
+      },
+      {
+        "hanzi": "价格",
+        "pinyin": "jiàgé"
+      },
+      {
+        "hanzi": "然后",
+        "pinyin": "ránhòu"
+      },
+      {
+        "hanzi": "付了",
+        "pinyin": "fù le"
+      },
+      {
+        "hanzi": "账",
+        "pinyin": "zhàng"
+      }
+    ]
+  },
+  {
+    "id": "elementary-8",
+    "level": "elementary",
+    "english": "I have been to that museum twice.",
+    "hanzi": "我去过那家博物馆两次。",
+    "pinyin": "Wǒ qù guo nà jiā bówùguǎn liǎng cì.",
+    "tip": "过 marks past experience, and 两次 means twice.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "去过",
+        "pinyin": "qù guo"
+      },
+      {
+        "hanzi": "那家",
+        "pinyin": "nà jiā"
+      },
+      {
+        "hanzi": "博物馆",
+        "pinyin": "bówùguǎn"
+      },
+      {
+        "hanzi": "两",
+        "pinyin": "liǎng"
+      },
+      {
+        "hanzi": "次",
+        "pinyin": "cì"
+      }
+    ]
+  },
+  {
+    "id": "elementary-9",
+    "level": "elementary",
+    "english": "My friend is waiting for me at the station.",
+    "hanzi": "我的朋友正在车站等我。",
+    "pinyin": "Wǒ de péngyou zhèngzài chēzhàn děng wǒ.",
+    "tip": "正在 marks an ongoing action; the location precedes the verb.",
+    "parts": [
+      {
+        "hanzi": "我的",
+        "pinyin": "Wǒ de"
+      },
+      {
+        "hanzi": "朋友",
+        "pinyin": "péngyou"
+      },
+      {
+        "hanzi": "正在",
+        "pinyin": "zhèngzài"
+      },
+      {
+        "hanzi": "车站",
+        "pinyin": "chēzhàn"
+      },
+      {
+        "hanzi": "等",
+        "pinyin": "děng"
+      },
+      {
+        "hanzi": "我",
+        "pinyin": "wǒ"
+      }
+    ]
+  },
+  {
+    "id": "elementary-10",
+    "level": "elementary",
+    "english": "I didn't understand the question, so I asked the teacher.",
+    "hanzi": "我没听懂问题所以问了老师。",
+    "pinyin": "Wǒ méi tīng dǒng wèntí suǒyǐ wèn le lǎoshī.",
+    "tip": "听懂 is a result complement: hear and understand.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "没",
+        "pinyin": "méi"
+      },
+      {
+        "hanzi": "听懂",
+        "pinyin": "tīng dǒng"
+      },
+      {
+        "hanzi": "问题",
+        "pinyin": "wèntí"
+      },
+      {
+        "hanzi": "所以",
+        "pinyin": "suǒyǐ"
+      },
+      {
+        "hanzi": "问了",
+        "pinyin": "wèn le"
+      },
+      {
+        "hanzi": "老师",
+        "pinyin": "lǎoshī"
+      }
+    ]
+  },
+  {
+    "id": "elementary-11",
+    "level": "elementary",
+    "english": "I need to prepare for tomorrow's interview.",
+    "hanzi": "我需要为明天的面试做准备。",
+    "pinyin": "Wǒ xūyào wèi míngtiān de miànshì zuò zhǔnbèi.",
+    "tip": "为 introduces the purpose of preparation.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "需要",
+        "pinyin": "xūyào"
+      },
+      {
+        "hanzi": "为",
+        "pinyin": "wèi"
+      },
+      {
+        "hanzi": "明天的",
+        "pinyin": "míngtiān de"
+      },
+      {
+        "hanzi": "面试",
+        "pinyin": "miànshì"
+      },
+      {
+        "hanzi": "做准备",
+        "pinyin": "zuò zhǔnbèi"
+      }
+    ]
+  },
+  {
+    "id": "elementary-12",
+    "level": "elementary",
+    "english": "I spent an hour organizing my room.",
+    "hanzi": "我花了一个小时整理自己的房间。",
+    "pinyin": "Wǒ huā le yí ge xiǎoshí zhěnglǐ zìjǐ de fángjiān.",
+    "tip": "花 + duration + action expresses time spent on a task.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "花了",
+        "pinyin": "huā le"
+      },
+      {
+        "hanzi": "一个小时",
+        "pinyin": "yí ge xiǎoshí"
+      },
+      {
+        "hanzi": "整理",
+        "pinyin": "zhěnglǐ"
+      },
+      {
+        "hanzi": "自己的",
+        "pinyin": "zìjǐ de"
+      },
+      {
+        "hanzi": "房间",
+        "pinyin": "fángjiān"
+      }
+    ]
+  },
+  {
+    "id": "elementary-13",
+    "level": "elementary",
+    "english": "After we discussed it, we made a decision together.",
+    "hanzi": "我们讨论以后一起做了一个决定。",
+    "pinyin": "Wǒmen tǎolùn yǐhòu yìqǐ zuò le yí ge juédìng.",
+    "tip": "以后 attaches to an earlier action to indicate what follows.",
+    "parts": [
+      {
+        "hanzi": "我们",
+        "pinyin": "Wǒmen"
+      },
+      {
+        "hanzi": "讨论以后",
+        "pinyin": "tǎolùn yǐhòu"
+      },
+      {
+        "hanzi": "一起",
+        "pinyin": "yìqǐ"
+      },
+      {
+        "hanzi": "做了",
+        "pinyin": "zuò le"
+      },
+      {
+        "hanzi": "一个",
+        "pinyin": "yí ge"
+      },
+      {
+        "hanzi": "决定",
+        "pinyin": "juédìng"
+      }
+    ]
+  },
+  {
+    "id": "elementary-14",
+    "level": "elementary",
+    "english": "I hope my family can stay healthy.",
+    "hanzi": "我希望我的家人能保持健康。",
+    "pinyin": "Wǒ xīwàng wǒ de jiārén néng bǎochí jiànkāng.",
+    "tip": "希望 can introduce a clause with its own subject.",
+    "parts": [
+      {
+        "hanzi": "我",
+        "pinyin": "Wǒ"
+      },
+      {
+        "hanzi": "希望",
+        "pinyin": "xīwàng"
+      },
+      {
+        "hanzi": "我的",
+        "pinyin": "wǒ de"
+      },
+      {
+        "hanzi": "家人",
+        "pinyin": "jiārén"
+      },
+      {
+        "hanzi": "能",
+        "pinyin": "néng"
+      },
+      {
+        "hanzi": "保持",
+        "pinyin": "bǎochí"
+      },
+      {
+        "hanzi": "健康",
+        "pinyin": "jiànkāng"
+      }
+    ]
+  },
+  {
+    "id": "elementary-15",
+    "level": "elementary",
+    "english": "Please tell me how to get to the library.",
+    "hanzi": "请告诉我怎么去图书馆。",
+    "pinyin": "Qǐng gàosu wǒ zěnme qù túshūguǎn.",
+    "tip": "怎么 introduces a question about how to do something.",
+    "parts": [
+      {
+        "hanzi": "请",
+        "pinyin": "Qǐng"
+      },
+      {
+        "hanzi": "告诉",
+        "pinyin": "gàosu"
+      },
+      {
+        "hanzi": "我",
+        "pinyin": "wǒ"
+      },
+      {
+        "hanzi": "怎么",
+        "pinyin": "zěnme"
+      },
+      {
+        "hanzi": "去",
+        "pinyin": "qù"
+      },
+      {
+        "hanzi": "图书馆",
+        "pinyin": "túshūguǎn"
+      }
+    ]
   }
 ]);
