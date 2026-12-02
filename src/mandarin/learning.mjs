@@ -1,4 +1,5 @@
 import {vocabulary,authoredLessons} from './catalog.mjs';
+import {preferredAlias} from './quality.mjs';
 import {sanitizeReview} from './review.mjs';
 import {sanitizeCompleted} from './conversations.mjs';
 import {sanitizeActivity} from './progress.mjs';
@@ -24,8 +25,9 @@ export const wordById=id=>byId.get(id)||null;
 const normalize=text=>String(text||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' -]+/g,' ').replace(/\s+/g,' ').trim();
 const matchers=vocabulary.filter(word=>word.contextMatch!==false).flatMap(word=>word.aliases.map(alias=>({word,alias:normalize(alias)}))).sort((a,b)=>b.alias.length-a.alias.length);
 export function wordsForText(text,limit=5){
+ if(!Number.isInteger(limit)||limit<=0)return [];
  const source=' '+normalize(text)+' ',selected=[],seen=new Set();let remaining=source;
- for(const {word,alias} of matchers){if(seen.has(word.id)||!remaining.includes(' '+alias+' '))continue;selected.push(word);seen.add(word.id);remaining=remaining.replaceAll(' '+alias+' ',' ');if(selected.length>=limit)break;}
+ for(const {word,alias} of matchers){const preferred=preferredAlias(alias,source);if(preferred!==undefined&&preferred!==word.id)continue;if(seen.has(word.id)||!remaining.includes(' '+alias+' '))continue;selected.push(word);seen.add(word.id);remaining=remaining.replaceAll(' '+alias+' ',' ');if(selected.length>=limit)break;}
  return selected;
 }
 export function authoredLesson(event){
