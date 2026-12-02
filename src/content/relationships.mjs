@@ -268,6 +268,7 @@ export function relationshipYear(s,ctx){
  if(s.age<13)return s;
  const n=ensureNetwork(s),nodes=conversationPeople(s).filter(p=>p.age===undefined||p.age>=12).slice(0,30);
  if(nodes.length<2)return s;
+ const touched=new Set();
  // Autonomous meetings are evaluated every year, independent of player dialogue.
  for(let j=0;j<2;j++){
   const a=nodes[Math.floor(ctx.rng(s)*nodes.length)],b=nodes[Math.floor(ctx.rng(s)*nodes.length)];
@@ -278,6 +279,7 @@ export function relationshipYear(s,ctx){
    const initial=bound(51+affinity),loyalty=bound(48+Math.floor(affinity*.5));
    e={key,a:a.id,b:b.id,firstMetAge:s.age,trust:initial,loyalty,status:status(initial,loyalty,false),betrayals:0,years:0,memories:[]};n.edges.push(e);
   }
+  touched.add(e.key);
   const previous=e.status,change=Math.round((ctx.rng(s)-.46)*18);
   e.trust=bound(e.trust+change);
   e.loyalty=bound(e.loyalty+(change>=0?2:-3)+(ctx.rng(s)<.25?3:0));
@@ -305,7 +307,7 @@ export function relationshipYear(s,ctx){
    if(n.news.filter(x=>x.age===s.age).length<2)pushNews(s,record,ctx);
   }
  }
- independentRelationshipYear(s,n,ctx);
+ independentRelationshipYear(s,n,ctx,touched);
  return s;
 }
 export function inheritNetwork(next,old){

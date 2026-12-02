@@ -16,7 +16,7 @@ function addEvent(s,e,a,b,kind,dt,dl,ctx,n){
  for(const p of [a,b])if(Number.isFinite(p.world?.joy))p.world.joy=cap(p.world.joy+(dt>0?2:dt<0?-2:0));
  if(kind!=='meeting'&&n.news.filter(x=>x.age===s.age).length<2){const record={age:s.age,text,kind:e.status,between:[e.a,e.b]};n.news.push(record);n.news=n.news.slice(-55);n.lastEvent=record;s.world.news??=[];s.world.news.push({age:s.age,text,domain:'relationships'});s.world.news=s.world.news.slice(-32);ctx.add(s,text,'world','I learned that '+text);}
 }
-export function independentRelationshipYear(s,n,ctx){
+export function independentRelationshipYear(s,n,ctx,touched=new Set()){
  if(s.age<18||!s.alive||n.edges.some(e=>{const x=e.independent?.events.at(-1);return x?.generation===s.generation&&x.age===s.age;}))return;
  const people=s.people.filter(p=>p.alive&&p.age>=18&&p.world).sort((a,b)=>b.bond-a.bond||a.id-b.id).slice(0,24),byId=new Map(people.map(p=>[id(p),p]));
  if(s.age%3===0&&n.edges.length<64){
@@ -25,7 +25,7 @@ export function independentRelationshipYear(s,n,ctx){
   candidates.sort((a,b)=>tag(s,a,'new')-tag(s,b,'new')||a.key.localeCompare(b.key));
   const c=candidates[0];if(c){const e={key:c.key,a:id(c.a),b:id(c.b),firstMetAge:s.age,trust:45,loyalty:45,status:'acquaintances',betrayals:0,years:0,memories:[]};n.edges.push(e);addEvent(s,e,c.a,c.b,'meeting',5,2,ctx,n);}
  }
- const eligible=n.edges.filter(e=>{const a=byId.get(e.a),b=byId.get(e.b),last=e.independent?.events.at(-1);return a&&b&&a!==b&&pair(s,a,b)&&(!last||last.generation!==s.generation||s.age-last.age>=2);});
+ const eligible=n.edges.filter(e=>{const a=byId.get(e.a),b=byId.get(e.b),last=e.independent?.events.at(-1);return !touched.has(e.key)&&a&&b&&a!==b&&pair(s,a,b)&&(!last||last.generation!==s.generation||s.age-last.age>=2);});
  eligible.sort((a,b)=>tag(s,a,'schedule')-tag(s,b,'schedule')||a.key.localeCompare(b.key));
  for(const e of eligible.slice(0,2)){const a=byId.get(e.a),b=byId.get(e.b),r=tag(s,e,'event'),supportive=[a,b].filter(p=>p.world.personality==='Supportive').length,competitive=[a,b].filter(p=>p.world.personality==='Competitive').length;
   if(e.trust<=40){if(r<.45+supportive*.1)addEvent(s,e,a,b,e.status==='estranged'?'reconnection':'reconciliation',12,7,ctx,n);else addEvent(s,e,a,b,'repair-attempt',0,-2,ctx,n);}
