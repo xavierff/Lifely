@@ -22,10 +22,10 @@ export const readingExercises=Object.freeze([
     "question": "我的收入有什么变化？",
     "options": [
       "减少了",
-      "没有增加",
-      "增加了"
+      "增加了",
+      "没有增加"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "收入没有增加 means income has not increased."
   },
   {
@@ -36,10 +36,10 @@ export const readingExercises=Object.freeze([
     "question": "我们打算什么时候再见面？",
     "options": [
       "今天",
-      "这个周末",
-      "下个星期"
+      "下个星期",
+      "这个周末"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "下个星期 means next week."
   },
   {
@@ -49,11 +49,11 @@ export const readingExercises=Object.freeze([
     "english": "During the interview the manager asked why I wanted to change jobs. I explained that besides learning new skills, I wanted to take on more responsibility.",
     "question": "除了学习新技能，我还想做什么？",
     "options": [
-      "承担更多责任",
       "减少工作时间",
+      "承担更多责任",
       "搬到国外"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "除了…以外，还… adds the second motivation."
   },
   {
@@ -63,11 +63,11 @@ export const readingExercises=Object.freeze([
     "english": "The doctor advised daily walks and reminded me not to stay up late. I decided to start with twenty minutes a day and increase exercise after adjusting.",
     "question": "我一开始每天打算走多久？",
     "options": [
-      "一个小时",
       "二十分钟",
+      "一个小时",
       "十分钟"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "先从…开始 identifies the starting routine."
   },
   {
@@ -91,11 +91,11 @@ export const readingExercises=Object.freeze([
     "english": "The clerk said the coat was discounted but could not be returned. After trying it on I found it did not fit well, so I decided not to buy it.",
     "question": "最后我做了什么决定？",
     "options": [
-      "不买外套",
       "买两件外套",
-      "退掉已经买的外套"
+      "退掉已经买的外套",
+      "不买外套"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "于是 introduces the resulting decision, 不买了."
   },
   {
@@ -105,11 +105,11 @@ export const readingExercises=Object.freeze([
     "english": "A friend invited me to a party, but I had already promised to help a neighbor move that day. I explained and arranged to eat together another day.",
     "question": "那天我已经答应做什么？",
     "options": [
-      "准备聚会",
       "帮邻居搬家",
+      "准备聚会",
       "请朋友吃饭"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "已经答应 identifies the earlier commitment."
   },
   {
@@ -120,10 +120,10 @@ export const readingExercises=Object.freeze([
     "question": "我选择第二套主要考虑什么？",
     "options": [
       "家具的颜色",
-      "朋友的意见",
-      "每月的预算"
+      "每月的预算",
+      "朋友的意见"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "考虑到每月的预算 is the deciding factor."
   },
   {
@@ -133,11 +133,11 @@ export const readingExercises=Object.freeze([
     "english": "Only when we arrived at the airport did we discover the flight was canceled. Staff helped rebook us for the following day and told us about a nearby hotel.",
     "question": "新的航班是什么时候？",
     "options": [
-      "第二天",
       "当天晚上",
-      "下个月"
+      "下个月",
+      "第二天"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "改签了第二天的航班 means rebooked for the following day."
   },
   {
@@ -147,11 +147,11 @@ export const readingExercises=Object.freeze([
     "english": "The community organized a park cleanup. More people signed up than expected, so the organizer divided everyone into groups responsible for different areas.",
     "question": "为什么负责人把大家分成小组？",
     "options": [
-      "因为公园关闭了",
       "因为报名的人比预期多",
+      "因为公园关闭了",
       "因为没有人报名"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "所以 connects the high turnout to the division into groups."
   },
   {
@@ -162,10 +162,10 @@ export const readingExercises=Object.freeze([
     "question": "我现在已经接受新工作了吗？",
     "options": [
       "已经接受了",
-      "已经拒绝了",
-      "还没做决定"
+      "还没做决定",
+      "已经拒绝了"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "还没做决定 means the decision has not yet been made."
   }
 ]);
