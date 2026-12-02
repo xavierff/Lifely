@@ -1,4 +1,5 @@
 // Deterministic, playable short games. One life activity opens a five-round session.
+import {schoolArcadeGames,schoolArcadeBoard} from './school-arcade.mjs';
 const cap=(n,a,b)=>Math.max(a,Math.min(b,n)),int=n=>Number.isSafeInteger(n)&&n>=0;
 export const arcadeGames=[
  {id:'football',name:'Football tactics',age:8,stat:'health',kind:'pitch',goal:'Find the open lane, then finish against the goalkeeper.'},
@@ -8,7 +9,8 @@ export const arcadeGames=[
  {id:'cooking',name:'Kitchen challenge',age:10,stat:'happiness',kind:'kitchen',goal:'Choose the heat and time that hit the target cooking score.'},
  {id:'photo',name:'Photo composition',age:6,stat:'creativity',kind:'camera',goal:'Frame the subject while keeping distractions outside the shot.'},
  {id:'business',name:'Market strategy',age:18,stat:'knowledge',kind:'market',goal:'Match a product batch to customer demand and a fixed budget.'},
- {id:'resources',name:'Resource coordination',age:18,stat:'knowledge',kind:'resources',goal:'Assign fictional team resources to meet the stated priority.'}
+ {id:'resources',name:'Resource coordination',age:18,stat:'knowledge',kind:'resources',goal:'Assign fictional team resources to meet the stated priority.'},
+ ...schoolArcadeGames
 ];
 const game=id=>arcadeGames.find(g=>g.id===id),state=s=>s.arcade;
 const fresh=()=>({version:1,serial:0,active:null,lastAge:null,played:0,records:[],profiles:{},legacy:[]});
@@ -20,6 +22,7 @@ const difficulties=['rookie','club','elite'];
 function profile(q,id){return q.profiles[id]||{sessions:0,best:0,wins:0,mastery:0};}
 function board(a){
  const rnd=(salt,n)=>random(a.seed,a.round,salt,n),g=game(a.game),level=a.level;
+ if(g.group==='school')return schoolArcadeBoard(g.id,level,rnd);
  if(g.id==='football'){const open=rnd('lane',3),keeper=(open+1+rnd('keeper',2))%3;return {title:'Attack the goal',prompt:'Pass through the unmarked lane. The keeper guards another lane.',cells:names.map((name,i)=>({label:name,detail:i===open?'Open space':i===keeper?'Keeper + defender':'Defender',value:i===open?'○':'×',points:i===open?3:0})),visual:'pitch'};}
  if(g.id==='basketball'){const open=rnd('shot',3),far=(open+1+rnd('far',2))%3;return {title:'Read the defense',prompt:'Pick the best available shot. A contested three is worth less than an open two.',cells:names.map((name,i)=>({label:name+' wing',detail:i===open?'Open 2-point shot':i===far?'Contested 3-point shot':'Blocked shot',value:i===open?'2':i===far?'3':'×',points:i===open?3:i===far?1:0})),visual:'court'};}
  if(g.id==='racing'){const target=rnd('curve',3);return {title:['Hairpin','Sweeping bend','Straight'][target],prompt:'Select the correct gear for this section. Avoid a spin or unnecessary braking.',cells:['Low gear','Medium gear','High gear'].map((label,i)=>({label,detail:['Slow and controlled','Balanced speed','Maximum speed'][i],value:String(i+1),points:i===target?3:Math.abs(i-target)===1?1:0})),visual:'track'};}
