@@ -7,3 +7,6 @@ export const modeIdentity={
 };
 export const modeHeader=id=>modeIdentity[id]||modeIdentity.classic;
 export function keepDestinyMounted(experience,chooser){return experience==='destinies';}
+
+// Fixed navigation budgets; allow four 44-point tabs even at 320 logical pixels.
+export function compactLayout(width){const narrow=width<=360;return {narrow,headerPadding:narrow?6:14,headerGap:narrow?3:10,brandSize:narrow?23:27,ageSize:narrow?58:72,dockGap:narrow?1:2,dockLabel:narrow?10:11};}
