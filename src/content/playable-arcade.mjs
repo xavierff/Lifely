@@ -1,5 +1,6 @@
 // Deterministic, playable short games. One life activity opens a five-round session.
 import {schoolArcadeGames,schoolArcadeBoard} from './school-arcade.mjs';
+import {careerArcadeGames,careerArcadeBoard,careerArcadeMatch} from './career-arcade.mjs';
 const cap=(n,a,b)=>Math.max(a,Math.min(b,n)),int=n=>Number.isSafeInteger(n)&&n>=0;
 export const arcadeGames=[
  {id:'football',name:'Football tactics',age:8,stat:'health',kind:'pitch',goal:'Find the open lane, then finish against the goalkeeper.'},
@@ -10,7 +11,7 @@ export const arcadeGames=[
  {id:'photo',name:'Photo composition',age:6,stat:'creativity',kind:'camera',goal:'Frame the subject while keeping distractions outside the shot.'},
  {id:'business',name:'Market strategy',age:18,stat:'knowledge',kind:'market',goal:'Match a product batch to customer demand and a fixed budget.'},
  {id:'resources',name:'Resource coordination',age:18,stat:'knowledge',kind:'resources',goal:'Assign fictional team resources to meet the stated priority.'},
- ...schoolArcadeGames
+ ...schoolArcadeGames,...careerArcadeGames
 ];
 const game=id=>arcadeGames.find(g=>g.id===id),state=s=>s.arcade;
 const fresh=()=>({version:1,serial:0,active:null,lastAge:null,played:0,records:[],profiles:{},legacy:[]});
@@ -23,6 +24,7 @@ function profile(q,id){return q.profiles[id]||{sessions:0,best:0,wins:0,mastery:
 function board(a){
  const rnd=(salt,n)=>random(a.seed,a.round,salt,n),g=game(a.game),level=a.level;
  if(g.group==='school')return schoolArcadeBoard(g.id,level,rnd);
+ if(g.group==='career')return careerArcadeBoard(g.id,level,rnd);
  if(g.id==='football'){const open=rnd('lane',3),keeper=(open+1+rnd('keeper',2))%3;return {title:'Attack the goal',prompt:'Pass through the unmarked lane. The keeper guards another lane.',cells:names.map((name,i)=>({label:name,detail:i===open?'Open space':i===keeper?'Keeper + defender':'Defender',value:i===open?'○':'×',points:i===open?3:0})),visual:'pitch'};}
  if(g.id==='basketball'){const open=rnd('shot',3),far=(open+1+rnd('far',2))%3;return {title:'Read the defense',prompt:'Pick the best available shot. A contested three is worth less than an open two.',cells:names.map((name,i)=>({label:name+' wing',detail:i===open?'Open 2-point shot':i===far?'Contested 3-point shot':'Blocked shot',value:i===open?'2':i===far?'3':'×',points:i===open?3:i===far?1:0})),visual:'court'};}
  if(g.id==='racing'){const target=rnd('curve',3);return {title:['Hairpin','Sweeping bend','Straight'][target],prompt:'Select the correct gear for this section. Avoid a spin or unnecessary braking.',cells:['Low gear','Medium gear','High gear'].map((label,i)=>({label,detail:['Slow and controlled','Balanced speed','Maximum speed'][i],value:String(i+1),points:i===target?3:Math.abs(i-target)===1?1:0})),visual:'track'};}
@@ -38,9 +40,9 @@ export function arcadeChoose(s,choice,ctx){const q=state(s),a=q?.active;if(!s.al
  const b=board(a),c=b.cells[choice];a.score+=c.points;a.results.push({round:a.round,choice,points:c.points,label:c.label});a.round++;
  if(a.round<5)return;
  const benchmark=[9,12,14][a.level],won=a.score>=benchmark,p=q.profiles[g.id]??={sessions:0,best:0,wins:0,mastery:0};p.sessions++;p.best=Math.max(p.best,a.score);p.wins+=Number(won);p.mastery=cap(p.mastery+Math.max(1,Math.floor(a.score/3)),0,100);
- q.records.push({id:a.id,game:a.game,age:a.age,score:a.score,benchmark,won,results:a.results});q.records=q.records.slice(-24);q.active=null;ctx.change(s,g.stat,won?4:2);if(g.stat!=='happiness')ctx.change(s,'happiness',2);ctx.change(s,'stress',-2);ctx.add(s,g.name+' finished: '+a.score+'/15'+(won?' · benchmark beaten.':'.'),'activity');
+ q.records.push({id:a.id,game:a.game,age:a.age,score:a.score,benchmark,won,results:a.results});q.records=q.records.slice(-24);q.active=null;ctx.change(s,g.stat,won?4:2);if(won&&careerArcadeMatch(g,s,ctx.careers||[])){ctx.change(s,'performance',3);if(s.profession&&g.professions.includes(s.profession.id)&&Number.isFinite(s.profession.metric))s.profession.metric=cap(s.profession.metric+2,0,100);}if(g.stat!=='happiness')ctx.change(s,'happiness',2);ctx.change(s,'stress',-2);ctx.add(s,g.name+' finished: '+a.score+'/15'+(won?' · benchmark beaten.':'.'),'activity');
 }
-export function arcadeView(s){const q=state(s)||fresh(),a=q.active,b=a?board(a):null;return {games:arcadeGames.filter(g=>s.age>=g.age).map(g=>({...g,...profile(q,g.id)})),active:a?{...a,name:game(a.game).name,difficulty:difficulties[a.level],benchmark:[9,12,14][a.level],board:{...b,cells:b.cells.map(({points,...cell})=>cell)}}:null,records:q.records.slice(-5).reverse(),legacy:q.legacy,played:q.lastAge===s.age?q.played:0};}
+export function arcadeView(s,careers=[]){const q=state(s)||fresh(),a=q.active,b=a?board(a):null;return {games:arcadeGames.filter(g=>s.age>=g.age).map(g=>({...g,...profile(q,g.id),careerMatch:careerArcadeMatch(g,s,careers)})),active:a?{...a,name:game(a.game).name,difficulty:difficulties[a.level],benchmark:[9,12,14][a.level],board:{...b,cells:b.cells.map(({points,...cell})=>cell)}}:null,records:q.records.slice(-5).reverse(),legacy:q.legacy,played:q.lastAge===s.age?q.played:0};}
 export function inheritArcade(next,old){if(!state(old))return;next.arcade=fresh();next.arcade.legacy=[...state(old).legacy,...state(old).records.filter(r=>r.won).slice(-6).map(r=>({name:old.name,game:r.game,score:r.score}))].slice(-20);}
 export function validateArcade(s){const q=state(s);if(q===undefined)return true;const result=r=>r&&int(r.round)&&r.round<5&&int(r.choice)&&r.choice<3&&[0,1,3].includes(r.points)&&typeof r.label==='string';const score=n=>int(n)&&n<=15;
  if(!q||q.version!==1||!int(q.serial)||!(q.lastAge===null||int(q.lastAge))||!int(q.played)||q.played>2||!q.profiles||!Object.entries(q.profiles).every(([id,p])=>game(id)&&p&&int(p.sessions)&&int(p.wins)&&p.wins<=p.sessions&&score(p.best)&&int(p.mastery)&&p.mastery<=100)||!Array.isArray(q.records)||q.records.length>24||!Array.isArray(q.legacy)||q.legacy.length>20)return false;
