@@ -12,7 +12,7 @@ test('opening selection is random-origin only, preserves non-opening fallback an
  const ordinary={id:0};const pool=[ordinary,...cards];for(let age=1;age<=5;age++){assert.equal(openingPool({age,replay:{origin:'random'}},pool).length,2);assert.ok(openingPool({age,replay:{origin:'random'}},pool).every(e=>e.min===age));assert.deepEqual(openingPool({age,replay:{origin:'standard'}},pool),[ordinary]);}
  assert.deepEqual(openingPool({age:6,replay:{origin:'random'}},pool),[ordinary]);assert.deepEqual(openingPool({age:1,replay:{origin:'random'}},[ordinary]),[ordinary]);
 });
-test('six randomized lives receive a playable childhood choice each year, and all 30 responses survive validation',()=>{
+test('six randomized lives receive a playable childhood choice each year with validated outcomes',()=>{
  const seen=new Set();
  for(let i=0;i<6;i++){let g=E.createLife({seed:400100+i,name:'Early Life '+i,origin:'random'});for(let age=1;age<=5;age++){
   g=E.ageUp(g);assert.equal(g.age,age);const e=E.pending(g);assert.ok(e?.opening,'Missing opening at age '+age);assert.equal(e.min,age);seen.add(e.id);
@@ -20,4 +20,8 @@ test('six randomized lives receive a playable childhood choice each year, and al
   g=E.resolve(g,i%3);
  }}
  assert.ok(seen.size>=5);
+});
+
+test('all thirty authored responses can resolve and persist',()=>{
+ for(const e of cards){let g=E.createLife({seed:400200+e.id,origin:'random'});g.age=e.min;g.pending=e.id;for(let i=0;i<3;i++){const n=E.resolve(g,i);assert.ok(E.validate(JSON.parse(JSON.stringify(n))));assert.equal(n.pending,null);assert.ok(n.history.some(h=>h.kind==='decision'&&h.narrative?.includes(e.choices[i].narrative)));}}
 });
