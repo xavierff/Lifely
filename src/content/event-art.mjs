@@ -15,11 +15,11 @@ export function eventArt(event,category){
  return {id,...scenes[id]};
 }
 // Compact, expressive visual hooks; no fabricated story outcomes.
-const comedySymbols={'comedy-pajama':'😴','comedy-tooth':'🦷','comedy-microphone':'🎙️','comedy-puppet':'🧦','comedy-interview':'🐰','comedy-fridge':'🍰','comedy-date':'🍽️','comedy-lunch':'🥪','comedy-recipe':'🍳','comedy-neighborhood':'📸','comedy-reunion':'👋','comedy-garden':'🦩'};
+const comedySymbols={"comedy-pajama-parade":"😴","comedy-tooth-fairy-invoice":"🦷","comedy-crush-microphone":"🎙️","comedy-group-project-puppet":"🧦","comedy-interview-mascot":"🐰","comedy-roommate-fridge":"🍰","comedy-date-two-reservations":"🍽️","comedy-wrong-lunch-meeting":"🥪","comedy-family-recipe":"🍳","comedy-neighborhood-celebrity":"📸","comedy-reunion-name-tag":"👋","comedy-garden-statue":"🦩"};
 const dramaSymbols={'relationship-drama-secret-invitation':'💌','relationship-drama-hidden-plan':'🧳','relationship-drama-unopened-letter':'✉️','relationship-drama-family-favorite':'🍽️','relationship-drama-workplace-rumor':'💬','relationship-drama-old-friend-door':'🚪'};
 export function storySpotlight(event,category){
  const key=event?.arcStart||event?.arcEnd||'';
- if(event?.comedy){const found=Object.entries(comedySymbols).find(([k])=>key.startsWith(k));return {symbol:found?.[1]||'😄',tint:'#FFF0C8',ink:'#75470B',label:event.arcEnd?'Remember this?':'Plot twist!'};}
+ if(event?.comedy){return {symbol:comedySymbols[key]||'😄',tint:'#FFF0C8',ink:'#75470B',label:event.arcEnd?'Remember this?':'Plot twist!'};}
  if(event?.relationshipDrama||event?.socialStage)return {symbol:dramaSymbols[key]||'💬',tint:'#F7DFEB',ink:'#852D58',label:event.arcEnd?'The story continues':'Relationship drama'};
  if(event?.origin==='everyday-surprise')return {symbol:'🎉',tint:'#FFF0C8',ink:'#75470B',label:'Plot twist!'};
  if(event?.arcEnd)return {symbol:'📖',tint:'#DFE8FA',ink:'#32538B',label:'The story continues'};
