@@ -19,6 +19,7 @@ const comedySymbols={"comedy-pajama-parade":"😴","comedy-tooth-fairy-invoice":
 const dramaSymbols={'relationship-drama-secret-invitation':'💌','relationship-drama-hidden-plan':'🧳','relationship-drama-unopened-letter':'✉️','relationship-drama-family-favorite':'🍽️','relationship-drama-workplace-rumor':'💬','relationship-drama-old-friend-door':'🚪'};
 export function storySpotlight(event,category){
  const key=event?.arcStart||event?.arcEnd||'';
+ if(event?.opening)return {symbol:event.icon||'🧸',tint:'#DCEBFF',ink:'#31598C',label:'Little adventures'};
  if(event?.comedy){return {symbol:comedySymbols[key]||'😄',tint:'#FFF0C8',ink:'#75470B',label:event.arcEnd?'Remember this?':'Plot twist!'};}
  if(event?.relationshipDrama||event?.socialStage)return {symbol:dramaSymbols[key]||'💬',tint:'#F7DFEB',ink:'#852D58',label:event.arcEnd?'The story continues':'Relationship drama'};
  if(event?.origin==='everyday-surprise')return {symbol:'🎉',tint:'#FFF0C8',ink:'#75470B',label:'Plot twist!'};
