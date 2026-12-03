@@ -1,3 +1,7 @@
+import {comedyLessons} from './everyday-comedy-lessons.mjs';
+import {relationshipDramaBundle} from '../content/relationship-drama.mjs';
+import {openingBundle} from '../content/first-years.mjs';
+import {schoolBundle} from '../content/school-life-stories.mjs';
 // Original curated vocabulary and choice translations. No scenario effects or logic live here.
 export const vocabulary=Object.freeze([
   {
@@ -42600,5 +42604,9 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Xiǎngshòu ānjìng de xiàwǔ"
       }
     ]
-  }
+  },
+  ...comedyLessons,
+  ...relationshipDramaBundle(1311).lessons,
+  ...openingBundle(1329).lessons,
+  ...schoolBundle(1339).lessons
 ]);

@@ -1,0 +1,30 @@
+import React,{useMemo,useState} from 'react';
+import {View,Text,TextInput,Pressable} from 'react-native';
+import {shellPalette} from './StoryShell';
+import {filterCollection,endingHighlights} from '../content/replay-collection.mjs';
+import {lifetimeMemoir} from '../content/lifetime-memoir.mjs';
+const icons={achievements:'🏆',challenges:'🎯',careers:'💼',ribbons:'🎀'};
+export function CollectionAlbum({kind,entries,dark,scope,onDetails,onExplore}){
+ const c=shellPalette(dark),[filter,setFilter]=useState('all'),[query,setQuery]=useState(''),[limit,setLimit]=useState(24);
+ const unlocked=entries.filter(e=>e.unlocked).length,visible=useMemo(()=>filterCollection(entries,filter,query),[entries,filter,query]);
+ const label=kind==='careers'?'Discovered':kind==='challenges'?'Completed':'Collected';
+ const small={fontSize:12,color:c.muted,lineHeight:18},name={fontSize:16,fontWeight:'800',color:c.text};
+ return <View testID={'collection-album-'+kind} style={{gap:12}}>
+ <View style={{backgroundColor:dark?'#344B36':'#E8F2D6',borderRadius:18,padding:16,alignItems:'center',gap:7}}><Text style={{fontSize:40}}>{icons[kind]}</Text><Text style={{fontSize:30,fontWeight:'900',color:dark?'#EBF5CF':'#245037'}}>{unlocked} / {entries.length}</Text><Text style={{color:dark?'#EBF5CF':'#245037',fontWeight:'800'}}>{label}</Text><View accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{min:0,max:Math.max(1,entries.length),now:unlocked}} style={{width:'100%',height:9,backgroundColor:dark?'#526A48':'#C7DAB4',borderRadius:9,overflow:'hidden'}}><View style={{height:9,width:(unlocked/Math.max(1,entries.length)*100)+'%',backgroundColor:'#268653'}}/></View><Text style={[small,{textAlign:'center',color:dark?'#EBF5CF':'#245037'}]}>{scope}</Text></View>
+ <View style={{flexDirection:'row',gap:5}}>{[['all','All'],['unlocked',label],['locked','Not yet']].map(([id,text])=><Pressable key={id} accessibilityRole="button" accessibilityState={{selected:filter===id}} onPress={()=>{setFilter(id);setLimit(24);}} style={{flex:1,minHeight:44,alignItems:'center',justifyContent:'center',borderRadius:12,backgroundColor:filter===id?'#176346':c.paper,borderColor:c.line,borderWidth:1}}><Text style={{fontSize:12,fontWeight:'800',color:filter===id?'#FFF':c.text}}>{text}</Text></Pressable>)}</View>
+ <TextInput accessibilityLabel="Search collection" value={query} onChangeText={v=>{setQuery(v);setLimit(24);}} placeholder="Search..." placeholderTextColor={c.muted} style={{minHeight:46,borderRadius:12,borderWidth:1,borderColor:c.line,backgroundColor:c.paper,padding:10,color:c.text,fontSize:15}}/>
+ {onExplore?<Pressable accessibilityRole="button" onPress={onExplore} style={{padding:12,minHeight:44,backgroundColor:'#176346',borderRadius:12,alignItems:'center'}}><Text style={{color:'#FFF',fontWeight:'800'}}>Find a job ›</Text></Pressable>:null}
+ {visible.slice(0,limit).map(e=><View key={e.id} style={{flexDirection:'row',alignItems:'center',gap:10,borderRadius:12,padding:10,backgroundColor:c.paper,borderWidth:1,borderColor:c.line}}><View style={{width:46,height:46,borderRadius:14,backgroundColor:e.unlocked?'#F9E4A7':c.strip,alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:24}}>{e.unlocked?e.icon:'🔒'}</Text></View><View style={{flex:1,minWidth:0,gap:4}}><Text style={name}>{e.name}</Text><Text style={small}>{e.detail}</Text>{kind==='challenges'?<><View style={{height:6,borderRadius:4,backgroundColor:c.track,overflow:'hidden'}}><View style={{height:6,width:(e.currentComplete?100:e.progress)+'%',backgroundColor:c.fill}}/></View><Text style={small}>{e.currentComplete?'Completed in this life':e.progress+'% in this life'+(e.unlocked?' · Previously completed':'')}</Text></>:null}</View>{e.unlocked?<Text style={{color:c.green,fontSize:19,fontWeight:'900'}}>✓</Text>:null}</View>)}
+ {!visible.length?<Text style={small}>No matching discoveries. Try another filter or explore a new life.</Text>:null}
+ {visible.length>limit?<Pressable accessibilityRole="button" onPress={()=>setLimit(n=>n+24)} style={{minHeight:44,justifyContent:'center',alignItems:'center'}}><Text style={{color:c.green,fontWeight:'800'}}>Show more ({visible.length-limit} remaining)</Text></Pressable>:null}
+ {onDetails?<Pressable accessibilityRole="button" onPress={onDetails} style={{minHeight:44,justifyContent:'center',alignItems:'center'}}><Text style={{color:c.green,fontWeight:'800'}}>Detailed records ›</Text></Pressable>:null}
+ </View>;
+}
+export function FinalLifeHighlights({game,ending,worth,dark}){
+ const c=shellPalette(dark),v=useMemo(()=>endingHighlights(game,ending,worth,lifetimeMemoir(game)),[game,ending,worth]);
+ if(!v)return null;
+ return <View testID="final-life-highlights" style={{gap:10}}><View style={{padding:14,borderRadius:14,backgroundColor:dark?'#394535':'#F9EDCA',alignItems:'center',gap:6}}><Text style={{fontSize:38}}>🎀</Text><Text style={{fontSize:12,color:dark?'#F5E4AB':'#735018',fontWeight:'800'}}>{v.sandbox?'SANDBOX ENDING':'YOUR LIFE RIBBON'}</Text><Text style={{fontSize:22,fontWeight:'900',color:dark?'#F5E4AB':'#735018',textAlign:'center'}}>{v.ribbon}</Text><Text style={{color:dark?'#F5E4AB':'#735018',textAlign:'center',fontSize:13}}>{v.description}</Text></View>
+ <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{[['🏆','Achievements',v.achievements],['🎯','Challenges',v.challenges],['💼','Careers',v.careers]].map(([icon,label,value])=><View key={label} style={{flex:1,minWidth:75,padding:9,borderRadius:10,backgroundColor:c.strip,alignItems:'center',gap:4}}><Text style={{fontSize:19}}>{icon}</Text><Text style={{color:c.text,fontSize:22,fontWeight:'900'}}>{value}</Text><Text style={{color:c.muted,fontSize:11}}>{label}</Text></View>)}</View>
+ {v.memories.length?<View style={{gap:8}}><Text style={{color:c.text,fontSize:17,fontWeight:'800'}}>Moments that made this life</Text>{v.memories.map((m,i)=><View key={i} style={{backgroundColor:c.strip,padding:10,borderRadius:10,gap:3}}><Text style={{color:c.green,fontWeight:'800',fontSize:12}}>AGE {m.age}</Text><Text style={{color:c.text,fontSize:14,lineHeight:20}}>{m.text}</Text></View>)}</View>:null}
+ </View>;
+}

@@ -1,9 +1,12 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {View,Text,Pressable,Animated,AccessibilityInfo,StyleSheet} from 'react-native';
 import {eventPresentation,decisionPresentation,palette as C} from '../content/visual-system.mjs';
-import {EventArtwork} from './EventArtwork';
+import {storySpotlight} from '../content/event-art.mjs';
 const fmt=(n,money=false)=>(n<0?'−':'+')+(money?'$':'')+Math.abs(n).toLocaleString('en-US');
-export function EventSceneHeader({event,category,age,light=false}){const v=eventPresentation(event,category),S=light?L:D,tone=light?'#176346':v.tone;return <View testID="event-scene-header" style={{gap:6}}><EventArtwork event={event} category={category}/><View style={[S.banner,{borderLeftColor:tone}]}><Text accessibilityElementsHidden importantForAccessibility="no" style={[S.symbol,{color:tone}]}>{v.symbol}</Text><View style={S.flex}><Text style={[S.kicker,{color:tone}]}>{v.label.toUpperCase()} · AGE {age}</Text><Text style={S.small}>{v.type}</Text></View></View></View>}
+export function EventSceneHeader({event,category,age,light=false}){
+ const v=eventPresentation(event,category),art=storySpotlight(event,category);
+ return <View testID="event-scene-header" style={{gap:6}}><View testID="story-spotlight" style={{backgroundColor:art.tint,borderRadius:16,minHeight:86,padding:12,flexDirection:'row',alignItems:'center',gap:14}}><View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{width:62,height:62,borderRadius:31,backgroundColor:'#FFFFFF',alignItems:'center',justifyContent:'center'}}><Text style={{fontSize:35}}>{art.symbol}</Text></View><View style={{flex:1,minWidth:0,gap:3}}><Text style={{color:art.ink,fontWeight:'900',fontSize:11,letterSpacing:.6}}>AGE {age} · {v.label.toUpperCase()}</Text><Text style={{color:art.ink,fontSize:21,fontWeight:'900'}}>{art.label}</Text></View></View></View>;
+}
 export function DecisionResultCard({last,story,events,revision,light=false}){const S=light?L:D,positive=light?'#176346':C.accent,negative=light?'#A83131':C.danger,v=decisionPresentation(last),[open,setOpen]=useState(false),[collapsed,setCollapsed]=useState(false),alpha=useRef(new Animated.Value(1)).current,[reduce,setReduce]=useState(true),seenRevision=useRef(0),signature=JSON.stringify(last||null);
  useEffect(()=>{let live=true;AccessibilityInfo.isReduceMotionEnabled().then(x=>{if(live)setReduce(x)}).catch(()=>{});const sub=AccessibilityInfo.addEventListener?.('reduceMotionChanged',setReduce);return()=>{live=false;sub?.remove?.();alpha.stopAnimation()}},[alpha]);
  useEffect(()=>{setOpen(false);setCollapsed(false)},[signature]);
