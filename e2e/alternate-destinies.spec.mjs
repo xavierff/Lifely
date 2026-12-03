@@ -2,7 +2,7 @@ import {openDestinies} from './mode-navigation.mjs';
 import {test,expect} from '@playwright/test';
 test('fictional timelines branch independently and survive reload',async({page})=>{
  await page.goto('/');await openDestinies(page);
- await expect(page.getByText('Choose a protagonist')).toBeVisible();
+ await expect(page.getByText('Choose a protagonist',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Begin Mira Venn'}).click();
  await expect(page.getByText('The night the water answered')).toBeVisible();await expect(page.getByTestId('fictional-defining-chapter')).toContainText('WHAT WILL YOU CHOOSE?');const stats=page.getByTestId('fictional-stats-toggle');await expect(stats).toHaveAttribute('aria-expanded','false');await expect(page.getByTestId('fictional-stat-details')).toHaveCount(0);await stats.click();await expect(stats).toHaveAttribute('aria-expanded','true');await expect(page.getByTestId('fictional-stat-details')).toBeVisible();await stats.click();await expect(page.getByTestId('fictional-stat-details')).toHaveCount(0);
  await page.getByRole('button',{name:'Guide the dock evacuation'}).click();
