@@ -2,20 +2,7 @@ import React,{useState} from 'react';
 import {View,Text,Pressable,ScrollView,TextInput,StyleSheet,StatusBar} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {shellPalette} from './StoryShell';
-import {randomLifeOptions} from '../content/replayability.mjs';
-const names=[
- ['Jordan Brooks','Maya Carter','Oliver Reed','Sofia Morgan','Alex Rivera','Harper James'],
- ['Nadia Putri','Rizky Pratama','Dewi Santoso','Arif Wijaya','Ayu Lestari','Dimas Saputra'],
- ['Haruto Sato','Yui Tanaka','Ren Suzuki','Hana Ito','Sora Nakamura','Aoi Mori'],
- ['Charlie Martin','Amelia Roy','Noah Wilson','Emma Chen','Lucas Tremblay','Avery Singh'],
- ['Oliver Bennett','Isla Clarke','Arthur Davies','Freya Wilson','Leo Patel','Mia Robinson'],
- ['Jack Taylor','Ruby Mitchell','Liam Kelly','Chloe Nguyen','Finn Walker','Grace Brown']
-];
-export function freshLifeDraft(seed,countryCount){
- const d=randomLifeOptions(seed,countryCount),pool=names[d.country]||names[0];
- const index=((Number(seed)>>>0)^0x5f356495)>>>0;
- return {...d,name:pool[index%pool.length],mode:'balanced'};
-}
+export {freshLifeDraft} from '../content/entertainment-start.mjs';
 const flags=['🇺🇸','🇮🇩','🇯🇵','🇨🇦','🇬🇧','🇦🇺'];
 const capital=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function Header({title,sub,onClose,onShuffle,onModes}){
@@ -36,14 +23,14 @@ export function MainGameMenu({dark,onClose,onNew,onSave,onSaves,onModes,onOpen,o
  ['more-achievements','Achievements','🏆',counts.achievements+' / '+counts.achievementTotal+' unlocked in this life',()=>onOpen('more-achievements')],
  ['more-challenges','Challenges','🎯',counts.challenges+' / '+counts.challengeTotal+' completed in this life',()=>onOpen('more-challenges')],
  ['more-collection','Life Ribbons','🎀',counts.ribbons+' / '+counts.ribbonTotal+' collected',()=>onOpen('more-collection')],
- ['careers','Careers','💼','Explore the career collection for this life',onCareers],
+ ['careers','Careers','💼',counts.careers+' / '+counts.careerTotal+' held in this life',onCareers],
  ['past-lives','Past Lives','📚',counts.completed+' completed '+(counts.completed===1?'life':'lives'),onPast]]],
  ['YOUR CHARACTER',[
  ['more-profile','Character & discoveries','✨','Appearance, difficulty and hidden discoveries',()=>onOpen('more-profile')],
  ['more-story','Life story & legacy','📖','Memories, turning points and family history',()=>onOpen('more-story')],
  ['more-justice','Justice & legal history','⚖️','Cases, consequences and second chances',()=>onOpen('more-justice')]]],
  ['OPTIONS',[['more-settings','Settings','⚙️','Sound, appearance and gameplay preferences',()=>onOpen('more-settings')]]]];
- return <SafeAreaView testID="game-menu-More" style={[s.safe,{backgroundColor:c.page}]}><StatusBar barStyle="light-content"/><Header title="MAIN MENU" onClose={onClose}/><ScrollView contentContainerStyle={s.list}>{error?<Text accessibilityRole="alert" style={[s.detail,{color:dark?'#FFB4AD':'#A83131',padding:12}]}>{error}</Text>:null}{groups.map(([label,rows])=><View key={label}><Text style={[s.group,{backgroundColor:dark?'#314C43':'#D8E9D9',color:dark?'#F0F8E9':'#174B3D'}]}>{label}</Text>{rows.map(([id,label,icon,detail,action])=><Row key={id} id={id} label={label} icon={icon} detail={detail} onPress={action} dark={dark} disabled={id==='save-life'&&busy}/>)}</View>)}</ScrollView></SafeAreaView>;
+ return <SafeAreaView testID="game-menu-More" style={[s.safe,{backgroundColor:c.page}]}><StatusBar barStyle="light-content"/><Header title="MAIN MENU" onClose={onClose}/><ScrollView contentContainerStyle={s.list}>{error?<Text accessibilityRole="alert" style={[s.detail,{color:dark?'#FFB4AD':'#A83131',padding:12}]}>{error}</Text>:null}{groups.map(([label,rows])=><View key={label}><Text style={[s.group,{backgroundColor:dark?'#314C43':'#D8E9D9',color:dark?'#F0F8E9':'#174B3D'}]}>{label}</Text>{rows.map(([id,label,icon,detail,action])=><Row key={id} id={id} label={label} icon={icon} detail={detail} onPress={action} dark={dark} disabled={['save-life','new-life'].includes(id)&&busy}/>)}</View>)}</ScrollView></SafeAreaView>;
 }
 export function LifeMenuPage({title,dark,onClose,children}){
  const c=shellPalette(dark);return <SafeAreaView style={[s.safe,{backgroundColor:c.page}]}><StatusBar barStyle="light-content"/><Header title={title} onClose={onClose}/><ScrollView contentContainerStyle={[s.list,{padding:14,gap:10}]}>{children}</ScrollView></SafeAreaView>;
