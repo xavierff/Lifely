@@ -206,11 +206,14 @@ const blocks=`
 建议划出一个专门的展示区|Jiànyì huàchū yí ge zhuānmén de zhǎnshìqū
 让小组做决定|Ràng xiǎozǔ zuò juédìng
 `.trim().split(/\n\s*\n/).map(block=>block.split('\n').map(line=>line.split('|')));
+const sourceHashes=[2628818772,1073370679,394699401,2050123524,2554476100,3100797714,1463929877,204469901,1205448213,2869982188,1216400202,727226774,3290059091,4278353341,3237857804,887630500,316742571,3810700145,4104208094,4279499614,2670189267,2658395864,895872913,3852139534,2553525243,3387647712,1176412963,47033658,2832707664,2787111909,1605769185,4153566997,433813399,3417744718,3503054443,2819757606,941753426,1344975682,709759584,717595104,1833935737,3482336369,1659247308,2604834617,3642537769,1686429665,894141199,1653921265];
+const sourceHash=card=>{let h=2166136261;for(const ch of JSON.stringify([card.title,card.prompt,card.choices.map(c=>c.text)]))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;};
 const cards=everydayComedyCards(1263);
 if(blocks.length!==cards.length)throw Error('Comedy translation count mismatch');
 const phrase=(english,pair)=>{if(pair?.length!==2||!pair[0]||!pair[1])throw Error('Missing comedy translation');return {english,hanzi:pair[0],pinyin:pair[1]};};
 export const comedyLessons=Object.freeze(cards.map((card,i)=>{
  const block=blocks[i];
+ if(sourceHash(card)!==sourceHashes[i])throw Error('Comedy translation source changed '+card.id);
  if(block.length!==card.choices.length+1)throw Error('Comedy translation choice mismatch '+card.id);
  return {id:card.id,title:card.title,words:[],story:phrase(card.prompt,block[0]),choices:card.choices.map((c,j)=>phrase(c.text,block[j+1]))};
 }));
