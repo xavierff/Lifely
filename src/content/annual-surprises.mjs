@@ -12,10 +12,10 @@ export function surpriseCards(start){const cards=[];for(const row of rows){const
  }return cards;}
 // One random draw is used for both the reserved surprise chance and normal weighted selection.
 // Do not displace due stories or repeat a surprise immediately after another.
-export function selectAnnualCard(pool,random,weight,allowSurprise=true){const select=(list,u)=>{const weights=list.map(weight);let v=u*weights.reduce((a,b)=>a+b,0);for(let i=0;i<list.length;i++){v-=weights[i];if(v<=0)return list[i]}return list.at(-1)};
+export function selectAnnualCard(pool,random,weight,allowSurprise=true,surpriseChance=.18){const select=(list,u)=>{const weights=list.map(weight);let v=u*weights.reduce((a,b)=>a+b,0);for(let i=0;i<list.length;i++){v-=weights[i];if(v<=0)return list[i]}return list.at(-1)};
  const surprises=pool.filter(e=>e.origin==='everyday-surprise'),ordinary=pool.filter(e=>e.origin!=='everyday-surprise');
  if(!surprises.length)return select(pool,random);
  if(!ordinary.length)return allowSurprise?select(surprises,random):null;
  if(!allowSurprise)return select(ordinary,random);
- const chance=.18;return random<chance?select(surprises,random/chance):select(ordinary,(random-chance)/(1-chance));
+ const chance=Math.max(.05,Math.min(.45,Number.isFinite(surpriseChance)?surpriseChance:.18));return random<chance?select(surprises,random/chance):select(ordinary,(random-chance)/(1-chance));
 }
