@@ -1,6 +1,7 @@
 export const pageLabels={
  'life-start':['Personal goals','✦','Identity, story focus and opportunities'],
- 'life-activities':['Everyday activities','☀','Health, skills, games and yearly recap'],
+ 'life-activities':['Everyday activities','☀','Health, hobbies and everyday choices'],
+ 'life-arcade':['Arcade & mini-games','🎮','Choose a game, beat your score and earn rewards'],
  'life-school':['School life','▤','Classmates and school memories'],
  'life-outings':['Outings & stories','🎈','Experiences, ongoing stories and world updates'],
  'life-ambitions':['Ambitions','★','Personal milestones and goals'],
@@ -54,7 +55,7 @@ export const pageLabels={
  'more-settings':['Settings & saves','⚙','Save slots, sound and new life']
 };
 export const rootTitles={Life:'Life',People:'Relationships',Work:'Occupation',World:'Activities',Money:'Assets',More:'Game menu'};
-export const lifeActivityPages=['life-start','life-activities','life-school','life-outings','life-ambitions','life-hobbies'];
+export const lifeActivityPages=['life-arcade','life-outings','life-activities','life-school','life-hobbies','life-start','life-ambitions'];
 export function relationshipGroup(role){const r=String(role||'').toLowerCase();if(['partner','spouse','wife','husband'].includes(r))return 'Love';if(['father','mother','parent','stepfather','stepmother'].includes(r))return 'Parents';if(['brother','sister','sibling'].includes(r))return 'Siblings';if(['child','son','daughter'].includes(r))return 'Children';if(/grand|uncle|aunt|cousin|niece|nephew|relative/.test(r))return 'Extended family';if(/classmate/.test(r))return 'Classmates';if(/coworker|colleague/.test(r))return 'Coworkers';if(/friend/.test(r))return 'Friends';return 'Other contacts';}
 export function groupRelationships(people=[]){const order=['Love','Parents','Siblings','Children','Extended family','Friends','Classmates','Coworkers','Other contacts','In memory'];const groups=new Map(order.map(x=>[x,[]]));for(const p of people)groups.get(p.alive?relationshipGroup(p.role):'In memory').push(p);return order.filter(x=>groups.get(x).length).map(label=>({label,people:groups.get(label)}));}
 export function pageParent(tab,section){return tab==='Life'&&section&&section!=='life-journal'?'World':section?tab:'Life';}
