@@ -19,8 +19,8 @@ export function MainGameMenu({dark,onClose,onNew,onSave,onSaves,onModes,onOpen,o
  ['saved-lives','Lives in Progress','👥',counts.saves+' saved '+(counts.saves===1?'life':'lives')+' in this mode',onSaves],
  ['game-modes','Game Modes','🎮','Classic, Alternate Destinies and Mandarin',onModes]]],
  ['COLLECTIONS',[
- ['more-achievements','Achievements','🏆',counts.achievements+' / '+counts.achievementTotal+' unlocked in this life',()=>onOpen('more-achievements')],
- ['more-challenges','Challenges','🎯',counts.challenges+' / '+counts.challengeTotal+' completed in this life',()=>onOpen('more-challenges')],
+ ['more-achievements','Achievements','🏆',counts.achievements+' / '+counts.achievementTotal+' collected in this mode',()=>onOpen('more-achievements')],
+ ['more-challenges','Challenges','🎯',counts.challenges+' / '+counts.challengeTotal+' completed in this mode',()=>onOpen('more-challenges')],
  ['more-collection','Life Ribbons','🎀',counts.ribbons+' / '+counts.ribbonTotal+' collected',()=>onOpen('more-collection')],
  ['careers','Careers','💼',counts.careers+' / '+counts.careerTotal+' held in this life',onCareers],
  ['past-lives','Past Lives','📚',counts.completed+' completed '+(counts.completed===1?'life':'lives'),onPast]]],
