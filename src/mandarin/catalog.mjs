@@ -1,3 +1,4 @@
+import {comedyLessons} from './everyday-comedy-lessons.mjs';
 // Original curated vocabulary and choice translations. No scenario effects or logic live here.
 export const vocabulary=Object.freeze([
   {
@@ -42600,5 +42601,6 @@ export const authoredLessons=Object.freeze([
         "pinyin": "Xiǎngshòu ānjìng de xiàwǔ"
       }
     ]
-  }
+  },
+  ...comedyLessons
 ]);
