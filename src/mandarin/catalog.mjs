@@ -1,4 +1,5 @@
 import {comedyLessons} from './everyday-comedy-lessons.mjs';
+import {relationshipDramaBundle} from '../content/relationship-drama.mjs';
 // Original curated vocabulary and choice translations. No scenario effects or logic live here.
 export const vocabulary=Object.freeze([
   {
@@ -42602,5 +42603,6 @@ export const authoredLessons=Object.freeze([
       }
     ]
   },
-  ...comedyLessons
+  ...comedyLessons,
+  ...relationshipDramaBundle(1311).lessons
 ]);
