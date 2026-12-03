@@ -1,3 +1,5 @@
+import {currentLifeMemories} from './long-reunions.mjs';
+import {attachNpcSource,validNpcOfferSource} from './npc-opportunity-sources.mjs';
 // Optional history-driven offers. Separate from mandatory events; no RNG stream changes.
 const int=n=>Number.isSafeInteger(n)&&n>=0,hash=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967296;};
 const defs={
@@ -14,7 +16,7 @@ const fresh=()=>({version:1,serial:0,lastOffer:null,lastYear:null,active:null,re
 const adult=s=>s.alive&&s.age>=18&&s.age<110&&!s.justice?.years&&!s.justice?.case;
 const person=(s,id)=>s.people.find(p=>p.id===id&&p.alive);
 const jobOK=(s,j)=>!!j&&s.age>=18&&!s.retired&&!s.business&&!s.profession&&s.job?.id!==j.id&&s.education>=j.education&&s.stats.knowledge>=j.knowledge;
-const recentVisit=(s,p)=>p.memories?.some(m=>m.age>=s.age-8&&/spent time|gift|visit/i.test(m.text));
+const recentVisit=(s,p)=>currentLifeMemories(s,p).some(m=>m.age>=s.age-8&&/spent time|gift|visit/i.test(m.text));
 const pay=(n,c)=>Math.round(n*c.salary),cost=(n,c)=>Math.round(n*c.cost);
 function candidates(s,ctx,c){
  const out=[],add=(type,extra={})=>out.push({type,context:'',personId:null,personName:null,jobId:null,cost:0,gross:0,...extra});
@@ -29,7 +31,7 @@ function candidates(s,ctx,c){
  const last=s.creativeProductions?.records?.at(-1);
  if(e?.path&&last?.success===false&&last.age>=s.age-3&&({film:'Film director',record:'Recording musician',role:'Film actor'})[last.type]===e.path)add('comeback',{context:e.path});
  if(s.age>=60&&relative)add('archive',{personId:relative.id,personName:relative.name});
- return out;
+ return attachNpcSource(s,out,ctx.careers,jobOK);
 }
 function validNow(s,a,careers){if(!adult(s)||s.age>a.due)return false;if(a.personId!==null&&!person(s,a.personId))return false;
  if(a.type==='referral')return jobOK(s,careers[a.jobId]);
@@ -37,12 +39,12 @@ function validNow(s,a,careers){if(!adult(s)||s.age>a.due)return false;if(a.perso
  if(a.type==='commission'||a.type==='comeback')return s.world?.entertainment?.path===a.context;
  return true;
 }
-function close(s,q,status,ctx,extra={}){const a=q.active;if(!a)return;q.records.push({id:a.id,type:a.type,age:s.age,offered:a.offered,context:a.context,personName:a.personName,status,net:0,...extra});q.records=q.records.slice(-24);q.active=null;ctx.add(s,defs[a.type].title+' · '+status+'.','story',defs[a.type].title+': '+(status==='declined'?'I declined the offer.':status==='alternative'?'I chose an alternative response.':status==='expired'?'I let the offer expire.':status==='withdrawn'?'The offer was withdrawn.':status==='unfinished'?'The offer remained unfinished.':status==='accepted'?'I accepted the offer.':'The recorded outcome was '+status+'.')+(extra.net!==undefined?' The net financial result was '+(extra.net<0?'a loss of $':'$')+Math.abs(extra.net).toLocaleString('en-US')+'.':''));}
+function close(s,q,status,ctx,extra={}){const a=q.active;if(!a)return;q.records.push({id:a.id,type:a.type,age:s.age,offered:a.offered,context:a.context,personName:a.personName,...(a.source?{source:a.source,personId:a.personId}:{}),status,net:0,...extra});q.records=q.records.slice(-24);q.active=null;ctx.add(s,defs[a.type].title+' · '+status+'.','story',defs[a.type].title+': '+(status==='declined'?'I declined the offer.':status==='alternative'?'I chose an alternative response.':status==='expired'?'I let the offer expire.':status==='withdrawn'?'The offer was withdrawn.':status==='unfinished'?'The offer remained unfinished.':status==='accepted'?'I accepted the offer.':'The recorded outcome was '+status+'.')+(extra.net!==undefined?' The net financial result was '+(extra.net<0?'a loss of $':'$')+Math.abs(extra.net).toLocaleString('en-US')+'.':''));}
 export function opportunityRefresh(s,ctx){const q=s.dynamicOpportunities,a=q?.active;if(!a)return;if(!s.alive)close(s,q,'unfinished',ctx);else if(s.age>a.due)close(s,q,'expired',ctx);else if(!validNow(s,a,ctx.careers)&&adult(s))close(s,q,'withdrawn',ctx);}
 export function opportunityYear(s,ctx,c){if(!adult(s))return;const q=s.dynamicOpportunities??=fresh();if(q.lastYear===s.age)return;q.lastYear=s.age;opportunityRefresh(s,ctx);if(q.active||q.lastOffer!==null&&s.age-q.lastOffer<3)return;
  const options=candidates(s,ctx,c).filter(x=>!q.records.some(r=>r.type===x.type&&s.age-r.offered<6));if(!options.length)return;
  const roll=ctx.roll||((key)=>hash(s.lifeId+':'+s.rng+':'+s.age+':opportunity:'+key));if(roll('offer')>=.34)return;
- const a=options[Math.min(options.length-1,Math.floor(roll('type')*options.length))];q.lastOffer=s.age;q.active={...a,id:++q.serial,offered:s.age,due:Math.min(109,s.age+1),seed:Math.floor(roll('result')*4294967295)>>>0};ctx.add(s,'New opportunity: '+defs[a.type].title+'.','story',defs[a.type].title+'. '+(a.personName?'The opportunity came through '+a.personName+'. ':'')+(a.context?'It related to '+a.context+'. ': '')+'I had until age '+q.active.due+' to consider it.');
+ const a=options[Math.min(options.length-1,Math.floor(roll('type')*options.length))];q.lastOffer=s.age;q.active={...a,id:++q.serial,offered:s.age,due:Math.min(109,s.age+1),seed:Math.floor(roll('result')*4294967295)>>>0};ctx.add(s,'New opportunity: '+defs[a.type].title+'.','story',defs[a.type].title+'. '+(a.personName?'The opportunity came through '+a.personName+'. ':'')+(a.source?'Their recent milestone: '+a.source.text+' ':'')+(a.context?'It related to '+a.context+'. ': '')+'I had until age '+q.active.due+' to consider it.');
 }
 const labels={referral:['Accept the position','Thank the contact and stay on your current path'],order:['Fulfill the order','Discuss a smaller future order'],commission:['Complete the commission','Ask for feedback instead'],coaching:['Run the paid coaching clinic','Mentor informally'],reunion:['Meet and reminisce','Send a thoughtful message'],comeback:['Attend the workshop','Reflect on the setback independently'],archive:['Record your family story','Share one important memory']};
 export function opportunityCommands(s,ctx){const a=state(s).active;if(!a||!validNow(s,a,ctx.careers))return [];const l=labels[a.type];return [{id:'opportunity:accept',label:l[0],detail:(a.cost?'Cost $'+a.cost.toLocaleString('en-US')+' · ':'')+(a.gross?'Potential receipt $'+a.gross.toLocaleString('en-US')+' · ':'')+'One activity',enabled:s.actions>0&&s.cash>=a.cost},{id:'opportunity:alternative',label:l[1],detail:'No fee · one activity · different outcome',enabled:s.actions>0},{id:'opportunity:decline',label:'Decline opportunity',detail:'One activity; you may also let the offer expire',enabled:s.actions>0}];}
@@ -63,6 +65,6 @@ export function opportunityAct(s,id,ctx){const q=s.dynamicOpportunities,a=q?.act
 export function opportunityView(s,ctx){const q=state(s),a=q.active;return {active:a?{...a,...defs[a.type],available:validNow(s,a,ctx.careers)}:null,records:q.records.slice(-5).reverse().map(r=>({...r,title:defs[r.type].title})),legacy:q.legacy};}
 export function inheritOpportunities(n,s){if(!s.dynamicOpportunities)return;const q=state(s);n.dynamicOpportunities=fresh();n.dynamicOpportunities.legacy=[...q.legacy,...q.records.filter(r=>r.status==='accepted'&&['archive','reunion','comeback'].includes(r.type)).slice(-5).map(r=>({name:s.name,type:r.type,title:defs[r.type].title,age:r.age}))].slice(-20);}
 export function validateOpportunities(s,careers){const q=s.dynamicOpportunities;if(q===undefined)return true;const a=q?.active;if(!q||q.version!==1||!int(q.serial)||!['lastOffer','lastYear'].every(k=>q[k]===null||int(q[k])&&q[k]<=s.age)||!Array.isArray(q.records)||q.records.length>24||!Array.isArray(q.legacy)||q.legacy.length>20)return false;
- if(a&&(!defs[a.type]||!int(a.id)||a.id>q.serial||!int(a.offered)||a.offered>s.age||!int(a.due)||a.due!==Math.min(109,a.offered+1)||!int(a.seed)||a.seed>4294967295||!int(a.cost)||!int(a.gross)||typeof a.context!=='string'||!(a.personId===null&&a.personName===null||int(a.personId)&&typeof a.personName==='string'&&s.people.some(p=>p.id===a.personId))||(a.type==='referral'?!int(a.jobId)||!careers[a.jobId]:a.jobId!==null)))return false;
- return q.records.every(r=>r&&defs[r.type]&&int(r.id)&&r.id<=q.serial&&int(r.age)&&r.age<=s.age&&int(r.offered)&&r.offered<=r.age&&typeof r.context==='string'&&(r.personName===null||typeof r.personName==='string')&&['accepted','alternative','declined','setback','expired','withdrawn','unfinished'].includes(r.status)&&Number.isSafeInteger(r.net))&&q.legacy.every(r=>r&&defs[r.type]&&typeof r.name==='string'&&typeof r.title==='string'&&int(r.age));
+ if(a&&(!validNpcOfferSource(a)||!defs[a.type]||!int(a.id)||a.id>q.serial||!int(a.offered)||a.offered>s.age||!int(a.due)||a.due!==Math.min(109,a.offered+1)||!int(a.seed)||a.seed>4294967295||!int(a.cost)||!int(a.gross)||typeof a.context!=='string'||!(a.personId===null&&a.personName===null||int(a.personId)&&typeof a.personName==='string'&&s.people.some(p=>p.id===a.personId))||(a.type==='referral'?!int(a.jobId)||!careers[a.jobId]:a.jobId!==null)))return false;
+ return q.records.every(r=>r&&validNpcOfferSource(r)&&defs[r.type]&&int(r.id)&&r.id<=q.serial&&int(r.age)&&r.age<=s.age&&int(r.offered)&&r.offered<=r.age&&typeof r.context==='string'&&(r.personName===null||typeof r.personName==='string')&&['accepted','alternative','declined','setback','expired','withdrawn','unfinished'].includes(r.status)&&Number.isSafeInteger(r.net))&&q.legacy.every(r=>r&&defs[r.type]&&typeof r.name==='string'&&typeof r.title==='string'&&int(r.age));
 }

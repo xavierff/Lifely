@@ -1,0 +1,3 @@
+# Phase 33E — Game feedback
+
+State-derived arcade round and completion audio reuses bundled tap/success sounds. No sound on load, abandonment or repeated state. Optional device-local vibration defaults off and triggers milestones and game completions; React Native Vibration uses platform-native behavior (iOS has a fixed-duration vibration). Web skips vibration. Arcade option changes use a short reduced-motion-aware opacity transition. Hidden realistic game modes disable the life feedback hook. No dependency or save schema changes. Native sound/vibration testing and complete CI remain required. Realistic feedback occurs after validated in-memory transition, before asynchronous disk save completion, matching existing behavior.

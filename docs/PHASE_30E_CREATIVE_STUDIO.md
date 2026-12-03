@@ -1,0 +1,3 @@
+# Phase 30E — Creative skill studio
+
+Three five-stage replayable practice games: Screen test, Live show lab, Creator studio. Each starts with 60 isolated practice credits and craft/reach/team at 20. Seeded rotating briefs, visible costs and bonus focus; elite targets the weakest recorded meter. Reconstruct all changes from choices, save bounded result. Match active entertainment paths or specialist professions for +2 performance and capped +2 fame/metric on wins; no release, royalties, awards, contract or cash generated. Existing full productions remain unchanged. Three-option abstract exercises; no live audio, timing or animation. Native testing pending.

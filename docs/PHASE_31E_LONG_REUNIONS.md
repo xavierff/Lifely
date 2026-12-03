@@ -1,0 +1,3 @@
+# Phase 31E — Long-gap reunions and regression repair
+
+Existing old-friend/rival invitations can carry an actual ten-year-or-older last recorded memory or dialogue. Do not present inherited untagged memories as personal history in later generations. Display memory, record actual bond/trust/rivalry impact on attendance, retain invitation cost and annual limits. Also repair malformed OpportunityBoard history JSX and allow player-age-under-18 NPC source events (the source is an adult NPC milestone, not the player's age). Add diagnostic seed/age to the 1,000-lifetime test. Full rerun required; no claim that all invariant causes are confirmed.

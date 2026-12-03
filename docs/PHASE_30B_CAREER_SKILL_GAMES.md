@@ -1,0 +1,3 @@
+# Phase 30B — Career skill games
+
+Six new five-round fictional exercises: hospital handoff, evidence desk, prototype workshop, analyst challenge, mystery investigation and kitchen service. Available from 18 for exploration; wins in a matching profession or occupation add 3 performance, plus up to 2 specialist metric for a matching specialist. Existing mastery, score, activity and yearly caps apply. Career section provides direct access. Role matching uses existing job industry/title or profession ID. Medical/legal/engineering cases are abstract fictional records, not professional advice. Arithmetic and handoff puzzles increase in complexity with mastery; other formats use the existing higher score benchmarks. No new save fields, native tests pending.

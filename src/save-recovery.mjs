@@ -12,10 +12,16 @@ export async function readLifeSlot(storage,key,validate){
 export async function writeLifeSlot(storage,key,game,validate,{replace=false}={}){
  const raw=JSON.stringify(game);
  if(!parseValidated(raw,validate))throw Error('Cannot write an invalid life.');
- const old=await storage.getItem(key);
- // Stage the validated candidate before replacing anything. A failed write never destroys a valid previous backup.
+ const old=await storage.getItem(key),oldValid=parseValidated(old,validate);
+ // If the only recoverable copy is staged, preserve it before replacing the staging key.
+ if(!oldValid){const staged=await storage.getItem(key+'.pending'),backup=await storage.getItem(key+'.backup');const pendingValid=parseValidated(staged,validate),backupValid=parseValidated(backup,validate);
+  if(!replace&&!pendingValid&&!backupValid&&[old,staged,backup].some(v=>v!=null))throw Error('Unreadable save is protected. Explicit replacement required.');
+  if(pendingValid){await storage.setItem(key+'.backup',staged);if(await storage.getItem(key+'.backup')!==staged)throw Error('Recovery backup verification failed.');}
+ }
+ // Confirm the staged bytes before changing any valid primary.
  await storage.setItem(key+'.pending',raw);
- if(!replace&&parseValidated(old,validate))await storage.setItem(key+'.backup',old);
+ if(await storage.getItem(key+'.pending')!==raw)throw Error('Staged save verification failed.');
+ if(!replace&&oldValid){await storage.setItem(key+'.backup',old);if(await storage.getItem(key+'.backup')!==old)throw Error('Backup verification failed.');}
  await storage.setItem(key,raw);
  if(await storage.getItem(key)!==raw)throw Error('Save verification failed.');
  // An intentional replacement must not retain the previous life as the ordinary backup.

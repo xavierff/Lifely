@@ -1,0 +1,3 @@
+# Phase 34F — iOS release readiness
+
+Candidate stays 2.3.0 (114), bundle com.xavierff.lifely. Expo SDK 58 audio plugin explicitly disables microphone, Android recording and both background modes. Source preflight enforces these settings, and signed archive inspection checks final Info.plist before export. Existing main-commit CI gate, macOS/Xcode target check, provisioning expiry and certificate matching, manual signing and opt-in upload remain unchanged. Build 114 has not been checked against live App Store Connect; native build, signing secret validity, store metadata and actual device verification remain pending. No TestFlight dispatch or merge. Focused config tests passed. Reference: https://docs.expo.dev/versions/v58.0.0/sdk/audio/ .

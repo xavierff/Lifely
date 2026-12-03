@@ -1,0 +1,3 @@
+# Phase 30C — Individual sports competitions
+
+Six new five-round skill games (tennis, badminton, table tennis, athletics, bowling, symbolic target archery). Each session includes a deterministic simulated rival, rated 45/65/85 by mastery. Current opponent score is visible, future scores hidden. Match win/draw/loss is independent of the benchmark, and winners receive a bounded +2 reputation. Existing personal best, mastery and two-session limit apply. Lifetime match counters are optional and validated; recent results retain rival score. No real physical instructions, no full brackets, no additional RNG calls or native graphics. Existing league and hobby championship systems remain separate.

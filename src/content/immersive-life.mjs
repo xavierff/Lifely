@@ -1,3 +1,4 @@
+import {agedHair,previewAges} from './portrait-aging.mjs';
 // Visual identity and yearly recap are derived from the authoritative simulation.
 const keys=['health','happiness','knowledge','confidence','stress','kindness','social','creativity','reputation','performance'];
 const age=n=>Number.isInteger(n)&&n>=0&&n<=110,integer=Number.isSafeInteger;
@@ -18,11 +19,12 @@ export function portraitMood(alive,stats={}){
 }
 export function portraitView(s){
  const look=validAppearance(s.appearance)&&s.appearance?s.appearance:appearanceDefaults(s),a=s.age,t=s.stats||{};
- return {stage:a<3?'baby':a<13?'child':a<20?'teen':a<45?'adult':a<65?'mature':'elder',mood:portraitMood(s.alive,t),skin:skins[look.skin],hair:a>=75?'#D9D7D1':a>=55?'#A5A3A2':hairs[look.hair],clothes:clothes[look.clothes],style:look.style,age:a};
+ return {stage:a<3?'baby':a<13?'child':a<20?'teen':a<45?'adult':a<65?'mature':'elder',mood:portraitMood(s.alive,t),skin:skins[look.skin],hair:agedHair(hairs[look.hair],a),clothes:clothes[look.clothes],style:look.style,age:a};
 }
 export function npcPortraitView(p){
- return portraitView({lifeId:'npc-'+p.id+'-'+p.name,age:p.age,alive:p.alive,stats:{health:70,happiness:p.world?.joy??p.bond,stress:Math.max(0,100-(p.world?.joy??p.bond))}});
+ return portraitView({lifeId:'npc-'+p.id+'-'+p.name,age:p.age,alive:p.alive,stats:{health:p.world?.health??70,happiness:p.world?.joy??p.bond,stress:Math.max(0,100-(p.world?.joy??p.bond))}});
 }
+export function agePreviewViews(person){return previewAges.map(({age,label})=>({age,label,view:portraitView({...person,age,alive:true,stats:{health:85,happiness:65,stress:20}})}));}
 // A transient UI event; derives only from successful changes in the same life.
 export function milestoneBetween(before,after){
  if(!before||!after||before.lifeId!==after.lifeId)return null;

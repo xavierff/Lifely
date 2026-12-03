@@ -1,0 +1,3 @@
+# Phase 32A — Alternative starting backgrounds
+
+Six original premises across the three existing protagonists, each with explicit starting resource, ability, personal bond and NPC trust tradeoffs. The player chooses the canonical opening, one-year-later opening, or either background. Backgrounds keep the same character identity, age, opening scene, existing narrative routes and separate eight-slot save namespace. Optional origin metadata is preserved in forks; descendants do not display the ancestor’s background as their own. No new protagonist, event, ending, or collection count. Existing saves without origin metadata remain valid. Tests cover the six profiles, all eighteen opening choices and checkpoint forks. Full CI/native verification required.

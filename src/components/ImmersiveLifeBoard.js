@@ -1,18 +1,22 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {View,Text,Pressable,StyleSheet,Animated,AccessibilityInfo} from 'react-native';
 import {palette as theme,chapterPresentation} from '../content/visual-system.mjs';
+import {portraitGeometry} from '../content/portrait-aging.mjs';
 const C={ink:theme.text,muted:theme.muted,gold:theme.gold,green:theme.accent};
 const delta=n=>(n<0?'−':'+')+Math.abs(n).toLocaleString('en-US'),cash=n=>(n<0?'−':'+')+'$'+Math.abs(n).toLocaleString('en-US');
 export function CharacterPortrait({view:v,name,compact=false,testID='character-portrait'}){
- const child=['baby','child'].includes(v.stage),elder=['mature','elder'].includes(v.stage),eyes=['tired','remembered','delighted'].includes(v.mood)?2:5,joy=['happy','delighted'].includes(v.mood),sad=['sad','worried'].includes(v.mood),tone=chapterPresentation(v.age??0).tone;
- return <View testID={testID} accessibilityRole="image" accessibilityLabel={name+', '+v.stage+', '+v.mood} style={[S.portrait,compact&&{width:68,height:80}]}>
-  <View style={[S.halo,{borderColor:tone}]}/><View style={S.backdropLine}/><View style={[S.shoulders,{backgroundColor:v.clothes,width:child?44:56}]}/><View style={[S.collar,{backgroundColor:tone}]}/><View style={[S.neck,{backgroundColor:v.skin}]}/>
-  <View style={[S.face,{backgroundColor:v.skin,width:child?44:40,height:child?44:48,top:child?17:11}]}>
-   <View style={[S.hair,{backgroundColor:v.hair,height:v.stage==='baby'?9:v.style===0?14:19,borderBottomLeftRadius:v.style===2?14:5,borderBottomRightRadius:v.style===1?15:5}]}/>
-   <View style={[S.eye,{left:9,height:eyes}]}/><View style={[S.eye,{right:9,height:eyes}]}/>
-   {sad?<><View style={[S.brow,{left:6,transform:[{rotate:'-13deg'}]}]}/><View style={[S.brow,{right:6,transform:[{rotate:'13deg'}]}]}/></>:null}
-   <View style={S.nose}/>{joy?<><View style={[S.cheek,{left:5}]}/><View style={[S.cheek,{right:5}]}/></>:null}<View style={[S.mouth,joy&&S.smile,sad&&S.frown,v.mood==='delighted'&&S.delighted,v.mood==='tired'&&{opacity:.7}]}/>{v.mood==='sad'?<View style={S.tear}/>:null}
-   {elder?<><View style={[S.line,{left:4}]}/><View style={[S.line,{right:4}]}/></>:null}
+ const g=portraitGeometry(v.stage,v.style),eyes=['tired','remembered','delighted'].includes(v.mood)?2:5,joy=['happy','delighted'].includes(v.mood),sad=['sad','worried'].includes(v.mood),tone=chapterPresentation(v.age??0).tone;
+ return <View testID={testID} accessibilityRole="image" accessibilityLabel={name+', '+v.stage+', '+v.mood} style={[S.portrait,compact&&{width:68,height:80},v.mood==='remembered'&&{borderColor:'#B9A994',backgroundColor:'#4A4946'}]}>
+  <View style={[S.halo,{borderColor:tone,opacity:v.mood==='remembered'?.65:1}]}/><View style={S.backdropLine}/><View style={[S.shoulders,{backgroundColor:v.clothes,width:g.shoulders}]}/><View style={[S.collar,{backgroundColor:tone}]}/><View style={[S.neck,{backgroundColor:v.skin,width:v.stage==='baby'?11:15}]}/>
+  <View style={{position:'absolute',top:g.top+g.eyeTop-2,width:g.width+7,height:9,backgroundColor:v.skin,borderRadius:5}}/>
+  <View style={[S.face,{backgroundColor:v.skin,width:g.width,height:g.height,top:g.top,borderRadius:g.radius}]}>
+   <View style={[S.hair,{backgroundColor:v.hair,height:g.hairHeight,borderBottomLeftRadius:v.style===2?14:5,borderBottomRightRadius:v.style===1?15:5}]}/>
+   {v.stage!=='baby'?<View style={{position:'absolute',top:4,left:v.style===1?5:9,right:8,height:2,borderRadius:1,backgroundColor:'#FFFFFF',opacity:.14}}/>:null}
+   <View style={[S.eye,{left:g.eyeGap,top:g.eyeTop,height:eyes}]}/><View style={[S.eye,{right:g.eyeGap,top:g.eyeTop,height:eyes}]}/>
+   {sad?<><View style={[S.brow,{left:6,top:g.eyeTop-4,transform:[{rotate:'-13deg'}]}]}/><View style={[S.brow,{right:6,top:g.eyeTop-4,transform:[{rotate:'13deg'}]}]}/></>:null}
+   <View style={[S.nose,{top:g.eyeTop+5}]}/>{joy?<><View style={[S.cheek,{left:5,top:g.eyeTop+7}]}/><View style={[S.cheek,{right:5,top:g.eyeTop+7}]}/></>:null}
+   <View style={[S.mouth,{top:g.mouthTop},joy&&S.smile,sad&&S.frown,v.mood==='delighted'&&S.delighted,v.mood==='tired'&&{opacity:.7}]}/>{v.mood==='sad'?<View style={[S.tear,{top:g.eyeTop+6}]}/>:null}
+   {g.lines>0?<><View style={[S.line,{left:4,top:g.eyeTop+7}]}/><View style={[S.line,{right:4,top:g.eyeTop+7}]}/></>:null}{g.lines>1?<><View style={[S.line,{left:7,top:g.mouthTop+3,width:5}]}/><View style={[S.line,{right:7,top:g.mouthTop+3,width:5}]}/></>:null}
   </View>
  </View>;
 }

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compactLayout} from '../src/content/interface-tokens.mjs';
+test('compact dock leaves four 44-point touch targets at 320 and 360 logical pixels',()=>{for(const width of [320,360,390,430]){const l=compactLayout(width),remaining=width-6-4*l.dockGap-l.ageSize;assert.ok(remaining/4>=44);assert.ok(l.ageSize>=44);assert.equal(l.narrow,width<=360);}});
+test('narrow header reduces noninteractive spacing, not touch targets',()=>{const small=compactLayout(320),large=compactLayout(390);assert.ok(small.headerPadding<large.headerPadding);assert.ok(small.headerGap<large.headerGap);assert.ok(small.brandSize<large.brandSize);assert.ok(small.dockLabel>=10);});

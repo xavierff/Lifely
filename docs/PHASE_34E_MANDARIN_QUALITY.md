@@ -1,0 +1,3 @@
+# Phase 34E — Mandarin quality gate
+
+Executed a full structural scan of the current 1,000 vocabulary entries, 1,263 bilingual stories, 3,445 choices and 116 sentence exercises. Checks validate uniqueness, required fields, vocabulary references, exact placeholder parity, and complete Hanzi/Pinyin tile alignment. Fixed five ambiguous English alias groups: cash, interest rate, pay the bill, phone call, and examination (requires disambiguating school/medical context). Zero-limit vocabulary requests now return no entries. Source tests passed against actual catalog and matcher. These tests do not certify semantic accuracy, naturalness, all tone marks or native speech; native-speaker review and full CI remain outstanding. No simulation or saved-learning schema changes.

@@ -1,0 +1,3 @@
+# Phase 33G — Compact cross-mode layout
+
+At widths <=360 logical pixels, reduce header padding/gaps, abbreviate generation text (full accessible label), shorten visible dock labels (original accessibility labels retained), and use a 58-point age button. The four neighboring tabs retain at least 44 points in the intended 320-point dock budget. Mandarin dock colors match the mode header, learning tools remain in one horizontal row beneath the title, and fictional navigation wraps into flexible rows. New automated cross-mode browser regression at 320px includes fictional biography retention after closing mode menu. Direct layout-budget tests passed; browser execution and actual device visual review remain pending.

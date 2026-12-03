@@ -1,0 +1,3 @@
+# Phase 34B — View computation and long-life performance
+
+Cache 31 single-argument read-only engine views plus portrait and Mandarin context per immutable game snapshot. Unrequested cached detail views do not execute; repeated renders reuse existing derived values, including null. Existing broad derived memo remains. Inactive realistic modes retain Game state and save queue, but no longer render the screen subtree; transient component-local controls reset on mode changes. Memoir duplicate-decision matching uses a Set rather than repeated full scans, preserving exact keys and narrative output. No saved schema, reward or simulation changes. Focused tests pass. Device memory and timing improvements are not measured; CI/browser regression remains required.

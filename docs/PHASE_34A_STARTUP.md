@@ -1,0 +1,3 @@
+# Phase 34A — Startup I/O consolidation
+
+Classic and Mandarin startup now read/validate each of the three slots once, instead of twice, and merge the same snapshot into the profile and slot summaries. Independent storage reads run concurrently; profile backup remains lazy. Active slot and recovery semantics unchanged. Slot refresh after switching uses parallel reads. A single readiness-driven splash replaces the fixed 850ms overlay and duplicate loading splash. No saved schema or simulation changes. Source tests cover exact read count, invalid selection, recovered slots, profile fallback and no mutation. Actual launch timing, native rendering and CI remain to be verified; no claimed device speedup.

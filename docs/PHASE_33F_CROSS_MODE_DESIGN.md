@@ -1,0 +1,3 @@
+# Phase 33F — Cross-mode consistency
+
+Shared interface tokens for touch targets, spacing and fictional-mode typography; distinctive green, warm red and violet brand headers. Fixed fictional mode bar exposes the mode menu even when scrolling. Canceling the mode menu retains the selected fictional timeline and page; actual mode changes retain existing separate save behavior. Mandarin toolbar uses a compact horizontally scrollable row with minimum 44-point controls and unchanged accessible labels. No simulation, save schema or learning-level changes. Focused tests cover shared tokens and mount policy; full bundle and narrow-screen browser/device checks pending.

@@ -1,0 +1,3 @@
+# Phase 31D — NPC-driven offers
+
+Recent observed employment milestones or completed ambitions of trusted adult contacts can attach provenance to existing opportunities. Referrals are restricted to qualified roles in the contact’s actual industry; achieved creative, career or service goals can source existing eligible commission, order or coaching offers. Standard costs, rewards, expiry and acceptance rules remain. No fabricated jobs, additional cash or new offer types. Source retained on closing. Fix Phase 31B regression by excluding ordinarily evolved edges from the supplemental annual encounter pass. New targeted source tests; full CI pending.

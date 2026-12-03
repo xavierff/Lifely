@@ -1,0 +1,3 @@
+# Phase 32B — Exclusive origin stories
+
+Six optional starting profiles receive authored two-decision detours before the original central crisis. Each first decision opens a distinct follow-up scene with three responses. 18 additional scenes, 48 choices, genuine stat/trust changes and optional delayed effects. Canonical/later starts are unchanged, separate catalog counts retained. Origin-specific active/checkpoint scene validation prevents other backgrounds from entering the detour. Existing saves already at or past the main crisis do not retroactively replay it. Forking restores the origin and the selected checkpoint. Tests cover 108 opening/branch paths. Full integration and native QA pending.

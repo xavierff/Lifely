@@ -1,4 +1,6 @@
 import {conversationNarrative} from './life-narrative.mjs';
+import {independentRelationshipYear} from './independent-relationships.mjs';
+import {inheritHeirContacts} from './inherited-social-contacts.mjs';
 // Offline, version-2-save-compatible dialogue and autonomous social graph.
 import {emotionalReadyFor,emotionalRecordConversation,emotionalState} from './emotional-memory.mjs';
 // Branches are authored rather than generated remotely. The engine owns validation and saving.
@@ -267,6 +269,7 @@ export function relationshipYear(s,ctx){
  if(s.age<13)return s;
  const n=ensureNetwork(s),nodes=conversationPeople(s).filter(p=>p.age===undefined||p.age>=12).slice(0,30);
  if(nodes.length<2)return s;
+ const touched=new Set();
  // Autonomous meetings are evaluated every year, independent of player dialogue.
  for(let j=0;j<2;j++){
   const a=nodes[Math.floor(ctx.rng(s)*nodes.length)],b=nodes[Math.floor(ctx.rng(s)*nodes.length)];
@@ -277,13 +280,14 @@ export function relationshipYear(s,ctx){
    const initial=bound(51+affinity),loyalty=bound(48+Math.floor(affinity*.5));
    e={key,a:a.id,b:b.id,firstMetAge:s.age,trust:initial,loyalty,status:status(initial,loyalty,false),betrayals:0,years:0,memories:[]};n.edges.push(e);
   }
+  touched.add(e.key);
   const previous=e.status,change=Math.round((ctx.rng(s)-.46)*18);
   e.trust=bound(e.trust+change);
   e.loyalty=bound(e.loyalty+(change>=0?2:-3)+(ctx.rng(s)<.25?3:0));
   e.years++;
   if((previous==="allies"||previous==="friends")&&e.trust>=48&&ctx.rng(s)<.035){
    e.trust=bound(e.trust-40);e.loyalty=bound(e.loyalty-45);e.betrayals++;
-   e.memories.push({age:s.age,event:"A serious breach of trust"});
+   e.memories.push({age:s.age,event:"A serious breach of trust"});e.memories=e.memories.slice(-8);
   }
   e.status=status(e.trust,e.loyalty,e.betrayals>0&&e.trust<42);
   if(e.status!==previous&&["allies","friends","estranged","betrayed"].includes(e.status)){
@@ -304,15 +308,17 @@ export function relationshipYear(s,ctx){
    if(n.news.filter(x=>x.age===s.age).length<2)pushNews(s,record,ctx);
   }
  }
+ independentRelationshipYear(s,n,ctx,touched);
  return s;
 }
-export function inheritNetwork(next,old){
+export function inheritNetwork(next,old,heir){
  const former=old.world?.network;if(!former)return next;
  const n=ensureNetwork(next);
+ if(heir)n.inheritedContacts=inheritHeirContacts(next,old,heir);
  n.archives=[...(former.archives||[]),...(former.news||[]).filter(e=>["allies","estranged","betrayed"].includes(e.kind))].slice(-50);
  // Only surviving family relationships map to this generation; everyone else is historical.
  const valid=new Set(conversationPeople(next).filter(p=>p.kind==="person").map(p=>p.id));
- n.edges=(former.edges||[]).filter(e=>valid.has(e.a)&&valid.has(e.b)).slice(-28).map(e=>({...e,memories:(e.memories||[]).slice(-5)}));
+ n.edges=(former.edges||[]).filter(e=>valid.has(e.a)&&valid.has(e.b)).slice(-28).map(e=>({...JSON.parse(JSON.stringify(e)),memories:(e.memories||[]).map(m=>({...m})).slice(-5)}));
  n.talked={};n.conversation=null;n.histories={};
  n.lastEvent=null;return next;
 }

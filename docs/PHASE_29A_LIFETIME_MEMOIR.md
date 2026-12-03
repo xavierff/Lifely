@@ -1,0 +1,3 @@
+# Phase 29A — Autobiography and lifetime memories
+
+Read-only memoir in Life journal and final life chapter. Five age-based chapters select up to three representative retained journal or structured turning-point records; no fabricated feelings, events or achievements. Explicitly joins completed director episodes with their resolved two-year echoes using episode and participant IDs. Recurring people are grouped by stable ID, not display name. Inherited episodes and unanswered invitations are excluded. Existing saves unchanged; a capped journal cannot guarantee complete lifetime coverage. English summary view; original Mandarin journal remains intact. Full CI and native UI testing pending.

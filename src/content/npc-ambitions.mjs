@@ -1,4 +1,5 @@
 import {npcAmbitionNarrative} from './life-narrative.mjs';
+import {careerJourneyView} from './npc-career-journey.mjs';
 // Lifely 1.18.0 — NPC ambitions: autonomous goals with changing priorities.
 // Uses actual NPC profiles and alumni records, not fabricated careers, assets or partners.
 // The deterministic year loop never consumes the player RNG.
@@ -76,14 +77,14 @@ function launch(s,p,ctx){
  m.active.push(record);
  addNews(s,p.name+' began pursuing a long-term goal: '+type.title+'.',ctx,npcAmbitionNarrative(record,'start'));
 }
-const contactUpdate=(p,trust,rivalry,why,age)=>{
+const contactUpdate=(p,trust,rivalry,why,age,generation)=>{
  const raw=p.source;
  if(p.kind==='family'){
   raw.world.trust=cap((raw.world.trust??p.trust)+trust);
   raw.world.rivalry=cap((raw.world.rivalry??p.rivalry)+rivalry);
   raw.bond=cap((raw.bond??50)+Math.round(trust*.4));
   raw.memories??=[];
-  raw.memories.push({age,text:clip(why,180)});raw.memories=raw.memories.slice(-15);
+  raw.memories.push({age,text:clip(why,180),...(generation?{generation}:{})});raw.memories=raw.memories.slice(-15);
  }else{
   raw.trust=cap((raw.trust??50)+trust);
   raw.rivalry=cap((raw.rivalry??10)+rivalry);
@@ -157,7 +158,7 @@ function milestone(s,p,a,ctx,achieved){
   return 'Pursued new experiences without relocating the entire household.';
  }
  if(track==='repair'){
-  contactUpdate(p,5,-12,'Made meaningful progress repairing trust.',s.age);
+  contactUpdate(p,5,-12,'Made meaningful progress repairing trust.',s.age,s.generation);
   return 'Reduced a real rivalry and cautiously rebuilt trust.';
  }
  return null;
@@ -217,7 +218,7 @@ export function npcAmbitionAct(s,id,ctx){
  const raw=p.source,trustBefore=p.trust,rivalBefore=p.rivalry;
  const statBefore=option.stat?s.stats[option.stat]:null;
  const beforeProgress=a.progress;
- contactUpdate(p,option.trust,option.rivalry,'Discussed '+a.goal.toLowerCase()+': '+option.title,s.age);
+ contactUpdate(p,option.trust,option.rivalry,'Discussed '+a.goal.toLowerCase()+': '+option.title,s.age,s.generation);
  if(option.stat)ctx.change(s,option.stat,option.delta);
  a.progress=cap(a.progress+option.progress);
  a.stance=option.tag;
@@ -277,12 +278,12 @@ export function npcAmbitionYear(s,ctx={}){
   launch(s,p,ctx);existing.add(p.id);
  }
 }
-export function npcAmbitionView(s){
+export function npcAmbitionView(s,careers=[]){
  const m=npcAmbitionState(s);
  return {active:m.active.map(a=>{
   const p=npc(s,a.personId),w=p?.kind==='family'?p.source.world:null;
   return {...a,currentTrust:p?.trust??null,currentRivalry:p?.rivalry??null,
-   profession:p?.kind==='alumni'?p.source.profession:(p?.source.role||a.role),
+   profession:p?.kind==='alumni'?p.source.profession:(p?careerJourneyView(p.source,careers)?.occupation:a.role),careerJourney:p?.kind==='family'?careerJourneyView(p.source,careers):null,
    financialPressure:w?Math.max(0,w.debt||0):null,
    canRespond:['open','ready'].includes(a.status)};
  }).sort((a,b)=>({ready:0,open:1,waiting:2,growing:3}[a.status]??4)-
@@ -292,7 +293,7 @@ export function npcAmbitionView(s){
    startedAge:x.startedAge,endedAge:x.endedAge,ending:x.ending,
    finalLine:x.finalLine,decisions:x.decisions.length,pivots:x.pivots.slice()
   })),
-  recent:m.news.slice(-8).reverse(),ancestors:m.ancestors.slice().reverse(),
+  careerJourneys:family(s).map(p=>({id:p.id,name:p.name,...careerJourneyView(p.source,careers)})).filter(p=>p.events.length),recent:m.news.slice(-8).reverse(),ancestors:m.ancestors.slice().reverse(),
   total:m.completed.length};
 }
 export function npcAmbitionInheritance(next,old){

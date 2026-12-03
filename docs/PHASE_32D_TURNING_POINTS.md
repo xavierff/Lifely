@@ -1,0 +1,3 @@
+# Phase 32D — Unexpected turning points and decision-sensitive finales
+
+Six optional, founding-life turning points (two per protagonist), 18 authored responses. Eligibility uses actual earlier plot flags and minimum two/five world years; no compulsory interruption or extra RNG. Choices use existing bounded stat and time mechanics, with explicit affordability gates where applicable. Each point is one-time, recorded in a bounded two-record history, with immutable checkpoint fork support. Descendants do not inherit these as their personal decisions. Final chapter adds authored decision-specific reflections from recorded responses; existing 15 legacy categories and collection IDs unchanged. New focused and full engine tests; CI and native QA pending.

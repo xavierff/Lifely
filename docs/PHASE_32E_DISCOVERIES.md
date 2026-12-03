@@ -1,0 +1,3 @@
+# Phase 32E — Destiny discovery journal
+
+Optional compatible collection field tracks twelve completed starting configurations, eighteen distinct turning responses, six specialist best scores and a founding-life fork discovery. Scores are also retained per founding-life save, preventing a later board from replacing an unsynced earlier best. Collection merging remains monotonic and deduplicated across active and archived timelines. Existing collection key, fifteen endings and award IDs unchanged; no rewards or unlock gates. Older lives lacking explicit origin metadata are not assumed to have completed a particular background. Heirs never earn ancestor personal discoveries. Focused tests and full engine regression added; full CI and native QA pending.
