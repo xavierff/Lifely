@@ -52,3 +52,17 @@ test('a new player reaches a real choice on the first Age Up without a tutorial 
  const decision=page.getByTestId('life-decision');await expect(decision).toBeVisible();await expect(page.getByTestId('story-spotlight')).toContainText('Little adventures');const e=await page.evaluate(()=>JSON.parse(localStorage.getItem('lifely.save.v2')).pending);const card=E.events[e];expect(card.opening).toBe(true);expect(card.min).toBe(1);
  await decision.getByRole('button',{name:card.choices[0].text,exact:true}).click();await expect(page.getByTestId('story-timeline')).toContainText(card.choices[0].narrative);await expect(page.getByTestId('advance-year')).toBeEnabled();
 });
+
+test('global Load Life selects the exact second save in each mode without overwriting other lives',async({page})=>{
+ const a=E.createLife({seed:71001,name:'Classic One'}),b=E.createLife({seed:71002,name:'Classic Two'}),c=E.createLife({seed:71003,name:'Mandarin One'}),d=E.createLife({seed:71004,name:'Mandarin Two'});
+ const records={'lifely.save.v2':a,'lifely.save.v2.2':b,'lifely.mandarin.save.v1':c,'lifely.mandarin.save.v1.2':d};
+ await page.setViewportSize({width:320,height:740});await page.goto('/');await page.evaluate(v=>Object.entries(v).forEach(([k,g])=>localStorage.setItem(k,JSON.stringify(g))),records);await page.reload();
+ await page.getByTestId('game-menu-button').click();await page.getByRole('button',{name:'Load Life',exact:true}).click();
+ await expect(page.getByTestId('load-classic-2')).toContainText('Classic Two');await page.getByTestId('load-mandarin-2').click();await expect(page.getByTestId('story-header')).toContainText('Mandarin Two');
+ await page.getByTestId('game-menu-button').click();await page.getByRole('button',{name:'Load Life',exact:true}).click();await page.getByTestId('load-classic-2').click();await expect(page.getByTestId('story-header')).toContainText('Classic Two');
+ for(const [key,value] of Object.entries(records))expect(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)).toEqual(value);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(322);
+});
+test('randomized newborn displays the exact stats committed by Start Life',async({page})=>{
+ await page.setViewportSize({width:320,height:740});await page.goto('/');await expect(page.getByTestId('newborn-stats')).toBeVisible();await page.getByRole('button',{name:'Randomize character'}).click();const stats={};for(const key of ['health','happiness','knowledge','confidence'])stats[key]=parseInt(await page.getByTestId('newborn-'+key).innerText(),10);await page.getByTestId('quick-start-life').click();await expect(page.getByTestId('story-header')).toBeVisible();await expect.poll(async()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifely.save.v2')||'null')?.stats)).toMatchObject(stats);
+});
