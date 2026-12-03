@@ -8,7 +8,7 @@ const cards=E.events.filter(e=>e.comedy);
 test('twelve original comedy openings append 48 stable cards and 108 authored choices',()=>{
  assert.equal(everydayComedyKeys.length,12);assert.equal(cards.length,48);
  assert.equal(cards.reduce((n,e)=>n+e.choices.length,0),108);
- assert.deepEqual(cards,everydayComedyCards(E.events.length-48));
+ assert.deepEqual(cards,everydayComedyCards(1263));
  assert.equal(new Set(cards.map(e=>e.title)).size,48);
  assert.equal(new Set(cards.map(e=>e.prompt)).size,48);
  for(const e of cards){assert.equal(E.events[e.id],e);assert.ok(e.choices.every(c=>c.text&&c.narrative&&Object.values(c.effects).every(Number.isFinite)));const lesson=scenarioLearning(e,e.prompt);assert.ok(lesson.words.length&&lesson.authored&&lesson.story);assert.equal(lesson.story.english,e.prompt);assert.equal(lesson.choices.length,e.choices.length);assert.ok(lesson.choices.every(c=>c.phrase?.hanzi&&c.phrase?.pinyin));}
