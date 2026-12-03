@@ -1,9 +1,9 @@
 export const pageLabels={
- 'life-start':['Personal goals','✦','Identity, story focus and opportunities'],
- 'life-activities':['Everyday activities','☀','Health, hobbies and everyday choices'],
+ 'life-start':['Personal goals','⭐','Choose what matters to you'],
+ 'life-activities':['Everyday activities','☀️','Rest, exercise, learn and create'],
  'life-arcade':['Arcade & mini-games','🎮','Choose a game, beat your score and earn rewards'],
  'life-school':['School life','▤','Classmates and school memories'],
- 'life-outings':['Outings & stories','🎈','Experiences, ongoing stories and world updates'],
+ 'life-outings':['Outings & stories','🎈','Go somewhere and see what happens'],
  'life-ambitions':['Ambitions','★','Personal milestones and goals'],
  'life-hobbies':['Hobbies & competitions','🎮','Practice skills and compete'],
  'life-journal':['Life history','▤','Search all your memories'],
@@ -24,7 +24,7 @@ export const pageLabels={
  'work-challenges':['Career challenges','🎯','Play skill-based challenges'],
  'work-training':['Training & retirement','📚','Study, improve skills and manage employment'],
  'work-jobs':['Find a job','💼','Browse available careers'],
- 'world-search':['Find an activity','⌕','Search every available activity, job or relationship action'],
+ 'world-search':['Find an activity','🔎','Search all available actions'],
  'world-paths':['Special life paths','🧭','Entertainment, sports, politics, royalty and travel'],
  'world-games':['Sports & creative games','🏆','Play matches and creative productions'],
  'world-neighborhood':['Neighborhood & relocation','🏘','Community and international life'],
@@ -64,3 +64,26 @@ export function pageKey(tab,section,person){return tab+':'+(section||'root')+':'
 
 const iconColors={life:['#E4F1CF','#42692B'],people:['#F9DCE5','#963B64'],work:['#DCE8FC','#315F99'],world:['#E7DEFA','#7250A4'],money:['#F9EAC9','#94651D'],more:['#DCECEB','#216A65']};
 export function pageIconColors(id){return iconColors[String(id).split('-')[0]]||iconColors.life;}
+
+// Screen organization only: keep existing routes and availability checks intact.
+export const activityGroups=[
+ {label:'PLAY & EXPLORE',ids:['life-arcade','world-games','life-outings','life-hobbies','world-events']},
+ {label:'EVERYDAY LIFE',ids:['life-activities','life-school','world-neighborhood','world-cities']},
+ {label:'YOUR NEXT ADVENTURE',ids:['world-paths','life-start','life-ambitions','world-chronicle','world-search']}
+];
+export function activityMenuGroups(entries){
+ const pending=new Map(entries.map(e=>[e.id,e])),groups=[];
+ for(const g of activityGroups){const items=g.ids.filter(id=>pending.has(id)).map(id=>{const e=pending.get(id);pending.delete(id);return e;});if(items.length)groups.push({label:g.label,items});}
+ if(pending.size)groups.push({label:'MORE ACTIVITIES',items:[...pending.values()]});
+ return groups;
+}
+const activityColors={'life-arcade':['#FBE2A8','#72480C'],'world-games':['#C9DDF9','#244D83'],'life-outings':['#F9D8DF','#91354D'],'life-hobbies':['#E6D9F9','#603A90'],'world-events':['#FBE0C2','#873D13'],'life-activities':['#D4EBD2','#27633E'],'life-school':['#D7E7FF','#2C548A'],'world-neighborhood':['#D8EEE8','#216456'],'world-cities':['#D7E5F0','#34566C'],'world-search':['#E9E2D4','#62533A']};
+export const activityIconColors=id=>activityColors[id]||pageIconColors(id);
+export function relationshipMood(person){
+ if(!person?.alive)return {label:'Remembered',icon:'🕊️',tint:'#E2E6E9',ink:'#47515C'};
+ const bond=Math.max(0,Math.min(100,person.bond||0)),rivalry=person.world?.rivalry||0;
+ if(rivalry>=60||bond<25)return {label:'Strained',icon:'💔',tint:'#FBE0DD',ink:'#8F3530'};
+ if(bond>=80)return {label:'Very close',icon:'💖',tint:'#F8DFEB',ink:'#8B3158'};
+ if(bond>=55)return {label:'Getting along',icon:'😊',tint:'#DCF0D9',ink:'#29643D'};
+ return {label:'Growing apart',icon:'🌧️',tint:'#E0EAF7',ink:'#345678'};
+}
