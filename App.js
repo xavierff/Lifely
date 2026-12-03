@@ -12,7 +12,7 @@ import {freshLifeDraft,emptyLifeSlot} from './src/content/entertainment-start.mj
 import {keepDestinyMounted,modeHeader} from './src/content/interface-tokens.mjs';
 import * as SplashScreen from 'expo-splash-screen';
 import DestiniesScreen from './src/destinies/DestiniesScreen';
-import {lifeRequest} from './src/content/life-navigation.mjs';
+import {lifeRequest,savedLifeIdentity} from './src/content/life-navigation.mjs';
 import {MandarinProvider,MandarinToolbar,MandarinWords,MandarinPersonChat} from './src/mandarin/MandarinLearning';
 import {npcContext} from './src/mandarin/npc-conversations.mjs';
 import {modeStorage,lifeSlotKey} from './src/mandarin/learning.mjs';
@@ -162,7 +162,7 @@ function Game({onDestinies,onMandarin,onClassic,onModes,request,onRequestDone,ex
  }
  async function switchSlot(target,expectedId=null){if(target===active.current||switchingRef.current)return;switchingRef.current=true;setSwitching(true);
   try{await queue.current;const result=await readLifeSlot(AsyncStorage,slotKey(target),E.validate),g=result.game,message=recoveryMessage(result);
-   if(expectedId&&g?.lifeId!==expectedId)throw Error('Selected life changed; reopen Load Life.');
+   if(expectedId&&savedLifeIdentity(g)!==expectedId)throw Error('Selected life changed; reopen Load Life.');
    await AsyncStorage.setItem(SLOT_KEY,String(target));active.current=target;setCelebration(null);setArrival(null);setDecisionRevision(0);setNewLook(null);pageOffsets.current={};current.current=g;setSlot(target);setGame(g);setReset(false);setError(message);setBusy(false);nav('Life');await readSlots();
   }catch{setError('Could not switch saves. Save the current life successfully before trying again.');}finally{switchingRef.current=false;setSwitching(false);}
  }
@@ -171,7 +171,7 @@ function Game({onDestinies,onMandarin,onClassic,onModes,request,onRequestDone,ex
  function randomize(){const seed=draftSeed.current=Math.max(Date.now(),draftSeed.current+1),draft=freshLifeDraft(seed,E.countries.length);setName(draft.name);setCountry(draft.country);setBackground(draft.background);setGoal(draft.goal);setNewLook(null);setOrigin('random');setDraftRevision(v=>v+1);}
  async function openNewLife(){if(switchingRef.current||busy||newLifeLaunching.current)return;newLifeLaunching.current=true;newLifeReturnSlot.current=active.current;try{const summaries=await readSlots(),free=emptyLifeSlot(summaries);if(free&&free!==active.current){await switchSlot(free);if(active.current!==free){newLifeReturnSlot.current=null;return;}}randomize();setMode('balanced');setMenuView(null);setReset(true);}catch{newLifeReturnSlot.current=null;setError('Could not check saved lives. Existing saves are protected.');}finally{newLifeLaunching.current=false;}}
  async function cancelNewLife(){const previous=newLifeReturnSlot.current;newLifeReturnSlot.current=null;setReset(false);if(previous&&previous!==active.current)await switchSlot(previous);else nav('Life');}
- async function chooseSavedLife(i,expectedId=null){await switchSlot(i,expectedId);if(active.current===i&&(!expectedId||current.current?.lifeId===expectedId)){newLifeReturnSlot.current=null;setReset(false);setMenuView(null);nav('Life');}else if(expectedId)setError('Could not open the selected life. Reopen Load Life to retry.');}
+ async function chooseSavedLife(i,expectedId=null){await switchSlot(i,expectedId);if(active.current===i&&(!expectedId||savedLifeIdentity(current.current)===expectedId)){newLifeReturnSlot.current=null;setReset(false);setMenuView(null);nav('Life');}else if(expectedId)setError('Could not open the selected life. Reopen Load Life to retry.');}
  const handledRequest=useRef(null);
  useEffect(()=>{if(!activeGame||!loaded||!layoutReady||startupFailed||!request||request.mode!==experience||handledRequest.current===request||switching||busy)return;handledRequest.current=request;(async()=>{try{if(request.action==='new')await openNewLife();else await chooseSavedLife(request.slot,request.id);}finally{onRequestDone?.(request);}})();},[activeGame,loaded,layoutReady,startupFailed,request,experience,switching,busy]);
  function openMenuSection(id){const album={'more-achievements':'achievements','more-challenges':'challenges','more-collection':'ribbons'}[id];if(album){setMenuView(album);return;}setMenuView(null);openPage(id,'More');}
