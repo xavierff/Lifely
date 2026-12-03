@@ -11,7 +11,7 @@ test('twelve original comedy openings append 48 stable cards and 108 authored ch
  assert.deepEqual(cards,everydayComedyCards(E.events.length-48));
  assert.equal(new Set(cards.map(e=>e.title)).size,48);
  assert.equal(new Set(cards.map(e=>e.prompt)).size,48);
- for(const e of cards){assert.equal(E.events[e.id],e);assert.ok(e.choices.every(c=>c.text&&c.narrative&&Object.values(c.effects).every(Number.isFinite)));const lesson=scenarioLearning(e,e.prompt);assert.ok(lesson.words.length);assert.equal(lesson.choices.length,e.choices.length);}
+ for(const e of cards){assert.equal(E.events[e.id],e);assert.ok(e.choices.every(c=>c.text&&c.narrative&&Object.values(c.effects).every(Number.isFinite)));const lesson=scenarioLearning(e,e.prompt);assert.ok(lesson.words.length&&lesson.authored&&lesson.story);assert.equal(lesson.story.english,e.prompt);assert.equal(lesson.choices.length,e.choices.length);assert.ok(lesson.choices.every(c=>c.phrase?.hanzi&&c.phrase?.pinyin));}
 });
 test('all 36 opening decisions schedule only their own callback and record first-person consequences',()=>{
  for(const e of cards.filter(e=>e.arcStart))for(let i=0;i<3;i++){
