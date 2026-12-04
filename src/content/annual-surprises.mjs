@@ -19,3 +19,7 @@ export function selectAnnualCard(pool,random,weight,allowSurprise=true,surpriseC
  if(!allowSurprise)return select(ordinary,random);
  const chance=Math.max(.05,Math.min(.45,Number.isFinite(surpriseChance)?surpriseChance:.18));return random<chance?select(surprises,random/chance):select(ordinary,(random-chance)/(1-chance));
 }
+
+// Surprise frequency is a bounded pacing decision, not an extra random draw.
+// Due chapters, opening milestones and school reservations retain their existing priority.
+export function surpriseChanceFor(s){const random=s.replay?.origin==='random',base=s.age<6?.18:s.age<=18?.35:.30;return Math.min(.45,base+(random?.05:0)+(s.stats?.stress>=75?-.05:0));}
