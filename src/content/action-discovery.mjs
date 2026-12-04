@@ -22,7 +22,7 @@ export function categoryForAction(id){
 // Search everyday language as well as the engine's labels; aliases never create actions.
 export function searchAliases(id){
  const rules=[
- ['scene:start:school-social:','school popularity classmates clique student election reunion'],
+ ['scene:start:school-social:','school popularity classmates clique student election reunion teen crush dating first love friendship'],
  ['scene:start:teacher:','school teacher mentor tutoring academic feedback relationship'],
  ['scene:start:outing:','fun outing activity adventure experience funny memory'],
  ['company:lab-','business entrepreneurship product launch customer feedback staff'],
