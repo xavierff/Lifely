@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {catalogAudit} from './audit-catalog.mjs';
+import E from '../src/engine.mjs';
+import {vocabulary,authoredLessons} from '../src/mandarin/catalog.mjs';
+import {sentenceExercises} from '../src/mandarin/sentence-data.mjs';
+import {languageAudit} from '../src/mandarin/quality.mjs';
+import {coverageAudit} from '../src/mandarin/learning.mjs';
+import {autobiographyOutcomes,journalLearning} from '../src/mandarin/journal.mjs';
+import {autobiographyNarrative} from '../src/content/autobiography-decisions.mjs';
 import {inspectPng,inspectWav,checkAudioPrivacy} from './release-helpers.mjs';
 export function releasePreflight(){
  const config=JSON.parse(readFileSync(new URL('../app.json',import.meta.url),'utf8')).expo;
@@ -19,6 +26,14 @@ export function releasePreflight(){
  const launch=config.plugins.find(p=>Array.isArray(p)&&p[0]==='expo-splash-screen')?.[1];assert.equal(launch?.backgroundColor,'#174B3D','Native launch must match game splash');assert.equal(launch?.dark?.backgroundColor,launch.backgroundColor);assert.equal(launch?.image,config.icon);assert.ok(pkg.dependencies['expo-splash-screen'],'Splash config plugin dependency missing');
  const audit=catalogAudit();assert.ok(Object.values(audit.duplicateIds).every(x=>x.length===0));assert.equal(audit.invalidScenarios.length,0);assert.equal(audit.brokenNewArcs.length,0,'Broken newly authored follow-up links');
  assert.ok(audit.counts.scenarioCards>=1000&&audit.counts.regularCareers>=150&&audit.counts.achievements>=100&&audit.counts.challenges>=50);
- return {version:config.version,build:Number(config.ios.buildNumber),ios:config.ios.bundleIdentifier,android:config.android.package,catalog:audit.counts,expanded:audit.expanded,assets:{icons,sounds},audioPrivacy,lockfilePresent:existsSync(new URL('../package-lock.json',import.meta.url)),scope:'Source and runtime catalog only; signing, native install, store review and human playtesting are separate gates.'};
+ const language=languageAudit(vocabulary,authoredLessons,sentenceExercises),coverage=coverageAudit(E.events);
+ assert.deepEqual(language.issues,[],'Mandarin catalog quality failures');
+ assert.equal(language.lessons,audit.counts.scenarioCards,'Missing bilingual lessons');
+ assert.equal(language.choices,audit.counts.scenarioChoices,'Missing bilingual choices');
+ assert.equal(coverage.bilingualStories,audit.counts.scenarioCards,'Missing exact-source bilingual story');
+ const outcomes=E.events.filter(e=>e.autobiography).flatMap(e=>e.choices.map(c=>({id:e.id,text:e.title+': '+c.text+'.',kind:'decision',narrative:autobiographyNarrative(e,c)})));
+ assert.equal(autobiographyOutcomes.length,outcomes.length,'Incomplete bilingual autobiography journal');
+ for(const entry of outcomes)assert.equal(journalLearning(entry)?.scenarioId,entry.id,'Missing exact bilingual journal outcome: '+entry.text);
+ return {language:{...language,journalOutcomes:outcomes.length},version:config.version,build:Number(config.ios.buildNumber),ios:config.ios.bundleIdentifier,android:config.android.package,catalog:audit.counts,expanded:audit.expanded,assets:{icons,sounds},audioPrivacy,lockfilePresent:existsSync(new URL('../package-lock.json',import.meta.url)),scope:'Source and runtime catalog only; signing, native install, store review and human playtesting are separate gates.'};
 }
 if(process.argv[1]?.endsWith('release-preflight.mjs'))console.log(JSON.stringify(releasePreflight(),null,2));

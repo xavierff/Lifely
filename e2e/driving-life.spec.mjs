@@ -1,0 +1,2 @@
+import {test,expect} from '@playwright/test';import E from '../src/engine.mjs';
+test('driving board is reachable in detailed dashboard',async({page})=>{const s=E.createLife({seed:12204,country:0});s.age=16;s.pending=null;s.actions=3;await page.goto('/');await page.evaluate(v=>localStorage.setItem('lifely.save.v2',JSON.stringify(v)),s);await page.reload();await page.getByRole('tab',{name:'World'}).click();await expect(page.getByTestId('driving-board')).toBeVisible();});

@@ -1,3 +1,4 @@
+import {unexpectedOutcomes} from './unexpected-moment-lessons.mjs';
 import {entertainmentOutcomes} from './entertainment-journal.mjs';
 import {authoredLessons} from './catalog.mjs';
 // Exact saved-text matches only; no guessing about actions or outcomes.
@@ -992,7 +993,7 @@ export const autobiographyOutcomes=Object.freeze([
       "pinyin": "Wǒ xiǎngshòu le yí ge ānjìng de yuèdú xiàwǔ."
     }
   }
-  ,...entertainmentOutcomes
+  ,...entertainmentOutcomes,...unexpectedOutcomes
 ]);
 const byText=new Map(autobiographyOutcomes.map(e=>[e.text,e]));
 const byId=new Map(authoredLessons.map(c=>[c.id,c]));

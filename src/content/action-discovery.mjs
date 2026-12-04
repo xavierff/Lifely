@@ -3,7 +3,7 @@
 export const actionCategories=['All','Life','People','Work','World','Money','Justice'];
 const groups={
  People:['familylife','socialinvite','date','marry','breakup','child','friend','visit','gift','support','askhelp','reconcile','dialogue','family','household','transition','romance','estate','npcgoal','cross','clash','influence'],
- Work:['careerchapter','specialist','economy','job','study','education','profession','pro','company','business','mini','campaign','careerfollow','workplace','celebrity','sportdeal','spotlight','side','retire','returnwork','quit','skill'],
+ Work:['interview','office','university','parttime','careerchapter','specialist','economy','job','study','education','profession','pro','company','business','mini','campaign','careerfollow','workplace','celebrity','sportdeal','spotlight','side','retire','returnwork','quit','skill'],
  World:['production','matchleague','neighborhood','international','city','world','character','circle','intergroup','publicplay','afterlife','mandate','pulse','autonomy'],
  Money:['connected','globalmarket','propertymarket','corporate','lifestyle','buy','sell','invest','withdraw','bank','marketbuy','marketsell','renttenant','rentrepair','rentraise','rentlower','budget','debt','repay','save','unsave','luxury','empire'],
  Justice:['justice','justicejourney'],
@@ -11,7 +11,7 @@ const groups={
 };
 export function categoryForAction(id){
  if(id.startsWith('scene:start:court'))return 'Justice';
- if(id.startsWith('scene:start:exam')||id.startsWith('scene:start:school-social:'))return 'Work';
+ if(id.startsWith('scene:start:exam')||id.startsWith('scene:start:school-social:')||id.startsWith('scene:start:teacher:'))return 'Work';
  if(/^scene:start:outing:(market-date|game-night|picnic|weekend|craft-evening|senior-club):/.test(id))return 'People';
  if(id.startsWith('scene:start:bond')||id.startsWith('scene:start:outing:first-date')||id.startsWith('scene:start:outing:reunion'))return 'People';
  if(id.startsWith('company:lab-'))return 'Money';
@@ -22,10 +22,16 @@ export function categoryForAction(id){
 // Search everyday language as well as the engine's labels; aliases never create actions.
 export function searchAliases(id){
  const rules=[
- ['scene:start:school-social:','school popularity classmates clique student election reunion'],
+ ['scene:start:school-social:','school popularity classmates clique student election reunion teen crush dating first love friendship'],
+ ['scene:start:teacher:','school teacher mentor tutoring academic feedback relationship'],
  ['scene:start:outing:','fun outing activity adventure experience funny memory'],
  ['company:lab-','business entrepreneurship product launch customer feedback staff'],
  ['empire:','company business acquisition competitor pricing employee'],
+ ['parttime:','part time weekend work teenager school employment pay hours'],
+ ['university:','college university major student loan tuition scholarship academic degree graduation'],
+ ['interview:','job application interview hiring employment career'],
+ ['office:','boss team lead coworker colleague work promotion feedback rivalry'],
+ ['driving:','driving license licence road car lesson test first vehicle trip'],
  ['returnwork','retirement pension second career employment'],
  ['careerchapter:','career goal ambition career change second life'],
  ['production:','film actor music concert entertainment creative'],

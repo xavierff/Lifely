@@ -1,3 +1,4 @@
+import {unexpectedLessons} from './unexpected-moment-lessons.mjs';
 import {comedyLessons} from './everyday-comedy-lessons.mjs';
 import {relationshipDramaBundle} from '../content/relationship-drama.mjs';
 import {openingBundle} from '../content/first-years.mjs';
@@ -42608,5 +42609,6 @@ export const authoredLessons=Object.freeze([
   ...comedyLessons,
   ...relationshipDramaBundle(1311).lessons,
   ...openingBundle(1329).lessons,
-  ...schoolBundle(1339).lessons
+  ...schoolBundle(1339).lessons,
+  ...unexpectedLessons
 ]);
