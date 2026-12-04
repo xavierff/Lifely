@@ -3,7 +3,7 @@
 export const actionCategories=['All','Life','People','Work','World','Money','Justice'];
 const groups={
  People:['familylife','socialinvite','date','marry','breakup','child','friend','visit','gift','support','askhelp','reconcile','dialogue','family','household','transition','romance','estate','npcgoal','cross','clash','influence'],
- Work:['university','parttime','careerchapter','specialist','economy','job','study','education','profession','pro','company','business','mini','campaign','careerfollow','workplace','celebrity','sportdeal','spotlight','side','retire','returnwork','quit','skill'],
+ Work:['interview','office','university','parttime','careerchapter','specialist','economy','job','study','education','profession','pro','company','business','mini','campaign','careerfollow','workplace','celebrity','sportdeal','spotlight','side','retire','returnwork','quit','skill'],
  World:['production','matchleague','neighborhood','international','city','world','character','circle','intergroup','publicplay','afterlife','mandate','pulse','autonomy'],
  Money:['connected','globalmarket','propertymarket','corporate','lifestyle','buy','sell','invest','withdraw','bank','marketbuy','marketsell','renttenant','rentrepair','rentraise','rentlower','budget','debt','repay','save','unsave','luxury','empire'],
  Justice:['justice','justicejourney'],
@@ -29,6 +29,8 @@ export function searchAliases(id){
  ['empire:','company business acquisition competitor pricing employee'],
  ['parttime:','part time weekend work teenager school employment pay hours'],
  ['university:','college university major student loan tuition scholarship academic degree graduation'],
+ ['interview:','job application interview hiring employment career'],
+ ['office:','boss team lead coworker colleague work promotion feedback rivalry'],
  ['driving:','driving license licence road car lesson test first vehicle trip'],
  ['returnwork','retirement pension second career employment'],
  ['careerchapter:','career goal ambition career change second life'],

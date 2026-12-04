@@ -218,3 +218,23 @@ export function workplaceInheritance(next,old){
  out.completed=[];out.unfulfilled=[];out.contacts={};out.active=null;out.currentJob=null;out.standing=50;
  out.started=0;out.lastStartAge=null;out.news=[];
 }
+
+// Ordinary staff interactions use the same two industry contacts as the longer sagas.
+export function officeCommands(s,careers){
+ const firm=trackFor(s,careers);if(blocked(s)||!firm||s.justice?.case)return [];
+ const w=workplaceState(s),contacts=w.contacts[firm.id],a=s.actions>0;
+ if(!contacts)return [{id:'office:meet',label:'Meet your team',detail:'Get to know your team lead and colleague',enabled:a}];
+ const [lead,rival]=contacts,ready=p=>p.history.every(h=>h.age!==s.age||!h.event.startsWith('Everyday:'));
+ return [{id:'office:feedback',label:'Ask '+lead.name+' for feedback',detail:'Improve performance and trust',enabled:a&&ready(lead)},{id:'office:collaborate',label:'Collaborate with '+rival.name,detail:'Reduce rivalry and develop teamwork',enabled:a&&ready(rival)},{id:'office:compete',label:'Compete with '+rival.name,detail:'More performance, more rivalry and stress',enabled:a&&ready(rival)}];
+}
+export function officeAct(s,id,ctx){
+ if(!officeCommands({...s,actions:s.actions+1},ctx.careers).some(x=>x.id===id&&x.enabled))throw Error('Workplace interaction unavailable.');
+ const w=ensure(s),firm=trackFor(s,ctx.careers),[lead,rival]=personnel(s,firm,ctx);w.currentJob=s.job.id;
+ let p=null,story;
+ if(id==='office:meet'){story='I met my team lead '+lead.name+' and colleague '+rival.name+' at work.';}
+ else if(id==='office:feedback'){p=lead;lead.trust=clamp(lead.trust+6);w.standing=clamp(w.standing+3);ctx.change(s,'performance',6);story='I asked '+lead.name+' for feedback and learned what I could do better.';}
+ else if(id==='office:collaborate'){p=rival;rival.trust=clamp(rival.trust+7);rival.rivalry=clamp(rival.rivalry-6);w.standing=clamp(w.standing+2);ctx.change(s,'stress',-2);story='I worked on a shared assignment with '+rival.name+'. We understood each other a little better.';}
+ else if(id==='office:compete'){p=rival;rival.rivalry=clamp(rival.rivalry+8);rival.trust=clamp(rival.trust-3);ctx.change(s,'performance',8);ctx.change(s,'stress',5);story='I pushed myself to outperform '+rival.name+'. The competition made things tense.';}
+ if(p){p.history.push({age:s.age,event:'Everyday: '+story});p.history=p.history.slice(-8);}
+ ctx.add(s,story,'career',story);
+}
