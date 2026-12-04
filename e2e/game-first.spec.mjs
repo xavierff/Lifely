@@ -66,3 +66,12 @@ test('global Load Life selects the exact second save in each mode without overwr
 test('randomized newborn displays the exact stats committed by Start Life',async({page})=>{
  await page.setViewportSize({width:320,height:740});await page.goto('/');await expect(page.getByTestId('newborn-stats')).toBeVisible();await page.getByRole('button',{name:'Randomize character'}).click();const stats={};for(const key of ['health','happiness','knowledge','confidence'])stats[key]=parseInt(await page.getByTestId('newborn-'+key).innerText(),10);await page.getByTestId('quick-start-life').click();await expect(page.getByTestId('story-header')).toBeVisible();await expect.poll(async()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifely.save.v2')||'null')?.stats)).toMatchObject(stats);
 });
+
+test('favorite activities execute genuine commands and persist preferences across reloads',async({page})=>{
+ const g=E.createLife({seed:88051,name:'Quick Play'});g.age=14;g.actions=3;g.pending=null;
+ await page.setViewportSize({width:320,height:740});await page.goto('/');await page.evaluate(v=>localStorage.setItem('lifely.save.v2',JSON.stringify(v)),g);await page.reload();
+ await page.getByRole('tab',{name:'Activities'}).click();const quick=page.getByTestId('quick-activities');await expect(quick).toBeVisible();
+ await quick.getByTestId('edit-quick-activities').click();await quick.getByTestId('favorite-toggle-create').click();await quick.getByTestId('edit-quick-activities').click();
+ await expect(quick.getByTestId('quick-action-create')).toBeVisible();await quick.getByTestId('quick-action-create').click();await expect(page.getByTestId('quick-activity-receipt')).toContainText('Done');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifely.save.v2')).actions)).toBe(2);
+ await page.reload();await page.getByRole('tab',{name:'Activities'}).click();await expect(page.getByTestId('quick-action-create')).toBeVisible();await page.getByTestId('game-page-back').click();await page.getByRole('tab',{name:'Occupation'}).click();await expect(page.getByTestId('occupation-quick-view')).toContainText('Student');await page.getByTestId('game-page-back').click();await page.getByRole('tab',{name:'Assets'}).click();await expect(page.getByTestId('assets-quick-view')).toContainText('Net worth');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(322);
+});
