@@ -11,7 +11,7 @@ const groups={
 };
 export function categoryForAction(id){
  if(id.startsWith('scene:start:court'))return 'Justice';
- if(id.startsWith('scene:start:exam')||id.startsWith('scene:start:school-social:'))return 'Work';
+ if(id.startsWith('scene:start:exam')||id.startsWith('scene:start:school-social:')||id.startsWith('scene:start:teacher:'))return 'Work';
  if(/^scene:start:outing:(market-date|game-night|picnic|weekend|craft-evening|senior-club):/.test(id))return 'People';
  if(id.startsWith('scene:start:bond')||id.startsWith('scene:start:outing:first-date')||id.startsWith('scene:start:outing:reunion'))return 'People';
  if(id.startsWith('company:lab-'))return 'Money';
@@ -23,6 +23,7 @@ export function categoryForAction(id){
 export function searchAliases(id){
  const rules=[
  ['scene:start:school-social:','school popularity classmates clique student election reunion'],
+ ['scene:start:teacher:','school teacher mentor tutoring academic feedback relationship'],
  ['scene:start:outing:','fun outing activity adventure experience funny memory'],
  ['company:lab-','business entrepreneurship product launch customer feedback staff'],
  ['empire:','company business acquisition competitor pricing employee'],

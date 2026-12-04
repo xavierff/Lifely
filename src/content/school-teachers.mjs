@@ -21,7 +21,7 @@ export function teacherAct(s,e,id,ctx){
  ctx.add(s,story,'people',story);
 }
 export function schoolAcademicView(s,e){
- const exams=(e.examResults||[]).slice().reverse(),stage=stageOf(s),stageExams=exams.filter(r=>(r.age<12?'primary':'secondary')===stage);
+ const exams=(e.examResults||[]).slice().reverse(),stage=stageOf(s),stageExams=student(s)?exams.filter(r=>(r.age<12?'primary':'secondary')===stage):exams;
  return {school:student(s)?current(s,e).school:null,teacher:student(s)?current(s,e):null,former:Object.values(e.schoolTeachers||{}).filter(t=>!student(s)||t.stage!==stage),exams,stageAverage:stageExams.length?Math.round(stageExams.reduce((n,r)=>n+r.score,0)/(stageExams.length*3)*100):null,knowledge:s.stats.knowledge};
 }
 export function validateTeachers(s){
