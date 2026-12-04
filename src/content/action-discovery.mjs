@@ -28,6 +28,7 @@ export function searchAliases(id){
  ['company:lab-','business entrepreneurship product launch customer feedback staff'],
  ['empire:','company business acquisition competitor pricing employee'],
  ['parttime:','part time weekend work teenager school employment pay hours'],
+ ['driving:','driving license licence road car lesson test first vehicle trip'],
  ['returnwork','retirement pension second career employment'],
  ['careerchapter:','career goal ambition career change second life'],
  ['production:','film actor music concert entertainment creative'],

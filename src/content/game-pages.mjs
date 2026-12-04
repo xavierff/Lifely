@@ -25,6 +25,7 @@ export const pageLabels={
  'work-challenges':['Career challenges','🎯','Play skill-based challenges'],
  'work-training':['Training & retirement','📚','Study, improve skills and manage employment'],
  'work-jobs':['Find a job','💼','Browse available careers'],
+ 'world-driving':['Driving license','🚗','Driving lessons, tests and car ownership'],
  'world-search':['Find an activity','🔎','Search all available actions'],
  'world-paths':['Special life paths','🧭','Entertainment, sports, politics, royalty and travel'],
  'world-games':['Sports & creative games','🏆','Play matches and creative productions'],
@@ -42,6 +43,7 @@ export const pageLabels={
  'money-household':['Family finances','🏡','Household plans and annual statement'],
  'money-empire':['Business empire','🏢','Acquisitions and company strategy'],
  'money-product':['Company management','⚙','Employees, products and owned assets'],
+ 'money-driving':['Driving & cars','🚗','Driving license, first car and trips'],
  'money-owned':['Owned assets','🔑','See your possessions'],
  'money-budget':['Household budget','🧾','Choose your spending plan'],
  'money-bank':['Savings & banking','🏦','Budget, deposits and withdrawals'],
@@ -69,7 +71,7 @@ export function pageIconColors(id){return iconColors[String(id).split('-')[0]]||
 // Screen organization only: keep existing routes and availability checks intact.
 export const activityGroups=[
  {label:'PLAY & EXPLORE',ids:['life-arcade','world-games','life-outings','life-hobbies','world-events']},
- {label:'EVERYDAY LIFE',ids:['life-activities','life-school','world-neighborhood','world-cities']},
+ {label:'EVERYDAY LIFE',ids:['life-activities','life-school','world-driving','world-neighborhood','world-cities']},
  {label:'YOUR NEXT ADVENTURE',ids:['world-paths','life-start','life-ambitions','world-chronicle','world-search']}
 ];
 export function activityMenuGroups(entries){
