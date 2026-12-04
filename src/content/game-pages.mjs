@@ -15,6 +15,7 @@ export const pageLabels={
  'people-network':['Social world','🌐','Independent people, circles and relationships'],
  'people-pets':['Pets','🐾','Adopt and care for companions'],
  'people-grow':['Meet people','💞','Dating, friendships and growing your family'],
+ 'work-university':['University','🎓','Choose a major, finance your studies and graduate'],
  'work-parttime':['Part-time jobs','☕','Work a regular schedule and earn money'],
  'work-education':['Education & occupation','🎓','Your current path and qualifications'],
  'work-chapters':['Career goals','★','Plan your next professional chapter'],
