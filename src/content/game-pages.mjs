@@ -93,3 +93,46 @@ export function relationshipMood(person){
  if(bond>=55)return {label:'Getting along',icon:'😊',tint:'#DCF0D9',ink:'#29643D'};
  return {label:'Growing apart',icon:'🌧️',tint:'#E0EAF7',ink:'#345678'};
 }
+
+const purposeGroups={
+ Work:[
+  {label:'YOUR CURRENT LIFE',ids:['work-education','work-team','work-parttime','work-university','work-jobs']},
+  {label:'DEVELOP YOUR CAREER',ids:['work-training','work-development','work-chapters','work-projects','work-challenges']},
+  {label:'SPECIAL CAREERS',ids:['work-professions','work-specialist']}
+ ],
+ Money:[
+  {label:'EVERYDAY MONEY',ids:['money-overview','money-owned','money-shopping','money-driving','money-bank','money-budget','money-portfolio']},
+  {label:'PROPERTY & INVESTMENTS',ids:['money-property','money-rental','money-investments','money-regions']},
+  {label:'BUSINESS & LIFESTYLE',ids:['money-companies','money-product','money-empire','money-luxury','money-household']}
+ ]
+};
+export function purposeMenuGroups(tab,entries){
+ if(tab==='World')return activityMenuGroups(entries);
+ const groups=purposeGroups[tab];if(!groups)return [{label:null,items:entries}];
+ const pending=new Map(entries.map(x=>[x.id,x])),out=[];
+ for(const g of groups){const items=g.ids.filter(id=>pending.has(id)).map(id=>{const x=pending.get(id);pending.delete(id);return x;});if(items.length)out.push({label:g.label,items});}
+ if(pending.size)out.push({label:'MORE OPTIONS',items:[...pending.values()]});return out;
+}
+// Only hide known unavailable routes, not actions within a valid detail page.
+export function routeVisible(id,context={}){
+ const {age,job,university,partTime,business}=context;
+ if(age===undefined)return true;
+ if(id==='work-team')return !!job;
+ if(id==='work-university')return !!university;
+ if(id==='work-parttime')return !!partTime;
+ if(id==='money-product')return !!business;
+ if(['money-shopping','money-property','money-regions','money-investments','money-companies','money-empire','work-jobs','work-specialist','work-professions'].includes(id))return age>=18;
+ if(['world-driving','money-driving'].includes(id))return age>=16;
+ return true;
+}
+export function nextPageTrail(trail,from,to){
+ if(from.tab===to.tab&&from.section===to.section&&from.person===to.person)return trail;
+ const last=trail.at(-1),same=(a,b)=>a&&b&&a.tab===b.tab&&a.section===b.section&&a.person===b.person;
+ const prior=last&&same(last.to,from)?trail:[];
+ return [...prior,{from,to}].slice(-12);
+}
+export function previousPage(trail,here){
+ const last=trail.at(-1);
+ if(last&&last.to.tab===here.tab&&last.to.section===here.section&&last.to.person===here.person)return {route:last.from,trail:trail.slice(0,-1)};
+ return {route:{tab:here.person?'People':pageParent(here.tab,here.section),section:null,person:null},trail:[]};
+}
