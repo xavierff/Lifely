@@ -75,3 +75,12 @@ test('favorite activities execute genuine commands and persist preferences acros
  await expect(quick.getByTestId('quick-action-create')).toBeVisible();await quick.getByTestId('quick-action-create').click();await expect(page.getByTestId('quick-activity-receipt')).toContainText('Done');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifely.save.v2')).actions)).toBe(2);
  await page.reload();await page.getByRole('tab',{name:'Activities'}).click();await expect(page.getByTestId('quick-action-create')).toBeVisible();await page.getByTestId('game-page-back').click();await page.getByRole('tab',{name:'Occupation'}).click();await expect(page.getByTestId('occupation-quick-view')).toContainText('Student');await page.getByTestId('game-page-back').click();await page.getByRole('tab',{name:'Assets'}).click();await expect(page.getByTestId('assets-quick-view')).toContainText('Net worth');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(322);
 });
+test('teenager can choose regular employment, change hours and reopen the same job',async({page})=>{
+ const g=E.createLife({seed:41281,name:'Weekend Worker'});g.age=16;g.actions=3;g.pending=null;
+ await page.setViewportSize({width:320,height:740});await page.goto('/');await page.evaluate(v=>localStorage.setItem('lifely.save.v2',JSON.stringify(v)),g);await page.reload();
+ await page.getByRole('tab',{name:'Occupation'}).click();
+ const quick=page.getByTestId('occupation-quick-view');await quick.getByRole('button',{name:'School life',exact:true}).click();await page.getByTestId('game-page-back').click();await expect(quick).toBeVisible();
+ await quick.getByRole('button',{name:'Part-time jobs',exact:true}).click();const board=page.getByTestId('part-time-board');await board.getByTestId('parttime:start:cafe').click();await expect(board).toContainText('6 hours/week');await board.getByTestId('parttime:hours:12').click();await expect(board).toContainText('12 hours/week');
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifely.save.v2')).partTime?.active?.hours)).toBe(12);
+ await page.reload();await page.getByRole('tab',{name:'Occupation'}).click();await page.getByTestId('occupation-quick-view').getByRole('button',{name:'Part-time job',exact:true}).click();await expect(board).toContainText('12 hours/week');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(322);
+});
