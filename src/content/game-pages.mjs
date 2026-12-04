@@ -2,7 +2,7 @@ export const pageLabels={
  'life-start':['Personal goals','⭐','Choose what matters to you'],
  'life-activities':['Everyday activities','☀️','Rest, exercise, learn and create'],
  'life-arcade':['Arcade & mini-games','🎮','Choose a game, beat your score and earn rewards'],
- 'life-school':['School life','▤','Classmates and school memories'],
+ 'life-school':['School','🎓','Grades, teachers, classmates and activities'],
  'life-outings':['Outings & stories','🎈','Go somewhere and see what happens'],
  'life-ambitions':['Ambitions','★','Personal milestones and goals'],
  'life-hobbies':['Hobbies & competitions','🎮','Practice skills and compete'],

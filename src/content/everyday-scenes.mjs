@@ -1,3 +1,4 @@
+import {teacherCommands,teacherAct,schoolAcademicView} from './school-teachers.mjs';
 import {sceneNarrative} from './life-narrative.mjs';
 import {schoolSocialCommands,schoolSocialAct,schoolSocialYear,schoolSocialView,schoolSocialObserve} from './school-social.mjs';
 import {examCommands,beginExam,examView,answerExam} from './academic-challenges.mjs';
@@ -73,7 +74,7 @@ const human=(s,id)=>s.people.find(p=>p.alive&&p.id===id);
 const memory=(p,age,text)=>{p.memories??=[];p.memories.push({age,text});p.memories=p.memories.slice(-20);};
 export function everydayCommands(s){
  if(!s.alive||s.pending!==null||s.mini||s.world?.network?.conversation||s.careerCampaigns?.active||s.everydayScenes?.active||(s.justice?.years||0)>0)return [];
- const e=everydayState(s),active=s.actions>0,out=[...outingCommands(s,e),...examCommands(s,e),...schoolSocialCommands(s,e)];
+ const e=everydayState(s),active=s.actions>0,out=[...outingCommands(s,e),...examCommands(s,e),...schoolSocialCommands(s,e),...teacherCommands(s,e)];
  if(s.age>=7)for(const p of s.people.filter(x=>x.alive&&x.age>=5).slice(0,9))
   out.push({id:'scene:start:bond:'+p.id,label:'Share an interactive day with '+p.name,detail:'Three decisions · surprises · relationship memories',enabled:active&&e.used['bond-'+p.id]!==s.age&&!s.justice?.case});
  if(s.age>=6&&s.age<=18)out.push({id:'scene:start:school',label:'Play a school-life challenge',detail:'Classmates · surprise setbacks · final showcase',enabled:active&&e.used.school!==s.age});
@@ -95,7 +96,7 @@ function prepareClassmates(s,e,ctx){
 }
 export function beginEveryday(s,id,ctx){
  if(!id.startsWith('scene:start:')||!everydayCommands({...s,actions:s.actions+1}).some(x=>x.id===id&&x.enabled))throw Error('This everyday scene is not available.');
- const e=ensure(s),parts=id.split(':'),type=parts[2];if(type==='school-social'){if(parts[3]==='meet')prepareClassmates(s,e,ctx);return schoolSocialAct(s,e,id,ctx);}if(type==='exam')return beginExam(s,e,parts[3],ctx);if(type==='outing'){if(s.age<=18)prepareClassmates(s,e,ctx);return beginOuting(s,e,parts[3],ctx,parts[4]);}let person=null,track=null;
+ const e=ensure(s),parts=id.split(':'),type=parts[2];if(type==='school-social'){if(parts[3]==='meet')prepareClassmates(s,e,ctx);return schoolSocialAct(s,e,id,ctx);}if(type==='teacher')return teacherAct(s,e,id,ctx);if(type==='exam')return beginExam(s,e,parts[3],ctx);if(type==='outing'){if(s.age<=18)prepareClassmates(s,e,ctx);return beginOuting(s,e,parts[3],ctx,parts[4]);}let person=null,track=null;
  if(type==='bond'){person=human(s,Number(parts[3]));if(!person)throw Error('Relationship unavailable.');}
  else if(type==='school'){
   track=tracks[pick(ctx,s,tracks.length)];
@@ -233,7 +234,7 @@ export function everydayCallback(s,id,ctx){
  return cb;
 }
 export function everydayHistory(s){
- const e=everydayState(s);return {active:e.active,completed:(e.completed||[]).slice(-16).reverse(),callbacks:(e.callbacks||[]).slice(-12).reverse(),schoolResults:(e.schoolResults||[]).slice(-12).reverse(),examResults:(e.examResults||[]).slice().reverse(),classmate:e.classmate,classmates:(e.classmates||[]).slice(),outingCollection:(e.outingCollection||[]).slice().reverse(),outingLegacy:(e.outingLegacy||[]).slice().reverse(),outingStats:outingStats(s),schoolSocial:schoolSocialView(s,e)};
+ const e=everydayState(s);return {active:e.active,completed:(e.completed||[]).slice(-16).reverse(),callbacks:(e.callbacks||[]).slice(-12).reverse(),schoolResults:(e.schoolResults||[]).slice(-12).reverse(),examResults:(e.examResults||[]).slice().reverse(),classmate:e.classmate,classmates:(e.classmates||[]).slice(),outingCollection:(e.outingCollection||[]).slice().reverse(),outingLegacy:(e.outingLegacy||[]).slice().reverse(),outingStats:outingStats(s),schoolSocial:schoolSocialView(s,e),schoolAcademic:schoolAcademicView(s,e)};
 }
 export function inheritEveryday(next,previous){
  const e=previous.everydayScenes;if(!e)return next;
