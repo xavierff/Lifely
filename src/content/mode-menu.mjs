@@ -16,3 +16,7 @@ export function menuSummaryText(summary){
  const {count,capacity,invalid}=summary;
  return count+' / '+capacity+' saved '+(capacity===8?'timelines':'lives')+(invalid?' · '+invalid+' protected unreadable '+(invalid===1?'slot':'slots'):'');
 }
+
+export const chooserRoot=view=>({view:['load','new'].includes(view)?view:'modes',filter:'all',history:[]});
+export function chooserOpen(state,view,filter='all'){return {view,filter,history:[...state.history,{view:state.view,filter:state.filter}].slice(-12)};}
+export function chooserBack(state){const prior=state.history.at(-1);return prior?{...prior,history:state.history.slice(0,-1)}:null;}

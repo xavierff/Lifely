@@ -13,7 +13,7 @@ test('returning offers are collapsed without hiding annual progress',async({page
  let g=createLife('echo','pacing-ui');while(currentEvent(g))g=choose(g,currentEvent(g).choices[0].id);for(let i=0;i<24;i++)g=act(g,'year');
  await page.goto('/');await page.evaluate(raw=>localStorage.setItem('lifely.destinies.v1.slot.1',raw),JSON.stringify(g));await page.reload();
  await openDestinies(page);await page.getByRole('button',{name:/Ivo Keel timeline/}).click();
- await expect(page.getByRole('button',{name:/Advance one year/})).toBeVisible();await expect(page.getByText(/RETURNING WORLD STORY/)).toHaveCount(3);
+ await expect(page.getByRole('button',{name:/Advance one year/})).toBeVisible();await page.getByTestId('destiny-dock-activities').click();await expect(page.getByText(/RETURNING WORLD STORY/)).toHaveCount(3);
  await page.getByRole('button',{name:'Show all 15 available stories'}).click();await expect(page.getByText(/RETURNING WORLD STORY/)).toHaveCount(15);
  await page.getByRole('button',{name:'Show fewer stories'}).click();await expect(page.getByText(/RETURNING WORLD STORY/)).toHaveCount(3);
 });

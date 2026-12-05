@@ -12,7 +12,7 @@ test('fictional timelines branch independently and survive reload',async({page})
  await expect(page.getByText('The night the water answered')).toBeVisible();
  await page.getByRole('button',{name:'Record the anomaly in private'}).click();
  await expect(page.getByText('A rival in the archive')).toBeVisible();
- await page.getByRole('button',{name:/Real Life/}).click();
+ await page.getByTestId('destiny-menu-button').click();await page.getByRole('button',{name:/Real Life/}).click();
  await expect(page.getByRole('textbox',{name:'Character name'})).toBeVisible();
  await page.reload();await openDestinies(page);
  await expect(page.getByText('2 / 8 occupied')).toBeVisible();
@@ -25,6 +25,6 @@ test('existing realistic save remains byte-identical across fictional play',asyn
  await page.getByText('More',{exact:true}).click();await openDestinies(page);
  await page.getByRole('button',{name:/Begin Sera Anvik/}).click();await expect(page.getByText('An unexpected oath')).toBeVisible();
  await page.getByRole('button',{name:'Promise an elected assembly'}).click();await expect(page.getByText('The first public debate')).toBeVisible();
- await page.getByRole('button',{name:/Real Life/}).click();await expect(page.getByText('Real Baseline',{exact:true})).toBeVisible();
+ await page.getByTestId('destiny-menu-button').click();await page.getByRole('button',{name:/Real Life/}).click();await expect(page.getByText('Real Baseline',{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>localStorage.getItem('lifely.save.v2'))).toBe(original);
 });
