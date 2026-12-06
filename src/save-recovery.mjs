@@ -34,3 +34,10 @@ export function recoveryMessage(result){
  if(result.invalid)return 'Save could not be validated. It remains until you explicitly replace this slot.';
  return '';
 }
+
+export async function deleteLifeSlot(storage,key,validate,expectedId,identity){
+ const r=await readLifeSlot(storage,key,validate);
+ if(!expectedId||!r.game||identity(r.game)!==expectedId)throw Error('Saved life changed or is unreadable. Reopen the list.');
+ for(const suffix of ['.pending','.backup',''])await storage.removeItem(key+suffix);
+ for(const suffix of ['','.pending','.backup'])if(await storage.getItem(key+suffix)!=null)throw Error('Deletion could not be confirmed. Reopen the list.');
+}
