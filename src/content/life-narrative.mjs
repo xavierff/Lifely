@@ -56,7 +56,7 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
 }
 export function npcNarrative(p,message){const who=personLabel(p),m=clean(message);if(!m)return null;return who.charAt(0).toUpperCase()+who.slice(1)+' '+m.charAt(0).toLowerCase()+m.slice(1)+'.';}
 export function decisionNarrative(title,prompt,choice,outcome=null){
- const scene=clean(prompt),answer=clean(choice),key=outcome?.variant??0;
+ const scene=clean(firstPersonDecisionContext(prompt)),answer=clean(choice),key=outcome?.variant??0;
  const lead=['My decision: ','I chose: ','My response was: '][key%3];
  const notes=[];
  if(outcome){
@@ -282,4 +282,20 @@ export function matchNarrative(record,home,away){
 export function conversationNarrative(record,transcript){
  const outcome={trusted:'The conversation built trust.',strained:'The conversation left our relationship strained.',understood:'We came away with a better understanding of each other.'}[record.outcome]||'';
  return 'I '+(record.reunionFrom?'reconnected':'spoke')+' with '+record.speaker+' about '+record.theme.toLowerCase()+'. '+transcript.map(t=>'I chose to respond: '+clean(t.text)+'.').join(' ')+' '+outcome;
+}
+
+ // Conservative conversion of known second-person simulation phrasing in generic decisions.
+ // Do not rewrite authored autobiography entries, quoted dialogue, or unrecognized history.
+export function firstPersonDecisionContext(text){
+ return String(text||'').replace(/^Your plan to (.+?) has run into /,'My plan to $1 had run into ')
+ .replace(/(^|[.!?]\s+|\n\n)You need to adapt\./g,'$1I needed to adapt.')
+ .replace(/(^|\n\n|[.!?]\s+)You remember choosing (".*?") during ([^\n]+?)\./g,'$1I remembered choosing $2 during $3.')
+ .replace(/(^|\n\n)You currently work as /g,'$1At the time, I worked as ')
+ .replace(/(^|\n\n)Your current spendable cash is /g,'$1At the time, my available cash was ')
+ .replace(/(^|\n\n)Your stress is currently /g,'$1At the time, my stress was ');
+}
+export function journalPresentationText(entry){
+ const text=journalText(entry);
+ // Legacy decision narratives use these generated markers; authored translations depend on exact recorded wording.
+ return entry?.kind==='decision'&&/\b(?:My decision:|I chose:|My response was:) /.test(text)?firstPersonDecisionContext(text):text;
 }

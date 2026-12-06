@@ -3,7 +3,7 @@
     "name": "Lifely",
     "slug": "lifely",
     "scheme": "lifely",
-    "version": "3.0.0",
+    "version": "1.0.0",
     "orientation": "default",
     "userInterfaceStyle": "dark",
     "plugins": [
@@ -33,11 +33,11 @@
     "ios": {
       "bundleIdentifier": "com.xavierff.lifely",
       "supportsTablet": true,
-      "buildNumber": "117"
+      "buildNumber": "118"
     },
     "android": {
       "package": "com.xavierff.lifely",
-      "versionCode": 117,
+      "versionCode": 118,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#04493B"

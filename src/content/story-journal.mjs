@@ -34,3 +34,29 @@ export function journalAgeGroups(entries){
  const counts=new Map();for(const h of entries||[])counts.set(h.age,(counts.get(h.age)||0)+1);return counts;
 }
 export function journalFocus(entries,highlights=false){return highlights?entries.filter(h=>!!journalAccent(h)):entries;}
+
+ // Compact rendering only: adjacent identical routine entries remain distinct in storage.
+export function compactJournalRows(entries){
+ const rows=[];
+ for(const entry of entries||[]){
+  const prior=rows.at(-1),prev=prior?.entry;
+  if(prev&&entry.age===prev.age&&entry.kind===prev.kind&&!journalAccent(entry)&&entry.text===prev.text&&entry.narrative===prev.narrative){prior.count++;continue;}
+  rows.push({entry,count:1});
+ }
+ return rows;
+}
+// Only use recorded effects and the actual matching current-age decision. Never infer an outcome from the options.
+export function latestDecisionMemory(history,age,last){
+ if(!last)return null;
+ const entry=visibleJournal(history).findLast(h=>h.kind==='decision');
+ return entry?.age===age&&entry.text===last.title+': '+last.choice+'.'?entry:null;
+}
+export function decisionEffectSummary(last){
+ if(!last)return [];
+ const names={happiness:'Happiness',health:'Health',knowledge:'Knowledge',confidence:'Confidence',stress:'Stress',reputation:'Reputation',kindness:'Kindness',performance:'Performance',creativity:'Creativity',financialSkill:'Financial skill',experience:'Experience'};
+ const fmt=n=>(n>0?'+':'−')+Math.abs(n).toLocaleString('en-US');
+ const values=Object.entries(last.changes||{}).filter(([k,v])=>names[k]&&Number.isFinite(v)&&v!==0).map(([k,v])=>({label:names[k],delta:v,text:names[k]+' '+fmt(v)}));
+ if(Number.isFinite(last.netWorth)&&last.netWorth)values.push({label:'Net worth',delta:last.netWorth,text:'Net worth '+(last.netWorth>0?'+':'−')+'$'+Math.abs(last.netWorth).toLocaleString('en-US')});
+ for(const b of last.bonds||[])if(Number.isFinite(b.change)&&b.change)values.push({label:b.name,delta:b.change,text:b.name+' bond '+fmt(b.change)});
+ return values.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,5);
+}
