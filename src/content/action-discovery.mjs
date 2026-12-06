@@ -61,7 +61,7 @@ export function actionReceipt(before,after,label){
 // One per group, up to three. Prefer less recently used actions within equally ranked groups.
 export function suggestedActions(commands,game,category='All'){
  if(!game?.alive||game.actions<=0)return [];
- const candidates=commands.filter(c=>c.enabled&&(category==='All'||categoryForAction(c.id)===category));
+ const candidates=commands.filter(c=>c.enabled&&!c.id.includes(':school-social:dilemma:')&&!c.id.includes(':school-social:memory:')&&(category==='All'||categoryForAction(c.id)===category));
  const recent=new Set((game.recentActivities||[]).filter(x=>x.age>=game.age-1).map(x=>x.id));
  const rules=[];
  const add=(reason,score,match)=>rules.push({reason,score,match});
