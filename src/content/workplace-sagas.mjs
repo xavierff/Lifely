@@ -206,7 +206,7 @@ export function workplaceSummary(s,careers){
  const contacts=firm?(w.contacts?.[firm.id]||[]):[];
  return {active:a?{...a,yearsUntil:Math.max(0,a.nextAge-s.age),due:a.status==='waiting'&&s.age>=a.nextAge,
   chapterTitle:firms.find(x=>x.id===a.track)?.chapters[a.stage]?.[0]||null}:null,
-  firm:firm?{id:firm.id,title:firm.title,industry:firm.industry,story:firm.story}:null,standing:w.standing,
+  firm:firm?{id:firm.id,title:firm.title,industry:firm.industry,story:firm.story}:null,standing:w.standing,review:officeReview(s,w,contacts),
   contacts:contacts.map(x=>({...x,history:(x.history||[]).slice(-2).reverse()})),
   completed:w.completed.slice(-7).reverse(),unfulfilled:w.unfulfilled.slice(-5).reverse(),
   ancestry:w.ancestry.slice(-7).reverse(),news:w.news.slice(-5).reverse(),total:w.started||0};
@@ -220,18 +220,21 @@ export function workplaceInheritance(next,old){
 }
 
 // Ordinary staff interactions use the same two industry contacts as the longer sagas.
+const reviewOptions=[{label:'Ask for specific feedback and a development plan',hanzi:'请对方提出具体反馈和发展计划',pinyin:'Qǐng duìfāng tíchū jùtǐ fǎnkuì hé fāzhǎn jìhuà',trust:7,standing:3,performance:5,stress:1,text:'I asked for specific feedback and agreed on areas to develop.'},{label:'Present my results and ask for recognition',hanzi:'展示成果并争取认可',pinyin:'Zhǎnshì chéngguǒ bìng zhēngqǔ rènkě',trust:1,standing:5,performance:7,stress:4,text:'I presented my results and asked for recognition.'},{label:'Discuss a more sustainable workload',hanzi:'讨论更合理的工作量',pinyin:'Tǎolùn gèng hélǐ de gōngzuòliàng',trust:4,standing:1,performance:1,stress:-6,text:'I discussed my workload and asked for a more sustainable pace.'}];
+function officeReview(s,w,contacts){if(!s.job||!contacts.length)return null;const lead=contacts[0];return {title:'The performance conversation',prompt:'During a review, '+lead.name+' asks what I want to focus on next. My performance is '+s.stats.performance+'%, and my current stress is '+s.stats.stress+'%. I can seek improvement, recognition or a more manageable workload.',hanzi:'绩效面谈时，'+lead.name+' 问我下一步想专注于什么。我可以寻求进步、争取认可，或者讨论更合理的工作量。',pinyin:'Jìxiào miàntán shí, '+lead.name+' wèn wǒ xià yí bù xiǎng zhuānzhù yú shénme. Wǒ kěyǐ xúnqiú jìnbù, zhēngqǔ rènkě, huòzhě tǎolùn gèng hélǐ de gōngzuòliàng.',options:reviewOptions.map((o,i)=>({id:'office:review:'+i,label:o.label,hanzi:o.hanzi,pinyin:o.pinyin}))};}
 export function officeCommands(s,careers){
  const firm=trackFor(s,careers);if(blocked(s)||!firm||s.justice?.case)return [];
  const w=workplaceState(s),contacts=w.contacts[firm.id],a=s.actions>0;
  if(!contacts)return [{id:'office:meet',label:'Meet your team',detail:'Get to know your team lead and colleague',enabled:a}];
  const [lead,rival]=contacts,ready=p=>p.history.every(h=>h.age!==s.age||!h.event.startsWith('Everyday:'));
- return [{id:'office:feedback',label:'Ask '+lead.name+' for feedback',detail:'Improve performance and trust',enabled:a&&ready(lead)},{id:'office:collaborate',label:'Collaborate with '+rival.name,detail:'Reduce rivalry and develop teamwork',enabled:a&&ready(rival)},{id:'office:compete',label:'Compete with '+rival.name,detail:'More performance, more rivalry and stress',enabled:a&&ready(rival)}];
+ return [...reviewOptions.map((o,i)=>({id:'office:review:'+i,label:o.label,detail:'Performance conversation · one activity',enabled:a&&ready(lead)})),{id:'office:feedback',label:'Ask '+lead.name+' for feedback',detail:'Improve performance and trust',enabled:a&&ready(lead)},{id:'office:collaborate',label:'Collaborate with '+rival.name,detail:'Reduce rivalry and develop teamwork',enabled:a&&ready(rival)},{id:'office:compete',label:'Compete with '+rival.name,detail:'More performance, more rivalry and stress',enabled:a&&ready(rival)}];
 }
 export function officeAct(s,id,ctx){
  if(!officeCommands({...s,actions:s.actions+1},ctx.careers).some(x=>x.id===id&&x.enabled))throw Error('Workplace interaction unavailable.');
  const w=ensure(s),firm=trackFor(s,ctx.careers),[lead,rival]=personnel(s,firm,ctx);w.currentJob=s.job.id;
  let p=null,story;
  if(id==='office:meet'){story='I met my team lead '+lead.name+' and colleague '+rival.name+' at work.';}
+ else if(id.startsWith('office:review:')){const o=reviewOptions[Number(id.split(':')[2])];p=lead;lead.trust=clamp(lead.trust+o.trust);w.standing=clamp(w.standing+o.standing);ctx.change(s,'performance',o.performance);ctx.change(s,'stress',o.stress);story='I met '+lead.name+' for a performance conversation. '+o.text;}
  else if(id==='office:feedback'){p=lead;lead.trust=clamp(lead.trust+6);w.standing=clamp(w.standing+3);ctx.change(s,'performance',6);story='I asked '+lead.name+' for feedback and learned what I could do better.';}
  else if(id==='office:collaborate'){p=rival;rival.trust=clamp(rival.trust+7);rival.rivalry=clamp(rival.rivalry-6);w.standing=clamp(w.standing+2);ctx.change(s,'stress',-2);story='I worked on a shared assignment with '+rival.name+'. We understood each other a little better.';}
  else if(id==='office:compete'){p=rival;rival.rivalry=clamp(rival.rivalry+8);rival.trust=clamp(rival.trust-3);ctx.change(s,'performance',8);ctx.change(s,'stress',5);story='I pushed myself to outperform '+rival.name+'. The competition made things tense.';}
