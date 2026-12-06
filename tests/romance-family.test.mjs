@@ -51,3 +51,16 @@ test('1.33: previous saves remain valid and no living romance or parenting commi
  const bad=structuredClone(n);bad.romance.profiles[id].tension=130;assert.equal(E.validate(bad),false);
  const heir=life(133009);romanceInheritance(heir,n);assert.deepEqual(heir.romance.profiles,{});assert.deepEqual(heir.romance.parenting,{});assert.ok(E.validate(heir));
 });
+
+import {relationshipMomentView,relationshipMoments} from '../src/content/relationship-moments.mjs';
+test('personal weekend choice changes actual bond and returns to the same partner after two years',()=>{
+ const {s,p,id}=couple(118951);const a=E.act(s,'romance:moment:'+id+':start:different-weekends:0'),b=E.act(s,'romance:moment:'+id+':start:different-weekends:2');
+ assert.ok(a.people.find(x=>x.id===id).bond>b.people.find(x=>x.id===id).bond);
+ assert.equal(a.actions,s.actions-1);assert.equal(a.cash,s.cash);assert.ok(E.validate(a));assert.ok(!E.commands(a).find(c=>c.id==='romance:connect:'+id+':listen').enabled);
+ let n=JSON.parse(JSON.stringify(a));n.age+=2;n.actions=3;const person=n.people.find(x=>x.id===id),view=relationshipMomentView(n,person);assert.equal(view.priorAge,s.age);
+ n=E.act(n,'romance:moment:'+id+':return:different-weekends:0');assert.equal(n.romance.moments[0].returnAge,n.age);assert.ok(E.validate(n));assert.equal(relationshipMomentView(n,n.people.find(x=>x.id===id)),null);
+});
+test('dead and former partners cannot receive a live callback; parenting shares the yearly action limit',()=>{let {s,id}=ready(118952);s=E.act(s,'romance:moment:'+id+':start:different-weekends:1');s.age+=2;s.actions=3;const p=s.people.find(x=>x.id===id);p.alive=false;assert.equal(relationshipMomentView(s,p),null);assert.ok(!E.commands(s).some(x=>x.id.includes('romance:moment:'+id+':')));p.alive=true;p.role='ex';assert.equal(relationshipMomentView(s,p),null);
+ let {s:family}=ready(118953);family=E.act(family,'child');const child=family.people.find(x=>x.role==='child');child.age=8;advance(family);family=E.act(family,'romance:moment:'+child.id+':start:child-project:1');assert.ok(!E.commands(family).find(x=>x.id==='romance:parent:'+child.id+':structure').enabled);assert.ok(E.validate(family));
+});
+test('each role-specific scene has distinct choices with bilingual text and validated saved outcomes',()=>{assert.equal(relationshipMoments.length,4);for(const d of relationshipMoments){assert.equal(d.options.length,3);assert.ok(d.hanzi&&d.pinyin);assert.equal(new Set(d.options.map(o=>o.bond)).size,3);}const {s,id}=couple(118954);const n=E.act(s,'romance:moment:'+id+':start:different-weekends:0');n.romance.moments[0].choice=9;assert.equal(E.validate(n),false);});

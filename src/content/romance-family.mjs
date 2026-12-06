@@ -1,3 +1,4 @@
+import {relationshipMomentView,relationshipMomentReady,applyRelationshipMoment,validRelationshipMoments} from './relationship-moments.mjs';
 import {relationshipStory} from './life-narrative.mjs';
 // Real adult partners and ex-partners; ordinary actions, no forced romance.
 import {parentingPractice} from './family-dynasty.mjs';
@@ -75,6 +76,7 @@ export function romanceCommands(s){
   const h=m.parenting[x.id];const ready=h?.lastAge!==s.age;
   for(const [id,label,detail] of [['encourage','Encourage '+x.name+' through a setback','Develop care and emotional resilience'],['structure','Practice a skill with '+x.name,'Build knowledge, talent and resilience'],['independence','Let '+x.name+' choose a project','Develop independence and self-confidence']])push('parent:'+x.id+':'+id,label,detail,ready);
  }
+ for(const person of alive(s)){const v=relationshipMomentView(s,person);if(v)for(const o of v.options)push(o.id.slice('romance:'.length),o.label,v.title+' · '+person.name+' · one activity',relationshipMomentReady(s,person));}
  return out;
 }
 function resolveConflict(s,p,q,choice,ctx){
@@ -88,6 +90,12 @@ function resolveConflict(s,p,q,choice,ctx){
 export function romanceAct(s,id,ctx){
  if(!romanceCommands({...s,actions:s.actions+1}).some(c=>c.id===id&&c.enabled))throw Error('Relationship decision is unavailable.');
  const [,action,key,choice]=id.split(':'),p=alive(s).find(p=>p.id===Number(key));
+ if(action==='moment'){
+  const m=ensure(s),result=applyRelationshipMoment(s,p,id,ctx);
+  if(p.role==='partner'){const q=profile(s,p);q.lastAction=s.age;q.lastKind='connect';q.closeness=cap(q.closeness+result.bondDelta);q.tension=cap(q.tension-2);}
+  if(p.role==='child'&&p.age>=3&&p.age<=17){const h=m.parenting[key]??={lastAge:null,counts:{encourage:0,structure:0,independence:0}};h.lastAge=s.age;}
+  record(s,p,result.phase==='start'?'moment':'moment-return',result.description,ctx,result.description);return;
+ }
  if(action==='parent'){
   const m=ensure(s),h=m.parenting[key]??={lastAge:null,counts:{encourage:0,structure:0,independence:0}};
   parentingPractice(s,p,choice,ctx);h.lastAge=s.age;h.counts[choice]++;
@@ -162,9 +170,9 @@ export function romanceInheritance(next,old){
 }
 export function validateRomance(m){
  if(m===undefined)return true;
- const kinds=['met','married','separated','connection','engaged','not-yet','wedding','postponed','reunited','repair','conflict','unresolved','parenting','boundary','partner-left','disclosure'];
+ const kinds=['met','married','separated','connection','engaged','not-yet','wedding','postponed','reunited','repair','conflict','unresolved','parenting','boundary','partner-left','disclosure','moment','moment-return'];
  const validHistory=h=>h&&Number.isInteger(h.id)&&h.id>0&&age(h.age)&&Number.isInteger(h.personId)&&typeof h.name==='string'&&h.name.length<=70&&kinds.includes(h.kind)&&typeof h.description==='string'&&h.description.length<=200;
  const count=n=>Number.isInteger(n)&&n>=0&&n<=110;
  const q=(p,k)=>p&&String(p.personId)===k&&Number.isInteger(p.personId)&&age(p.startedAge)&&age(p.lastYear)&&(p.lastAction===null||age(p.lastAction))&&[p.closeness,p.tension,p.alignment].every(bounded)&&[p.meetings,p.weddings,p.reunions].every(count)&&(p.proposal===null||p.proposal&&['engaged','not-yet'].includes(p.proposal.status)&&age(p.proposal.age))&&(p.conflict===null||p.conflict&&!!conflictSpec(p.conflict.kind)&&age(p.conflict.startedAge)&&age(p.conflict.dueAge)&&p.conflict.dueAge===p.conflict.startedAge+2);
- return !!m&&m.version===1&&Number.isInteger(m.serial)&&m.serial>=0&&m.profiles&&Object.keys(m.profiles).length<=24&&Object.entries(m.profiles).every(([k,p])=>q(p,k))&&m.parenting&&Object.keys(m.parenting).length<=30&&Object.entries(m.parenting).every(([k,h])=>Number.isInteger(Number(k))&&h&&age(h.lastAge)&&h.counts&&styles.every(x=>count(h.counts[x])))&&Array.isArray(m.history)&&m.history.length<=40&&m.history.every(validHistory)&&new Set(m.history.map(x=>x.id)).size===m.history.length&&m.history.every(x=>x.id<=m.serial)&&Array.isArray(m.legacy)&&m.legacy.length<=20&&m.legacy.every(x=>validHistory(x)&&typeof x.ancestor==='string'&&Number.isInteger(x.generation)&&x.generation>=1);
+ return !!m&&m.version===1&&validRelationshipMoments(m.moments)&&Number.isInteger(m.serial)&&m.serial>=0&&m.profiles&&Object.keys(m.profiles).length<=24&&Object.entries(m.profiles).every(([k,p])=>q(p,k))&&m.parenting&&Object.keys(m.parenting).length<=30&&Object.entries(m.parenting).every(([k,h])=>Number.isInteger(Number(k))&&h&&age(h.lastAge)&&h.counts&&styles.every(x=>count(h.counts[x])))&&Array.isArray(m.history)&&m.history.length<=40&&m.history.every(validHistory)&&new Set(m.history.map(x=>x.id)).size===m.history.length&&m.history.every(x=>x.id<=m.serial)&&Array.isArray(m.legacy)&&m.legacy.length<=20&&m.legacy.every(x=>validHistory(x)&&typeof x.ancestor==='string'&&Number.isInteger(x.generation)&&x.generation>=1);
 }

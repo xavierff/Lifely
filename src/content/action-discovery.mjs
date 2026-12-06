@@ -49,7 +49,7 @@ export function searchAliases(id){
 }
 export function findActions(commands,{query='',category='All',includeLocked=false}={}){
  const terms=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
- return commands.filter(c=>c&&typeof c.id==='string'&&(includeLocked||c.enabled)).map(c=>({...c,category:categoryForAction(c.id)})).filter(c=>(category==='All'||c.category===category)&&terms.every(term=>(c.label+' '+c.detail+' '+c.id+' '+c.category+' '+searchAliases(c.id)).toLowerCase().includes(term))).sort((a,b)=>Number(b.enabled)-Number(a.enabled)||a.label.localeCompare(b.label)||a.id.localeCompare(b.id));
+ return commands.filter(c=>c&&typeof c.id==='string'&&!c.id.startsWith('romance:moment:')&&(includeLocked||c.enabled)).map(c=>({...c,category:categoryForAction(c.id)})).filter(c=>(category==='All'||c.category===category)&&terms.every(term=>(c.label+' '+c.detail+' '+c.id+' '+c.category+' '+searchAliases(c.id)).toLowerCase().includes(term))).sort((a,b)=>Number(b.enabled)-Number(a.enabled)||a.label.localeCompare(b.label)||a.id.localeCompare(b.id));
 }
 export function actionReceipt(before,after,label){
  if(!before||!after||before.lifeId!==after.lifeId)return null;
@@ -61,7 +61,7 @@ export function actionReceipt(before,after,label){
 // One per group, up to three. Prefer less recently used actions within equally ranked groups.
 export function suggestedActions(commands,game,category='All'){
  if(!game?.alive||game.actions<=0)return [];
- const candidates=commands.filter(c=>c.enabled&&!c.id.startsWith('university:story:')&&!c.id.startsWith('office:review:')&&!c.id.includes(':school-social:dilemma:')&&!c.id.includes(':school-social:memory:')&&(category==='All'||categoryForAction(c.id)===category));
+ const candidates=commands.filter(c=>c.enabled&&!c.id.startsWith('romance:moment:')&&!c.id.startsWith('university:story:')&&!c.id.startsWith('office:review:')&&!c.id.includes(':school-social:dilemma:')&&!c.id.includes(':school-social:memory:')&&(category==='All'||categoryForAction(c.id)===category));
  const recent=new Set((game.recentActivities||[]).filter(x=>x.age>=game.age-1).map(x=>x.id));
  const rules=[];
  const add=(reason,score,match)=>rules.push({reason,score,match});
