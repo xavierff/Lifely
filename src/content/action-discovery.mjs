@@ -68,6 +68,11 @@ export function suggestedActions(commands,game,category='All'){
  if(game.stats?.health<=40)add('Prioritize your health',105,c=>c.id==='clinic');
  if(game.stats?.stress>=65||game.stats?.health<=40)add('Take care of yourself',100,c=>c.id==='rest'||c.id==='clinic');
  if(game.age>=6&&game.age<=18)add('Make school memories',85,c=>c.id.startsWith('scene:start:school-social:')||c.id==='scene:start:school');
+ if(game.age>=16&&game.age<18&&!game.partTime?.active)add('Explore your first paid job',84,c=>c.id.startsWith('parttime:start:'));
+ if(game.study)add('Build your academic future',86,c=>c.id==='university:focus');
+ if(game.job)add('Get to know your workplace',79,c=>c.id==='office:meet');
+ if(game.age>=18&&game.people?.some(p=>p.alive&&p.role==='partner'))add('Make time for your relationship',77,c=>game.people.some(p=>p.alive&&p.role==='partner'&&c.id==='visit:'+p.id));
+ if(game.age>=18&&game.people?.some(p=>p.alive&&p.role==='child'))add('Make a memory with your child',76,c=>game.people.some(p=>p.alive&&p.role==='child'&&c.id==='visit:'+p.id));
  if(game.business?.launchLab?.active)add('Continue your product launch',90,c=>c.id.startsWith('company:lab-')&&!['company:lab-start','company:lab-cancel','company:lab-staff','company:lab-feedback'].includes(c.id));
  if(game.business)add('Develop your company',85,c=>c.id==='company:lab-start'||c.id==='company:lab-feedback'||c.id==='company:lab-staff');
  if(game.retired)add('Explore a second chapter',85,c=>c.id==='returnwork'||c.id==='careerchapter:start:retirement-return');

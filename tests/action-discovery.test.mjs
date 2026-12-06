@@ -31,3 +31,6 @@ test('1.41: repeat luxury ownership cannot farm the original reputation reward',
 });
 
 test('relationship visits and gifts are discoverable under People rather than Life',()=>{const cmds=[{id:'visit:p1',label:'Visit Alex',detail:'One activity',enabled:true},{id:'gift:p1',label:'Give Alex a gift',detail:'Costs cash',enabled:true}];assert.equal(categoryForAction('visit:p1'),'People');assert.equal(categoryForAction('gift:p1'),'People');assert.equal(findActions(cmds,{query:'spend time',category:'People'})[0].id,'visit:p1');assert.equal(findActions(cmds,{query:'present',category:'People'})[0].id,'gift:p1');});
+
+import {suggestedActions} from '../src/content/action-discovery.mjs';
+test('contextual activity suggestions offer real age and relationship appropriate actions',()=>{const s=life();s.age=17;s.pending=null;s.actions=3;const cmds=[{id:'parttime:start:cafe',label:'Cafe assistant',enabled:true},{id:'office:meet',label:'Meet colleagues',enabled:false},{id:'visit:1',label:'Visit family',enabled:true}];const options=suggestedActions(cmds,s);assert.ok(options.some(x=>x.id==='parttime:start:cafe'));assert.ok(options.every(x=>cmds.some(c=>c.enabled&&c.id===x.id)));s.actions=0;assert.deepEqual(suggestedActions(cmds,s),[]);});

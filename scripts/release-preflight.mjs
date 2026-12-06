@@ -13,6 +13,7 @@ export function releasePreflight(){
  const config=JSON.parse(readFileSync(new URL('../app.json',import.meta.url),'utf8')).expo;
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  assert.equal(config.version,pkg.version,'App/package marketing version mismatch');
+ assert.equal(config.version,'3.0.1','Prelaunch marketing version is frozen at 3.0.1; increment build numbers only until owner approves a version change');
  assert.match(config.ios.buildNumber,/^[1-9]\d*$/);
  assert.equal(Number(config.ios.buildNumber),config.android.versionCode,'Native build numbers mismatch');
  assert.equal(config.ios.bundleIdentifier,'com.xavierff.lifely');
