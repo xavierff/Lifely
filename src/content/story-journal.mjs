@@ -28,7 +28,7 @@ export function journalQuality(history){
 }
 
 // Classify recorded entry kinds, not inferred events or sentiment. Unknown kinds remain readable.
-const highlightKinds={achievement:['Achievement','✦','gold'],milestone:['Milestone','✦','gold'],decision:['Decision','◇','accent'],relationship:['Relationship','♡','plum'],family:['Family','♡','plum'],legacy:['Legacy','◈','accent']};
+const highlightKinds={achievement:['Achievement','✦','gold'],milestone:['Milestone','✦','gold'],decision:['Decision','◇','accent'],relationship:['Relationship','♡','plum'],family:['Family','♡','plum'],legacy:['Legacy','◈','accent'],ripple:['Past decision returns','◇','accent']};
 export function journalAccent(entry){const row=highlightKinds[entry?.kind];return row?{label:row[0],symbol:row[1],tone:row[2]}:null;}
 export function journalAgeGroups(entries){
  const counts=new Map();for(const h of entries||[])counts.set(h.age,(counts.get(h.age)||0)+1);return counts;
