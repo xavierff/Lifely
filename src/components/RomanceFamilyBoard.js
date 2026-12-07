@@ -7,7 +7,7 @@ export default function RomanceFamilyBoard({view,commands,blocked,onAction}){
  const p=view.partner,latest=view.history[0],prior=useRef(latest?.id);
  useEffect(()=>{AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});const sub=AccessibilityInfo.addEventListener?.('reduceMotionChanged',setReduced);return()=>sub?.remove?.();},[]);
  useEffect(()=>{if(latest?.id!==prior.current&&!reduced){scale.setValue(.97);Animated.spring(scale,{toValue:1,useNativeDriver:true,tension:95,friction:7}).start();}prior.current=latest?.id;},[latest?.id,reduced]);
- const options=commands.filter(c=>c.id.startsWith('romance:')),couple=options.filter(c=>!c.id.startsWith('romance:parent:'));
+ const options=commands.filter(c=>c.id.startsWith('romance:')&&!c.id.startsWith('romance:moment:')),couple=options.filter(c=>!c.id.startsWith('romance:parent:'));
  if(!p&&!view.children.length&&!view.history.length&&!view.legacy.length&&!options.length)return null;
  return <View testID="romance-family-board" style={S.root}>
   <Text style={S.eyebrow}>LOVE, CONNECTION & GROWING TOGETHER</Text><Text style={S.title}>Relationships and family</Text>

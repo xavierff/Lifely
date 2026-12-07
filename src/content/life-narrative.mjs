@@ -49,6 +49,23 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'skill':story='I practiced my '+arg+' skills.';break;
  case 'publish':return 'I published a creative project.'+money+(after.audience>before.audience?' My audience grew by '+(after.audience-before.audience).toLocaleString('en-US')+' people.':'');
  case 'club':{const club=clubs.find(x=>x.id===(after.club?.id||before.club?.id));return club?(arg==='leave'?'I left ':arg==='practice'?'I practiced with ':'I joined ')+club.name+'.':null;}
+ case 'business':{
+  const b=before.business,a=after.business;
+  if(arg==='improve'&&b&&a)return 'I invested in improving my business.'+money+(a.quality>b.quality?' Quality improved from '+b.quality+'% to '+a.quality+'%.':' Quality was already at its current limit.');
+  if(arg==='sell'&&b&&!a)return 'I sold my business.'+money;
+  if(!b&&a)return 'I started my own business'+(a.sector?' in '+a.sector.replaceAll('-',' '):'')+'.'+money;
+  return null;
+ }
+ case 'company':{
+  const b=before.business,a=after.business;if(!b||!a)return null;
+  if(arg==='hire'&&a.employees>b.employees)return 'I hired another employee. My team grew to '+a.employees+' people.'+money;
+  if(arg==='reduce'&&a.employees<b.employees)return 'I reduced my team to '+a.employees+' employees.'+money;
+  if(arg==='product'&&Array.isArray(a.products)&&a.products.length>(b.products?.length||0))return 'I launched a new product, '+a.products.at(-1)+'.'+money+(a.demand>b.demand?' Demand increased from '+b.demand+'% to '+a.demand+'%.':'');
+  if(arg==='marketing')return 'I invested in marketing my company.'+money+(a.demand>b.demand?' Demand increased from '+b.demand+'% to '+a.demand+'%.':' Demand did not increase further.');
+  if(arg==='capital'&&a.capital>b.capital)return 'I reinvested '+dollars(a.capital-b.capital)+' into my company.'+money;
+  // Launch-lab actions already have their own detailed records.
+  return null;
+ }
  case 'budget':return 'I chose a '+arg+' household budget.';
  default:return null;
  }
@@ -56,7 +73,7 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
 }
 export function npcNarrative(p,message){const who=personLabel(p),m=clean(message);if(!m)return null;return who.charAt(0).toUpperCase()+who.slice(1)+' '+m.charAt(0).toLowerCase()+m.slice(1)+'.';}
 export function decisionNarrative(title,prompt,choice,outcome=null){
- const scene=clean(prompt),answer=clean(choice),key=outcome?.variant??0;
+ const scene=clean(firstPersonDecisionContext(prompt)),answer=clean(choice),key=outcome?.variant??0;
  const lead=['My decision: ','I chose: ','My response was: '][key%3];
  const notes=[];
  if(outcome){
@@ -282,4 +299,20 @@ export function matchNarrative(record,home,away){
 export function conversationNarrative(record,transcript){
  const outcome={trusted:'The conversation built trust.',strained:'The conversation left our relationship strained.',understood:'We came away with a better understanding of each other.'}[record.outcome]||'';
  return 'I '+(record.reunionFrom?'reconnected':'spoke')+' with '+record.speaker+' about '+record.theme.toLowerCase()+'. '+transcript.map(t=>'I chose to respond: '+clean(t.text)+'.').join(' ')+' '+outcome;
+}
+
+ // Conservative conversion of known second-person simulation phrasing in generic decisions.
+ // Do not rewrite authored autobiography entries, quoted dialogue, or unrecognized history.
+export function firstPersonDecisionContext(text){
+ return String(text||'').replace(/^Your plan to (.+?) has run into /,'My plan to $1 had run into ')
+ .replace(/(^|[.!?]\s+|\n\n)You need to adapt\./g,'$1I needed to adapt.')
+ .replace(/(^|\n\n|[.!?]\s+)You remember choosing (".*?") during ([^\n]+?)\./g,'$1I remembered choosing $2 during $3.')
+ .replace(/(^|\n\n)You currently work as /g,'$1At the time, I worked as ')
+ .replace(/(^|\n\n)Your current spendable cash is /g,'$1At the time, my available cash was ')
+ .replace(/(^|\n\n)Your stress is currently /g,'$1At the time, my stress was ');
+}
+export function journalPresentationText(entry){
+ const text=journalText(entry);
+ // Legacy decision narratives use these generated markers; authored translations depend on exact recorded wording.
+ return entry?.kind==='decision'&&/\b(?:My decision:|I chose:|My response was:) /.test(text)?firstPersonDecisionContext(text):text;
 }

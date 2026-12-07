@@ -1,4 +1,5 @@
 // Lifely 1.13 — pacing, character-aware event selection, and focused navigation.
+import {personalityEventWeight} from './story-variety.mjs';
 // The director never changes explicit player-choice effects or silently gives currency.
 const cap=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
 const integer=n=>Math.round(n||0);
@@ -30,7 +31,7 @@ const hardship=s=>s.age>=18&&((s.annual?.balance??0)<-1800||(s.debt||0)>Math.max
 const latest=s=>(flowState(s).recent||[]).at(-1)||null;
 export function flowEventWeight(s,e,category){
  const f=flowState(s),now=s.age,recent=f.recent||[],mapped=themeFor(category);
- let multiplier=1;
+ let multiplier=personalityEventWeight(s,category,mapped);
  const lastSame=recent.slice().reverse().find(x=>x.category===category);
  if(lastSame){
   const ago=now-lastSame.age;

@@ -38,3 +38,18 @@ test('campaign narrative captures actual choices, expense, net receipts and spor
 test('date narrative identifies the real companion and recorded decisions',async()=>{const {outingNarrative}=await import('../src/content/life-narrative.mjs');const text=outingNarrative({activityId:'first-date',personName:'Mira',track:'A date worth remembering',choices:[{approach:'Listen carefully'}],outcome:'closer-bond'});assert.match(text,/date with Mira.*listen carefully.*closer/);});
 
 test('league and conversation narratives preserve real results and do not invent a victory',async()=>{const {matchNarrative,conversationNarrative}=await import('../src/content/life-narrative.mjs');const m={sport:'Football',homeScore:1,awayScore:2,shots:4,passes:5,saves:1,forfeit:false,prize:0};assert.match(matchNarrative(m,'Home','Away'),/Home against Away.*1–2.*We lost.*4 shots/);assert.match(matchNarrative({...m,forfeit:true},'Home','Away'),/forfeited/);assert.match(conversationNarrative({speaker:'Jo',theme:'Shared memories',outcome:'trusted'},[{text:'Listen carefully'}]),/Jo.*shared memories.*Listen carefully.*built trust/);});
+
+test('business journal distinguishes opening, improving, marketing, hiring, product launch and selling using actual recorded changes',()=>{
+ let s=fresh();s.cash=1000000;
+ const start=E.commands(s).find(c=>c.enabled&&c.id.startsWith('business:')&&!['business:improve','business:sell'].includes(c.id));assert.ok(start);
+ let n=E.act(s,start.id);const opened=n.history.findLast(h=>h.text==='Managed a business.');assert.match(opened.narrative,/I started my own business/);assert.ok(opened.narrative.includes((s.cash-n.cash).toLocaleString('en-US')));
+ for(const id of ['business:improve','company:marketing','company:hire','company:product','business:sell']){
+  n.actions=3;const before=JSON.parse(JSON.stringify(n));assert.ok(E.commands(n).some(c=>c.enabled&&c.id===id),id);
+  const out=E.act(n,id),h=out.history.findLast(x=>x.text===(id.startsWith('company:')?'Managed company operations.':'Managed a business.'));
+  assert.ok(h?.narrative,id);assert.notEqual(h.narrative,opened.narrative);
+  assert.ok(h.narrative.includes(Math.abs(before.cash-out.cash).toLocaleString('en-US')),id);
+  if(id==='company:product')assert.ok(h.narrative.includes(out.business.products.at(-1)));
+  if(id==='company:hire')assert.ok(h.narrative.includes(String(out.business.employees)));
+  assert.ok(E.validate(out),id);n=out;
+ }
+});

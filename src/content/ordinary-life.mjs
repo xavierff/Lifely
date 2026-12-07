@@ -46,7 +46,39 @@ export const ordinaryIncidents=[
  event('old-friend','later-life',60,108,'{name} and I talked about how different our lives were years ago.',{roles:['friend','sibling','partner'],personMin:40,callback:'{name} and I caught up again and added another story to our collection of shared memories.'}),
  event('grandchild','later-life',45,108,'{name} asked me what life was like when I was young. I told them about some of the things I remembered.',{roles:['grandchild'],personMin:5,callback:'{name} asked me to tell another story about my younger days.'}),
  event('older-hobby','later-life',60,108,'I revisited an old interest and enjoyed doing something without needing to be especially good at it.'),
- event('old-photographs','later-life',60,108,'I looked through a few old memories and thought about how much my life had changed.')
+ event('old-photographs','later-life',60,108,'I looked through a few old memories and thought about how much my life had changed.'),
+ event("first-puddle","childhood",3,5,"On a rainy afternoon, I jumped into a puddle that looked much shallower than it was. {name} helped me dry my socks, and we laughed at the splash.",{"roles":["parent","grandparent","sibling"],"personMin":8,"callback":"{name} reminded me of the enormous splash I made in a puddle when I was little.","delay":3}),
+ event("teddy-hospital","childhood",3,6,"I made a pretend hospital for my toys. I gave a stuffed animal a paper bandage and announced that it needed three days of rest."),
+ event("little-chef","childhood",4,7,"In the kitchen, {name} let me help stir a bowl of batter. I tried to look professional, even after flour landed on my nose.",{"roles":["parent","grandparent"],"personMin":18,"callback":"While we were talking about food, {name} remembered the day I covered my nose in flour.","delay":4}),
+ event("cardboard-rocket","childhood",4,8,"I turned a cardboard box into a rocket. The controls were drawn in crayons, and I declared the living room to be another planet."),
+ event("bedtime-questions","childhood",3,7,"At bedtime I asked {name} why the moon seemed to follow us. One question turned into several more, long after I was supposed to be asleep.",{"roles":["parent","grandparent"],"personMin":18,"callback":"{name} remembered my endless bedtime questions about the moon. We smiled at how curious I had been.","delay":4}),
+ event("playground-map","childhood",5,9,"I drew a treasure map of the playground. The treasure turned out to be a particularly shiny pebble, but I was delighted."),
+ event("paper-crown","childhood",5,9,"I made a paper crown at home and insisted that everyone had to address me as royalty until it fell apart."),
+ event("rainy-window","childhood",3,7,"I watched raindrops race down a window and invented names for the fastest ones."),
+ event("school-library","childhood",6,12,"In the school library I picked a book because of its ridiculous cover. By the end of the afternoon I wanted to know how the story ended."),
+ event("playground-peace","childhood",7,12,"A playground game stopped when two children disagreed about the rules. I listened to both sides and watched the game begin again."),
+ event("school-art-wall","childhood",6,11,"At school I noticed a drawing displayed on the wall. It made me want to try a different style the next time I drew something."),
+ event("classroom-clock","childhood",8,12,"I was so absorbed in a classroom puzzle that I barely noticed the bell. The solution stayed in my head all the way home."),
+ event("teen-music","teen",12,17,"I played a favorite song for {name}. We disagreed about the best part, then ended up listening to it again.",{"roles":["friend","sibling"],"personMin":11,"callback":"{name} mentioned the song we used to argue about. Hearing its name brought that afternoon back.","delay":3}),
+ event("teen-debate","teen",13,18,"During a school discussion I had an opinion but could not find the right words quickly enough. Later I thought of exactly what I wanted to say."),
+ event("teen-stage","teen",12,17,"At a school event I watched a nervous student step onto the stage. Their performance reminded me that confidence can take practice."),
+ event("teen-future","teen",15,18,"{name} asked what I wanted to do after school. I realized that I had several ideas but no clear favorite yet.",{"roles":["parent","grandparent"],"personMin":25,"callback":"{name} remembered asking me about my future before I finished school. We talked about how my plans had changed.","delay":4}),
+ event("teen-friend-ritual","teen",12,19,"{name} and I started rating our snacks as if we were food critics. Our ridiculous descriptions made an ordinary break much more entertaining.",{"roles":["friend","sibling"],"personMin":11,"callback":"{name} brought back our old joke about being snack critics. It was still as silly as ever.","delay":4}),
+ event("teen-invitation","teen",13,18,"A school gathering was coming up, and I spent time thinking about whether I preferred a busy crowd or a small group of friends."),
+ event("campus-seat","education",18,35,"In a study session I found a quiet seat and watched the room gradually fill with other students. An unfamiliar subject began to feel a little less intimidating.",{"studying":true}),
+ event("campus-notes","education",18,35,"I reviewed my class notes and found a question I had written in the margin. Working out the answer was more satisfying than simply memorizing it.",{"studying":true}),
+ event("first-shift-reflection","career",16,24,"After a shift, I thought about how different it felt to earn money myself. The work was not always exciting, but it was my own responsibility.",{"partTime":true}),
+ event("career-lunch-idea","career",18,75,"During a work break I sketched out a possible improvement to the way I organized my tasks. It was a small idea, but worth remembering.",{"job":true}),
+ event("career-commute","career",18,75,"On my way home from work I realized I was still thinking about a problem from the day. I decided to give myself time to switch off.",{"job":true}),
+ event("business-window","career",18,90,"I looked over the business with fresh eyes and noticed a few things I wanted to improve. I wrote them down instead of trying to fix everything at once.",{"business":true}),
+ event("partner-quiet-evening","relationship",18,100,"{name} and I spent part of the evening talking without looking at the time. It felt good to hear what had been on their mind.",{"roles":["partner"],"personMin":18,"callback":"{name} remembered the evening when we had talked without watching the clock.","delay":3}),
+ event("friend-old-photo","relationship",18,105,"{name} and I looked back on an old photograph and noticed how much our tastes had changed.",{"roles":["friend"],"personMin":18,"callback":"{name} mentioned that old photograph again. We laughed about how different we used to look.","delay":4}),
+ event("first-home-corner","everyday",18,100,"I looked around my own home and thought about which corner felt most like me. A small familiar detail made the place feel personal.",{"property":true}),
+ event("journey-memory","everyday",18,105,"A memory of a previous trip came to mind while I was going about an ordinary day. I wondered what I might notice if I ever went back.",{"travel":true}),
+ event("child-bedtime-story","parenthood",18,95,"{name} asked me to tell a story, then interrupted with so many suggestions that we ended up inventing the plot together.",{"roles":["child"],"personMin":3,"personMax":10,"callback":"{name} remembered inventing stories with me as a child. I was delighted that they still remembered.","delay":5}),
+ event("family-keepsake","family",25,105,"{name} and I talked about a family keepsake and why it mattered. Its story seemed more important than its value.",{"roles":["parent","grandparent","child","sibling"],"personMin":18,"callback":"{name} brought up the family keepsake we had discussed. We remembered its story together.","delay":4}),
+ event("grandchild-question","later-life",45,108,"{name} asked what I enjoyed doing when I was their age. I tried to explain a childhood habit that seemed perfectly ordinary to me at the time.",{"roles":["grandchild"],"personMin":6,"personMax":18,"callback":"{name} remembered our conversation about my childhood and asked another question.","delay":3}),
+ event("retirement-project","retirement",60,108,"I set aside an afternoon to work on a small personal project. It felt good to decide how slowly or quickly I wanted to proceed.",{"retired":true})
 ];
 const byId=new Map(ordinaryIncidents.map(x=>[x.id,x]));
 const format=(text,person)=>text.replaceAll('{name}',person?.name||'someone close to me');
@@ -54,7 +86,7 @@ const state=s=>(s.ordinaryLife??={version:1,lastAge:null,records:[]});
 const candidates=(s,d)=>s.people.filter(p=>p.alive&&d.roles.includes(p.role)&&p.bond>=40&&p.age>=(d.personMin??0)&&p.age<=(d.personMax??110)).sort((a,b)=>b.bond-a.bond||a.id-b.id);
 export function eligibleOrdinaryIncidents(s){
  if(!s.alive||s.age<3||s.justice?.years>0)return [];
- return ordinaryIncidents.filter(d=>s.age>=d.min&&s.age<=d.max&&(!d.job||s.job)&&(!d.retired||s.retired)&&(!d.roles||candidates(s,d).length));
+ return ordinaryIncidents.filter(d=>s.age>=d.min&&s.age<=d.max&&(!d.job||s.job)&&(!d.retired||s.retired)&&(!d.studying||s.study)&&(!d.partTime||s.partTime?.active)&&(!d.business||s.business)&&(!d.property||s.properties?.some(x=>x.id==='house'||x.id==='apartment'))&&(!d.travel||s.world?.travel?.stamps?.length)&&(!d.roles||candidates(s,d).length));
 }
 export function ordinaryLifeYear(s,ctx){
  if(!s.alive||s.age<3||s.age>110||s.justice?.years>0)return null;

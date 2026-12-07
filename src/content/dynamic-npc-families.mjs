@@ -7,8 +7,8 @@ const MAX_NEW=64,MAX_UNIONS=64,MAX_LINKS=80;
 const fresh=()=>({version:1,lastYear:null,serial:0,generated:[],unions:[],links:[],news:[]});
 const live=(s,id)=>s.people.find(p=>p.id===id&&p.alive);
 const find=familyPerson;
-const active=(q,id)=>q.unions.find(u=>u.status==='married'&&u.adults.includes(id));
-const eligible=p=>p.alive&&p.age>=22&&p.age<=65&&['friend','child','sibling','ex','community'].includes(p.role);
+const active=(q,id)=>q.unions.find(u=>['married','player'].includes(u.status)&&u.adults.includes(id));
+const eligible=p=>p.alive&&p.age>=22&&p.age<=65&&['friend','child','sibling','ex','community','grandchild'].includes(p.role);
 const hash=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296;};
 const bounded=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const amount=n=>Math.max(0,Math.round(n));
@@ -21,6 +21,7 @@ export function npcFamilyYear(s,ctx){
  const q=s.npcFamilies??=fresh(),year=familyClock(s);if(q.lastYear===year)return;q.lastYear=year;
  const roll=(id,tag)=>ctx.roll?ctx.roll(id,tag):hash((s.lifeId||s.name)+':families:'+year+':'+id+':'+tag);
  const existing=s.people.filter(eligible).sort((a,b)=>a.id-b.id);
+ // Family-born adults may meet other independent adults. Use existing cast IDs and ancestry checks.
  const scale=ctx.country(s).cost;
  societyYear(s,ctx,roll);
  for(const u of q.unions){
@@ -45,9 +46,11 @@ export function npcFamilyYear(s,ctx){
  // At most one new marriage a year. Known friends can marry each other; relatives never pair with known relatives.
  if(q.unions.length<MAX_UNIONS){const courting=new Set((s.familyLife?.courtships||[]).filter(d=>['dating','engaged'].includes(d.status)).flatMap(d=>d.ids));const candidates=existing.filter(p=>!active(q,p.id)&&!courting.has(p.id)&&roll(p.id,'marriage')<.13);
    for(const a of candidates){
-     let b=a.role==='friend'?candidates.find(p=>p.id!==a.id&&p.role==='friend'&&!active(q,p.id)&&!familyRelated(s,a.id,p.id)&&Math.abs(a.age-p.age)<=12):null;
+     const born=q.unions.some(u=>u.children.includes(a.id));
+     let b=(a.role==='friend'||born)?candidates.find(p=>p.id!==a.id&&(p.role==='friend'||born&&q.unions.some(u=>u.children.includes(p.id)))&&!active(q,p.id)&&!familyRelated(s,a.id,p.id)&&Math.abs(a.age-p.age)<=12):null;
      if(!b)b=newMember(s,q,ctx,bounded(a.age+Math.floor(roll(a.id,'partner-age')*9)-4,22,65));
      if(!b)continue;
+     if(a.id===b.id||familyRelated(s,a.id,b.id))continue;
      const u={id:++q.serial,adults:[a.id,b.id],names:[a.name,b.name],children:[],status:'married',startedAge:year,endedAge:null,lastChildAge:year,bond:72,lastChildCost:0};
      q.unions.push(u);record(s,q,'wedding',u,a.name+' and '+b.name+' got married.',ctx,[b.id]);break;
    }
@@ -65,9 +68,16 @@ export function npcFamilyInvites(s){
  const q=s.npcFamilies;if(!q)return [];
  return q.news.filter(n=>n.age===familyClock(s)&&['wedding','child','anniversary','gathering'].includes(n.kind)).map(n=>{const u=q.unions.find(u=>u.id===n.unionId),host=u?.adults.map(id=>live(s,id)).filter(p=>p&&p.bond>=45).sort((a,b)=>b.bond-a.bond)[0];return host&&u.status==='married'?{host,kind:{wedding:'npcwedding',child:'npcbaby',anniversary:'npcanniversary',gathering:'npcgathering'}[n.kind],guests:[...new Set([...u.adults,...n.guests])].filter(id=>id!==host.id&&live(s,id)).slice(0,3)}:null;}).filter(Boolean);
 }
+// Expose the graph of actual birth households and subsequent households, including former unions.
+// Computed on demand so old saves never need a schema migration.
+export function familyLineage(q,personId){
+ const birth=q.unions.find(u=>u.children.includes(personId));
+ const formed=q.unions.filter(u=>u.adults.includes(personId));
+ return {origin:birth?{id:birth.id,names:birth.names.slice()}:null,households:formed.map(u=>({id:u.id,names:u.names.slice(),status:u.status,children:u.children.length})),descendants:[...new Set(formed.flatMap(u=>u.children))]};
+}
 export function npcFamilyView(s,occupation){
- const q=s.npcFamilies||fresh();const profile=id=>{const p=find(s,id);return p?{id,name:p.name,age:p.age,alive:p.alive,bond:p.bond,occupation:occupation(p),cash:p.world?.cash||0,debt:p.world?.debt||0}:null;};
- return {households:q.unions.slice().reverse().map(u=>{const adults=u.adults.map(profile).filter(Boolean),children=u.children.map(profile).filter(Boolean);return {...u,chronicle:householdChronicleView(u),adults,children,netWorth:adults.filter(p=>p.alive).reduce((n,p)=>n+p.cash-p.debt,0)};}),society:societyView(s),support:familySupportView(q,id=>find(s,id)?.name||'Former acquaintance'),links:q.links.map(l=>({...l,relationship:l.affinity>=80?'Alliance':l.affinity<30?'Rivalry':'Acquaintance',names:l.ids.map(id=>q.unions.find(u=>u.id===id)?.names.join(' & ')).filter(Boolean)})),news:q.news.slice(-12).reverse(),generated:q.generated.length};
+ const q=s.npcFamilies||fresh();const profile=id=>{const p=find(s,id);return p?{id,name:p.name,age:p.age,alive:p.alive,bond:p.bond,occupation:occupation(p),cash:p.world?.cash||0,debt:p.world?.debt||0,lineage:familyLineage(q,p.id)}:null;};
+ return {households:q.unions.slice().reverse().map(u=>{const adults=u.adults.map(profile).filter(Boolean),children=u.children.map(profile).filter(Boolean);return {...u,chronicle:householdChronicleView(u),adults,children,nextHouseholds:[...new Set(children.flatMap(p=>p.lineage.households.map(h=>h.id)))].filter(id=>id!==u.id),grandchildren:[...new Set(children.flatMap(p=>p.lineage.descendants))].map(profile).filter(Boolean),netWorth:adults.filter(p=>p.alive).reduce((n,p)=>n+p.cash-p.debt,0)};}),society:societyView(s),support:familySupportView(q,id=>find(s,id)?.name||'Former acquaintance'),links:q.links.map(l=>({...l,relationship:l.affinity>=80?'Alliance':l.affinity<30?'Rivalry':'Acquaintance',names:l.ids.map(id=>q.unions.find(u=>u.id===id)?.names.join(' & ')).filter(Boolean)})),news:q.news.slice(-12).reverse(),generated:q.generated.length};
 }
 export function validateNpcFamilies(s){
  const q=s.npcFamilies;if(q===undefined)return true;
