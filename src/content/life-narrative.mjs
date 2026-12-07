@@ -49,6 +49,23 @@ export function actionNarrative(before,after,id,{careers=[],degrees=[],assets=[]
  case 'skill':story='I practiced my '+arg+' skills.';break;
  case 'publish':return 'I published a creative project.'+money+(after.audience>before.audience?' My audience grew by '+(after.audience-before.audience).toLocaleString('en-US')+' people.':'');
  case 'club':{const club=clubs.find(x=>x.id===(after.club?.id||before.club?.id));return club?(arg==='leave'?'I left ':arg==='practice'?'I practiced with ':'I joined ')+club.name+'.':null;}
+ case 'business':{
+  const b=before.business,a=after.business;
+  if(arg==='improve'&&b&&a)return 'I invested in improving my business.'+money+(a.quality>b.quality?' Quality improved from '+b.quality+'% to '+a.quality+'%.':' Quality was already at its current limit.');
+  if(arg==='sell'&&b&&!a)return 'I sold my business.'+money;
+  if(!b&&a)return 'I started my own business'+(a.sector?' in '+a.sector.replaceAll('-',' '):'')+'.'+money;
+  return null;
+ }
+ case 'company':{
+  const b=before.business,a=after.business;if(!b||!a)return null;
+  if(arg==='hire'&&a.employees>b.employees)return 'I hired another employee. My team grew to '+a.employees+' people.'+money;
+  if(arg==='reduce'&&a.employees<b.employees)return 'I reduced my team to '+a.employees+' employees.'+money;
+  if(arg==='product'&&Array.isArray(a.products)&&a.products.length>(b.products?.length||0))return 'I launched a new product, '+a.products.at(-1)+'.'+money+(a.demand>b.demand?' Demand increased from '+b.demand+'% to '+a.demand+'%.':'');
+  if(arg==='marketing')return 'I invested in marketing my company.'+money+(a.demand>b.demand?' Demand increased from '+b.demand+'% to '+a.demand+'%.':' Demand did not increase further.');
+  if(arg==='capital'&&a.capital>b.capital)return 'I reinvested '+dollars(a.capital-b.capital)+' into my company.'+money;
+  // Launch-lab actions already have their own detailed records.
+  return null;
+ }
  case 'budget':return 'I chose a '+arg+' household budget.';
  default:return null;
  }
