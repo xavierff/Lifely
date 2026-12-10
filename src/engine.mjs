@@ -248,6 +248,25 @@ function makeEngine(){
   }
   // Existing save IDs remain stable: every new card is appended.
   events.push(...buildScenarioVariants(events.length));events.push(...dramaticCards(events.length));events.push(...worldEventCards(events.length));events.push(...characterEventCards(events.length));events.push(...surpriseCards(events.length));events.push(...socialDramaCards(events.length));events.push(...wildLifeCards(events.length));events.push(...fortuneCards(events.length));events.push(...autobiographyCards(events.length));events.push(...everydayComedyCards(events.length));events.push(...relationshipDramaBundle(events.length).cards);events.push(...openingBundle(events.length).cards);events.push(...schoolBundle(events.length).cards);events.push(...unexpectedCards(events.length));
+  // Append only: existing numeric event IDs are persisted in saves.
+  const childhoodFollowups=[
+    [0,"childhood-first-steps",[
+      ["The cushion obstacle course","Your family remembers how you kept trying to walk. They build a tiny obstacle course from cushions. Halfway across, your favourite toy falls off the sofa.","Try the tricky route",{confidence:4,health:2},"Make a safer route",{knowledge:3,stress:-2}],
+      ["A helping hand","Your family remembers that you asked for help with your first steps. Now they invite you to help carry a basket of toys together.","Carry the small basket",{confidence:3,bond:2},"Ask to work as a team",{social:3,bond:3}]
+    ]],
+    [1,"childhood-family-toys",[
+      ["The shared toy tower","Your younger cousin remembers that you shared your toys. Together you build a tower taller than the table, but there is only one block left.","Let your cousin place it",{kindness:4,bond:3},"Place it together",{social:3,happiness:3}],
+      ["A corner of your own","Your younger cousin remembers that you wanted your own space. Your family sets aside a toy corner for you, and your cousin asks to visit.","Invite them for a short game",{bond:3,social:2},"Keep a quiet corner",{confidence:3,stress:-2}]
+    ]]
+  ];
+  for(const [startId,key,scenes] of childhoodFollowups){
+    const followIds=scenes.map(([title,prompt,a,ae,b,be])=>{
+      const id=events.length;
+      events.push({id,title,prompt,min:0,max:110,choices:[{text:a,effects:ae},{text:b,effects:be}],arcEnd:key});
+      return id;
+    });
+    Object.assign(events[startId],{arcStart:key,followIds,delay:1});
+  }
   const statNames=["health","happiness","knowledge","confidence","stress","kindness","social","creativity","reputation","performance"];
   const assets=[{id:'duplex',name:'Rental duplex',cost:200000,upkeep:4000,rate:.03,rent:15000},{id:'commercial',name:'Commercial rental',cost:350000,upkeep:8000,rate:.02,rent:30000},{id:"car",name:"Used car",cost:9000,upkeep:900,rate:-.10},{id:"apartment",name:"Apartment",cost:80000,upkeep:1600,rate:.025},{id:"house",name:"Family house",cost:180000,upkeep:3000,rate:.03},{id:"rental",name:"Rental property",cost:120000,upkeep:2400,rate:.025,rent:7200}];
   const rng=s=>{let x=s.rng>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=(x>>>0)||12345;return s.rng/4294967296;};
