@@ -351,7 +351,7 @@ test('freshly generated family names do not collide with each other',()=>{
 });
 
 test('authored ripples are complete, causal, and keep original scenario IDs untouched',()=>{
- assert.equal(rippleTypes.length,8);
+ assert.equal(rippleTypes.length,9);
  let s=E.createLife({seed:450});s.age=28;s.cash=10000;
  const e=E.events.find(e=>e.title==='A new coworker');assert.ok(e);
  s.pending=e.id;s=E.resolve(s,0);
