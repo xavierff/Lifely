@@ -42610,5 +42610,107 @@ export const authoredLessons=Object.freeze([
   ...relationshipDramaBundle(1311).lessons,
   ...openingBundle(1329).lessons,
   ...schoolBundle(1339).lessons,
-  ...unexpectedLessons
+  ...unexpectedLessons,
+  ...[
+  {
+    "id": 1387,
+    "title": "The cushion obstacle course",
+    "words": [
+      "family",
+      "toy"
+    ],
+    "story": {
+      "english": "Your family remembers how you kept trying to walk. They build a tiny obstacle course from cushions. Halfway across, your favourite toy falls off the sofa.",
+      "hanzi": "家人记得你不断尝试走路的样子。他们用靠垫搭了一个小小的障碍场。走到一半时，你最喜欢的玩具从沙发上掉了下来。",
+      "pinyin": "Jiārén jìde nǐ búduàn chángshì zǒulù de yàngzi. Tāmen yòng kàodiàn dā le yí ge xiǎoxiǎo de zhàng'àichǎng. Zǒu dào yíbàn shí, nǐ zuì xǐhuan de wánjù cóng shāfā shang diào le xiàlai."
+    },
+    "choices": [
+      {
+        "english": "Try the tricky route",
+        "hanzi": "试试有难度的路线",
+        "pinyin": "Shìshi yǒu nándù de lùxiàn"
+      },
+      {
+        "english": "Make a safer route",
+        "hanzi": "设计一条更安全的路线",
+        "pinyin": "Shèjì yì tiáo gèng ānquán de lùxiàn"
+      }
+    ]
+  },
+  {
+    "id": 1388,
+    "title": "A helping hand",
+    "words": [
+      "family",
+      "toy"
+    ],
+    "story": {
+      "english": "Your family remembers that you asked for help with your first steps. Now they invite you to help carry a basket of toys together.",
+      "hanzi": "家人记得你刚学走路时曾经请求帮助。现在他们邀请你一起搬一篮玩具。",
+      "pinyin": "Jiārén jìde nǐ gāng xué zǒulù shí céngjīng qǐngqiú bāngzhù. Xiànzài tāmen yāoqǐng nǐ yìqǐ bān yì lán wánjù."
+    },
+    "choices": [
+      {
+        "english": "Carry the small basket",
+        "hanzi": "搬小篮子",
+        "pinyin": "Bān xiǎo lánzi"
+      },
+      {
+        "english": "Ask to work as a team",
+        "hanzi": "提议一起合作",
+        "pinyin": "Tíyì yìqǐ hézuò"
+      }
+    ]
+  },
+  {
+    "id": 1389,
+    "title": "The shared toy tower",
+    "words": [
+      "family",
+      "toy"
+    ],
+    "story": {
+      "english": "Your younger cousin remembers that you shared your toys. Together you build a tower taller than the table, but there is only one block left.",
+      "hanzi": "比你小的堂表亲记得你曾经分享玩具。你们一起搭了一座比桌子还高的塔，可是只剩下一块积木了。",
+      "pinyin": "Bǐ nǐ xiǎo de tángbiǎoqīn jìde nǐ céngjīng fēnxiǎng wánjù. Nǐmen yìqǐ dā le yí zuò bǐ zhuōzi hái gāo de tǎ, kěshì zhǐ shèngxià yí kuài jīmù le."
+    },
+    "choices": [
+      {
+        "english": "Let your cousin place it",
+        "hanzi": "让堂表亲放上去",
+        "pinyin": "Ràng tángbiǎoqīn fàng shàngqu"
+      },
+      {
+        "english": "Place it together",
+        "hanzi": "一起放上去",
+        "pinyin": "Yìqǐ fàng shàngqu"
+      }
+    ]
+  },
+  {
+    "id": 1390,
+    "title": "A corner of your own",
+    "words": [
+      "family",
+      "toy"
+    ],
+    "story": {
+      "english": "Your younger cousin remembers that you wanted your own space. Your family sets aside a toy corner for you, and your cousin asks to visit.",
+      "hanzi": "比你小的堂表亲记得你想要自己的空间。家人为你留了一个玩具角，堂表亲问能不能来玩。",
+      "pinyin": "Bǐ nǐ xiǎo de tángbiǎoqīn jìde nǐ xiǎng yào zìjǐ de kōngjiān. Jiārén wèi nǐ liú le yí ge wánjù jiǎo, tángbiǎoqīn wèn néng bu néng lái wán."
+    },
+    "choices": [
+      {
+        "english": "Invite them for a short game",
+        "hanzi": "邀请对方一起玩一会儿",
+        "pinyin": "Yāoqǐng duìfāng yìqǐ wán yíhuìr"
+      },
+      {
+        "english": "Keep a quiet corner",
+        "hanzi": "保留一个安静的角落",
+        "pinyin": "Bǎoliú yí ge ānjìng de jiǎoluò"
+      }
+    ]
+  }
+]
 ]);
