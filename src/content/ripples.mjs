@@ -102,6 +102,20 @@ const rippleStories={
  ["Support a new local leader",{kindness:9,reputation:7,cash:-450},2],
  ["Document the work and step aside",{knowledge:6,reputation:3},1],
  ["Walk away without sharing records",{reputation:-8,kindness:-5},-2]]}]},
+ childhood:{title:"The small promise",description:"A choice from your earliest years becomes a relationship you can keep shaping as you grow.",tags:["childhood","family","relationship"],
+ chapters:[
+ {title:"Learning to show up",body:"Someone close to you remembers the way you handled an early moment together. You are old enough to make a small promise of your own now.",choices:[
+ ["Make time for them",{bond:7,kindness:4},2],
+ ["Ask what would help most",{bond:5,social:4},1],
+ ["Leave it for another day",{bond:-6,stress:3},-2]]},
+ {title:"A promise gets harder",body:"A few years have passed. The person still remembers your promise, but keeping it now means balancing their needs with your own growing interests.",choices:[
+ ["Keep the promise and plan around it",{bond:8,confidence:3,stress:2},2],
+ ["Agree on a smaller promise you can keep",{bond:5,confidence:4},1],
+ ["Pretend you never made it",{bond:-9,stress:5},-2]]},
+ {title:"What growing up means",body:"You are older now, and the relationship has changed with you. This is a chance to decide what kind of person they can count on.",choices:[
+ ["Keep showing care in practical ways",{bond:10,kindness:5},2],
+ ["Be honest about limits and stay connected",{bond:6,confidence:5},1],
+ ["Walk away without explaining",{bond:-12,stress:5},-2]]}]},
  family:{title:"An inherited disagreement",description:"A difficult family choice resurfaces when the next generation asks what happened.",tags:["family","legacy","relationship"],
  chapters:[
  {title:"A relative asks why",body:"A younger relative has heard two different versions of a family decision you were involved in.",choices:[
@@ -131,6 +145,7 @@ export function rippleView(s){
 const sourceType=(e,choice,s,category)=>{
  const x=choice.effects||{},cat=category||e.category||"";
  const types=[];
+ if(s.age<16&&(cat==="childhood"||e.max<=19))types.push("childhood");
  if((x.bond||0)!==0&&s.people.some(p=>p.alive))types.push("trust");
  if((x.health||0)<=-4||(x.stress||0)>=7)types.push("recovery");
  if(s.age>=18&&((x.cash||0)<=-400||(x.debt||0)>=300))types.push("financial");
@@ -140,13 +155,13 @@ const sourceType=(e,choice,s,category)=>{
  if((x.kindness||0)>=5&&s.age>=16)types.push("community");
  if(s.people.some(p=>p.alive)&&["family","legacy","relationship"].includes(cat))types.push("family");
  const preferred={career:"career",business:"financial",money:"financial",health:"recovery",relationship:"trust",family:"family",legacy:"family",entertainment:"creative",fame:"public",politics:"public",social:"trust",community:"community"}[cat];
- return preferred&&types.includes(preferred)?[preferred,...types.filter(t=>t!==preferred)]:types;
+ const chosen=cat==="childhood"?"childhood":preferred;
+ return chosen&&types.includes(chosen)?[chosen,...types.filter(t=>t!==chosen)]:types;
 };
 export function rippleFromChoice(s,event,index,choice,category){
- if(s.age<16)return null;
  const r=ensureRipples(s),types=sourceType(event,choice,s,category);
  if(r.active.length>=3||s.age-r.lastStartedAge<3||!types.length)return null;
- const eligible=types.filter(type=>!(r.active.some(t=>t.type===type))&&s.age-(r.typeLast[type]??-999)>=7);
+ const eligible=types.filter(type=>(s.age>=16||type==="childhood")&&!(r.active.some(t=>t.type===type))&&s.age-(r.typeLast[type]??-999)>=7);
  if(!eligible.length)return null;
  // Deliberately no RNG consumption: replay and save/load stay deterministic.
  const type=eligible[0],def=rippleStories[type];
