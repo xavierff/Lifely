@@ -46,5 +46,7 @@ test('six childhood seeds: baseline annual-choice pacing and counterfactual outc
   }
   console.log('CHILDHOOD_BASELINE '+JSON.stringify(rows));
   assert.equal(rows.length,6);
-  assert.ok(rows.some(r=>r.found),'No meaningful annual choice in any childhood');
+  assert.ok(rows.every(r=>r.found),'Every fixed-seed childhood must reach a meaningful choice');
+  assert.ok(rows.every(r=>r.found.ageTaps===1&&r.found.ordinaryBefore===0),'First meaningful choice must remain immediate in all six seeds');
+  assert.ok(rows.every(r=>r.found.laterPlayableDiff&&r.found.laterJournalDiff),'Both first-choice branches must produce visibly different later playable scenes and journal outcomes');
 });
