@@ -28,3 +28,24 @@ test('existing realistic save remains byte-identical across fictional play',asyn
  await page.getByTestId('destiny-menu-button').click();await page.getByRole('button',{name:/Real Life/}).click();await expect(page.getByText('Real Baseline',{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>localStorage.getItem('lifely.save.v2'))).toBe(original);
 });
+
+
+test('Age Up immediately opens a saved annual decision, blocks skipping it, and returns its consequence',async({page})=>{
+ const {createLife,currentEvent,choose}=await import('../src/destinies/engine.mjs');
+ let g=createLife('tide','yearly-ui');while(currentEvent(g))g=choose(g,currentEvent(g).choices[0].id);
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await page.evaluate(raw=>localStorage.setItem('lifely.destinies.v1.slot.1',raw),JSON.stringify(g));await page.reload();
+ await openDestinies(page);await page.getByRole('button',{name:/Mira Venn timeline/}).click();
+ const age=page.getByTestId('destiny-advance-year');
+ await expect(age).toBeEnabled();await age.click();
+ await expect(page.getByTestId('destiny-annual-decision')).toContainText('YEARLY DECISION');
+ await expect(page.getByText('The bell that rang at noon',{exact:true})).toBeVisible();
+ await expect(age).toBeDisabled();
+ await page.reload();await openDestinies(page);await page.getByRole('button',{name:/Mira Venn timeline/}).click();
+ await expect(page.getByTestId('destiny-annual-decision')).toBeVisible();
+ await page.getByRole('button',{name:'Hear the apprentice out',exact:true}).click();
+ await expect(page.getByTestId('destiny-story-journal')).toContainText('I listened and helped the apprentice learn the system.');
+ await expect(age).toBeEnabled();await age.click();
+ await expect(page.getByTestId('destiny-annual-decision')).toBeVisible();
+ await expect(page.getByText(/The apprentice remembers being taken seriously/)).toBeVisible();
+});
