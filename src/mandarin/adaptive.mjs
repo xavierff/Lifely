@@ -1,6 +1,7 @@
+import {yearSentences} from './year-learning.mjs';
 import {vocabulary} from './catalog.mjs';
 import {sentenceExercises} from './sentence-data.mjs';
-const wordIds=new Set(vocabulary.map(w=>w.id)),sentenceIds=new Set(sentenceExercises.map(q=>q.id));
+const wordIds=new Set(vocabulary.map(w=>w.id)),sentenceIds=new Set([...sentenceExercises,...yearSentences].map(q=>q.id));
 const modes=['recognition','listening','sentence'],outcomes=['correct','assisted','missed'];
 const valid=(mode,id)=>modes.includes(mode)&&(mode==='sentence'?sentenceIds:wordIds).has(id);
 const key=(mode,id)=>mode+':'+id;
@@ -39,3 +40,4 @@ export function nextLearningGoal(raw){
  if(s.recognition.attempts+s.listening.attempts<20)return {panel:'practice',label:'Build vocabulary familiarity',detail:'Try 20 answered listening or recognition questions'};
  return {panel:'sentences',label:'Build sentences from your life',detail:'Practice putting familiar words into sentences'};
 }
+

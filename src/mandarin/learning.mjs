@@ -1,3 +1,4 @@
+import {yearTopic,currentYearEntries} from './year-learning.mjs';
 import {vocabulary,authoredLessons} from './catalog.mjs';
 import {preferredAlias} from './quality.mjs';
 import {sanitizeReview} from './review.mjs';
@@ -7,7 +8,7 @@ import {sanitizeNpcPractice} from './npc-conversations.mjs';
 import {sanitizePracticeStats} from './adaptive.mjs';
 export const learningLevels=Object.freeze([
  {id:'beginner',label:'Beginner',description:'English story · Hanzi, Pinyin and English vocabulary always visible',available:true,policy:{story:'english',hanzi:true,pinyin:true,meaning:true}},
- {id:'elementary',label:'Elementary',description:'Mandarin-first stories · English on request · longer sentence practice',available:true,policy:{story:'bilingual',hanzi:true,pinyin:true,meaning:true}},
+ {id:'elementary',label:'Elementary',description:'Bilingual stories · Hanzi, Pinyin and English together',available:true,policy:{story:'bilingual',hanzi:true,pinyin:true,meaning:true}},
  {id:'intermediate',label:'Intermediate',description:'Independent Mandarin reading · optional Pinyin and English · comprehension practice',available:true,policy:{story:'mandarin',hanzi:true,pinyin:false,meaning:false}},
  {id:'advanced',label:'Advanced',description:'Mandarin-first decisions and dialogue · inference, idioms and optional help',available:true,policy:{story:'mandarin',hanzi:true,pinyin:false,meaning:false}},
  {id:'immersion',label:'Immersion',description:'中文优先 · Mandarin definitions, contextual reading and optional help',available:true,policy:{story:'natural',hanzi:true,pinyin:false,meaning:false}}
@@ -109,3 +110,12 @@ export function encounteredVocabulary(history){
 }
 export function learnerSettings(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return {level:selectedLearningLevel(o?.level).id,saved:[...new Set(Array.isArray(o?.saved)?o.saved.filter(id=>byId.has(id)):[])],review:sanitizeReview(o?.review,byId.keys()),completedConversations:sanitizeCompleted(o?.completedConversations),activity:sanitizeActivity(o?.activity),npcPractice:sanitizeNpcPractice(o?.npcPractice),practiceStats:sanitizePracticeStats(o?.practiceStats)};}catch{return {level:'beginner',saved:[],review:{},completedConversations:[],activity:{},npcPractice:{},practiceStats:{}};}}
 export function coverageAudit(events){return {scenarios:events.length,authored:events.filter(e=>!!authoredLesson(e)).length,bilingualStories:events.filter(e=>authoredLesson(e)?.story?.english===e.prompt).length,starterVocabulary:vocabulary.length,withContext:events.filter(e=>wordsForText([e.title,e.prompt,...e.choices.map(c=>c.text)].join(' '),1).length).length};}
+
+
+// Prioritize the newest actual journal entries, then age-appropriate examples. Historical
+// vocabulary remains available without pretending that practice examples happened in-game.
+export function yearVocabulary(history=[],age=0){
+ const actual=currentYearEntries(history,age).flatMap(h=>wordsForText(h.narrative||h.text,4));
+ const topic=yearTopic(age),fresh=[...new Map(actual.map(w=>[w.id,w])).values()].slice(0,9),words=[...new Map([...fresh,...topic.wordIds.map(wordById).filter(Boolean)].map(w=>[w.id,w])).values()];
+ return {topic,words:words.slice(0,12),actualIds:new Set(actual.map(w=>w.id))};
+}
