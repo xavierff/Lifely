@@ -28,14 +28,20 @@ for (const width of [320,375]) {
   expect(Math.min(story.y+story.height,740)-Math.max(story.y,0)).toBeGreaterThan(0);
   await toolbar.getByRole('button',{name:'Vocabulary',exact:true}).click();
   await expect(page.getByText('My vocabulary',{exact:true})).toBeVisible();
-  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-vocabulary.png')});
+  await page.waitForTimeout(700); // Allow native/web modal fade to settle before normal capture.
+  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-vocabulary-settled.png'),animations:'allow'});
+  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-vocabulary-deterministic.png'),animations:'disabled'});
   await page.getByRole('button',{name:'Close Mandarin panel'}).click();
   await toolbar.getByRole('button',{name:'Learning tools',exact:true}).click();
   await expect(page.getByText('Your Mandarin learning tools',{exact:true})).toBeVisible();
-  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-tools.png')});
+  await page.waitForTimeout(700); // Allow native/web modal fade to settle before normal capture.
+  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-tools-settled.png'),animations:'allow'});
+  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-tools-deterministic.png'),animations:'disabled'});
   await page.getByRole('button',{name:'Conversations',exact:true}).click();
   await expect(page.getByText('Everyday conversations',{exact:true})).toBeVisible();
-  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-conversations.png')});
+  await page.waitForTimeout(700); // Allow native/web modal fade to settle before normal capture.
+  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-conversations-settled.png'),animations:'allow'});
+  await page.screenshot({path:testInfo.outputPath('mandarin-'+width+'-conversations-deterministic.png'),animations:'disabled'});
   await page.getByRole('button',{name:'Close Mandarin panel'}).click();
   await expect(timeline).toBeVisible();
   await expect(screen.getByTestId('story-header')).toContainText('Age Four Learner');
