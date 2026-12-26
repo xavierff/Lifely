@@ -1003,3 +1003,24 @@ export function journalLearning(entry){
  const card=byId.get(row.id),choice=card?.choices[row.choice];if(!card?.story||!choice||row.english!==card.story.english+' '+row.outcome.english||row.text!==card.title+': '+choice.english+'.')return null;
  return {english:row.english,hanzi:card.story.hanzi+' '+row.outcome.hanzi,pinyin:card.story.pinyin+' '+row.outcome.pinyin,choice,scenarioId:row.id};
 }
+
+
+const choiceByText=new Map();
+for(const lesson of authoredLessons)for(const choice of lesson.choices||[]){
+ const key=lesson.title+': '+choice.english+'.';
+ if(choiceByText.has(key))choiceByText.set(key,null);
+ else choiceByText.set(key,choice);
+}
+export function journalChoiceLearning(entry){
+ if(entry?.kind!=='decision'||entry.presentation==='redundant')return null;
+ return choiceByText.get(entry.text)||null;
+}
+
+export function journalMilestoneLearning(entry){
+ if(entry?.presentation==='redundant'||typeof entry?.text!=='string')return null;
+ if(entry.kind==='milestone'&&entry.age===0&&/^Born into a .+ family in .+\.$/.test(entry.text))return {hanzi:'我出生了。',pinyin:'Wǒ chūshēng le.',english:'I was born.'};
+ if(entry.kind==='milestone'&&entry.text==='You started primary school.')return {hanzi:'我开始上小学了。',pinyin:'Wǒ kāishǐ shàng xiǎoxué le.',english:'I started primary school.'};
+ if(entry.kind==='milestone'&&entry.text==='Started secondary school.')return {hanzi:'我开始上中学了。',pinyin:'Wǒ kāishǐ shàng zhōngxué le.',english:'I started secondary school.'};
+ if(entry.kind==='story'&&entry.text==='Celebrated age '+entry.age+'.'&&Number.isInteger(entry.age)&&entry.age>0)return {hanzi:'我过生日了。',pinyin:'Wǒ guò shēngrì le.',english:'I celebrated my birthday.'};
+ return null;
+}
